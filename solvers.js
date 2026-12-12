@@ -169,7 +169,7 @@
         results: [['A · (B × C)', n(vol)], ['A × (B × C)', vec(L)], ['B(A·C) − C(A·B)', vec(R)], ['Problem 1.6 sum', vec(Js)]] };
     } };
 
-  S.separation = { title: 'Problem 1.7: separation vector', unit: 'Unit 1 · Position and separation vectors', intro: 'Griffiths: source point (2, 8, 7), field point (4, 6, 8). Change either point.',
+  S.separation = { title: 'Problem 1.7: separation vector', unit: 'Unit 1 · Position and separation vectors', intro: 'Griffiths: source point (2, 8, 7), field point (4, 6, 8). Change either point, then press Solve.',
     inputs: [['sx', 'Source x′', 2], ['sy', 'Source y′', 8], ['sz', 'Source z′', 7], ['fx', 'Field x', 4], ['fy', 'Field y', 6], ['fz', 'Field z', 8]],
     solve(v) {
       const S0 = get(v, 's'), F = get(v, 'f'), R = F.map((x, i) => x - S0[i]), m = Math.hypot(...R);
@@ -358,9 +358,10 @@
       <div class="solver-out" aria-live="polite"></div>`;
     const form = el.querySelector('form'), out = el.querySelector('.solver-out');
     const read = () => { const v = {}; ins.forEach(i => { const raw = form[i.k].value; v[i.k] = i.type === 'num' ? num(raw) : raw; }); return v; };
+    const vis = () => { const v = read(); Object.entries(sv.show || {}).forEach(([k, f]) => { el.querySelector(`[data-f="${k}"]`).hidden = !f(v); }); };
+    const hint = () => { out.innerHTML = '<p class="solver-hint">Enter the values, then press <b>Solve</b> to see the answer and the working.</p>'; };
     const run = () => {
-      const v = read();
-      Object.entries(sv.show || {}).forEach(([k, f]) => { el.querySelector(`[data-f="${k}"]`).hidden = !f(v); });
+      const v = read(); vis();
       const bad = ins.find(i => i.type === 'num' && !(sv.show && sv.show[i.k] && !sv.show[i.k](v)) && !isFinite(v[i.k]));
       if (bad) { out.innerHTML = `<div class="solver-err">Check “${esc(bad.label)}”: type a number such as 2.5 or 3e-6.</div>`; return; }
       try {
@@ -370,7 +371,8 @@
       } catch (e) { out.innerHTML = `<div class="solver-err">${esc(e.message)}</div>`; }
     };
     form.addEventListener('submit', e => { e.preventDefault(); run(); });
-    form.addEventListener('change', run);
-    run();
+    form.addEventListener('input', () => { vis(); hint(); });
+    form.addEventListener('change', vis);
+    vis(); hint();
   };
 }

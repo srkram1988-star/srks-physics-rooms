@@ -361,3 +361,6 @@ pre code{background:none;padding:0}
 @media(prefers-reduced-motion:reduce){.notefold,.notefold summary h2{transition:border-color .35s,box-shadow .35s,color .25s!important}.fold-btn{transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s!important}.module summary::before{transition:transform .4s!important}}
 .scr{font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Lucida Handwriting","Brush Script MT",cursive;font-style:italic;font-weight:600;font-size:1.15em;line-height:1;padding:0 .04em}
 .solver-res span.scr{display:inline;font-size:1.15em;color:inherit}
+.solver-hint{color:var(--muted);font-size:14px;margin:4px 0 0}
+.solver-hint b{color:var(--sky)}
+.solver-res[hidden],.solver-steps[hidden],.solver-hint[hidden]{display:none}

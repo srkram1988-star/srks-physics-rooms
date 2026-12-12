@@ -635,14 +635,15 @@
     const src0 = preset.src || [2, 8, 7], fld0 = preset.fld || [4, 6, 8];
     const inp = (k, l, v) => `<label>${l}<input type="number" step="any" data-c="${k}" value="${v}"></label>`;
     el.innerHTML = `<h3>Problem 1.7 solver: separation vector, magnitude and unit vector</h3>
-      <div class="meta">Griffiths Problem 1.7 uses the source point (2, 8, 7) and the field point (4, 6, 8). Change either point and the working updates at once. Drag the picture to turn it.</div>
+      <div class="meta">Griffiths Problem 1.7 uses the source point (2, 8, 7) and the field point (4, 6, 8). Change either point, then press Solve. Drag the picture to turn it.</div>
       <div class="solver-in">${inp('sx', 'Source x′', src0[0])}${inp('sy', 'Source y′', src0[1])}${inp('sz', 'Source z′', src0[2])}${inp('fx', 'Field x', fld0[0])}${inp('fy', 'Field y', fld0[1])}${inp('fz', 'Field z', fld0[2])}
-        <button type="button" class="btn ghost" data-reset>Back to Problem 1.7</button></div>
+        <button type="button" class="btn" data-solve>Solve</button><button type="button" class="btn ghost" data-reset>Back to Problem 1.7</button></div>
       <svg class="graph" viewBox="0 0 ${W} ${H}" style="height:auto;aspect-ratio:2/1"></svg>
-      <div class="solver-res"></div>
-      <details class="solver-steps" open><summary>Working, step by step</summary><ol></ol></details>`;
+      <p class="solver-hint">Press <b>Solve</b> to see the answer and the working.</p>
+      <div class="solver-res" hidden></div>
+      <details class="solver-steps" open hidden><summary>Working, step by step</summary><ol></ol></details>`;
     const svg = el.querySelector('svg'), res = el.querySelector('.solver-res'), ol = el.querySelector('ol');
-    let yaw = 225;
+    let yaw = 225, revealed = false;
     const num = v => { const r = Math.round(v * 1000) / 1000; return Object.is(r, -0) ? '0' : String(r).replace('-', '−'); };
     const par = v => v < 0 ? `(${num(v)})` : num(v);
     const isInt = v => Math.abs(v - Math.round(v)) < 1e-9;
@@ -685,7 +686,7 @@
       const O = [0, 0, 0], oo = P(O);
       s += vec(P, rs, 'rgba(167,139,250,.7)', '', 2.4) + vec(P, rf, 'rgba(56,189,248,.7)', '', 2.4);
       if (oo[0] > 0 && oo[0] < W && oo[1] > 0 && oo[1] < H) s += text(oo[0] - 10, oo[1] + 16, 'O', C.ink, 13);
-      if (m > 1e-9) {
+      if (revealed && m > 1e-9) {
         const c1 = [rf[0], rs[1], rs[2]], c2 = [rf[0], rf[1], rs[2]];
         [[rs, c1, 'x − x′', sep[0]], [c1, c2, 'y − y′', sep[1]], [c2, rf, 'z − z′', sep[2]]].forEach(([u, v, l, d]) => {
           if (Math.abs(d) < 1e-9) return;
@@ -699,8 +700,10 @@
       s += `<circle cx="22" cy="22" r="6" fill="${C.violet}"/>` + text(34, 27, `source point r′ = (${rs.map(num).join(', ')})`, C.violet, 14, 'start') + `<circle cx="22" cy="46" r="6" fill="${C.sky}"/>` + text(34, 51, `field point r = (${rf.map(num).join(', ')})`, C.sky, 14, 'start');
       svg.innerHTML = s;
     };
-    el.querySelectorAll('[data-c]').forEach(i => i.addEventListener('input', solve));
-    el.querySelector('[data-reset]').addEventListener('click', () => { [...src0, ...fld0].forEach((v, i) => { el.querySelectorAll('[data-c]')[i].value = v; }); solve(); });
+    const shown = on => { revealed = on; res.hidden = !on; el.querySelector('.solver-steps').hidden = !on; el.querySelector('.solver-hint').hidden = on; };
+    el.querySelectorAll('[data-c]').forEach(i => i.addEventListener('input', () => { shown(false); solve(); }));
+    el.querySelector('[data-solve]').addEventListener('click', () => { shown(true); solve(); });
+    el.querySelector('[data-reset]').addEventListener('click', () => { [...src0, ...fld0].forEach((v, i) => { el.querySelectorAll('[data-c]')[i].value = v; }); shown(false); solve(); });
     let drag = null;
     svg.style.touchAction = 'pan-y'; svg.style.cursor = 'grab';
     svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw }; svg.setPointerCapture(e.pointerId); });
