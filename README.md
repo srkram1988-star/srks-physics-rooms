@@ -1,4 +1,4 @@
-# SRK's Physics Rooms: BSc Physics study site
+# SRK's Physics Room: BSc Physics study site
 
 A study repository and concept clarifier for the major core courses of the University of
 Calicut BSc Physics Honours syllabus (CUFYUGP 2024):
