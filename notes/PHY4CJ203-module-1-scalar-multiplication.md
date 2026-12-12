@@ -21,6 +21,19 @@ $$
 |aA| = |a| |A|
 $$
 
+### The physical idea: a scalar changes the size, not the line
+
+> **Multiplying a vector by a scalar changes how big the physical quantity is. It does not change the line it acts along.** When |a| > 1 the arrow gets longer, so the quantity is stronger, faster or farther. When |a| < 1 the arrow gets shorter. The arrow never tilts. A negative a only flips it to point the other way along the same line.
+
+Some everyday pictures:
+
+- **Driving faster.** A car moves north at 20 m/s, so its velocity is **v**. If the driver doubles the speed, the velocity becomes 2**v**. It still points north, but the arrow is twice as long. Halving the speed gives ½**v**, a shorter arrow pointing the same way.
+- **Pulling harder.** You pull a box with a force **F** along a rope. Pulling three times as hard means a force of 3**F**. The rope, and so the direction, stays the same, while the arrow becomes three times as long.
+- **Walking for longer.** At a constant velocity **v**, your displacement after t seconds is **d** = t**v**. Time is a scalar. As t grows, the displacement arrow simply stretches along the direction of motion.
+- **More charge, more force.** In a field **E**, a charge q feels **F** = q**E**. Doubling the charge doubles the force without changing its direction. Changing the sign of q turns the force round.
+
+In each case the scalar answers the question "how much?", and the vector it multiplies answers "which way?".
+
 Move the scalar a in the window below and watch a**A** (gold when a is positive, red when it is negative) slide along the dashed line of **A**.
 
 [[sim:vecscale]]
