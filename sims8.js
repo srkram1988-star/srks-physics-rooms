@@ -431,5 +431,125 @@
     ui.onChange(draw); draw();
   };
 
-  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd, vecscale: window.mountVecScale, crossprod: window.mountCrossProd });
+  /* shared helpers for the triple-product windows */
+  const dot3 = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  const cross3 = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const add3 = (...vs) => vs.reduce((a, v) => a.map((x, i) => x + v[i]), [0, 0, 0]);
+  const mul3 = (k, v) => v.map(x => k * x);
+  const layout = (el, ui, cols) => {
+    const labs = [...el.querySelectorAll('.controls label')], top = document.createElement('div'), drops = document.createElement('div'), ctr = el.querySelector('.controls');
+    el.classList.add('uv'); top.className = 'dp-top'; drops.className = 'dp-drops'; ctr.classList.add('dp-sliders'); ctr.style.setProperty('--cols', cols); ui.ro.replaceWith(top); top.append(ui.ro, drops); drops.append(labs[0]);
+  };
+  const view3 = (yaw, reach, lift = 10, ctr = [0, 0, 0]) => {
+    const E = rad(22), ps = rad(yaw), h1 = [-Math.sin(ps), Math.cos(ps), 0], h2 = [-Math.sin(E) * Math.cos(ps), -Math.sin(E) * Math.sin(ps), Math.cos(E)];
+    const sc = 118 / reach, cx = dot3(ctr, h1), cy = dot3(ctr, h2);
+    const P = p => [W / 2 + sc * (dot3(p, h1) - cx), H / 2 + lift - sc * (dot3(p, h2) - cy)];
+    let g = '';
+    const ext = reach * 1.1;
+    [['x', [1, 0, 0]], ['y', [0, 1, 0]], ['z', [0, 0, 1]]].forEach(([n, d]) => {
+      g += line(...P(mul3(-ext, d)), ...P(mul3(ext, d)), 'rgba(232,236,255,.22)', 1.1);
+      const tip = P(mul3(ext + 0.08 * reach, d)); g += text(tip[0], tip[1] + 4, n, '#9aa4c7', 13);
+    });
+    return { P, axes: g };
+  };
+  const dragYaw = (el, ui, draw) => {
+    let drag = null;
+    ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab';
+    ui.svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw: ui.p.yaw }; ui.svg.setPointerCapture(e.pointerId); });
+    ui.svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      ui.p.yaw = Math.round(((drag.yaw - (e.clientX - drag.x) * 0.6) % 360 + 360) % 360);
+      el.querySelector('[data-k="yaw"]').value = ui.p.yaw; el.querySelector('[data-v="yaw"]').textContent = '= ' + ui.p.yaw; draw();
+    });
+    const end = () => { drag = null; }; ui.svg.addEventListener('pointerup', end); ui.svg.addEventListener('pointercancel', end);
+  };
+  const vec = (P, v, c, label, w = 3.2, dx = 10, dy = -6) => { const o = P([0, 0, 0]), t = P(v); return arrow(o[0], o[1], t[0], t[1], c, 1, w) + (label ? text(t[0] + dx, t[1] + dy, label, c, 15, 'start') : ''); };
+
+  /* Scalar triple product: A · (B × C) = volume of the parallelepiped */
+  window.mountTripleScalar = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: the scalar triple product A · (B × C)',
+      'B (violet) and C (green) form the base of the box, and A (blue) is the slanted edge. |B × C| is the area of the base and |A| cos θ is the height, so A · (B × C) is the volume. Tip A down into the base plane (θ = 90°) and the volume becomes zero. Drag the picture to turn it.',
+      [{ type: 'select', key: 'mode', label: 'Show', value: preset.mode || 'box', options: [['box', 'The parallelepiped'], ['bh', 'Base area and height']] },
+       { key: 'a', label: '|A|', min: 0.5, max: 2.5, step: 0.1, value: preset.a ?? 1.6 },
+       { key: 'th', label: 'Tilt of A from B × C, θ (°)', min: 0, max: 180, step: 1, value: preset.th ?? 30 },
+       { key: 'ph', label: 'Angle from B to C, φ (°)', min: 10, max: 170, step: 1, value: preset.ph ?? 75 },
+       { key: 'yaw', label: 'Turn view (°)', min: 0, max: 360, step: 1, value: 300 }]);
+    layout(el, ui, 4);
+    const draw = () => {
+      const { mode, a, th, ph, yaw } = ui.p, q = rad(th), f = rad(ph), az = rad(40);
+      const B = [1.8, 0, 0], Cv = [1.5 * Math.cos(f), 1.5 * Math.sin(f), 0];
+      const A = [a * Math.sin(q) * Math.cos(az), a * Math.sin(q) * Math.sin(az), a * Math.cos(q)];
+      const BxC = cross3(B, Cv), base = Math.hypot(...BxC), vol = dot3(A, BxC), h = a * Math.cos(q);
+      const reach = Math.max(1.5, Math.hypot(...add3(A, B, Cv)) * 0.5);
+      const { P, axes } = view3(yaw, reach, 0, mul3(0.5, add3(A, B, Cv)));
+      let g = axes;
+      const O = [0, 0, 0], BC = add3(B, Cv), top = [O, B, BC, Cv].map(p => add3(p, A));
+      const bot = [O, B, BC, Cv];
+      g += poly(bot.map(P), C.gold, mode === 'bh' ? 0.3 : 0.18);
+      if (mode === 'box') {
+        g += poly(top.map(P), C.sky, 0.1);
+        for (let k = 0; k < 4; k++) { const n = (k + 1) % 4; g += poly([bot[k], bot[n], top[n], top[k]].map(P), C.sky, 0.05); }
+      }
+      for (let k = 0; k < 4; k++) {
+        const n = (k + 1) % 4;
+        g += line(...P(top[k]), ...P(top[n]), 'rgba(232,236,255,.45)', 1.2) + line(...P(bot[k]), ...P(bot[n]), 'rgba(253,230,138,.6)', 1.2);
+        if (k) g += line(...P(bot[k]), ...P(top[k]), 'rgba(232,236,255,.35)', 1.1, DASH);
+      }
+      if (mode === 'bh') {
+        const foot = [A[0], A[1], 0];
+        g += line(...P(A), ...P(foot), C.ink, 1.6, DASH);
+        const m = P(add3(mul3(0.5, A), mul3(0.5, foot))); g += text(m[0] - 8, m[1], 'h', C.ink, 15, 'end');
+        const c0 = mul3(0.5, BC), c1 = add3(c0, mul3(1.2 / Math.max(base, 1e-6), BxC)), q0 = P(c0), q1 = P(c1);
+        g += arrow(q0[0], q0[1], q1[0], q1[1], C.gold, 1, 2.4) + text(q1[0] + 8, q1[1], 'B × C', C.gold, 14, 'start');
+      }
+      g += vec(P, B, C.violet, 'B', 3.2, 6, 16) + vec(P, Cv, C.good, 'C', 3.2, 6, 16) + vec(P, A, C.sky, 'A', 3.4, 8, -6);
+      if (Math.abs(vol) < 0.02) g += text(16, 24, 'A, B, C lie in one plane: volume = 0', C.gold, 14, 'start');
+      else if (vol < 0) g += text(16, 24, 'A is below the base: A · (B × C) is negative', C.pos, 14, 'start');
+      ui.svg.innerHTML = g;
+      readouts(ui.ro, [['Base |B × C|', f2(base)], ['Height |A| cos θ', f2(h)], ['A · (B × C)', f2(vol)], ['B · (C × A)', f2(dot3(B, cross3(Cv, A)))], ['A · (C × B)', f2(dot3(A, cross3(Cv, B)))]]);
+    };
+    dragYaw(el, ui, draw);
+    ui.onChange(draw); draw();
+  };
+
+  /* Vector triple product: A × (B × C) = B(A · C) − C(A · B), compared with (A × B) × C */
+  window.mountTripleVec = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: the vector triple product and the BAC-CAB rule',
+      'B (violet) and C (green) lie in the shaded plane, and B × C (dashed gold) is perpendicular to it. A × (B × C) (red) always lands back in the plane of B and C. It is built from B(A · C) and −C(A · B), shown as thin arrows. Drag the picture to turn it.',
+      [{ type: 'select', key: 'mode', label: 'Show', value: preset.mode || 'bac', options: [['bac', 'A × (B × C) = B(A·C) − C(A·B)'], ['assoc', 'Compare with (A × B) × C']] },
+       { key: 'ph', label: 'Angle from B to C, φ (°)', min: 10, max: 170, step: 1, value: preset.ph ?? 80 },
+       { key: 'el', label: 'Elevation of A (°)', min: -80, max: 80, step: 1, value: preset.el ?? 30 },
+       { key: 'az', label: 'Direction of A (°)', min: 0, max: 360, step: 1, value: preset.az ?? 225 },
+       { key: 'yaw', label: 'Turn view (°)', min: 0, max: 360, step: 1, value: 300 }]);
+    layout(el, ui, 4);
+    const draw = () => {
+      const { mode, ph, el: e, az, yaw } = ui.p, f = rad(ph), ee = rad(e), z = rad(az);
+      const B = [1.6, 0, 0], Cv = [1.4 * Math.cos(f), 1.4 * Math.sin(f), 0];
+      const A = [1.3 * Math.cos(ee) * Math.cos(z), 1.3 * Math.cos(ee) * Math.sin(z), 1.3 * Math.sin(ee)];
+      const BxC = cross3(B, Cv), R = cross3(A, BxC), AC = dot3(A, Cv), AB = dot3(A, B);
+      const p1 = mul3(AC, B), p2 = mul3(-AB, Cv), R2 = cross3(cross3(A, B), Cv);
+      const reach = Math.max(2, Math.hypot(...R), Math.hypot(...p1), Math.hypot(...p2), mode === 'assoc' ? Math.hypot(...R2) : 0) * 0.95;
+      const { P, axes } = view3(yaw, reach, 18);
+      let g = axes;
+      const s = reach * 0.95;
+      g += poly([[-s, -s, 0], [s, -s, 0], [s, s, 0], [-s, s, 0]].map(P), C.violet, 0.07);
+      g += line(...P([0, 0, 0]), ...P(BxC), C.gold, 2, DASH) + (() => { const t = P(BxC); return text(t[0] + 8, t[1], 'B × C', C.gold, 13, 'start'); })();
+      if (mode === 'bac') {
+        g += vec(P, p1, 'rgba(167,139,250,.75)', 'B(A·C)', 1.6, 6, 16) + vec(P, p2, 'rgba(52,211,153,.75)', '−C(A·B)', 1.6, 6, 16);
+        g += line(...P(p1), ...P(R), 'rgba(232,236,255,.35)', 1, DASH) + line(...P(p2), ...P(R), 'rgba(232,236,255,.35)', 1, DASH);
+      }
+      g += vec(P, B, C.violet, 'B', 3.2, 6, 16) + vec(P, Cv, C.good, 'C', 3.2, 6, 16) + vec(P, A, C.sky, 'A', 3.2, 8, -6);
+      g += vec(P, R, C.pos, 'A × (B × C)', 3.8, 8, -6);
+      if (mode === 'assoc') {
+        g += vec(P, R2, C.gold, '(A × B) × C', 3.8, 8, 16);
+        g += text(16, 24, 'The brackets matter: the two results are different vectors', C.gold, 13, 'start');
+      }
+      ui.svg.innerHTML = g;
+      readouts(ui.ro, [['A · C', f2(AC)], ['A · B', f2(AB)], ['|A × (B × C)|', f2(Math.hypot(...R))], ['[A × (B × C)]<sub>z</sub>', f2(R[2])], ['|(A × B) × C|', f2(Math.hypot(...R2))]]);
+    };
+    dragYaw(el, ui, draw);
+    ui.onChange(draw); draw();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd, vecscale: window.mountVecScale, crossprod: window.mountCrossProd, triplescalar: window.mountTripleScalar, triplevec: window.mountTripleVec });
 }
