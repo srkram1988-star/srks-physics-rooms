@@ -337,3 +337,4 @@ pre code{background:none;padding:0}
 .fold-btn::before{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
 .notefold[open] .fold-btn{transform:rotate(180deg)}
 .notefold .foldbody{padding:0 24px 24px;border-top:1px solid var(--line)}
+.sim.vc .dp-top .readouts{grid-template-columns:repeat(3,minmax(0,1fr))}

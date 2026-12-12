@@ -143,5 +143,66 @@
     ui.onChange(draw); draw();
   };
 
-  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot });
+  /* Component form: A = A_x x̂ + A_y ŷ + A_z ẑ, built head to tail in a turnable 3D view */
+  window.mountVecComp = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: a vector and its component form',
+      'Set the three components. A (blue) is built from three steps along the axes: A<sub>x</sub> x̂ (gold), then A<sub>y</sub> ŷ (green), then A<sub>z</sub> ẑ (violet). Drag the picture to turn it.',
+      [{ type: 'select', key: 'show', label: 'Show', value: preset.show || 'legs', options: [['legs', 'Steps along the axes'], ['box', 'Box with A as its diagonal'], ['both', 'Both']] },
+       { key: 'ax', label: 'A<sub>x</sub>', min: -5, max: 5, step: 0.5, value: preset.ax ?? 3 },
+       { key: 'ay', label: 'A<sub>y</sub>', min: -5, max: 5, step: 0.5, value: preset.ay ?? 4 },
+       { key: 'az', label: 'A<sub>z</sub>', min: -5, max: 5, step: 0.5, value: preset.az ?? 2 },
+       { key: 'yaw', label: 'Turn view (°)', min: 0, max: 360, step: 1, value: 330 }]);
+    const ELEV = rad(22), col = { x: C.gold, y: C.good, z: C.violet };
+    { const labs = [...el.querySelectorAll('.controls label')], top = document.createElement('div'), drops = document.createElement('div'), ctr = el.querySelector('.controls');
+      el.classList.add('vc'); top.className = 'dp-top'; drops.className = 'dp-drops'; ctr.classList.add('dp-sliders'); ui.ro.replaceWith(top); top.append(ui.ro, drops); drops.append(labs[0]); }
+    const draw = () => {
+      const { ax, ay, az, yaw, show } = ui.p, v = [ax, ay, az], mag = Math.hypot(ax, ay, az);
+      const ps = rad(yaw), e1 = [-Math.sin(ps), Math.cos(ps), 0], e2 = [-Math.sin(ELEV) * Math.cos(ps), -Math.sin(ELEV) * Math.sin(ps), Math.cos(ELEV)];
+      const reach = Math.max(3, Math.abs(ax), Math.abs(ay), Math.abs(az)), sc = 118 / reach, U = 30 / sc;
+      const P = p => [W / 2 + sc * (p[0] * e1[0] + p[1] * e1[1]), H / 2 + 15 - sc * (p[0] * e2[0] + p[1] * e2[1] + p[2] * e2[2])];
+      const L = (a, b, c, w, x) => line(...P(a), ...P(b), c, w, x), ext = reach * 1.15;
+      let g = '';
+      for (let i = -Math.floor(reach); i <= Math.floor(reach); i++) g += L([i, -reach, 0], [i, reach, 0], 'rgba(255,255,255,.05)', 1) + L([-reach, i, 0], [reach, i, 0], 'rgba(255,255,255,.05)', 1);
+      [['x', [1, 0, 0]], ['y', [0, 1, 0]], ['z', [0, 0, 1]]].forEach(([n, u]) => {
+        g += L(u.map(t => -t * ext), u.map(t => t * ext), 'rgba(232,236,255,.3)', 1.2);
+        const tip = P(u.map(t => t * (ext + 0.3))); g += text(tip[0], tip[1] + 4, n, '#9aa4c7', 14);
+        const a = P([0, 0, 0]), b = P(u.map(t => t * U)); g += arrow(a[0], a[1], b[0], b[1], C.ink, 0.9, 2.4);
+        const lb = P(u.map(t => t * U * 1.35)); g += text(lb[0] + 8, lb[1] - 3, { x: 'x̂', y: 'ŷ', z: 'ẑ' }[n], C.ink, 12);
+      });
+      if (show !== 'legs') {   // the box whose diagonal is A
+        const c = (i, j, k) => [i * ax, j * ay, k * az], E = [[c(0,0,0),c(1,0,0)],[c(0,0,0),c(0,1,0)],[c(0,0,0),c(0,0,1)],[c(1,0,0),c(1,1,0)],[c(1,0,0),c(1,0,1)],[c(0,1,0),c(1,1,0)],[c(0,1,0),c(0,1,1)],[c(0,0,1),c(1,0,1)],[c(0,0,1),c(0,1,1)],[c(1,1,0),c(1,1,1)],[c(1,0,1),c(1,1,1)],[c(0,1,1),c(1,1,1)]];
+        E.forEach(([a, b]) => { g += L(a, b, 'rgba(232,236,255,.35)', 1.2, DASH); });
+        g += poly([P(c(0,0,0)), P(c(1,0,0)), P(c(1,1,0)), P(c(0,1,0))], C.sky, 0.07);
+      }
+      if (show !== 'box') {     // three steps, head to tail
+        const p0 = [0, 0, 0], p1 = [ax, 0, 0], p2 = [ax, ay, 0], p3 = [ax, ay, az];
+        [[p0, p1, 'x', ax], [p1, p2, 'y', ay], [p2, p3, 'z', az]].forEach(([a, b, n, val]) => {
+          if (!val) return;
+          const A2 = P(a), B2 = P(b); g += arrow(A2[0], A2[1], B2[0], B2[1], col[n], 1, 3);
+          const m = [(A2[0] + B2[0]) / 2, (A2[1] + B2[1]) / 2], cA = P([ax / 2, ay / 2, az / 2]);
+          let nx = -(B2[1] - A2[1]), ny = B2[0] - A2[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+          if ((m[0] - cA[0]) * nx + (m[1] - cA[1]) * ny < 0) { nx = -nx; ny = -ny; }
+          g += text(m[0] + nx * 20, m[1] + ny * 20 + 4, `${f2(val, 1)} ${{ x: 'x̂', y: 'ŷ', z: 'ẑ' }[n]}`, col[n], 13, Math.abs(nx) < 0.4 ? 'middle' : nx > 0 ? 'start' : 'end');
+        });
+      }
+      const o = P([0, 0, 0]), t = P(v);
+      if (mag > 0) g += arrow(o[0], o[1], t[0], t[1], C.sky, 1, 3.6) + text(t[0] + 12, t[1] - 8, 'A', C.sky, 16);
+      ui.svg.innerHTML = g;
+      const sgn = (x, first) => (x < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + ')) + f2(Math.abs(x), 1);
+      readouts(ui.ro, [['A in component form', `${sgn(ax, 1)} x̂${sgn(ay)} ŷ${sgn(az)} ẑ`], ['|A| = √(A<sub>x</sub>² + A<sub>y</sub>² + A<sub>z</sub>²)', f2(mag)],
+        ['Unit vector Â = A/|A|', mag ? `(${f2(ax / mag)}, ${f2(ay / mag)}, ${f2(az / mag)})` : 'undefined for A = 0']]);
+    };
+    let drag = null;
+    ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab';
+    ui.svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw: ui.p.yaw }; ui.svg.setPointerCapture(e.pointerId); });
+    ui.svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      ui.p.yaw = Math.round(((drag.yaw - (e.clientX - drag.x) * 0.6) % 360 + 360) % 360);
+      el.querySelector('[data-k="yaw"]').value = ui.p.yaw; el.querySelector('[data-v="yaw"]').textContent = '= ' + ui.p.yaw; draw();
+    });
+    const end = () => { drag = null; }; ui.svg.addEventListener('pointerup', end); ui.svg.addEventListener('pointercancel', end);
+    ui.onChange(draw); draw();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp });
 }

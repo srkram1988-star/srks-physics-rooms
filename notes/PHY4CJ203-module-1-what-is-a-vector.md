@@ -48,55 +48,62 @@ Try the head-to-tail rule below. Set **Show** to "A + B" and turn B until it poi
 
 [[sim:vecalg mode=sum]]
 
-## 5. Vectors in components
+## 5. Representing a vector: the component form
 
-Choose three perpendicular axes x, y and z, with unit vectors x̂, ŷ and ẑ along them. Any vector can then be built from three pieces along these axes:
+An arrow drawn on paper is fine for a picture, but to calculate we need numbers. We get them by setting up three perpendicular axes x, y and z and placing a **unit vector** along each one:
+
+- x̂ points along the x-axis, ŷ along the y-axis and ẑ along the z-axis.
+- Each has length 1 (|x̂| = |ŷ| = |ẑ| = 1), and each is perpendicular to the other two.
+
+Any vector **A** can then be reached in three steps along these directions. Go A_x units along x̂, then A_y units along ŷ, then A_z units along ẑ:
 
 $$
 A = A_x x̂ + A_y ŷ + A_z ẑ
 $$
 
-The numbers A_x, A_y and A_z are the **components** of **A**. Geometrically, each one is the projection of **A** on an axis: A_x = **A** · x̂, and so on (see the note on the dot product). Once you have components, the operations become simple rules:
+This is the **component form** of **A**. The numbers A_x, A_y and A_z are its **components**. Build a vector below and watch the three steps join head to tail to make **A**.
 
-- **Add vectors:** add the matching components.
-- **Multiply by a number:** multiply every component by it.
-- **Find the length:** use Pythagoras in 3D,
+[[sim:veccomp]]
 
-$$
-A = √(A_x² + A_y² + A_z²)
-$$
+What the window shows:
 
-## 6. What really makes something a vector
+- **Each term is a vector.** A_x x̂ is a vector of length |A_x| along the x-axis (gold). A_y ŷ and A_z ẑ are the green and violet steps.
+- **The order does not matter.** The three steps can be taken in any order and always end at the tip of **A**, because vector addition is commutative.
+- **A component can be negative.** A negative A_x means the gold step points back along −x. Try it.
+- **A is the diagonal of a box.** Choose "Box" to see a rectangular box with sides A_x, A_y and A_z. **A** runs corner to corner along its diagonal.
+- **A component is a projection.** Each component is the shadow of **A** on that axis: A_x = **A** · x̂, A_y = **A** · ŷ and A_z = **A** · ẑ. (See the note on the dot product.)
 
-"Magnitude and direction" is a good first definition, but it hides a question: what exactly is a direction? A sharper test is this.
+### Length and direction from the components
 
-> A vector is a quantity whose components change in a definite way when you rotate the axes, while the arrow itself stays the same.
-
-Here is an example that looks like a vector but is not one. Write a student's marks as (Physics, Maths, Chemistry) = (78, 85, 70). The list has three numbers, and you can add two such lists entry by entry. But "turning the axes" makes no sense here: no rotation mixes Physics marks into Maths marks. The list has no direction in space, so it is **not** a vector in the physicist's sense.
-
-A real vector passes the test. Turn the axes by an angle φ about the z-axis. The new components are mixtures of the old ones:
+Applying Pythagoras twice to the box gives the length of **A**:
 
 $$
-A_x′ = A_x cos φ + A_y sin φ
-A_y′ = −A_x sin φ + A_y cos φ
+|A| = √(A_x² + A_y² + A_z²)
 $$
 
-The length √(A_x′² + A_y′²) still comes out the same, because the arrow has not moved. Only our description of it has changed. See it below.
+Dividing **A** by its length leaves only its direction. This is the **unit vector** along **A**:
 
-[[sim:vecrot]]
+$$
+Â = A / |A| = (A_x x̂ + A_y ŷ + A_z ẑ) / |A|
+$$
 
-This test will matter soon. The gradient ∇T looks like a list of three derivatives, and the transformation rule is how we show that it really is a vector.
+### Why the component form is so useful
 
-## 7. Common mistakes
+Once a vector is written in components, the vector operations become ordinary arithmetic on the numbers:
 
-- Adding magnitudes directly: |**A** + **B**| equals |**A**| + |**B**| only when the two vectors point the same way.
-- Forgetting the direction of a force or field when writing the answer. A vector answer needs both a magnitude and a direction, or all its components.
-- Treating a scalar with a sign (charge, work, potential) as a vector.
-- Writing **A** = 5 when you mean |**A**| = 5.
+| Operation | In component form |
+|---|---|
+| Add **A** + **B** | (A_x + B_x) x̂ + (A_y + B_y) ŷ + (A_z + B_z) ẑ |
+| Multiply by a number c | (cA_x) x̂ + (cA_y) ŷ + (cA_z) ẑ |
+| Length \|**A**\| | √(A_x² + A_y² + A_z²) |
+| Dot product **A** · **B** | A_xB_x + A_yB_y + A_zB_z |
 
-## 8. Quick check
+### Worked example
 
-1. A boat heads north at 4 m/s across a river that flows east at 3 m/s. What is its speed over the ground? *(5 m/s)*
-2. Is electric current I a vector? *(No. Current in a wire has a sense along the wire, but currents do not add by the vector rule at a junction. Current density* **J** *is a vector.)*
-3. **A** = 2x̂ − 3ŷ + 6ẑ. Find |**A**| and the unit vector â. *(|**A**| = 7, â = (2x̂ − 3ŷ + 6ẑ)/7)*
-4. In the simulator above, what angle φ makes A_y′ = 0? *(φ equal to the direction of A)*
+Let **A** = 3x̂ + 4ŷ + 12ẑ.
+
+1. Components: A_x = 3, A_y = 4, A_z = 12.
+2. Length: |**A**| = √(9 + 16 + 144) = √169 = 13.
+3. Unit vector: Â = (3x̂ + 4ŷ + 12ẑ)/13. Its length is 1, as it should be.
+
+In the window, set A_x = 3, A_y = 4 and A_z = 0 first. You get the familiar 3-4-5 triangle on the floor, with |**A**| = 5.
