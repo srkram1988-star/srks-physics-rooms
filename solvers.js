@@ -68,6 +68,119 @@
         results: [['A · B', n(dot)], ['A × B', vec(cr)], ['|A × B| = |A||B| sin θ', n(Math.hypot(...cr))], ['Angle θ', `${n(th)}°`], ['A + B', vec(A.map((a, i) => a + B[i]))]] };
     } };
 
+  /* ---- one solver per Module 1 topic, from Griffiths section 1.1 problems ---- */
+  const dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const p = x => x < 0 ? `(${n(x)})` : n(x);
+  const V3 = (k, name, def) => [[k + 'x', name + 'ₓ', def[0]], [k + 'y', name + '_y', def[1]], [k + 'z', name + '_z', def[2]]];
+  const get = (v, k) => [v[k + 'x'], v[k + 'y'], v[k + 'z']];
+  const same = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-9 * (1 + Math.abs(x)));
+  const prods = (a, b) => [0, 1, 2].map(i => `(${n(a[i])})(${n(b[i])})`).join(' + ');
+  const dotSteps = (a, b, an, bn) => `${an} · ${bn} = ${prods(a, b)}`;
+  const crossLine = (a, b, an, bn) => `${an} × ${bn} = (${p(a[1])}·${p(b[2])} − ${p(a[2])}·${p(b[1])}) x̂ + (${p(a[2])}·${p(b[0])} − ${p(a[0])}·${p(b[2])}) ŷ + (${p(a[0])}·${p(b[1])} − ${p(a[1])}·${p(b[0])}) ẑ = ${vec(cx(a, b))}`;
+
+  S.scaleadd = { title: 'Adding vectors and multiplying by a scalar', unit: 'Unit 1 · Vector addition and scalar multiplication', intro: 'Griffiths has no numbered problem on these two operations, so here is a practice problem: find aA + bB, its length and its direction. Change any value.',
+    inputs: [...V3('a', 'A', [2, -1, 3]), ...V3('b', 'B', [1, 4, -2]), ['s', 'Scalar a', 2], ['t', 'Scalar b', -1]],
+    solve(v) {
+      const A = get(v, 'a'), B = get(v, 'b'), sA = A.map(x => v.s * x), tB = B.map(x => v.t * x), R = sA.map((x, i) => x + tB[i]), m = Math.hypot(...R);
+      return { steps: [
+        `Multiply each component of A by a = ${n(v.s)}: aA = (${A.map(x => `${n(v.s)}·${p(x)}`).join(', ')}) = ${vec(sA)}`,
+        `Multiply each component of B by b = ${n(v.t)}: bB = (${B.map(x => `${n(v.t)}·${p(x)}`).join(', ')}) = ${vec(tB)}`,
+        `Add matching components: aA + bB = (${sA.map((x, i) => `${n(x)} + ${p(tB[i])}`).join(', ')}) = ${vec(R)}`,
+        `Length: |aA + bB| = √(${R.map(x => p(x) + '²').join(' + ')}) = ${n(m)}`,
+        m ? `Direction (unit vector): (aA + bB) / ${n(m)} = ${vec(R.map(x => x / m))}` : 'The sum is the zero vector, so it has no direction.',
+        `Scaling check: |aA| = |a| |A| = ${n(Math.abs(v.s))} × ${n(Math.hypot(...A))} = ${n(Math.hypot(...sA))}. A scalar changes the length, not the line.`],
+        results: [['aA', vec(sA)], ['bB', vec(tB)], ['aA + bB', vec(R)], ['|aA + bB|', n(m)]] };
+    } };
+
+  S.distrib = { title: 'Problem 1.1: are the dot and cross products distributive?', unit: 'Unit 1 · Dot and cross product', intro: 'Griffiths asks you to prove A · (B + C) = A · B + A · C and A × (B + C) = A × B + A × C. Check both with any three vectors.',
+    inputs: [...V3('a', 'A', [1, 2, 3]), ...V3('b', 'B', [2, 0, -1]), ...V3('c', 'C', [-1, 3, 1])],
+    solve(v) {
+      const A = get(v, 'a'), B = get(v, 'b'), C = get(v, 'c'), BC = B.map((x, i) => x + C[i]);
+      const l1 = dt(A, BC), r1 = dt(A, B) + dt(A, C), l2 = cx(A, BC), r2 = cx(A, B).map((x, i) => x + cx(A, C)[i]);
+      return { steps: [
+        `B + C = ${vec(BC)}`,
+        `${dotSteps(A, BC, 'A', '(B + C)')} = ${n(l1)}`,
+        `A · B = ${n(dt(A, B))} and A · C = ${n(dt(A, C))}, so A · B + A · C = ${n(r1)}`,
+        `Both sides are ${n(l1)}: the dot product is distributive. ✓`,
+        crossLine(A, BC, 'A', '(B + C)'),
+        `A × B = ${vec(cx(A, B))}, A × C = ${vec(cx(A, C))}, so A × B + A × C = ${vec(r2)}`,
+        same(l2, r2) ? 'Both sides agree: the cross product is distributive too. ✓' : 'The two sides differ (check the inputs).',
+        'Griffiths wants a proof from the diagrams; this check shows it works for any numbers you choose.'],
+        results: [['A · (B + C)', n(l1)], ['A · B + A · C', n(r1)], ['A × (B + C)', vec(l2)], ['A × B + A × C', vec(r2)]] };
+    } };
+
+  S.assoc = { title: 'Problem 1.2: is the cross product associative?', unit: 'Unit 1 · Cross product', intro: 'Compare (A × B) × C with A × (B × C). The default vectors are the simplest counterexample; try your own.',
+    inputs: [...V3('a', 'A', [1, 0, 0]), ...V3('b', 'B', [1, 0, 0]), ...V3('c', 'C', [0, 1, 0])],
+    solve(v) {
+      const A = get(v, 'a'), B = get(v, 'b'), C = get(v, 'c'), AB = cx(A, B), BC = cx(B, C), L = cx(AB, C), R = cx(A, BC), eq = same(L, R);
+      return { steps: [
+        crossLine(A, B, 'A', 'B'), `(A × B) × C = ${vec(AB)} × ${vec(C)} = ${vec(L)}`,
+        crossLine(B, C, 'B', 'C'), `A × (B × C) = ${vec(A)} × ${vec(BC)} = ${vec(R)}`,
+        eq ? 'For these vectors the two happen to be equal. That does not prove associativity: try A = x̂, B = x̂, C = ŷ.' : `The results differ: ${vec(L)} ≠ ${vec(R)}. One counterexample is enough, so the cross product is NOT associative.`,
+        `Why: by the BAC-CAB rule, A × (B × C) − (A × B) × C = A(B · C) − C(A · B) = B × (A × C). Here B × (A × C) = ${vec(cx(B, cx(A, C)))}, so the two are equal only when this is zero.`],
+        results: [['(A × B) × C', vec(L)], ['A × (B × C)', vec(R)], ['Associative here?', eq ? 'Equal for these vectors' : 'No: counterexample']] };
+    } };
+
+  S.cubediag = { title: 'Problem 1.3: angle between the body diagonals', unit: 'Unit 1 · Dot product', intro: 'Griffiths uses a cube. Set the three edge lengths equal for a cube, or make them different for any rectangular box.',
+    inputs: [['a', 'Edge along x', 1], ['b', 'Edge along y', 1], ['c', 'Edge along z', 1]],
+    solve(v) {
+      const D1 = [v.a, v.b, v.c], D2 = [-v.a, v.b, v.c], m1 = Math.hypot(...D1), m2 = Math.hypot(...D2), d = dt(D1, D2), th = todeg(Math.acos(d / (m1 * m2)));
+      return { steps: [
+        `Put one corner at the origin. One body diagonal runs from (0, 0, 0) to (${n(v.a)}, ${n(v.b)}, ${n(v.c)}): D₁ = ${vec(D1)}`,
+        `Another runs from (${n(v.a)}, 0, 0) to (0, ${n(v.b)}, ${n(v.c)}): D₂ = ${vec(D2)}`,
+        `${dotSteps(D1, D2, 'D₁', 'D₂')} = ${n(d)}`,
+        `|D₁| = |D₂| = √(${n(v.a)}² + ${n(v.b)}² + ${n(v.c)}²) = ${n(m1)}`,
+        `cos θ = D₁ · D₂ / (|D₁||D₂|) = ${n(d)} / ${n(m1 * m2)} = ${n(d / (m1 * m2))}`,
+        `θ = ${n(th)}° (the diagonals also make the supplementary angle ${n(180 - th)}°).`,
+        v.a === v.b && v.b === v.c ? 'For a cube cos θ = 1/3, so θ = cos⁻¹(1/3) ≈ 70.53°.' : 'For a box that is not a cube, other pairs of diagonals give different angles.'],
+        results: [['D₁ · D₂', n(d)], ['cos θ', n(d / (m1 * m2))], ['Angle θ', `${n(th)}°`]] };
+    } };
+
+  S.planenormal = { title: 'Problem 1.4: unit vector normal to a plane', unit: 'Unit 1 · Cross product', intro: 'The plane of Griffiths Fig. 1.11 cuts the axes at x = 1, y = 2, z = 3. Change the intercepts for any plane.',
+    inputs: [['a', 'x-intercept', 1], ['b', 'y-intercept', 2], ['c', 'z-intercept', 3]],
+    solve(v) {
+      const P1 = [v.a, 0, 0], P2 = [0, v.b, 0], P3 = [0, 0, v.c], U = P2.map((x, i) => x - P1[i]), W = P3.map((x, i) => x - P1[i]), N = cx(U, W), m = Math.hypot(...N);
+      if (!m) throw new Error('The intercepts must all be non-zero.');
+      return { steps: [
+        `Three points on the plane: P₁ = (${n(v.a)}, 0, 0), P₂ = (0, ${n(v.b)}, 0), P₃ = (0, 0, ${n(v.c)}).`,
+        `Two vectors lying in the plane: U = P₂ − P₁ = ${vec(U)} and W = P₃ − P₁ = ${vec(W)}`,
+        `The cross product is perpendicular to both, so it is normal to the plane: ${crossLine(U, W, 'U', 'W')}`,
+        `|U × W| = √(${N.map(x => p(x) + '²').join(' + ')}) = ${n(m)}`,
+        `n̂ = (U × W) / |U × W| = ${vec(N.map(x => x / m))}`,
+        `Check: n̂ · U = ${n(dt(N, U) / m)} and n̂ · W = ${n(dt(N, W) / m)}.`],
+        results: [['U × W', vec(N)], ['|U × W|', n(m)], ['n̂', vec(N.map(x => x / m))]] };
+    } };
+
+  S.triple = { title: 'Problems 1.5 and 1.6: triple products', unit: 'Unit 1 · Triple products', intro: 'Check the BAC-CAB rule (Problem 1.5) and the identity A × (B × C) + B × (C × A) + C × (A × B) = 0 (Problem 1.6), and find the box volume A · (B × C).',
+    inputs: [...V3('a', 'A', [1, 2, 0]), ...V3('b', 'B', [0, 1, 3]), ...V3('c', 'C', [2, 0, 1])],
+    solve(v) {
+      const A = get(v, 'a'), B = get(v, 'b'), C = get(v, 'c'), BC = cx(B, C), vol = dt(A, BC);
+      const L = cx(A, BC), R = B.map((x, i) => x * dt(A, C) - C[i] * dt(A, B));
+      const J = [cx(A, cx(B, C)), cx(B, cx(C, A)), cx(C, cx(A, B))], Js = [0, 1, 2].map(i => J[0][i] + J[1][i] + J[2][i]);
+      return { steps: [
+        crossLine(B, C, 'B', 'C'),
+        `Scalar triple product: A · (B × C) = ${prods(A, BC)} = ${n(vol)}, so the box on A, B, C has volume ${n(Math.abs(vol))}${Math.abs(vol) < 1e-12 ? ' (the vectors are coplanar)' : ''}.`,
+        `Problem 1.5, left side: A × (B × C) = ${vec(A)} × ${vec(BC)} = ${vec(L)}`,
+        `Right side: A · C = ${n(dt(A, C))}, A · B = ${n(dt(A, B))}, so B(A · C) − C(A · B) = ${vec(R)}`,
+        same(L, R) ? 'Both sides agree: BAC-CAB holds. ✓' : 'The sides differ (check the inputs).',
+        `Problem 1.6: A × (B × C) = ${vec(J[0])}, B × (C × A) = ${vec(J[1])}, C × (A × B) = ${vec(J[2])}`,
+        `Sum = ${vec(Js)}. ✓ (BAC-CAB on each term makes every piece cancel.)`],
+        results: [['A · (B × C)', n(vol)], ['A × (B × C)', vec(L)], ['B(A·C) − C(A·B)', vec(R)], ['Problem 1.6 sum', vec(Js)]] };
+    } };
+
+  S.separation = { title: 'Problem 1.7: separation vector', unit: 'Unit 1 · Position and separation vectors', intro: 'Griffiths: source point (2, 8, 7), field point (4, 6, 8). Change either point.',
+    inputs: [['sx', 'Source x′', 2], ['sy', 'Source y′', 8], ['sz', 'Source z′', 7], ['fx', 'Field x', 4], ['fy', 'Field y', 6], ['fz', 'Field z', 8]],
+    solve(v) {
+      const S0 = get(v, 's'), F = get(v, 'f'), R = F.map((x, i) => x - S0[i]), m = Math.hypot(...R);
+      return { steps: [
+        `Separation vector (script r) = r − r′, from the source to the field point.`,
+        `= (${n(F[0])} − ${p(S0[0])}) x̂ + (${n(F[1])} − ${p(S0[1])}) ŷ + (${n(F[2])} − ${p(S0[2])}) ẑ = ${vec(R)}`,
+        `Magnitude = √(${R.map(x => p(x) + '²').join(' + ')}) = ${n(m)}`,
+        m ? `Unit vector = ${vec(R)} / ${n(m)} = ${vec(R.map(x => x / m))}` : 'The points coincide, so there is no direction.'],
+        results: [['Separation vector', vec(R)], ['Magnitude', n(m)], ['Unit vector', m ? vec(R.map(x => x / m)) : '—']] };
+    } };
+
   S.gradient = { title: 'Gradient and Laplacian of T(x, y, z)', unit: 'Unit 2', intro: 'Type a polynomial, for example x^2y + 3z or x^2 + y^2 + z^2.',
     inputs: [['T', 'T(x, y, z) =', 'x^2y + 3yz^2', 'text'], ['x', 'At x =', 1], ['y', 'y =', 2], ['z', 'z =', -1]],
     solve(v) {

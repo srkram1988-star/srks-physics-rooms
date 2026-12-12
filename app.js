@@ -180,7 +180,7 @@
   ];
   const MOUNT = () => ({ ...(window.EXTRA_SIMS || {}), vecalg: window.mountVecAlg, lineint: window.mountLineInt, coords3d: window.mountCoords3D, energy: window.mountEnergy, conductor: window.mountConductor, ampere: window.mountAmpere, vecpot: window.mountVecPot, potentiometer: window.mountPotentiometer, thevenin: window.mountThevenin, galvo: window.mountGalvo, vecfield: window.mountVecField, gauss: window.mountGauss, potential: window.mountPotential, lorentz: window.mountLorentz, bwires: window.mountBwires, spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
   // Step-by-step problem solvers (solvers.js), per module.
-  const SOLVER_SETS = { 'PHY4CJ203-0': ['vectorops', 'gradient', 'divcurl', 'coords'], 'PHY4CJ203-1': ['superpos', 'gausssym', 'capacitor'], 'PHY4CJ203-2': ['lorentzsolve', 'bsource', 'vecpot'] };
+  const SOLVER_SETS = { 'PHY4CJ203-0': ['scaleadd', 'distrib', 'assoc', 'cubediag', 'planenormal', 'triple', 'separation', 'vectorops', 'gradient', 'divcurl', 'coords'], 'PHY4CJ203-1': ['superpos', 'gausssym', 'capacitor'], 'PHY4CJ203-2': ['lorentzsolve', 'bsource', 'vecpot'] };
   const solverBox = id => `<div class="solverbox" data-solver="${esc(id)}"></div>`;
   const mountSolvers = root => root.querySelectorAll('[data-solver]').forEach(el => window.mountSolver && window.mountSolver(el, el.dataset.solver));
   const mountSims = root => root.querySelectorAll('.sim').forEach(el => (MOUNT()[el.dataset.type] || window.mountOscillator)(el, JSON.parse(el.dataset.preset)));
