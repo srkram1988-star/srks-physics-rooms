@@ -1,0 +1,112 @@
+// Dot product and projections: a turnable 3D view of v and its components, and a 2D "shadow" view of A onto B.
+{
+  const { C, W, H, f2, shell, readouts, arrow } = window.SimKit;
+  const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+  const line = (x1, y1, x2, y2, c, w = 1.5, extra = '') => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+  const sub = s => s.replace(/_(\w)/g, '<tspan font-size="0.75em" dy="4">$1</tspan>');
+  const text = (x, y, s, c, size = 13, anchor = 'middle') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-size="${size}" text-anchor="${anchor}" font-family="Sora,sans-serif">${sub(s)}</text>`;
+  const poly = (pts, fill, op) => `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${fill}" fill-opacity="${op}"/>`;
+  const DASH = 'stroke-dasharray="5 5"';
+
+  window.mountDotProj = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: the dot product as a projection',
+      '3D view: drag the picture (or use the slider) to turn it. The dot product with a unit vector cuts off the signed length of v along that axis. 2D view: the "shadow" of A on B.',
+      [{ type: 'select', key: 'mode', label: 'View', value: preset.mode || '3d', options: [['3d', 'Components of a 3D vector'], ['2d', 'Projection of A onto B']] },
+       { type: 'select', key: 'ax', label: 'Project onto', value: preset.ax || 'z', options: [['z', 'z-axis: v · k̂'], ['x', 'x-axis: v · î'], ['y', 'y-axis: v · ĵ'], ['all', 'All three axes']] },
+       { key: 'vx', label: 'v<sub>x</sub>', min: -6, max: 6, step: 1, value: preset.vx ?? 2 },
+       { key: 'vy', label: 'v<sub>y</sub>', min: -6, max: 6, step: 1, value: preset.vy ?? 3 },
+       { key: 'vz', label: 'v<sub>z</sub>', min: -6, max: 6, step: 1, value: preset.vz ?? 6 },
+       { key: 'yaw', label: 'Turn the view (°)', min: 0, max: 360, step: 1, value: 55 },
+       { key: 'A', label: '|A|', min: 1, max: 5, step: 0.5, value: 5 },
+       { key: 'th', label: 'Angle θ (°)', min: 0, max: 180, step: 1, value: 53 },
+       { key: 'B', label: '|B|', min: 1, max: 6, step: 0.5, value: 5 }]);
+    const labels = [...el.querySelectorAll('.controls label')];
+    const show = () => { const is3 = ui.p.mode === '3d'; labels.forEach((l, i) => { l.style.display = i === 0 ? '' : (i <= 5) === is3 ? '' : 'none'; }); };
+
+    // ---------- 3D ----------
+    const ELEV = rad(22);
+    const draw3 = () => {
+      const { vx, vy, vz, ax, yaw } = ui.p, v = [vx, vy, vz], mag = Math.hypot(vx, vy, vz) || 1e-9;
+      const ps = rad(yaw), e1 = [-Math.sin(ps), Math.cos(ps), 0], e2 = [-Math.sin(ELEV) * Math.cos(ps), -Math.sin(ELEV) * Math.sin(ps), Math.cos(ELEV)];
+      const reach = Math.max(3, Math.abs(vx), Math.abs(vy), Math.abs(vz)), sc = 128 / reach, U = 30 / sc;
+      const P = p => [W / 2 + sc * (p[0] * e1[0] + p[1] * e1[1]), H / 2 + 10 - sc * (p[0] * e2[0] + p[1] * e2[1] + p[2] * e2[2])];
+      const L = (a, b, c, w, x) => line(...P(a), ...P(b), c, w, x);
+      const ext = reach * 1.15;
+      let g = '';
+      // floor grid
+      for (let i = -Math.floor(reach); i <= Math.floor(reach); i++) { g += L([i, -reach, 0], [i, reach, 0], 'rgba(255,255,255,.05)', 1) + L([-reach, i, 0], [reach, i, 0], 'rgba(255,255,255,.05)', 1); }
+      [['x', [1, 0, 0]], ['y', [0, 1, 0]], ['z', [0, 0, 1]]].forEach(([n, u]) => {
+        g += L(u.map(t => -t * ext), u.map(t => t * ext), 'rgba(232,236,255,.3)', 1.2);
+        const tip = P(u.map(t => t * (ext + 0.35))); g += text(tip[0], tip[1] + 4, n, '#9aa4c7', 14);
+        const a = P([0, 0, 0]), b = P(u.map(t => t * U)); g += arrow(a[0], a[1], b[0], b[1], C.ink, 0.9, 2.6);
+        const lb = P(u.map(t => t * U * 1.3)); g += text(lb[0] + 9, lb[1] - 3, { x: 'î', y: 'ĵ', z: 'k̂' }[n], C.ink, 13);
+      });
+      const axes = ax === 'all' ? ['x', 'y', 'z'] : [ax], col = { x: C.gold, y: C.good, z: C.violet };
+      const idx = { x: 0, y: 1, z: 2 };
+      // x-axis: show the two-step route (tip -> floor -> x-axis) as well
+      if (ax === 'x') g += L(v, [vx, vy, 0], 'rgba(56,189,248,.45)', 1.4, DASH) + L([vx, vy, 0], [vx, 0, 0], 'rgba(56,189,248,.45)', 1.4, DASH) + L([0, 0, 0], [vx, vy, 0], 'rgba(56,189,248,.25)', 1.2, DASH);
+      axes.forEach(a => {
+        const i = idx[a], foot = [0, 0, 0]; foot[i] = v[i];
+        g += poly([P([0, 0, 0]), P(v), P(foot)], col[a], ax === 'all' ? 0.08 : 0.16);
+        g += L(v, foot, col[a], 1.6, DASH);
+        g += L([0, 0, 0], foot, col[a], 5);
+        const fp = P(foot); g += `<circle cx="${fp[0].toFixed(1)}" cy="${fp[1].toFixed(1)}" r="4.5" fill="${col[a]}"/>`;
+        const lbl = { x: 'v_x', y: 'v_y', z: 'v_z' }[a]; g += a === 'z' ? text(fp[0] - 12, fp[1] + 4, `${lbl} = ${v[i]}`, col[a], 13, 'end') : text(fp[0], fp[1] + 20, `${lbl} = ${v[i]}`, col[a], 13);
+        // angle arc between v and the axis
+        const u = [0, 0, 0]; u[i] = 1; const vh = v.map(t => t / mag), r = Math.max(48 / sc, mag * 0.3), pts = [];
+        const th = Math.acos(Math.max(-1, Math.min(1, vh[i])));
+        let w = vh.map((t, k) => t - vh[i] * u[k]); const wn = Math.hypot(...w);
+        if (wn > 1e-6 && th > 0.02) {
+          w = w.map(t => t / wn);
+          for (let k = 0; k <= 24; k++) { const a2 = th * k / 24; pts.push(P(u.map((t, m) => r * (Math.cos(a2) * t + Math.sin(a2) * w[m])))); }
+          g += `<polyline points="${pts.map(p => p.map(q => q.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col[a]}" stroke-width="2"/>`;
+          const mid = pts[12], o2 = P([0, 0, 0]), dx = mid[0] - o2[0], dy = mid[1] - o2[1], dl = Math.hypot(dx, dy) || 1; if (ax !== 'all') g += text(mid[0] + 16 * dx / dl, mid[1] + 16 * dy / dl + 4, `θ_${a}`, col[a], 13);
+        }
+      });
+      const o = P([0, 0, 0]), t = P(v); g += arrow(o[0], o[1], t[0], t[1], C.sky, 1, 3.4) + text(t[0] + 12, t[1] - 8, 'v', C.sky, 16);
+      ui.svg.innerHTML = g;
+      const ang = i => deg(Math.acos(Math.max(-1, Math.min(1, v[i] / mag))));
+      const sel = ax === 'all'
+        ? [['v · î, v · ĵ, v · k̂', `${vx}, ${vy}, ${vz}`], ['θ<sub>x</sub>, θ<sub>y</sub>, θ<sub>z</sub>', `${ang(0).toFixed(1)}°, ${ang(1).toFixed(1)}°, ${ang(2).toFixed(1)}°`]]
+        : [[`v · ${{ x: 'î', y: 'ĵ', z: 'k̂' }[ax]} = |v| cos θ<sub>${ax}</sub>`, `${f2(v[idx[ax]], 2)} = ${f2(mag)} × ${f2(v[idx[ax]] / mag, 3)}`], ['Angle with the axis', `${ang(idx[ax]).toFixed(1)}°`]];
+      readouts(ui.ro, [['|v|', f2(mag)], ...sel, ['cos²θ<sub>x</sub> + cos²θ<sub>y</sub> + cos²θ<sub>z</sub>', f2((vx * vx + vy * vy + vz * vz) / (mag * mag), 3)]]);
+    };
+
+    // ---------- 2D ----------
+    const draw2 = () => {
+      const { A, th, B } = ui.p, s = 34, ox = W / 2 - 40, oy = H / 2 + 60;
+      const ax = A * Math.cos(rad(th)), ay = A * Math.sin(rad(th)), comp = ax, dot = A * B * Math.cos(rad(th));
+      const X = x => ox + x * s, Y = y => oy - y * s;
+      let g = line(X(-6.5), Y(0), X(7.5), Y(0), 'rgba(232,236,255,.25)', 1.2);
+      // "light" falling perpendicular to B
+      for (let x = -6; x <= 7; x += 0.8) g += line(X(x), Y(4.6), X(x), Y(0.05), 'rgba(253,230,138,.06)', 1);
+      const sh = Math.abs(comp) < 1e-9 ? 'rgba(232,236,255,.6)' : comp > 0 ? C.good : C.pos;
+      g += line(X(0), Y(0) + 9, X(comp), Y(0) + 9, sh, 7, 'stroke-opacity=".85"') + line(X(comp), Y(0), X(comp), Y(0) + 9, C.gold, 1.5, DASH);
+      g += line(X(ax), Y(ay), X(comp), Y(0), C.gold, 1.5, DASH);
+      g += `<path d="M${X(comp) + (comp >= 0 ? -8 : 8)} ${Y(0)} v-8 h${comp >= 0 ? 8 : -8}" fill="none" stroke="${C.gold}" stroke-width="1.2"/>`;
+      g += arrow(X(0), Y(0), X(B), Y(0), C.violet, 1, 3) + text(X(B) + 4, Y(0) + 20, 'B', C.violet, 15);
+      g += arrow(X(0), Y(0), X(ax), Y(ay), C.sky, 1, 3) + text(X(ax) + (ax >= 0 ? 12 : -12), Y(ay) - 6, 'A', C.sky, 15);
+      const pts = []; for (let k = 0; k <= 24; k++) { const a = rad(th) * k / 24; pts.push([X(0.9 * Math.cos(a)), Y(0.9 * Math.sin(a))]); }
+      g += `<polyline points="${pts.map(p => p.map(q => q.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${C.gold}" stroke-width="1.6"/>` + text(X(1.25 * Math.cos(rad(th / 2))), Y(1.25 * Math.sin(rad(th / 2))) + 4, 'θ', C.gold, 13);
+      g += text(X(comp / 2), Y(0) + 32, `shadow = ${f2(comp)}`, sh, 12);
+      ui.svg.innerHTML = g;
+      const kind = th === 0 ? 'Parallel: maximum positive' : th < 90 ? 'Acute: positive' : th === 90 ? 'Orthogonal: zero' : th < 180 ? 'Obtuse: negative' : 'Anti-parallel: maximum negative';
+      readouts(ui.ro, [['A · B = |A||B| cos θ', f2(dot)], ['comp_B A = |A| cos θ', f2(comp)], ['proj_B A = (A·B/|B|²) B', `${f2(comp)} B̂`], ['Alignment', kind]]);
+    };
+
+    const draw = () => { show(); (ui.p.mode === '3d' ? draw3 : draw2)(); };
+    // drag to turn the 3D view
+    let drag = null;
+    ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab';
+    ui.svg.addEventListener('pointerdown', e => { if (ui.p.mode === '3d') { drag = { x: e.clientX, yaw: ui.p.yaw }; ui.svg.setPointerCapture(e.pointerId); } });
+    ui.svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const y = ((drag.yaw - (e.clientX - drag.x) * 0.6) % 360 + 360) % 360; ui.p.yaw = Math.round(y);
+      const inp = el.querySelector('[data-k="yaw"]'); inp.value = ui.p.yaw; el.querySelector('[data-v="yaw"]').textContent = '= ' + ui.p.yaw; draw3();
+    });
+    const end = () => { drag = null; }; ui.svg.addEventListener('pointerup', end); ui.svg.addEventListener('pointercancel', end);
+    ui.onChange(draw); draw();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj });
+}

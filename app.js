@@ -57,6 +57,8 @@
       blurb: 'A ball rolled across a merry-go-round, seen from the ground and from the turning platform.', tries: ['Set the rotation to zero: both views agree.', 'Speed up the rotation and watch the curved path in the rotating view.'] },
     { id: 'vecalg', title: 'Vector addition, dot and cross products', type: 'vecalg', preset: { mode: 'sum' }, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
       blurb: 'Two vectors you can turn and stretch: see their sum, the projection behind the dot product and the area behind the cross product.', tries: ['Make A and B perpendicular: the dot product is zero and the cross product is largest.', 'Swap their angles: A × B flips from out of the screen to into it.'] },
+    { id: 'dotproj', title: 'Dot product as a projection (3D)', type: 'dotproj', preset: { mode: '3d', ax: 'z' }, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'Turn a 3D vector and watch v · î, v · ĵ and v · k̂ cut off its components, or see the shadow of A on B.', tries: ['Set v = (2, 3, 6): |v| = 7 and the z-angle is 31.0°.', 'In the 2D view, take θ past 90°: the shadow falls behind B and A · B turns negative.'] },
     { id: 'lineint', title: 'Line integrals and path independence', type: 'lineint', preset: { f: 'grad' }, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
       blurb: 'Add up F · dl along three different paths between the same two points.', tries: ['For a gradient field, all three paths give the same number.', 'Switch to the swirling field: now the answer depends on the path.'] },
     { id: 'coords3d', title: 'Spherical and cylindrical coordinates', type: 'coords3d', preset: { sys: 'sph' }, k: 'PHY4CJ203-0', lesson: 3, pic: T.orbit,
@@ -170,6 +172,7 @@
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img alt="${a}" src="${safeUrl(u, base)}" loading="lazy">`)
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${safeUrl(u, base)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
+      .replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![A-Za-z0-9])/g, '$1<sub>$2</sub>')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
       .replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
   }
@@ -191,10 +194,23 @@
         flush();
         const end = t, body = [];
         while (++i < lines.length && lines[i].trim() !== end) body.push(lines[i]);
-        out += end === '$$' ? `<div class="formula">${body.join('<br>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
+        out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![A-Za-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
         continue;
       }
       if (!t) { flush(); continue; }
+      let sm;
+      if ((sm = /^\[\[sim:([a-z0-9]+)((?:\s+\w+=[\w.-]+)*)\s*\]\]$/i.exec(t))) {
+        flush(); const pre = {};
+        sm[2].trim().split(/\s+/).filter(Boolean).forEach(kv => { const [a, b] = kv.split('='); pre[a] = isNaN(+b) ? b : +b; });
+        out += `<div class="sim" data-type="${sm[1]}" data-preset='${JSON.stringify(pre)}'></div>`; continue;
+      }
+      if (/^\|.*\|$/.test(t)) {
+        flush(); const rows = [];
+        for (; i < lines.length && /^\|.*\|$/.test(lines[i].trim()); i++) rows.push(lines[i].trim().slice(1, -1).split(/(?<!\\)\|/).map(x => x.trim().replace(/\\\|/g, '|')));
+        i--; const body = rows.filter(r => !r.every(x => /^:?-{2,}:?$/.test(x)));
+        out += `<div class="tablewrap"><table class="mdtable"><thead><tr>${body[0].map(x => `<th>${inline(x, base)}</th>`).join('')}</tr></thead><tbody>${body.slice(1).map(r => `<tr>${r.map(x => `<td>${inline(x, base)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        continue;
+      }
       let m;
       if ((m = /^(#{1,4})\s+(.*)$/.exec(t))) { flush(); const n = Math.min(4, m[1].length + 1); out += `<h${n}>${inline(m[2], base)}</h${n}>`; continue; }
       if ((m = /^&gt;\s?(.*)$/.exec(t))) { flush(); out += `<div class="tip note-tip">${inline(m[1], base)}</div>`; continue; }
@@ -492,6 +508,7 @@
       <div class="crumbs"><a href="#notes">Teacher's notes</a>${mo ? ` › <a href="#l-${n.k}">${esc(mo.c.title)}, module ${n.module}</a>` : ''}</div>
       <article class="lesson notepage"><div class="unit">${esc(noteMeta(n))}</div><h1 class="page-title">${esc(n.title)}</h1>${noteBody(n)}</article>
       ${mo ? `<a class="btn ghost" href="#l-${n.k}">Open this module</a>` : ''}</div>`;
+    mountSims(view);
   }
 
   function notesHelp() {

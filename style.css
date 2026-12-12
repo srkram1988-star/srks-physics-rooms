@@ -313,3 +313,7 @@ pre code{background:none;padding:0}
 .poster .go{color:var(--sky);font-weight:600;white-space:nowrap}
 @media(max-width:600px){.poster{flex-basis:72vw;max-width:260px}.shelf-nav{display:none}}
 @media(prefers-reduced-motion:reduce){.poster{transition:none}.poster:hover{transform:none}}
+.tablewrap{overflow-x:auto;margin:14px 0}
+.mdtable{border-collapse:collapse;width:100%;font-size:14px}
+.mdtable th,.mdtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.mdtable th{background:var(--glass2);font-weight:600}
