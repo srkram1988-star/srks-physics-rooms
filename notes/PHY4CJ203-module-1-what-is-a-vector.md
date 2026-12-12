@@ -39,14 +39,11 @@ Ordinary arithmetic gave the wrong answer because it ignored **direction**. The 
 
 ## 4. Why physics needs vectors
 
-1. **Direction changes the result.** Two equal forces pulling in opposite directions cancel. The same two forces pulling in the same direction double. Numbers alone cannot capture this. Vectors combine by the head-to-tail (parallelogram) rule, which gets it right automatically.
+1. **Direction changes the result.** Two equal forces pulling in opposite directions cancel. The same two forces pulling in the same direction double. Numbers alone cannot capture this; vectors can.
 2. **One equation instead of three.** Newton's second law **F** = m**a** is a single vector equation. Written without vectors, it becomes three separate equations: F_x = ma_x, F_y = ma_y and F_z = ma_z. Vectors keep the physics short and readable.
 3. **The laws do not depend on how you draw your axes.** Where you put the x-axis is your own choice, and nature does not care about it. A law written in vector form, such as **F** = m**a**, is true in every set of axes. This is the deepest reason physicists insist on vectors.
 4. **Fields are vectors at every point.** Electrodynamics is about the fields **E** and **B**, which give an arrow at every point in space. To describe how these arrows spread out (divergence) and swirl (curl), we first need vector algebra. Everything else in this course is built on it.
 
-Try the head-to-tail rule below. Set **Show** to "A + B" and turn B until it points opposite to A. The sum becomes shorter than either vector.
-
-[[sim:vecalg mode=sum]]
 
 ## 5. Representing a vector: the component form
 
@@ -61,14 +58,13 @@ $$
 A = A_x x̂ + A_y ŷ + A_z ẑ
 $$
 
-This is the **component form** of **A**. The numbers A_x, A_y and A_z are its **components**. Build a vector below and watch the three steps join head to tail to make **A**.
+This is the **component form** of **A**. The numbers A_x, A_y and A_z are its **components**. Build a vector below and watch the three steps join up to make **A**.
 
 [[sim:veccomp]]
 
 What the window shows:
 
 - **Each term is a vector.** A_x x̂ is a vector of length |A_x| along the x-axis (gold). A_y ŷ and A_z ẑ are the green and violet steps.
-- **The order does not matter.** The three steps can be taken in any order and always end at the tip of **A**, because vector addition is commutative.
 - **A component can be negative.** A negative A_x means the gold step points back along −x. Try it.
 - **A is the diagonal of a box.** Choose "Box" to see a rectangular box with sides A_x, A_y and A_z. **A** runs corner to corner along its diagonal.
 - **A component is a projection.** Each component is the shadow of **A** on that axis: A_x = **A** · x̂, A_y = **A** · ŷ and A_z = **A** · ẑ. (See the note on the dot product.)
@@ -93,7 +89,6 @@ Once a vector is written in components, the vector operations become ordinary ar
 
 | Operation | In component form |
 |---|---|
-| Add **A** + **B** | (A_x + B_x) x̂ + (A_y + B_y) ŷ + (A_z + B_z) ẑ |
 | Multiply by a number c | (cA_x) x̂ + (cA_y) ŷ + (cA_z) ẑ |
 | Length \|**A**\| | √(A_x² + A_y² + A_z²) |
 | Dot product **A** · **B** | A_xB_x + A_yB_y + A_zB_z |
