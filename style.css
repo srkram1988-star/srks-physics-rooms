@@ -317,3 +317,13 @@ pre code{background:none;padding:0}
 .mdtable{border-collapse:collapse;width:100%;font-size:14px}
 .mdtable th,.mdtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .mdtable th{background:var(--glass2);font-weight:600}
+/* dot product simulator layout */
+.dp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:12px 20px;align-items:start;margin:12px 0 6px}
+.dp-top .readouts{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dp-top .readouts div{padding:6px 10px}
+.dp-top .readouts div:nth-child(5){grid-column:2}
+.dp-top .readouts div.hl{background:rgba(56,189,248,.16);box-shadow:inset 0 0 0 1px rgba(56,189,248,.45)}
+.dp-drops{display:flex;flex-direction:column;gap:8px}
+.dp-drops label{margin-top:0!important}.dp-drops select{width:100%}
+.controls.dp-sliders{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+@media(max-width:600px){.dp-top{grid-template-columns:minmax(0,1fr)}.controls.dp-sliders{grid-template-columns:repeat(2,minmax(0,1fr))}}

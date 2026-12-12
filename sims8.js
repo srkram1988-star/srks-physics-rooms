@@ -16,12 +16,16 @@
        { key: 'vx', label: 'v<sub>x</sub>', min: -6, max: 6, step: 1, value: preset.vx ?? 2 },
        { key: 'vy', label: 'v<sub>y</sub>', min: -6, max: 6, step: 1, value: preset.vy ?? 3 },
        { key: 'vz', label: 'v<sub>z</sub>', min: -6, max: 6, step: 1, value: preset.vz ?? 6 },
-       { key: 'yaw', label: 'Turn the view (°)', min: 0, max: 360, step: 1, value: 55 },
+       { key: 'yaw', label: 'Turn view (°)', min: 0, max: 360, step: 1, value: 340 },
        { key: 'A', label: '|A|', min: 1, max: 5, step: 0.5, value: 5 },
        { key: 'th', label: 'Angle θ (°)', min: 0, max: 180, step: 1, value: 53 },
        { key: 'B', label: '|B|', min: 1, max: 6, step: 0.5, value: 5 }]);
     const labels = [...el.querySelectorAll('.controls label')];
-    const show = () => { const is3 = ui.p.mode === '3d'; labels.forEach((l, i) => { l.style.display = i === 0 ? '' : (i <= 5) === is3 ? '' : 'none'; }); };
+    // layout: readout boxes with the two dropdowns on their right, then one row of sliders
+    { const top = document.createElement('div'), drops = document.createElement('div'), ctr = el.querySelector('.controls');
+      top.className = 'dp-top'; drops.className = 'dp-drops'; ctr.classList.add('dp-sliders');
+      ui.ro.replaceWith(top); top.append(ui.ro, drops); drops.append(labels[0], labels[1]); }
+    const show = () => { const is3 = ui.p.mode === '3d'; labels.forEach((l, i) => { l.style.display = i === 0 ? '' : (i <= 5) === is3 ? '' : 'none'; }); el.querySelector('.dp-sliders').style.setProperty('--cols', is3 ? 4 : 3); };
 
     // ---------- 3D ----------
     const ELEV = rad(22);
@@ -65,11 +69,10 @@
       });
       const o = P([0, 0, 0]), t = P(v); g += arrow(o[0], o[1], t[0], t[1], C.sky, 1, 3.4) + text(t[0] + 12, t[1] - 8, 'v', C.sky, 16);
       ui.svg.innerHTML = g;
-      const ang = i => deg(Math.acos(Math.max(-1, Math.min(1, v[i] / mag))));
-      const sel = ax === 'all'
-        ? [['v · î, v · ĵ, v · k̂', `${vx}, ${vy}, ${vz}`], ['θ<sub>x</sub>, θ<sub>y</sub>, θ<sub>z</sub>', `${ang(0).toFixed(1)}°, ${ang(1).toFixed(1)}°, ${ang(2).toFixed(1)}°`]]
-        : [[`v · ${{ x: 'î', y: 'ĵ', z: 'k̂' }[ax]} = |v| cos θ<sub>${ax}</sub>`, `${f2(v[idx[ax]], 2)} = ${f2(mag)} × ${f2(v[idx[ax]] / mag, 3)}`], ['Angle with the axis', `${ang(idx[ax]).toFixed(1)}°`]];
-      readouts(ui.ro, [['|v|', f2(mag)], ...sel, ['cos²θ<sub>x</sub> + cos²θ<sub>y</sub> + cos²θ<sub>z</sub>', f2((vx * vx + vy * vy + vz * vz) / (mag * mag), 3)]]);
+      const ang = i => `${deg(Math.acos(Math.max(-1, Math.min(1, v[i] / mag)))).toFixed(1)}°`;
+      readouts(ui.ro, [['|v|', f2(mag)], ['v · î = v<sub>x</sub>', vx], ['v · ĵ = v<sub>y</sub>', vy], ['v · k̂ = v<sub>z</sub>', vz], ['θ<sub>x</sub>', ang(0)], ['θ<sub>y</sub>', ang(1)], ['θ<sub>z</sub>', ang(2)]]);
+      const on = ax === 'all' ? [1, 2, 3, 4, 5, 6] : [1 + idx[ax], 4 + idx[ax]];
+      [...ui.ro.children].forEach((d, k) => d.classList.toggle('hl', on.includes(k)));
     };
 
     // ---------- 2D ----------
