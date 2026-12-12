@@ -75,6 +75,12 @@
       blurb: 'A · (B × C) is the volume of the parallelepiped built on A, B and C: base area |B × C| times height |A| cos θ.', tries: ['Set θ = 90°: A lies in the base plane and the volume drops to 0.', 'Compare the readouts: A · (B × C) = B · (C × A), but A · (C × B) has the opposite sign.'] },
     { id: 'triplevec', title: 'Vector triple product: the BAC-CAB rule', type: 'triplevec', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
       blurb: 'A × (B × C) always lies in the plane of B and C, and equals B(A · C) − C(A · B).', tries: ['Watch the z readout: it stays 0, so the result is always in the plane of B and C.', 'Choose the comparison view: (A × B) × C is a different vector.'] },
+    { id: 'posvec', title: 'Position vector r and its unit vector', type: 'posvec', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'r = x x̂ + y ŷ + z ẑ points from the origin to the point P. Its length is the distance from O, and r̂ points radially outward.', tries: ['Choose the unit vector view: r̂ always has length 1.', 'Choose the small step: dl joins the tips of r and r + dl.'] },
+    { id: 'sepvec', title: 'Separation vector from source to field point', type: 'sepvec', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'The separation vector runs from the source point r′ to the field point r, and equals r − r′.', tries: ['Move the source point: the separation vector changes even though r stays put.', 'Choose head to tail: r′ plus the separation vector lands on r.'] },
+    { id: 'prob17', title: 'Problem 1.7 solver (separation vector)', type: 'prob17', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'Type in any source and field point and get the separation vector, its magnitude and its unit vector, with full working.', tries: ['Start with Griffiths: source (2, 8, 7), field (4, 6, 8).', 'Try your own points and check that the unit vector has length 1.'] },
     { id: 'lineint', title: 'Line integrals and path independence', type: 'lineint', preset: { f: 'grad' }, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
       blurb: 'Add up F · dl along three different paths between the same two points.', tries: ['For a gradient field, all three paths give the same number.', 'Switch to the swirling field: now the answer depends on the path.'] },
     { id: 'coords3d', title: 'Spherical and cylindrical coordinates', type: 'coords3d', preset: { sys: 'sph' }, k: 'PHY4CJ203-0', lesson: 3, pic: T.orbit,
@@ -241,7 +247,7 @@
       para.push(t);
     }
     flush();
-    return out;
+    return out.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   }
 
   /* ---------- SRK's notes ---------- */

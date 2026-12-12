@@ -551,5 +551,152 @@
     ui.onChange(draw); draw();
   };
 
-  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd, vecscale: window.mountVecScale, crossprod: window.mountCrossProd, triplescalar: window.mountTripleScalar, triplevec: window.mountTripleVec });
+  /* points and boxes for the position / separation windows */
+  const dotPt = (P, v, c, r = 5) => { const q = P(v); return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" fill="${c}" stroke="#070b1a" stroke-width="1.5"/>`; };
+  const legs = (P, v, c = 'rgba(232,236,255,.4)', o = [0, 0, 0]) => {
+    const a = o, b = [v[0], o[1], o[2]], d = [v[0], v[1], o[2]];
+    return line(...P(a), ...P(b), c, 1.2, DASH) + line(...P(b), ...P(d), c, 1.2, DASH) + line(...P(d), ...P(v), c, 1.2, DASH);
+  };
+  const SR = '<span class="scr">r</span>', SRH = '<span class="scr">r̂</span>', SRS = '<tspan class="scr">r</tspan>', SRSH = '<tspan class="scr">r̂</tspan>';
+
+  /* Position vector r, its unit vector r̂, and a small displacement dl */
+  window.mountPosVec = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: the position vector r',
+      'Move the point P with the sliders. The blue arrow from the origin O to P is its position vector r = x x̂ + y ŷ + z ẑ; the dashed path walks x along x̂, then y along ŷ, then z along ẑ. Drag the picture to turn it.',
+      [{ type: 'select', key: 'mode', label: 'Show', value: preset.mode || 'r', options: [['r', 'r and its components'], ['unit', 'r and the unit vector r̂'], ['dl', 'A small step dl']] },
+       { key: 'x', label: 'x', min: -3, max: 3, step: 0.5, value: preset.x ?? 2 },
+       { key: 'y', label: 'y', min: -3, max: 3, step: 0.5, value: preset.y ?? 2.5 },
+       { key: 'z', label: 'z', min: -3, max: 3, step: 0.5, value: preset.z ?? 1.5 },
+       { key: 'yaw', label: 'Turn view (°)', min: 0, max: 360, step: 1, value: 300 }]);
+    layout(el, ui, 4);
+    const DL = [0.6, -0.4, 0.5];
+    const draw = () => {
+      const { mode, x, y, z, yaw } = ui.p, r = [x, y, z], m = Math.hypot(...r);
+      const { P, axes } = view3(yaw, 3.2, 8);
+      let g = axes + legs(P, r);
+      const o = P([0, 0, 0]); g += text(o[0] - 10, o[1] + 16, 'O', C.ink, 13);
+      if (m > 1e-6) g += vec(P, r, C.sky, mode === 'dl' ? 'r' : 'r', 3.4, 8, -8);
+      g += dotPt(P, r, C.ink) + (() => { const q = P(r); return text(q[0] + 10, q[1] + 18, `P(${x}, ${y}, ${z})`, C.ink, 12, 'start'); })();
+      if (mode === 'unit' && m > 1e-6) g += vec(P, r.map(v => v / m), C.gold, 'r̂', 4, 6, 16);
+      if (mode === 'dl') {
+        const r2 = add3(r, DL), a = P(r), b = P(r2);
+        g += vec(P, r2, 'rgba(56,189,248,.45)', 'r + dl', 2, 8, -6) + arrow(a[0], a[1], b[0], b[1], C.gold, 1, 3.2) + text((a[0] + b[0]) / 2 + 8, (a[1] + b[1]) / 2 - 8, 'dl', C.gold, 15, 'start') + dotPt(P, r2, C.gold, 4);
+      }
+      ui.svg.innerHTML = g;
+      const R = mode === 'unit'
+        ? [['r = √(x² + y² + z²)', f2(m)], ['r̂<sub>x</sub> = x / r', m ? f2(x / m) : '—'], ['r̂<sub>y</sub> = y / r', m ? f2(y / m) : '—'], ['r̂<sub>z</sub> = z / r', m ? f2(z / m) : '—']]
+        : mode === 'dl'
+        ? [['dl = (dx, dy, dz)', `(${DL.join(', ')})`], ['|dl|', f2(Math.hypot(...DL))], ['|r|', f2(m)], ['|r + dl|', f2(Math.hypot(...add3(r, DL)))]]
+        : [['x (along x̂)', f2(x)], ['y (along ŷ)', f2(y)], ['z (along ẑ)', f2(z)], ['r = √(x² + y² + z²)', f2(m)]];
+      readouts(ui.ro, R);
+    };
+    dragYaw(el, ui, draw);
+    ui.onChange(draw); draw();
+  };
+
+  /* Separation vector: script r = r − r′, from the source point to the field point */
+  window.mountSepVec = function (el, preset = {}) {
+    const ui = shell(el, `Try it: the separation vector ${SR} = r − r′`,
+      `The violet point is the source point r′ (where a charge sits) and the blue point is the field point r (where we want the field). The gold arrow ${SR} runs from the source to the field point. Choose which point to move, then use the sliders. Drag the picture to turn it.`,
+      [{ type: 'select', key: 'mode', label: 'Show', value: preset.mode || 'sep', options: [['sep', 'r′, r and the separation vector'], ['unit', 'Add its unit vector'], ['tri', 'Head to tail: r′ + separation = r']] },
+       { type: 'select', key: 'mv', label: 'Move', value: 'fld', options: [['fld', 'Field point r'], ['src', 'Source point r′']] },
+       { key: 'x', label: 'x', min: -3, max: 3, step: 0.5, value: 2.5 },
+       { key: 'y', label: 'y', min: -3, max: 3, step: 0.5, value: 2 },
+       { key: 'z', label: 'z', min: -3, max: 3, step: 0.5, value: 2 },
+       { key: 'yaw', label: 'Turn view (°)', min: 0, max: 360, step: 1, value: 300 }]);
+    { const labs = [...el.querySelectorAll('.controls label')], top = document.createElement('div'), drops = document.createElement('div'), ctr = el.querySelector('.controls');
+      el.classList.add('uv'); top.className = 'dp-top'; drops.className = 'dp-drops'; ctr.classList.add('dp-sliders'); ctr.style.setProperty('--cols', 4); ui.ro.replaceWith(top); top.append(ui.ro, drops); drops.append(labs[0], labs[1]); }
+    const pts = { src: [-1, 1.5, 0.5], fld: [2.5, 2, 2] };
+    const setSliders = () => ['x', 'y', 'z'].forEach((k, i) => { const v = pts[ui.p.mv][i]; ui.p[k] = v; el.querySelector(`[data-k="${k}"]`).value = v; el.querySelector(`[data-v="${k}"]`).textContent = '= ' + v; });
+    const draw = key => {
+      if (key === 'mv') setSliders(); else if (['x', 'y', 'z'].includes(key)) pts[ui.p.mv] = [ui.p.x, ui.p.y, ui.p.z];
+      const { mode, yaw } = ui.p, rs = pts.src, rf = pts.fld, sep = rf.map((v, i) => v - rs[i]), m = Math.hypot(...sep);
+      const { P, axes } = view3(yaw, 3.2, 8);
+      let g = axes;
+      const o = P([0, 0, 0]); g += text(o[0] - 10, o[1] + 16, 'O', C.ink, 13);
+      g += vec(P, rs, C.violet, 'r′', 3, 8, 16) + vec(P, rf, C.sky, 'r', 3, 8, -8);
+      const a = P(rs), b = P(rf);
+      if (m > 1e-6) g += arrow(a[0], a[1], b[0], b[1], C.gold, 1, 3.8) + text((a[0] + b[0]) / 2 + 8, (a[1] + b[1]) / 2 - 10, SRS, C.gold, 20, 'start');
+      if (mode === 'unit' && m > 1e-6) { const u = add3(rs, sep.map(v => v / m)), c = P(u); g += arrow(a[0], a[1], c[0], c[1], C.pos, 1, 4) + text(c[0] - 6, c[1] + 18, SRSH, C.pos, 18, 'end'); }
+      if (mode === 'tri') g += legs(P, sep.map((v, i) => v + rs[i]), 'rgba(253,230,138,.5)', rs) + text(16, 24, `Walk r′ from O, then ${SRS}: you arrive at r. So r′ + ${SRS} = r.`, C.gold, 13, 'start');
+      g += dotPt(P, rs, C.violet, 6) + dotPt(P, rf, C.sky, 6);
+      g += text(a[0] - 8, a[1] - 10, 'source', C.violet, 12, 'end') + text(b[0] + 10, b[1] + 18, 'field point', C.sky, 12, 'start');
+      ui.svg.innerHTML = g;
+      readouts(ui.ro, mode === 'unit'
+        ? [[`${SR} = |r − r′|`, f2(m)], [`${SRH}<sub>x</sub>`, m ? f2(sep[0] / m) : '—'], [`${SRH}<sub>y</sub>`, m ? f2(sep[1] / m) : '—'], [`${SRH}<sub>z</sub>`, m ? f2(sep[2] / m) : '—']]
+        : [[`${SR}<sub>x</sub> = x − x′`, f2(sep[0])], [`${SR}<sub>y</sub> = y − y′`, f2(sep[1])], [`${SR}<sub>z</sub> = z − z′`, f2(sep[2])], [`${SR} = |r − r′|`, f2(m)]]);
+    };
+    dragYaw(el, ui, () => draw());
+    ui.onChange(draw); draw();
+  };
+
+  /* Problem 1.7 solver: separation vector, its magnitude and unit vector for any two points */
+  window.mountProb17 = function (el, preset = {}) {
+    const src0 = preset.src || [2, 8, 7], fld0 = preset.fld || [4, 6, 8];
+    const inp = (k, l, v) => `<label>${l}<input type="number" step="any" data-c="${k}" value="${v}"></label>`;
+    el.innerHTML = `<h3>Problem 1.7 solver: separation vector, magnitude and unit vector</h3>
+      <div class="meta">Griffiths Problem 1.7 uses the source point (2, 8, 7) and the field point (4, 6, 8). Change either point and the working updates at once. Drag the picture to turn it.</div>
+      <div class="solver-in">${inp('sx', 'Source x′', src0[0])}${inp('sy', 'Source y′', src0[1])}${inp('sz', 'Source z′', src0[2])}${inp('fx', 'Field x', fld0[0])}${inp('fy', 'Field y', fld0[1])}${inp('fz', 'Field z', fld0[2])}
+        <button type="button" class="btn ghost" data-reset>Back to Problem 1.7</button></div>
+      <svg class="graph" viewBox="0 0 ${W} ${H}" style="height:auto;aspect-ratio:2/1"></svg>
+      <div class="solver-res"></div>
+      <details class="solver-steps" open><summary>Working, step by step</summary><ol></ol></details>`;
+    const svg = el.querySelector('svg'), res = el.querySelector('.solver-res'), ol = el.querySelector('ol');
+    let yaw = 225;
+    const num = v => { const r = Math.round(v * 1000) / 1000; return Object.is(r, -0) ? '0' : String(r).replace('-', '−'); };
+    const par = v => v < 0 ? `(${num(v)})` : num(v);
+    const isInt = v => Math.abs(v - Math.round(v)) < 1e-9;
+    const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+    const frac = (n, d) => { if (!isInt(n) || !isInt(d)) return num(n / d); n = Math.round(n); d = Math.round(d); const g = gcd(Math.abs(n), d) || 1; n /= g; d /= g; return d === 1 ? num(n) : `${n < 0 ? '−' : ''}${Math.abs(n)}/${d}`; };
+    const surd = S => { if (!isInt(S)) return { t: `√${num(S)}`, v: Math.sqrt(S), exact: false }; S = Math.round(S); let k = 1, rest = S; for (let f = 2; f * f <= rest; f++) while (rest % (f * f) === 0) { rest /= f * f; k *= f; } return rest === 1 ? { t: String(k), v: k, exact: true } : { t: `${k > 1 ? k : ''}√${rest}`, v: Math.sqrt(S), exact: false }; };
+    const term = (c, u, first) => { const s = num(Math.abs(c)); const body = (s === '1' ? '' : s) + u; return first ? (c < 0 ? '−' + body : body) : (c < 0 ? ' − ' + body : ' + ' + body); };
+    const vecTxt = v => { const parts = [[v[0], 'x̂'], [v[1], 'ŷ'], [v[2], 'ẑ']].filter(([c]) => Math.abs(c) > 1e-12); return parts.length ? parts.map(([c, u], i) => term(c, u, i === 0)).join('') : '0'; };
+    const solve = () => {
+      const g = k => +el.querySelector(`[data-c="${k}"]`).value || 0;
+      const rs = [g('sx'), g('sy'), g('sz')], rf = [g('fx'), g('fy'), g('fz')], sep = rf.map((v, i) => v - rs[i]);
+      const S = sep.reduce((a, v) => a + v * v, 0), M = surd(S), m = Math.sqrt(S);
+      const ax = ['x', 'y', 'z'];
+      const unitTxt = m ? (M.exact && sep.every(isInt) ? sep.map((c, i) => { const f = frac(c, M.v); const neg = f.startsWith('−'); const body = (neg ? f.slice(1) : f) + ' ' + ['x̂', 'ŷ', 'ẑ'][i]; return (i ? (neg ? ' − ' : ' + ') : (neg ? '−' : '')) + body; }).join('') : `≈ ${vecTxt(sep.map(c => Math.round(c / m * 1000) / 1000))}`) : 'undefined';
+      res.innerHTML = [[`Separation vector ${SR}`, vecTxt(sep)], [`Magnitude ${SR}`, M.exact ? M.t : `${M.t} ≈ ${f2(m)}`], [`Unit vector ${SRH}`, unitTxt]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+      const steps = [
+        `Source point r′ = (${rs.map(num).join(', ')}), field point r = (${rf.map(num).join(', ')}).`,
+        `${SR} = r − r′: subtract the source coordinates from the field coordinates, one at a time.`,
+        ...ax.map((a, i) => `${SR}<sub>${a}</sub> = ${a} − ${a}′ = ${num(rf[i])} − ${par(rs[i])} = ${num(sep[i])}`),
+        `So ${SR} = ${vecTxt(sep)}.`,
+        `${SR} = √(${sep.map(v => par(v) + '²').join(' + ')}) = √(${sep.map(v => num(v * v)).join(' + ')}) = ${M.exact ? (M.t === String(Math.round(S)) ? '' : '√' + num(S) + ' = ') + M.t : '√' + num(S) + ' ≈ ' + f2(m)}.`,
+        m ? `${SRH} = ${SR} / ${SR} = (${vecTxt(sep)}) / ${M.t} ${M.exact && sep.every(isInt) ? '= ' : ''}${unitTxt}.` : `The two points are the same, so ${SR} = 0 and it has no direction: ${SRH} is not defined.`,
+        m ? `Check: |${SRH}|² = ${sep.map(v => num(Math.round(v * v / S * 1000) / 1000)).join(' + ')} = 1. ✓` : ''
+      ].filter(Boolean);
+      ol.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
+      // picture: zoom in on the two points; r and r′ come in from the origin
+      const mid = rs.map((v, i) => (v + rf[i]) / 2), reach = Math.max(m * 0.45, 0.6);
+      const { P } = view3(yaw, reach, 0, mid);
+      let s = '';
+      const O = [0, 0, 0], oo = P(O);
+      s += vec(P, rs, 'rgba(167,139,250,.7)', '', 2.4) + vec(P, rf, 'rgba(56,189,248,.7)', '', 2.4);
+      if (oo[0] > 0 && oo[0] < W && oo[1] > 0 && oo[1] < H) s += text(oo[0] - 10, oo[1] + 16, 'O', C.ink, 13);
+      if (m > 1e-9) {
+        const c1 = [rf[0], rs[1], rs[2]], c2 = [rf[0], rf[1], rs[2]];
+        [[rs, c1, 'x − x′', sep[0]], [c1, c2, 'y − y′', sep[1]], [c2, rf, 'z − z′', sep[2]]].forEach(([u, v, l, d]) => {
+          if (Math.abs(d) < 1e-9) return;
+          const a = P(u), b = P(v); s += line(...a, ...b, 'rgba(232,236,255,.55)', 1.4, DASH) + text((a[0] + b[0]) / 2 + 6, (a[1] + b[1]) / 2 + 16, `${l} = ${num(d)}`, '#cdd3ee', 12, 'start');
+        });
+        const a = P(rs), b = P(rf), L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = L > 30 ? (L - 9) / L : 1; s += arrow(a[0], a[1], a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1]), C.gold, 1, 4) + text((a[0] + b[0]) / 2 - 8, (a[1] + b[1]) / 2 - 12, SRS, C.gold, 22, 'end');
+      }
+      s += dotPt(P, rs, C.violet, 7) + dotPt(P, rf, C.sky, 7);
+      const a = P(rs), b = P(rf);
+      s += text(a[0] - 12, a[1] - 12, `source r′ (${rs.map(num).join(', ')})`, C.violet, 13, 'end') + text(b[0] + 12, b[1] - 12, `field point r (${rf.map(num).join(', ')})`, C.sky, 13, 'start');
+      svg.innerHTML = s;
+    };
+    el.querySelectorAll('[data-c]').forEach(i => i.addEventListener('input', solve));
+    el.querySelector('[data-reset]').addEventListener('click', () => { [...src0, ...fld0].forEach((v, i) => { el.querySelectorAll('[data-c]')[i].value = v; }); solve(); });
+    let drag = null;
+    svg.style.touchAction = 'pan-y'; svg.style.cursor = 'grab';
+    svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw }; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener('pointermove', e => { if (!drag) return; yaw = ((drag.yaw - (e.clientX - drag.x) * 0.6) % 360 + 360) % 360; solve(); });
+    const end = () => { drag = null; }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    solve();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd, vecscale: window.mountVecScale, crossprod: window.mountCrossProd, triplescalar: window.mountTripleScalar, triplevec: window.mountTripleVec, posvec: window.mountPosVec, sepvec: window.mountSepVec, prob17: window.mountProb17 });
 }
