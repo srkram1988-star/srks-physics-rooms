@@ -358,3 +358,4 @@ pre code{background:none;padding:0}
 @media(max-width:600px){.sim.uv .dp-top .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sim.uv .dp-top .readouts div:nth-child(5){grid-column:auto}
 .sim.va .dp-top .readouts{display:flex;flex-wrap:wrap}.sim.va .dp-top .readouts div{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.notefold,.notefold summary h2{transition:border-color .35s,box-shadow .35s,color .25s!important}.fold-btn{transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s!important}.module summary::before{transition:transform .4s!important}}

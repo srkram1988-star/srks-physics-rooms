@@ -704,7 +704,7 @@
     e.preventDefault();
     const closing = d.classList.contains('is-open') || (d.open && !d._anim);
     d.classList.toggle('is-open', !closing);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !d.animate) { d.open = !closing; return; }
+    if (!d.animate) { d.open = !closing; return; }
     if (d._anim) d._anim.cancel();
     if (d._fade) d._fade.cancel();
     const start = d.offsetHeight, edge = d.offsetHeight - d.clientHeight;
