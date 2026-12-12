@@ -1,5 +1,5 @@
 ---
-title: The dot product of vectors: geometric projection, alignment and 3D components
+title: The Dot Product of Vectors
 date: 2026-12-12
 ---
 

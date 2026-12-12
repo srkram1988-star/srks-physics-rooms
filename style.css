@@ -327,3 +327,13 @@ pre code{background:none;padding:0}
 .dp-drops label{margin-top:0!important}.dp-drops select{width:100%}
 .controls.dp-sliders{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
 @media(max-width:600px){.dp-top{grid-template-columns:minmax(0,1fr)}.controls.dp-sliders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* collapsible teacher's notes */
+.notefold{padding:0}
+.notefold summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px}
+.notefold summary::-webkit-details-marker{display:none}
+.notefold summary h2{margin:6px 0 0}
+.notefold summary:hover h2{color:var(--sky)}
+.fold-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:transform .2s}
+.fold-btn::before{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
+.notefold[open] .fold-btn{transform:rotate(180deg)}
+.notefold .foldbody{padding:0 24px 24px;border-top:1px solid var(--line)}

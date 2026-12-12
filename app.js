@@ -587,7 +587,7 @@
 
     const panel = () => {
       if (tab === 'notes') return notes.length
-        ? notes.map(n => `<article class="lesson"><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2>${noteBody(n)}</article>`).join('') + `<a class="linkbtn small" href="${addUrl}" target="_blank" rel="noopener">Teachers: add another note</a>`
+        ? notes.map(n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`).join('') + `<a class="linkbtn small" href="${addUrl}" target="_blank" rel="noopener">Teachers: add another note</a>`
         : `<div class="glass pad empty"><h3>No teacher's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
            <a class="btn ghost" href="${addUrl}" target="_blank" rel="noopener">Teachers: add a note</a> <a class="linkbtn" href="#notes-help">How it works</a></div>`;
       if (tab === 'concepts') {
