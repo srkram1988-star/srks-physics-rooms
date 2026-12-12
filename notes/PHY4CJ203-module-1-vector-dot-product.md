@@ -1,6 +1,7 @@
 ---
 title: "The Dot Product of Vectors:"
 date: 2026-12-12
+order: 2
 ---
 
 The **vector dot product** (also called the scalar product or inner product) takes two vectors of the same length and gives back a single number, a scalar. Physically and geometrically, it measures **how far two vectors point in the same direction**.

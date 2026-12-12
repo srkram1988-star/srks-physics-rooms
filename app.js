@@ -59,6 +59,8 @@
       blurb: 'Two vectors you can turn and stretch: see their sum, the projection behind the dot product and the area behind the cross product.', tries: ['Make A and B perpendicular: the dot product is zero and the cross product is largest.', 'Swap their angles: A × B flips from out of the screen to into it.'] },
     { id: 'dotproj', title: 'Dot product as a projection (3D)', type: 'dotproj', preset: { mode: '3d', ax: 'z' }, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
       blurb: 'Turn a 3D vector and watch v · î, v · ĵ and v · k̂ cut off its components, or see the shadow of A on B.', tries: ['Set v = (2, 3, 6): |v| = 7 and the z-angle is 31.0°.', 'In the 2D view, take θ past 90°: the shadow falls behind B and A · B turns negative.'] },
+    { id: 'vecrot', title: 'What makes a vector: turning the axes', type: 'vecrot', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'One fixed arrow seen from turned axes: its components change, its length and direction do not.', tries: ['Turn the axes by φ = 37°: A lies along x′, so A_y′ = 0.', 'Whatever φ you pick, |A| in the readout stays the same.'] },
     { id: 'lineint', title: 'Line integrals and path independence', type: 'lineint', preset: { f: 'grad' }, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
       blurb: 'Add up F · dl along three different paths between the same two points.', tries: ['For a gradient field, all three paths give the same number.', 'Switch to the swirling field: now the answer depends on the path.'] },
     { id: 'coords3d', title: 'Spherical and cylindrical coordinates', type: 'coords3d', preset: { sys: 'sph' }, k: 'PHY4CJ203-0', lesson: 3, pic: T.orbit,
@@ -259,14 +261,14 @@
           const fm = /^---\s*\n([\s\S]*?)\n---\s*\n?/.exec(text);
           if (fm) {
             text = text.slice(fm[0].length);
-            fm[1].split('\n').forEach(line => { const p = /^(\w+):\s*(.*)$/.exec(line.trim()); if (p) n[p[1].toLowerCase() === 'title' ? 'title' : p[1].toLowerCase() === 'date' ? 'date' : '_'] = p[2].replace(/^["']|["']$/g, ''); });
+            fm[1].split('\n').forEach(line => { const p = /^(\w+):\s*(.*)$/.exec(line.trim()); if (p) n[p[1].toLowerCase() === 'title' ? 'title' : p[1].toLowerCase() === 'date' ? 'date' : p[1].toLowerCase() === 'order' ? 'order' : '_'] = p[2].replace(/^["']|["']$/g, ''); });
           }
           if (!n.title) { const h = /^#\s+(.+)$/m.exec(text); n.title = h ? h[1] : pretty(m ? m[3] : file.replace(/\.md$/i, '')) || `Module ${n.module} notes`; }
           n.body = text;
         } catch {}
         return n;
       }));
-      notes.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.file.localeCompare(b.file));
+      notes.sort((a, b) => (+a.order || 99) - (+b.order || 99) || (b.date || '').localeCompare(a.date || '') || a.file.localeCompare(b.file));
       return { notes };
     })());
   }

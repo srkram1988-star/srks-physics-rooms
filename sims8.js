@@ -111,5 +111,37 @@
     ui.onChange(draw); draw();
   };
 
-  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj });
+  /* A vector is the arrow, not its list of numbers: rotate the axes, the components change, the arrow and its length do not. */
+  window.mountVecRot = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: the same arrow, different axes',
+      'The blue arrow A stays put. Turn the axes: the components change, but the arrow and its length |A| do not. That is what makes A a vector.',
+      [{ key: 'A', label: '|A|', min: 1, max: 3.5, step: 0.1, value: preset.A ?? 2.5 },
+       { key: 'th', label: 'Direction of A (°)', min: 0, max: 360, step: 1, value: preset.th ?? 37 },
+       { key: 'phi', label: 'Turn the axes by φ (°)', min: -90, max: 90, step: 1, value: preset.phi ?? 0 }]);
+    const S = 62, ox = W / 2 - 40, oy = H / 2 + 20, X = x => ox + x * S, Y = y => oy - y * S;
+    const draw = () => {
+      const { A, th, phi } = ui.p, t = rad(th), f = rad(phi);
+      const ax = A * Math.cos(t), ay = A * Math.sin(t);
+      const cx = A * Math.cos(t - f), cy = A * Math.sin(t - f);       // components along the turned axes
+      const ex = [Math.cos(f), Math.sin(f)], ey = [-Math.sin(f), Math.cos(f)];
+      let g = '';
+      // original axes, faint
+      g += line(X(-4), Y(0), X(4.5), Y(0), 'rgba(232,236,255,.12)', 1) + line(X(0), Y(-2.2), X(0), Y(2.6), 'rgba(232,236,255,.12)', 1);
+      // turned axes
+      const L = 3.2;
+      g += line(X(-L * ex[0]), Y(-L * ex[1]), X(L * ex[0]), Y(L * ex[1]), 'rgba(232,236,255,.5)', 1.4) + line(X(-2.4 * ey[0]), Y(-2.4 * ey[1]), X(2.6 * ey[0]), Y(2.6 * ey[1]), 'rgba(232,236,255,.5)', 1.4);
+      g += text(X(3.45 * ex[0]), Y(3.45 * ex[1]) + 4, 'x′', '#9aa4c7', 14) + text(X(2.85 * ey[0]), Y(2.85 * ey[1]) + 4, 'y′', '#9aa4c7', 14);
+      // component legs along the turned axes
+      const p1 = [cx * ex[0], cx * ex[1]];
+      g += line(X(0), Y(0), X(p1[0]), Y(p1[1]), C.gold, 5, 'stroke-opacity=".85"') + line(X(p1[0]), Y(p1[1]), X(ax), Y(ay), C.good, 5, 'stroke-opacity=".85"');
+      if (Math.abs(cx) > 0.2) g += text(X(p1[0] / 2) + 26 * Math.sin(f) * Math.sign(cy || 1), Y(p1[1] / 2) + 26 * Math.cos(f) * Math.sign(cy || 1) + 4, `A_x′ = ${f2(cx)}`, C.gold, 13);
+      if (Math.abs(cy) > 0.2) g += text(X((p1[0] + ax) / 2) + 14 * Math.sign(cx || 1) * Math.cos(f), Y((p1[1] + ay) / 2) - 14 * Math.sign(cx || 1) * Math.sin(f), `A_y′ = ${f2(cy)}`, C.good, 13, cx >= 0 ? 'start' : 'end');
+      g += arrow(X(0), Y(0), X(ax), Y(ay), C.sky, 1, 3.4) + text(X(ax) + 10, Y(ay) - 8, 'A', C.sky, 16);
+      ui.svg.innerHTML = g;
+      readouts(ui.ro, [['A<sub>x′</sub>', f2(cx)], ['A<sub>y′</sub>', f2(cy)], ['|A| = √(A<sub>x′</sub>² + A<sub>y′</sub>²)', f2(Math.hypot(cx, cy))], ['Arrow', 'unchanged']]);
+    };
+    ui.onChange(draw); draw();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot });
 }
