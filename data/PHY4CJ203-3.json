@@ -56,6 +56,12 @@
     {
      "kind": "tip",
      "text": "That 'no current at balance' is the potentiometer's big advantage over an ordinary voltmeter, which always draws some current."
+    },
+    {
+     "kind": "sim",
+     "type": "potentiometer",
+     "preset": {},
+     "_u": 1
     }
    ]
   },
@@ -76,6 +82,12 @@
     {
      "kind": "formula",
      "text": "Norton:  = I_N in parallel with R_th,   I_N = V_th / R_th"
+    },
+    {
+     "kind": "sim",
+     "type": "thevenin",
+     "preset": {},
+     "_u": 1
     },
     {
      "kind": "formula",
@@ -104,6 +116,14 @@
     {
      "kind": "text",
      "text": "In a ballistic galvanometer the coil has a large moment of inertia and little damping. A short pulse of charge q gives the coil a kick, and the first maximum swing θ₀ is proportional to the charge:"
+    },
+    {
+     "kind": "sim",
+     "type": "galvo",
+     "preset": {
+      "mode": "steady"
+     },
+     "_u": 1
     },
     {
      "kind": "formula",

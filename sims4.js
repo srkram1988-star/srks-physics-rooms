@@ -71,6 +71,8 @@
   }
   const charge = (x, y, q, r = 11) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${q > 0 ? C.pos : q < 0 ? C.neg : 'none'}" stroke="${q ? 'none' : C.dim}"/>${q ? `<text x="${X(x)}" y="${Y(y) + 5}" text-anchor="middle" fill="#070b1a" font-size="15" font-weight="700">${q > 0 ? '+' : '−'}</text>` : ''}`;
 
+  window.SimKit = { C, still, W, H, S, X, Y, f2, shell, readouts, loop, arrow, arrowGrid, contours, charge };
+
   /* 1. Divergence and curl of a vector field, with a probe box and paddle wheel */
   const FIELDS = {
     radial: { label: 'Spreading out: F = x x̂ + y ŷ', F: (x, y) => [x, y] },

@@ -55,6 +55,26 @@
       blurb: 'Two travelling waves add up to a standing wave with fixed nodes.', tries: ['Turn on the two travelling parts and watch them pass through each other.', 'Change the tension and see the frequency change.'] },
     { id: 'rotating', title: 'Rotating frame (Coriolis)', type: 'frame', preset: { w: 1.2, v: 0.6 }, k: 'PHY4CJ204-3', lesson: 2, pic: T.frame,
       blurb: 'A ball rolled across a merry-go-round, seen from the ground and from the turning platform.', tries: ['Set the rotation to zero: both views agree.', 'Speed up the rotation and watch the curved path in the rotating view.'] },
+    { id: 'vecalg', title: 'Vector addition, dot and cross products', type: 'vecalg', preset: { mode: 'sum' }, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'Two vectors you can turn and stretch: see their sum, the projection behind the dot product and the area behind the cross product.', tries: ['Make A and B perpendicular: the dot product is zero and the cross product is largest.', 'Swap their angles: A × B flips from out of the screen to into it.'] },
+    { id: 'lineint', title: 'Line integrals and path independence', type: 'lineint', preset: { f: 'grad' }, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
+      blurb: 'Add up F · dl along three different paths between the same two points.', tries: ['For a gradient field, all three paths give the same number.', 'Switch to the swirling field: now the answer depends on the path.'] },
+    { id: 'coords3d', title: 'Spherical and cylindrical coordinates', type: 'coords3d', preset: { sys: 'sph' }, k: 'PHY4CJ203-0', lesson: 3, pic: T.orbit,
+      blurb: 'Move a point in 3D and watch r, θ, φ (or s, φ, z) and the volume element change.', tries: ['Set θ = 90°: the point lies in the xy plane.', 'Notice r² sin θ shrink to zero on the z axis (θ = 0).'] },
+    { id: 'energy', title: 'Energy in the electric field', type: 'energy', preset: { q1: 2, q2: 1 }, k: 'PHY4CJ203-1', lesson: 3, pic: T.field,
+      blurb: 'Energy density around two charges, and the work needed to bring them together.', tries: ['Like charges: W is positive and grows as d shrinks.', 'Opposite charges: W is negative; energy is released.'] },
+    { id: 'conductor', title: 'Conductor in an electric field', type: 'conductor', preset: {}, k: 'PHY4CJ203-1', lesson: 4, pic: T.gauss,
+      blurb: 'A neutral conducting sphere in a uniform field: induced charge, zero field inside, lines meeting the surface at right angles.', tries: ['Remove the sphere and put it back: see how the field lines bend.', 'Look where the induced charge is largest: at the poles facing the field.'] },
+    { id: 'ampere', title: "Ampère's law", type: 'ampere', preset: { cx: 0, R: 1.2 }, k: 'PHY4CJ203-2', lesson: 2, pic: T.wires,
+      blurb: 'Move an Amperian loop around two currents and compare ∮ B · dl with μ₀ I_enc.', tries: ['Shrink the loop to enclose only I₁.', 'Enclose neither wire: B is not zero on the loop, but the circulation is.'] },
+    { id: 'vecpot', title: 'Vector potential of a solenoid', type: 'vecpot', preset: {}, k: 'PHY4CJ203-2', lesson: 3, pic: T.wires,
+      blurb: 'B lives only inside a solenoid, but A circles it everywhere. ∮ A · dl equals the flux.', tries: ['Put the green loop outside: B on it is zero but A is not.', 'Check ∮ A · dl against the flux for loops inside and outside.'] },
+    { id: 'potentiometer', title: 'Potentiometer', type: 'potentiometer', preset: {}, k: 'PHY4CJ203-3', lesson: 1, pic: T.bridge,
+      blurb: 'Slide the jockey to the null point and measure an emf without drawing current from the cell.', tries: ['Find the balance length for a 1.08 V cell.', 'Raise the driver voltage: the balance point moves towards A.'] },
+    { id: 'thevenin', title: 'Thevenin and maximum power', type: 'thevenin', preset: {}, k: 'PHY4CJ203-3', lesson: 2, pic: T.bridge,
+      blurb: 'A circuit and its Thevenin equivalent give the same load current; power peaks when R_L = R_Th.', tries: ['Change R_L: both circuits always give the same current.', 'Set R_L equal to R_Th and read the maximum power.'] },
+    { id: 'galvo', title: 'Moving-coil and ballistic galvanometer', type: 'galvo', preset: { mode: 'steady' }, k: 'PHY4CJ203-3', lesson: 3, pic: T.drive,
+      blurb: 'Torque on a coil in a radial field, steady deflection, and the ballistic throw from a pulse of charge.', tries: ['Double the current: the deflection doubles.', 'Switch to ballistic mode and fire pulses of different size.'] },
     { id: 'divcurl', title: 'Divergence and curl', type: 'vecfield', preset: { f: 'radial', px: 1.2, py: 0.6 }, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
       blurb: 'Drop a probe box and a paddle wheel into a vector field to see divergence and curl as flow out and spin.', tries: ['In the swirling field the box shows no net outflow, but the wheel spins: zero divergence, non-zero curl.', 'In the line-charge field, move the probe around: away from the wire both are zero.'] },
     { id: 'gauss', title: "Gauss's law", type: 'gauss', preset: { R: 1.2, x1: 0.4, q1: 2, q2: 0 }, k: 'PHY4CJ203-1', lesson: 1, pic: T.gauss,
@@ -76,7 +96,7 @@
     { id: 'hydrogen', title: 'Hydrogen spectrum (Bohr)', type: 'bohr', preset: { u: 3, l: 2 }, k: 'PHY4CJ205-3', lesson: 2, pic: T.bohr,
       blurb: 'Electron jumps between Bohr levels and the colour of the light they give out.', tries: ['Jump from n = 3 to n = 2: that is the red Hα line at 656 nm.', 'Jumps that end on n = 1 are ultraviolet (the Lyman series).'] },
   ];
-  const MOUNT = () => ({ vecfield: window.mountVecField, gauss: window.mountGauss, potential: window.mountPotential, lorentz: window.mountLorentz, bwires: window.mountBwires, spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
+  const MOUNT = () => ({ ...(window.EXTRA_SIMS || {}), vecalg: window.mountVecAlg, lineint: window.mountLineInt, coords3d: window.mountCoords3D, energy: window.mountEnergy, conductor: window.mountConductor, ampere: window.mountAmpere, vecpot: window.mountVecPot, potentiometer: window.mountPotentiometer, thevenin: window.mountThevenin, galvo: window.mountGalvo, vecfield: window.mountVecField, gauss: window.mountGauss, potential: window.mountPotential, lorentz: window.mountLorentz, bwires: window.mountBwires, spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
   // Step-by-step problem solvers (solvers.js), per module.
   const SOLVER_SETS = { 'PHY4CJ203-0': ['vectorops', 'gradient', 'divcurl', 'coords'], 'PHY4CJ203-1': ['superpos', 'gausssym', 'capacitor'], 'PHY4CJ203-2': ['lorentzsolve', 'bsource', 'vecpot'] };
   const solverBox = id => `<div class="solverbox" data-solver="${esc(id)}"></div>`;
@@ -84,7 +104,7 @@
   const mountSims = root => root.querySelectorAll('.sim').forEach(el => (MOUNT()[el.dataset.type] || window.mountOscillator)(el, JSON.parse(el.dataset.preset)));
   const simBox = (type, preset) => `<div class="sim" data-type="${esc(type)}" data-preset='${esc(JSON.stringify(preset || {}))}'></div>`;
   const courseTitle = k => (modOf(k) || {}).c?.title || '';
-  const simCard = s => `<a class="glass labcard" href="#sim-${s.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${s.pic}</svg><h4>${esc(s.title)}</h4><small>${esc(courseTitle(s.k))}</small></a>`;
+  const simCard = s => `<a class="glass labcard" href="#sim-${s.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${s.pic || T.wave}</svg><h4>${esc(s.title)}</h4><small>${esc(courseTitle(s.k))}</small></a>`;
 
   /* ---------- markdown (teacher's notes, tutor replies) ---------- */
   function inline(s, base) {
@@ -417,7 +437,7 @@
     view.innerHTML = '<p class="loading">Loading module…</p>';
     const [ch, { notes: all }] = await Promise.all([has ? getChapter(k) : null, loadNotes()]);
     if (location.hash.slice(1).split('/')[0] !== 'l-' + k) return;
-    const notes = all.filter(n => n.k === k), sims = SIMS.filter(s => s.k === k), solvers = SOLVER_SETS[k] || [], topic = topicFor(k);
+    const notes = all.filter(n => n.k === k), sims = SIMS.filter(s => s.k === k).sort((a, b) => a.lesson - b.lesson), solvers = SOLVER_SETS[k] || [], topic = topicFor(k);
     const tabs = [['notes', `Teacher's notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
     let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
     let score = { right: 0, tried: 0 }, chat = null;
@@ -449,7 +469,7 @@
       view.innerHTML = `<div class="wrap">
         <div class="crumbs"><a href="#library">Library</a> › <a href="#c-${esc(c.code)}">${esc(c.title)}</a></div>
         <div class="lesson-head"><div class="code">${esc(c.code)} · ${esc(c.title)} · Module ${idx + 1}</div><h1 class="page-title">${esc(ch ? ch.title : m.module)}</h1><p>${esc(ch ? ch.summary : `${m.units.length} syllabus units. Notes, concept help and an AI tutor for this module.`)}</p></div>
-        <div class="tabs" role="tablist">${tabs.map(([id, label]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}">${label}</button>`).join('')}</div>
+        <div class="tabs" role="tablist" style="--n:${tabs.length}">${tabs.map(([id, label]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}">${label}</button>`).join('')}</div>
         <div class="panel">${panel()}</div>
         <div class="done-row"><button class="btn dark" data-done>${isDone(k) ? '✓ Module marked as studied' : 'Mark this module as studied'}</button></div>
       </div>`;

@@ -131,6 +131,15 @@
      "text": "With symmetry, Ampère's law gives fields quickly. Inside a long solenoid with n turns per metre:"
     },
     {
+     "kind": "sim",
+     "type": "ampere",
+     "preset": {
+      "cx": 0,
+      "R": 1.2
+     },
+     "_u": 1
+    },
+    {
      "kind": "formula",
      "text": "B = μ₀ n I",
      "note": "Uniform inside, nearly zero outside"
@@ -172,6 +181,12 @@
     {
      "kind": "text",
      "text": "Each Cartesian component of A obeys a Poisson equation, just like V in electrostatics. Across a surface current K:"
+    },
+    {
+     "kind": "sim",
+     "type": "vecpot",
+     "preset": {},
+     "_u": 1
     },
     {
      "kind": "formula",

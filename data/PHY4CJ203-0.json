@@ -23,6 +23,14 @@
      "note": "Cross product: a vector perpendicular to both, by the right-hand rule"
     },
     {
+     "kind": "sim",
+     "type": "vecalg",
+     "preset": {
+      "mode": "sum"
+     },
+     "_u": 1
+    },
+    {
      "kind": "formula",
      "text": "x̂ × ŷ = ẑ,   ŷ × ẑ = x̂,   ẑ × x̂ = ŷ"
     },
@@ -153,6 +161,14 @@
      "note": "Divergence (Gauss's) theorem"
     },
     {
+     "kind": "sim",
+     "type": "lineint",
+     "preset": {
+      "f": "grad"
+     },
+     "_u": 1
+    },
+    {
      "kind": "formula",
      "text": "∫_S (∇ × v) · da = ∮_C v · dl",
      "note": "Stokes' theorem"
@@ -189,6 +205,14 @@
     {
      "kind": "formula",
      "text": "Cylindrical (s, φ, z):  dτ = s ds dφ dz"
+    },
+    {
+     "kind": "sim",
+     "type": "coords3d",
+     "preset": {
+      "sys": "sph"
+     },
+     "_u": 1
     },
     {
      "kind": "formula",

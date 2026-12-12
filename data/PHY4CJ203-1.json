@@ -177,6 +177,15 @@
      "text": "Capacitor:  W = ½ C V² = Q²/(2C)"
     },
     {
+     "kind": "sim",
+     "type": "energy",
+     "preset": {
+      "q1": 2,
+      "q2": 1
+     },
+     "_u": 1
+    },
+    {
      "kind": "text",
      "text": "Energy does not obey superposition: doubling the field quadruples the energy."
     },
@@ -216,6 +225,12 @@
      "kind": "formula",
      "text": "E just outside = (σ/ε₀) n̂",
      "note": "Perpendicular to the surface"
+    },
+    {
+     "kind": "sim",
+     "type": "conductor",
+     "preset": {},
+     "_u": 1
     },
     {
      "kind": "text",
