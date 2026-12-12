@@ -38,6 +38,11 @@
     clock: `<circle cx="60" cy="55" r="30" fill="none" stroke="#38bdf8"/><line x1="60" y1="55" x2="60" y2="32" stroke="#38bdf8" stroke-width="2"/><circle cx="140" cy="55" r="30" fill="none" stroke="#a78bfa"/><line x1="140" y1="55" x2="156" y2="42" stroke="#a78bfa" stroke-width="2"/>`,
     photo: `<rect x="120" y="20" width="12" height="70" fill="#9aa4c7"/><path d="M20 30 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="160" cy="40" r="4" fill="#38bdf8"/><circle cx="175" cy="65" r="4" fill="#38bdf8"/><path d="M134 40 H150 M134 65 H165" stroke="#38bdf8" stroke-dasharray="3 3"/>`,
     bohr: `<line x1="40" y1="95" x2="160" y2="95" stroke="#9aa4c7"/><line x1="40" y1="45" x2="160" y2="45" stroke="#9aa4c7"/><line x1="40" y1="30" x2="160" y2="30" stroke="#9aa4c7"/><line x1="40" y1="22" x2="160" y2="22" stroke="#9aa4c7" stroke-opacity=".6"/><line x1="100" y1="45" x2="100" y2="88" stroke="#38bdf8" stroke-width="2"/><rect x="172" y="25" width="14" height="70" rx="4" fill="#ef4444"/>`,
+    vec: `${[[-70,-30],[-35,-30],[0,-30],[35,-30],[70,-30],[-70,0],[-35,0],[35,0],[70,0],[-70,30],[-35,30],[0,30],[35,30],[70,30]].map(([x,y]) => { const m = Math.hypot(x,y), ux = x/m*12, uy = y/m*12; return `<line x1="${100+x-ux/2}" y1="${55+y-uy/2}" x2="${100+x+ux/2}" y2="${55+y+uy/2}" stroke="#a78bfa" stroke-width="2"/>`; }).join('')}<rect x="82" y="37" width="36" height="36" fill="rgba(248,113,113,.25)" stroke="#e8ecff"/>`,
+    gauss: `<circle cx="100" cy="55" r="38" fill="rgba(56,189,248,.08)" stroke="#e8ecff" stroke-dasharray="5 4"/>${[0,1,2,3,4,5,6,7].map(k => { const a = k*Math.PI/4; return `<line x1="${100+38*Math.cos(a)}" y1="${55+38*Math.sin(a)}" x2="${100+50*Math.cos(a)}" y2="${55+50*Math.sin(a)}" stroke="#f87171" stroke-width="2.5"/>`; }).join('')}<circle cx="96" cy="55" r="9" fill="#f87171"/>`,
+    pot: `<rect width="200" height="110" fill="#050816"/><circle cx="65" cy="55" r="40" fill="rgba(248,113,113,.18)"/><circle cx="135" cy="55" r="34" fill="rgba(56,189,248,.18)"/>${[14,24,34].map(r => `<circle cx="65" cy="55" r="${r}" fill="none" stroke="rgba(232,236,255,.4)"/><circle cx="135" cy="55" r="${r*0.8}" fill="none" stroke="rgba(232,236,255,.4)"/>`).join('')}<line x1="100" y1="5" x2="100" y2="105" stroke="#e8ecff"/><circle cx="65" cy="55" r="7" fill="#f87171"/><circle cx="135" cy="55" r="7" fill="#38bdf8"/>`,
+    lorentz: `${[20,50,80,110,140,170].map(x => [20,55,90].map(y => `<circle cx="${x}" cy="${y}" r="1.5" fill="rgba(232,236,255,.3)"/>`).join('')).join('')}<path d="M20 80 C 40 80,50 30,70 30 S 90 80,110 80 S 140 30,160 30 S 185 70,195 78" fill="none" stroke="#38bdf8" stroke-width="2.5"/><circle cx="195" cy="78" r="6" fill="#f87171"/>`,
+    wires: `${[14,26,40].map(r => `<circle cx="70" cy="55" r="${r}" fill="none" stroke="rgba(56,189,248,.5)"/><circle cx="130" cy="55" r="${r}" fill="none" stroke="rgba(56,189,248,.5)"/>`).join('')}<circle cx="70" cy="55" r="8" fill="#070b1a" stroke="#fde68a" stroke-width="2"/><circle cx="70" cy="55" r="2.5" fill="#fde68a"/><circle cx="130" cy="55" r="8" fill="#070b1a" stroke="#fde68a" stroke-width="2"/><path d="M125 50L135 60M135 50L125 60" stroke="#fde68a" stroke-width="2"/>`,
   };
   const SIMS = [
     { id: 'damping', title: 'Damped oscillator', type: 'spring', preset: { m: 1, k: 20, b: 1, locked: ['drive'] }, k: 'PHY4CJ204-1', lesson: 2, pic: T.wave,
@@ -50,6 +55,16 @@
       blurb: 'Two travelling waves add up to a standing wave with fixed nodes.', tries: ['Turn on the two travelling parts and watch them pass through each other.', 'Change the tension and see the frequency change.'] },
     { id: 'rotating', title: 'Rotating frame (Coriolis)', type: 'frame', preset: { w: 1.2, v: 0.6 }, k: 'PHY4CJ204-3', lesson: 2, pic: T.frame,
       blurb: 'A ball rolled across a merry-go-round, seen from the ground and from the turning platform.', tries: ['Set the rotation to zero: both views agree.', 'Speed up the rotation and watch the curved path in the rotating view.'] },
+    { id: 'divcurl', title: 'Divergence and curl', type: 'vecfield', preset: { f: 'radial', px: 1.2, py: 0.6 }, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
+      blurb: 'Drop a probe box and a paddle wheel into a vector field to see divergence and curl as flow out and spin.', tries: ['In the swirling field the box shows no net outflow, but the wheel spins: zero divergence, non-zero curl.', 'In the line-charge field, move the probe around: away from the wire both are zero.'] },
+    { id: 'gauss', title: "Gauss's law", type: 'gauss', preset: { R: 1.2, x1: 0.4, q1: 2, q2: 0 }, k: 'PHY4CJ203-1', lesson: 1, pic: T.gauss,
+      blurb: 'Move a charge in and out of a spherical Gaussian surface and watch the computed flux.', tries: ['Keep the charge inside and change R: the flux stays the same.', 'Turn on q₂ outside: the field on the surface changes, but the flux does not.'] },
+    { id: 'potential', title: 'Potential and equipotentials', type: 'potential', preset: { q1: 2, q2: -1, px: 0, py: 1 }, k: 'PHY4CJ203-1', lesson: 2, pic: T.pot,
+      blurb: 'The potential of two charges as a colour map, with equipotentials and E = −∇V at a probe.', tries: ['Move the probe along an equipotential: the arrow stays at right angles to it.', 'Make the charges equal and opposite: the zero-potential line is the perpendicular bisector.'] },
+    { id: 'lorentz', title: 'Lorentz force and cyclotron motion', type: 'lorentz', preset: { B: 1, E: 0, v: 1, q: 1 }, k: 'PHY4CJ203-2', lesson: 0, pic: T.lorentz,
+      blurb: 'A charged particle in uniform magnetic and electric fields: circles, cycloids and E × B drift.', tries: ['With E = 0, double v and watch the radius double while the period stays the same.', 'Add E: the particle drifts sideways. Flip the charge; the drift direction does not change.'] },
+    { id: 'bwires', title: 'Magnetic field of wires', type: 'bwires', preset: { cfg: 'one', I1: 10, I2: 10 }, k: 'PHY4CJ203-2', lesson: 1, pic: T.wires,
+      blurb: 'Field lines around one or two long currents, and the force between parallel wires.', tries: ['Two wires, same direction: find the point between them where B is zero.', 'Opposite directions: the field between the wires adds up and they repel.'] },
     { id: 'fieldlines', title: 'Electric field lines', type: 'field', preset: { q1: 2, q2: -2 }, k: 'PHY4CJ203-1', lesson: 0, pic: T.field,
       blurb: 'Field lines of two point charges, for any sign and size.', tries: ['Make both charges positive and find the neutral point.', 'Make one charge much larger: far away it looks like a single charge.'] },
     { id: 'wheatstone', title: 'Wheatstone bridge', type: 'bridge', preset: { R: 20, X: 47 }, k: 'PHY4CJ203-3', lesson: 0, pic: T.bridge,
@@ -61,7 +76,11 @@
     { id: 'hydrogen', title: 'Hydrogen spectrum (Bohr)', type: 'bohr', preset: { u: 3, l: 2 }, k: 'PHY4CJ205-3', lesson: 2, pic: T.bohr,
       blurb: 'Electron jumps between Bohr levels and the colour of the light they give out.', tries: ['Jump from n = 3 to n = 2: that is the red Hα line at 656 nm.', 'Jumps that end on n = 1 are ultraviolet (the Lyman series).'] },
   ];
-  const MOUNT = () => ({ spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
+  const MOUNT = () => ({ vecfield: window.mountVecField, gauss: window.mountGauss, potential: window.mountPotential, lorentz: window.mountLorentz, bwires: window.mountBwires, spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
+  // Step-by-step problem solvers (solvers.js), per module.
+  const SOLVER_SETS = { 'PHY4CJ203-0': ['vectorops', 'gradient', 'divcurl', 'coords'], 'PHY4CJ203-1': ['superpos', 'gausssym', 'capacitor'], 'PHY4CJ203-2': ['lorentzsolve', 'bsource', 'vecpot'] };
+  const solverBox = id => `<div class="solverbox" data-solver="${esc(id)}"></div>`;
+  const mountSolvers = root => root.querySelectorAll('[data-solver]').forEach(el => window.mountSolver && window.mountSolver(el, el.dataset.solver));
   const mountSims = root => root.querySelectorAll('.sim').forEach(el => (MOUNT()[el.dataset.type] || window.mountOscillator)(el, JSON.parse(el.dataset.preset)));
   const simBox = (type, preset) => `<div class="sim" data-type="${esc(type)}" data-preset='${esc(JSON.stringify(preset || {}))}'></div>`;
   const courseTitle = k => (modOf(k) || {}).c?.title || '';
@@ -285,6 +304,8 @@
       <div class="page-head"><div class="kicker">Concept clarifiers</div><h1 class="page-title">Simulation lab</h1>
         <p class="sub">Each simulator isolates one idea. Change a value, predict what will happen, then watch.</p></div>
       ${Object.entries(groups).map(([t, list]) => `<section class="band"><h2>${esc(t)}</h2><br><div class="lab">${list.map(simCard).join('')}</div></section>`).join('')}
+      <section class="band"><div class="kicker">Check your working</div><h2>Problem solvers</h2><p class="sub">Type in the numbers from a problem and see every step.</p><br>
+        <div class="glass notelist">${Object.entries(SOLVER_SETS).flatMap(([k, ids]) => ids.map(id => window.SOLVERS && window.SOLVERS[id] ? `<a class="note" href="#l-${k}/solve"><span class="badge2">Solver</span><div><b>${esc(window.SOLVERS[id].title)}</b><small>${esc(courseTitle(k))} · Module ${splitKey(k).idx + 1} · ${esc(window.SOLVERS[id].unit)}</small></div></a>` : '')).join('')}</div></section>
     </div>`;
   }
 
@@ -369,7 +390,7 @@
           return `<div class="module">
             <button class="check" data-k="${k}" aria-pressed="${isDone(k)}" aria-label="Mark module ${i + 1} studied">${isDone(k) ? '✓' : ''}</button>
             <div><h3>Module ${i + 1}: ${esc(m.module)}</h3>
-              <div class="pills">${nn ? `<span class="tag">${nn} teacher's note${nn > 1 ? 's' : ''}</span>` : ''}${has ? '<span class="tag">Concept lessons</span><span class="tag">Practice</span>' : ''}${ns ? `<span class="tag">${ns} simulator${ns > 1 ? 's' : ''}</span>` : ''}<span class="tag">AI tutor</span></div>
+              <div class="pills">${nn ? `<span class="tag">${nn} teacher's note${nn > 1 ? 's' : ''}</span>` : ''}${has ? '<span class="tag">Concept lessons</span><span class="tag">Practice</span>' : ''}${ns ? `<span class="tag">${ns} simulator${ns > 1 ? 's' : ''}</span>` : ''}${(SOLVER_SETS[k] || []).length ? `<span class="tag">${SOLVER_SETS[k].length} problem solvers</span>` : ''}<span class="tag">AI tutor</span></div>
               ${m.units.length ? `<details><summary>${m.units.length} syllabus units</summary><ul>${m.units.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}
               <a class="btn" href="#l-${k}">Open module</a>
             </div></div>`;
@@ -385,6 +406,7 @@
     if (b.kind === 'formula') return `<div class="formula">${esc(b.text)}${b.note ? `<small>${esc(b.note)}</small>` : ''}</div>`;
     if (b.kind === 'tip') return `<div class="tip">${esc(b.text)}</div>`;
     if (b.kind === 'sim') return simBox(b.type || 'spring', b.preset);
+    if (b.kind === 'solver') return solverBox(b.id);
     return '';
   }
 
@@ -395,8 +417,8 @@
     view.innerHTML = '<p class="loading">Loading module…</p>';
     const [ch, { notes: all }] = await Promise.all([has ? getChapter(k) : null, loadNotes()]);
     if (location.hash.slice(1).split('/')[0] !== 'l-' + k) return;
-    const notes = all.filter(n => n.k === k), sims = SIMS.filter(s => s.k === k), topic = topicFor(k);
-    const tabs = [['notes', `Teacher's notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', 'Simulator']] : []), ...(ch ? [['practice', `Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
+    const notes = all.filter(n => n.k === k), sims = SIMS.filter(s => s.k === k), solvers = SOLVER_SETS[k] || [], topic = topicFor(k);
+    const tabs = [['notes', `Teacher's notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
     let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
     let score = { right: 0, tried: 0 }, chat = null;
     const addUrl = newNoteUrl(`${c.code}-module-${idx + 1}${notes.length ? '-' + (notes.length + 1) : ''}.md`, m.module);
@@ -415,6 +437,7 @@
       }
       if (tab === 'sim') return sims.map(s => `<div class="simpage"><div><h2 class="simtitle">${esc(s.title)}</h2><p class="meta">${esc(s.blurb)}</p>${simBox(s.type, s.preset)}</div>
           <aside><div class="glass pad"><h3>Things to try</h3><ol>${s.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></aside></div>`).join('');
+      if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the Practice questions.</p>${solvers.map(solverBox).join('')}`;
       if (tab === 'practice') return `<div class="score"><span id="score">Score: 0 / 0</span><button class="linkbtn" data-restart>Start over</button></div>
         ${ch.problems.map((p, i) => `<div class="problem" data-p="${i}"><div class="unit">Q${i + 1} · ${esc(p.unit)}</div><p>${esc(p.question)}</p>
           ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`).join('')}`;
@@ -435,6 +458,7 @@
       view.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); }));
       view.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => { tab = 'ask'; render(); chat && chat.fill(`Explain "${b.dataset.unit.replace(/^\d+\.\s*/, '')}" step by step.`); }));
       mountSims(view);
+      mountSolvers(view);
       const mc = document.getElementById('modchat'); chat = mc ? chatBox(mc, topic) : null;
       const restart = view.querySelector('[data-restart]');
       if (restart) restart.addEventListener('click', () => { score = { right: 0, tried: 0 }; render(); });
@@ -459,6 +483,7 @@
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const items = [];
     courses.forEach(c => c.modules.forEach((m, i) => items.push({ kind: 'Module', title: m.module, sub: `${c.code} · ${c.title} · Module ${i + 1}`, text: `${c.title} ${m.units.join(' ')}`, href: `#l-${key(c.code, i)}`, rank: 2 })));
+    Object.entries(SOLVER_SETS).forEach(([k, ids]) => ids.forEach(id => { const sv = window.SOLVERS && window.SOLVERS[id]; if (sv) items.push({ kind: 'Problem solver', title: sv.title, sub: courseTitle(k), text: sv.intro, href: `#l-${k}/solve`, rank: 1 }); }));
     SIMS.forEach(s => items.push({ kind: 'Simulator', title: s.title, sub: courseTitle(s.k), text: s.blurb, href: `#sim-${s.id}`, rank: 1 }));
     const [chs, { notes }] = await Promise.all([Promise.all(CHAPTERS.map(k => getChapter(k).catch(() => null))), loadNotes()]);
     chs.forEach((ch, ci) => ch && ch.lessons.forEach(l => items.push({ kind: 'Concept', title: l.title, sub: `${courseTitle(CHAPTERS[ci])} · ${ch.title}`, text: l.blocks.map(b => b.text || '').join(' '), href: `#l-${CHAPTERS[ci]}/concepts`, rank: 1 })));

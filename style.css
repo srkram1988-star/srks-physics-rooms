@@ -264,3 +264,22 @@ pre code{background:none;padding:0}
 .pdfbox object{width:100%;height:70vh;border-radius:12px;background:#fff;margin:12px 0}
 .linkbtn.small{font-size:14px;text-decoration:none}
 .starters[hidden]{display:none}
+/* problem solvers */
+.solverbox{background:#050816;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:18px 0;max-width:860px}
+.solver-head h3{font-size:19px;margin:4px 0 2px}
+.solver-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 14px;margin:14px 0;align-items:end}
+.solver-in label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.solver-in label.wide{grid-column:1/-1}
+.solver-in label[hidden]{display:none}
+.solver-in input,.solver-in select{min-height:42px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;width:100%}
+.solver-in .btn{min-height:42px;justify-self:start}
+.solver-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.solver-res div{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);border-radius:12px;padding:8px 12px}
+.solver-res span{display:block;font-size:12px;color:var(--muted)}
+.solver-res b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.solver-steps{margin-top:12px}
+.solver-steps summary{cursor:pointer;color:var(--sky);font-weight:600;font-size:14px}
+.solver-steps ol{margin:8px 0 0;padding-left:22px;color:#cdd3ee;font-size:15px}
+.solver-steps li{margin:6px 0;overflow-wrap:anywhere}
+.solver-err{background:var(--bad-soft);border:1px solid var(--bad);border-radius:12px;padding:10px 14px;color:#fecaca}
+.solve-intro{max-width:860px}

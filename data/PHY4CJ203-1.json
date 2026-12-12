@@ -32,6 +32,21 @@
       "q1": 2,
       "q2": -2
      }
+    },
+    {
+     "kind": "text",
+     "text": "Superposition is the whole story for discrete charges: the field of many charges is the vector sum of the fields of each one. For a continuous distribution, chop it into small pieces dq = λ dl, σ da or ρ dτ, and integrate. Exploit symmetry to cancel components before integrating.",
+     "_x": 1
+    },
+    {
+     "kind": "tip",
+     "text": "Worked idea: on the axis of a ring of charge, the sideways field components from opposite sides cancel, so only the component along the axis survives. That turns a vector integral into a simple scalar one.",
+     "_x": 1
+    },
+    {
+     "kind": "solver",
+     "id": "superpos",
+     "_x": 1
     }
    ]
   },
@@ -56,6 +71,37 @@
     {
      "kind": "tip",
      "text": "Set q₁ = +2 and q₂ = +2 in the simulator. No line connects them, and there is a point of zero field halfway between."
+    },
+    {
+     "kind": "text",
+     "text": "Gauss's law is always true, but it is only useful when symmetry tells you E is constant in size over a surface and points along (or across) it. There are three such symmetries: spherical (use a sphere), cylindrical (use a coaxial cylinder) and plane (use a \"pillbox\").",
+     "_x": 1
+    },
+    {
+     "kind": "sim",
+     "type": "gauss",
+     "preset": {
+      "R": 1.2,
+      "x1": 0.4,
+      "q1": 2,
+      "q2": 0
+     },
+     "_x": 1
+    },
+    {
+     "kind": "tip",
+     "text": "In the simulator, put the charge outside the sphere. Field lines still cross the surface, but each line that enters also leaves, so the net flux is zero.",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "Sphere: E = Q/(4πε₀r²) outside;   Line: E = λ/(2πε₀s);   Plane: E = σ/(2ε₀)",
+     "_x": 1
+    },
+    {
+     "kind": "solver",
+     "id": "gausssym",
+     "_x": 1
     }
    ]
   },
@@ -83,6 +129,33 @@
     {
      "kind": "formula",
      "text": "E_above⊥ − E_below⊥ = σ/ε₀"
+    },
+    {
+     "kind": "formula",
+     "text": "V(r) = (1/4πε₀) ∫ ρ(r′)/𝓇 dτ′",
+     "note": "Potential of a charge distribution: a scalar integral, usually easier than the vector integral for E",
+     "_x": 1
+    },
+    {
+     "kind": "text",
+     "text": "Potential is a scalar, so superposition is ordinary addition. Only differences of potential are physical; the reference point (usually infinity) is a choice. Equipotential surfaces are always perpendicular to E.",
+     "_x": 1
+    },
+    {
+     "kind": "sim",
+     "type": "potential",
+     "preset": {
+      "q1": 2,
+      "q2": -1,
+      "px": 0,
+      "py": 1
+     },
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "V is continuous across any surface;   ∂V_above/∂n − ∂V_below/∂n = −σ/ε₀",
+     "_x": 1
     }
    ]
   },
@@ -106,6 +179,23 @@
     {
      "kind": "text",
      "text": "Energy does not obey superposition: doubling the field quadruples the energy."
+    },
+    {
+     "kind": "formula",
+     "text": "W = (1/4πε₀) Σ (i < j) qᵢqⱼ/𝓇ᵢⱼ",
+     "note": "Energy of point charges: one term per pair",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "W = (ε₀/2) ∫ E² dτ",
+     "note": "Energy density in the field: u = ε₀E²/2",
+     "_x": 1
+    },
+    {
+     "kind": "text",
+     "text": "The two formulas can disagree for point charges: the field version includes the infinite \"self-energy\" of each point charge, which the pair sum leaves out. For continuous distributions they agree.",
+     "_x": 1
     }
    ]
   },
@@ -130,6 +220,27 @@
     {
      "kind": "text",
      "text": "This is why a car protects you from lightning (a Faraday cage), and why charge piles up at sharp points."
+    },
+    {
+     "kind": "text",
+     "text": "Charge put on a conductor moves to its outer surface. A cavity inside a conductor with no charge in it has no field (shielding). If a charge sits in the cavity, an equal and opposite charge gathers on the cavity wall.",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "C = Q/V;   parallel plates C = ε₀A/d;   spheres C = 4πε₀ab/(b − a)",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "Pressure on a conductor surface: P = ε₀E²/2 = σ²/(2ε₀)",
+     "note": "Outward, whatever the sign of σ",
+     "_x": 1
+    },
+    {
+     "kind": "solver",
+     "id": "capacitor",
+     "_x": 1
     }
    ]
   }
@@ -257,6 +368,70 @@
    "solution": [
     "E⊥ jumps by σ/ε₀",
     "E∥ and V are continuous"
+   ]
+  },
+  {
+   "id": "x1",
+   "unit": "Unit 6",
+   "question": "A point charge q sits at the centre of a cube. What is the flux through one face?",
+   "options": [
+    "q/ε₀",
+    "q/(4πε₀)",
+    "Zero",
+    "q/(6ε₀)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Total flux through the closed cube is q/ε₀ (Gauss's law).",
+    "By symmetry all six faces get the same share: q/(6ε₀)."
+   ]
+  },
+  {
+   "id": "x2",
+   "unit": "Unit 6",
+   "question": "What is the field 2 cm from a long line carrying λ = 1 μC/m?",
+   "options": [
+    "9.0 × 10⁵ N/C",
+    "4.5 × 10⁵ N/C",
+    "2.2 × 10⁷ N/C",
+    "9.0 × 10³ N/C"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = λ/(2πε₀s) = 2kλ/s",
+    "= 2 × 9 × 10⁹ × 10⁻⁶ / 0.02 = 9.0 × 10⁵ N/C"
+   ]
+  },
+  {
+   "id": "x3",
+   "unit": "Unit 8",
+   "question": "How much work does it take to bring two 1 μC charges from far apart to 10 cm apart?",
+   "options": [
+    "0.009 J",
+    "9 J",
+    "0.09 J",
+    "0.9 J"
+   ],
+   "answer": 2,
+   "solution": [
+    "W = kq₁q₂/r = 9 × 10⁹ × 10⁻⁶ × 10⁻⁶ / 0.1",
+    "= 0.09 J"
+   ]
+  },
+  {
+   "id": "x4",
+   "unit": "Unit 9",
+   "question": "A parallel-plate capacitor has A = 100 cm² and d = 1 mm. What is C?",
+   "options": [
+    "8.85 nF",
+    "88.5 pF",
+    "8.85 pF",
+    "885 pF"
+   ],
+   "answer": 1,
+   "solution": [
+    "C = ε₀A/d = 8.85 × 10⁻¹² × 0.01 / 0.001",
+    "= 8.85 × 10⁻¹¹ F = 88.5 pF"
    ]
   }
  ]

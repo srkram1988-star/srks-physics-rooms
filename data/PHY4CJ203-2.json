@@ -24,6 +24,32 @@
     {
      "kind": "formula",
      "text": "Force on a wire:  F = I L × B"
+    },
+    {
+     "kind": "text",
+     "text": "Currents: a line current I, a surface current density K (current per unit width) and a volume current density J (current per unit area). Charge conservation is the continuity equation ∇ · J = −∂ρ/∂t; for steady currents ∇ · J = 0.",
+     "_x": 1
+    },
+    {
+     "kind": "text",
+     "text": "In crossed fields the motion can look surprising. Start a charge from rest with E along ŷ and B along ẑ: it does not run off along E but rolls along x̂ in a cycloid, drifting at speed E/B.",
+     "_x": 1
+    },
+    {
+     "kind": "sim",
+     "type": "lorentz",
+     "preset": {
+      "B": 1,
+      "E": 0,
+      "v": 1,
+      "q": 1
+     },
+     "_x": 1
+    },
+    {
+     "kind": "solver",
+     "id": "lorentzsolve",
+     "_x": 1
     }
    ]
   },
@@ -52,6 +78,37 @@
     {
      "kind": "text",
      "text": "Parallel currents attract; antiparallel currents repel. That is the opposite of like charges!"
+    },
+    {
+     "kind": "formula",
+     "text": "dB = (μ₀/4π) I dl′ × 𝓇̂ / 𝓇²",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "Straight segment:  B = (μ₀I/4πs)(sin θ₂ − sin θ₁)",
+     "note": "θ measured from the perpendicular to the wire",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "On the axis of a loop:  B = μ₀IR² / [2(R² + z²)^(3/2)]",
+     "_x": 1
+    },
+    {
+     "kind": "sim",
+     "type": "bwires",
+     "preset": {
+      "cfg": "same",
+      "I1": 10,
+      "I2": 10
+     },
+     "_x": 1
+    },
+    {
+     "kind": "solver",
+     "id": "bsource",
+     "_x": 1
     }
    ]
   },
@@ -77,6 +134,26 @@
      "kind": "formula",
      "text": "B = μ₀ n I",
      "note": "Uniform inside, nearly zero outside"
+    },
+    {
+     "kind": "text",
+     "text": "Ampère's law needs symmetry just as Gauss's law does. The four standard cases: an infinite straight line (circular loop), an infinite plane of surface current (rectangular loop: B = μ₀K/2), a long solenoid (rectangle half inside), and a toroid (circle inside).",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "Plane of surface current K:  B = μ₀K/2, opposite directions on the two sides",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "Toroid:  B = μ₀NI/(2πs) inside, 0 outside",
+     "_x": 1
+    },
+    {
+     "kind": "tip",
+     "text": "Compare: electrostatics has ∇ · E = ρ/ε₀ and ∇ × E = 0; magnetostatics has ∇ · B = 0 and ∇ × B = μ₀J. Electric fields start and stop on charges; magnetic field lines never end.",
+     "_x": 1
     }
    ]
   },
@@ -99,6 +176,28 @@
     {
      "kind": "formula",
      "text": "B⊥ is continuous;   B∥ jumps by μ₀ K"
+    },
+    {
+     "kind": "formula",
+     "text": "A(r) = (μ₀/4π) ∫ J(r′)/𝓇 dτ′",
+     "note": "Vector potential of a current distribution: like V, but with J in place of ρ",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "∮ A · dl = Φ_B",
+     "note": "The line integral of A round a loop is the magnetic flux through it",
+     "_x": 1
+    },
+    {
+     "kind": "formula",
+     "text": "A_above = A_below;   ∂A_above/∂n − ∂A_below/∂n = −μ₀K",
+     "_x": 1
+    },
+    {
+     "kind": "solver",
+     "id": "vecpot",
+     "_x": 1
     }
    ]
   }
@@ -227,6 +326,70 @@
    "solution": [
     "B⊥ is continuous (from ∇ · B = 0)",
     "B∥ jumps by μ₀K"
+   ]
+  },
+  {
+   "id": "x1",
+   "unit": "Unit 10",
+   "question": "An electron moves at 10⁶ m/s at right angles to a 1 mT field. What is the radius of its circle?",
+   "options": [
+    "0.57 mm",
+    "5.7 cm",
+    "5.7 m",
+    "5.7 mm"
+   ],
+   "answer": 3,
+   "solution": [
+    "r = mv/(eB) = 9.11 × 10⁻³¹ × 10⁶ / (1.6 × 10⁻¹⁹ × 10⁻³)",
+    "= 5.7 × 10⁻³ m = 5.7 mm"
+   ]
+  },
+  {
+   "id": "x2",
+   "unit": "Unit 10",
+   "question": "If you double the speed of a charge circling in a uniform B, what happens to its period?",
+   "options": [
+    "It stays the same",
+    "It doubles",
+    "It halves",
+    "It quadruples"
+   ],
+   "answer": 0,
+   "solution": [
+    "T = 2πm/(qB), with no v in it.",
+    "A faster particle moves on a proportionally bigger circle and takes the same time."
+   ]
+  },
+  {
+   "id": "x3",
+   "unit": "Unit 12",
+   "question": "A toroid has 500 turns and carries 2 A. What is B at s = 10 cm inside it?",
+   "options": [
+    "1 mT",
+    "2 mT",
+    "20 mT",
+    "0.2 mT"
+   ],
+   "answer": 1,
+   "solution": [
+    "B = μ₀NI/(2πs) = 4π × 10⁻⁷ × 500 × 2 / (2π × 0.1)",
+    "= 2 × 10⁻³ T"
+   ]
+  },
+  {
+   "id": "x4",
+   "unit": "Unit 11",
+   "question": "Two long parallel wires 10 cm apart each carry 10 A in the same direction. What is the force per metre?",
+   "options": [
+    "2 × 10⁻³ N/m, attractive",
+    "Zero",
+    "2 × 10⁻⁴ N/m, attractive",
+    "2 × 10⁻⁴ N/m, repulsive"
+   ],
+   "answer": 2,
+   "solution": [
+    "F/L = μ₀I₁I₂/(2πd) = 2 × 10⁻⁷ × 10 × 10 / 0.1 = 2 × 10⁻⁴ N/m",
+    "Parallel currents attract."
    ]
   }
  ]
