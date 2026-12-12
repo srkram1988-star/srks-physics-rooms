@@ -172,7 +172,7 @@
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img alt="${a}" src="${safeUrl(u, base)}" loading="lazy">`)
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${safeUrl(u, base)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
-      .replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![A-Za-z0-9])/g, '$1<sub>$2</sub>')
+      .replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
       .replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
   }
@@ -194,7 +194,7 @@
         flush();
         const end = t, body = [];
         while (++i < lines.length && lines[i].trim() !== end) body.push(lines[i]);
-        out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![A-Za-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
+        out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
         continue;
       }
       if (!t) { flush(); continue; }
