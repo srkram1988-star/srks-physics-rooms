@@ -50,6 +50,22 @@ Since |A| ≥ 0 and |B| ≥ 0, the sign and relative size of A · B depend only 
 | 90° < θ < 180° | Obtuse (partly opposed) | Shadow falls opposite to B | Negative: < 0 |
 | 180° | Anti-parallel (opposite) | All of A lies opposite to B (cos 180° = −1) | Largest negative: −\|A\|\|B\| |
 
+### 3.1 Zero dot product means perpendicular
+
+> **Perpendicular vectors:** if the dot product of two **non-zero** vectors **A** and **B** is zero, the vectors are perpendicular. The angle between them is θ = 90°.
+
+Why this works: A · B = |A| |B| cos θ. If both vectors are non-zero, then |A| and |B| are not zero, so the only way the product can be zero is cos θ = 0. Between 0° and 180°, that happens only at θ = 90°. The rule also works the other way round: if two vectors are perpendicular, their dot product is zero.
+
+The words "non-zero" matter. The zero vector gives a dot product of 0 with every vector, but it has no direction, so it makes no sense to call it perpendicular to anything.
+
+**Examples:**
+
+1. The unit vectors: î · ĵ = (1)(0) + (0)(1) + (0)(0) = 0, so î and ĵ are perpendicular, as expected for the x- and y-axes.
+2. Let A = 2î + 3ĵ and B = 3î − 2ĵ. Then A · B = (2)(3) + (3)(−2) = 6 − 6 = 0. Neither vector is zero, so A and B are perpendicular.
+3. Let A = î + 2ĵ + 2k̂ and B = 2î + ĵ − 2k̂. Then A · B = 2 + 2 − 4 = 0, so these two 3D vectors are also at 90° to each other.
+
+This gives a quick test for perpendicularity using only the components, without measuring any angle. In the simulator above, set θ = 90° and the dot product readout drops to 0.
+
 ## 4. Extracting the components of a 3D vector
 
 In three-dimensional Cartesian space, any vector v = v_x î + v_y ĵ + v_z k̂ can be split into its perpendicular components by taking its dot product with the unit vectors î, ĵ and k̂, each of length 1 (|î| = |ĵ| = |k̂| = 1).
