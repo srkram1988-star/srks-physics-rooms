@@ -63,6 +63,8 @@
       blurb: 'One fixed arrow seen from turned axes: its components change, its length and direction do not.', tries: ['Turn the axes by φ = 37°: A lies along x′, so A_y′ = 0.', 'Whatever φ you pick, |A| in the readout stays the same.'] },
     { id: 'veccomp', title: 'A vector in component form (3D)', type: 'veccomp', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
       blurb: 'Build A = A_x x̂ + A_y ŷ + A_z ẑ step by step along the axes, or see it as the diagonal of a box.', tries: ['Set A = 3x̂ + 4ŷ + 0ẑ: |A| = 5, the 3-4-5 triangle.', 'Make one component negative: that step points back along its axis.'] },
+    { id: 'unitvec', title: 'The unit vector of A (3D)', type: 'unitvec', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'Â = A/|A| points along A with length 1, its tip on the unit sphere. Stretch A and Â does not change.', tries: ['Scale A by 2: |A| doubles, Â stays put.', 'Choose "Â and its components": they are the cosines of the angles A makes with the axes.'] },
     { id: 'lineint', title: 'Line integrals and path independence', type: 'lineint', preset: { f: 'grad' }, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
       blurb: 'Add up F · dl along three different paths between the same two points.', tries: ['For a gradient field, all three paths give the same number.', 'Switch to the swirling field: now the answer depends on the path.'] },
     { id: 'coords3d', title: 'Spherical and cylindrical coordinates', type: 'coords3d', preset: { sys: 'sph' }, k: 'PHY4CJ203-0', lesson: 3, pic: T.orbit,

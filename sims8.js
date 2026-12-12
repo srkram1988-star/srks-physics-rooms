@@ -204,5 +204,56 @@
     ui.onChange(draw); draw();
   };
 
-  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp });
+  /* Unit vector Â = A/|A|: same direction as A, length 1, on the unit sphere */
+  window.mountUnitVec = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: the unit vector of A',
+      'Â (gold) points the same way as A (blue) but always has length 1, so its tip lies on the sphere of radius 1. Stretch A with the scale slider: A grows, Â stays exactly the same. Drag the picture to turn it.',
+      [{ type: 'select', key: 'show', label: 'Show', value: 'both', options: [['both', 'A and Â'], ['unit', 'Â on the unit sphere'], ['comp', 'Â and its components']] },
+       { key: 'ax', label: 'A<sub>x</sub>', min: -4, max: 4, step: 0.5, value: preset.ax ?? 2 },
+       { key: 'ay', label: 'A<sub>y</sub>', min: -4, max: 4, step: 0.5, value: preset.ay ?? 1 },
+       { key: 'az', label: 'A<sub>z</sub>', min: -4, max: 4, step: 0.5, value: preset.az ?? 2 },
+       { key: 'k', label: 'Scale A by', min: 0.25, max: 2, step: 0.25, value: 1 },
+       { key: 'yaw', label: 'Turn view (°)', min: 0, max: 360, step: 1, value: 330 }]);
+    { const labs = [...el.querySelectorAll('.controls label')], top = document.createElement('div'), drops = document.createElement('div'), ctr = el.querySelector('.controls');
+      el.classList.add('uv'); top.className = 'dp-top'; drops.className = 'dp-drops'; ctr.classList.add('dp-sliders'); ctr.style.setProperty('--cols', 5); ui.ro.replaceWith(top); top.append(ui.ro, drops); drops.append(labs[0]); }
+    const ELEV = rad(22);
+    const draw = () => {
+      const { ax, ay, az, k, yaw, show } = ui.p, A = [k * ax, k * ay, k * az], mag = Math.hypot(...A), u = mag ? A.map(t => t / mag) : [0, 0, 0];
+      const ps = rad(yaw), e1 = [-Math.sin(ps), Math.cos(ps), 0], e2 = [-Math.sin(ELEV) * Math.cos(ps), -Math.sin(ELEV) * Math.sin(ps), Math.cos(ELEV)];
+      const reach = show === 'both' ? Math.max(1.6, ...A.map(Math.abs)) : 1.25, sc = 118 / reach;
+      const P = p => [W / 2 + sc * (p[0] * e1[0] + p[1] * e1[1]), H / 2 + 15 - sc * (p[0] * e2[0] + p[1] * e2[1] + p[2] * e2[2])];
+      const L = (a, b, c, w, x) => line(...P(a), ...P(b), c, w, x), ext = reach * 1.15;
+      let g = '';
+      // unit sphere: equator and two meridians
+      const ring = (f, c, w = 1.2) => { const pts = []; for (let i = 0; i <= 72; i++) pts.push(P(f(i * Math.PI / 36))); return `<polyline points="${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>`; };
+      g += ring(t => [Math.cos(t), Math.sin(t), 0], 'rgba(253,230,138,.35)') + ring(t => [Math.cos(t), 0, Math.sin(t)], 'rgba(253,230,138,.18)') + ring(t => [0, Math.cos(t), Math.sin(t)], 'rgba(253,230,138,.18)');
+      [['x', [1, 0, 0]], ['y', [0, 1, 0]], ['z', [0, 0, 1]]].forEach(([n, d]) => {
+        g += L(d.map(t => -t * ext), d.map(t => t * ext), 'rgba(232,236,255,.3)', 1.2);
+        const tip = P(d.map(t => t * (ext + 0.08 * reach))); g += text(tip[0], tip[1] + 4, n, '#9aa4c7', 14);
+      });
+      const o = P([0, 0, 0]);
+      if (show === 'both' && mag) { const t = P(A); g += arrow(o[0], o[1], t[0], t[1], C.sky, 1, 3.4) + text(t[0] + 12, t[1] - 8, 'A', C.sky, 16); }
+      if (show === 'comp' && mag) {
+        const p1 = [u[0], 0, 0], p2 = [u[0], u[1], 0];
+        g += L([0, 0, 0], p1, C.gold, 2.5, DASH) + L(p1, p2, C.good, 2.5, DASH) + L(p2, u, C.violet, 2.5, DASH);
+        [[p1, `Â_x = ${f2(u[0])}`], [[0, u[1], 0], `Â_y = ${f2(u[1])}`], [[0, 0, u[2]], `Â_z = ${f2(u[2])}`]].forEach(([q, s2]) => { const r = P(q); let dx = r[0] - o[0], dy = r[1] - o[1]; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl; g += `<circle cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" r="3.5" fill="${C.ink}"/>` + text(r[0] + dx * 16, r[1] + dy * 16 + 4, s2, C.ink, 12, Math.abs(dx) < 0.3 ? 'middle' : dx > 0 ? 'start' : 'end'); });
+        g += L([0, u[1], 0], p2, 'rgba(232,236,255,.3)', 1, DASH) + L([0, 0, u[2]], u, 'rgba(232,236,255,.3)', 1, DASH);
+      }
+      if (mag) { const t = P(u); g += arrow(o[0], o[1], t[0], t[1], C.gold, 1, 3.6) + `<circle cx="${t[0].toFixed(1)}" cy="${t[1].toFixed(1)}" r="4" fill="${C.gold}"/>` + text(t[0] + 12, t[1] + 16, 'Â', C.gold, 16); }
+      ui.svg.innerHTML = g;
+      readouts(ui.ro, [['|A|', f2(mag)], ['Â<sub>x</sub> = A<sub>x</sub>/|A|', mag ? f2(u[0], 3) : '–'], ['Â<sub>y</sub> = A<sub>y</sub>/|A|', mag ? f2(u[1], 3) : '–'], ['Â<sub>z</sub> = A<sub>z</sub>/|A|', mag ? f2(u[2], 3) : '–'], ['|Â|', mag ? f2(Math.hypot(...u), 3) : 'undefined for A = 0']]);
+    };
+    let drag = null;
+    ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab';
+    ui.svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw: ui.p.yaw }; ui.svg.setPointerCapture(e.pointerId); });
+    ui.svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      ui.p.yaw = Math.round(((drag.yaw - (e.clientX - drag.x) * 0.6) % 360 + 360) % 360);
+      el.querySelector('[data-k="yaw"]').value = ui.p.yaw; el.querySelector('[data-v="yaw"]').textContent = '= ' + ui.p.yaw; draw();
+    });
+    const end = () => { drag = null; }; ui.svg.addEventListener('pointerup', end); ui.svg.addEventListener('pointercancel', end);
+    ui.onChange(draw); draw();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec });
 }

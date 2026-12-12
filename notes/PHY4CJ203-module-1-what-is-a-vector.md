@@ -83,6 +83,10 @@ $$
 Â = A / |A| = (A_x x̂ + A_y ŷ + A_z ẑ) / |A|
 $$
 
+The unit vector keeps only the direction of **A**, so its tip always lies on a sphere of radius 1. Its components Â_x = A_x/|A|, Â_y = A_y/|A| and Â_z = A_z/|A| are the cosines of the angles **A** makes with the three axes, and they always satisfy Â_x² + Â_y² + Â_z² = 1. Use the scale slider below: making **A** longer or shorter does not change Â at all. Note that the zero vector has no unit vector, because it has no direction.
+
+[[sim:unitvec]]
+
 ### Why the component form is so useful
 
 Once a vector is written in components, the vector operations become ordinary arithmetic on the numbers:
@@ -91,7 +95,6 @@ Once a vector is written in components, the vector operations become ordinary ar
 |---|---|
 | Multiply by a number c | (cA_x) x̂ + (cA_y) ŷ + (cA_z) ẑ |
 | Length \|**A**\| | √(A_x² + A_y² + A_z²) |
-| Dot product **A** · **B** | A_xB_x + A_yB_y + A_zB_z |
 
 ### Worked example
 
