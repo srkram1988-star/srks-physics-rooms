@@ -1,5 +1,5 @@
 ---
-title: The Dot Product of Vectors
+title: "The Dot Product of Vectors:"
 date: 2026-12-12
 ---
 
