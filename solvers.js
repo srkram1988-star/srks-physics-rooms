@@ -15,7 +15,11 @@
   const trim = s => s.includes('e') ? s : s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
   const num = s => { const t = String(s).trim().replace(/\s/g, '').replace(/[−–]/g, '-').replace(/(?:×|\*)10\^?/i, 'e'); return t === '' ? NaN : Number(t); };
   const deg = d => d * Math.PI / 180, todeg = r => r * 180 / Math.PI;
-  const vec = (a, u = '') => `(${a.map(x => n(x)).join(', ')})${u ? ' ' + u : ''}`;
+  const vec = (a, u = '') => {   // component form: 2x̂ − 3ŷ + 1ẑ
+    const H = ['x̂', 'ŷ', 'ẑ'], t = a.map((x, i) => [x, H[i]]).filter(([x]) => Math.abs(x) > 1e-12);
+    const s = t.length ? t.map(([x, h], i) => { const m = n(Math.abs(x)) + h; return x < 0 ? (i ? ' − ' : '−') + m : (i ? ' + ' : '') + m; }).join('') : '0';
+    return u ? (t.length > 1 ? `(${s}) ${u}` : `${s} ${u}`) : s;
+  };
 
   /* ---- tiny polynomial algebra in x, y, z ---- */
   function parsePoly(src) {
@@ -72,6 +76,8 @@
   const dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const cx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const p = x => x < 0 ? `(${n(x)})` : n(x);
+  const pv = a => `(${vec(a)})`;
+  const comp = parts => parts.map((t, i) => `(${t}) ${['x̂', 'ŷ', 'ẑ'][i]}`).join(' + ');
   const V3 = (k, name, def) => [[k + 'x', name + 'ₓ', def[0]], [k + 'y', name + '_y', def[1]], [k + 'z', name + '_z', def[2]]];
   const get = (v, k) => [v[k + 'x'], v[k + 'y'], v[k + 'z']];
   const same = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-9 * (1 + Math.abs(x)));
@@ -84,9 +90,9 @@
     solve(v) {
       const A = get(v, 'a'), B = get(v, 'b'), sA = A.map(x => v.s * x), tB = B.map(x => v.t * x), R = sA.map((x, i) => x + tB[i]), m = Math.hypot(...R);
       return { steps: [
-        `Multiply each component of A by a = ${n(v.s)}: aA = (${A.map(x => `${n(v.s)}·${p(x)}`).join(', ')}) = ${vec(sA)}`,
-        `Multiply each component of B by b = ${n(v.t)}: bB = (${B.map(x => `${n(v.t)}·${p(x)}`).join(', ')}) = ${vec(tB)}`,
-        `Add matching components: aA + bB = (${sA.map((x, i) => `${n(x)} + ${p(tB[i])}`).join(', ')}) = ${vec(R)}`,
+        `Multiply each component of A by a = ${n(v.s)}: aA = ${comp(A.map(x => `${n(v.s)}·${p(x)}`))} = ${vec(sA)}`,
+        `Multiply each component of B by b = ${n(v.t)}: bB = ${comp(B.map(x => `${n(v.t)}·${p(x)}`))} = ${vec(tB)}`,
+        `Add matching components: aA + bB = ${comp(sA.map((x, i) => `${n(x)} + ${p(tB[i])}`))} = ${vec(R)}`,
         `Length: |aA + bB| = √(${R.map(x => p(x) + '²').join(' + ')}) = ${n(m)}`,
         m ? `Direction (unit vector): (aA + bB) / ${n(m)} = ${vec(R.map(x => x / m))}` : 'The sum is the zero vector, so it has no direction.',
         `Scaling check: |aA| = |a| |A| = ${n(Math.abs(v.s))} × ${n(Math.hypot(...A))} = ${n(Math.hypot(...sA))}. A scalar changes the length, not the line.`],
@@ -115,9 +121,9 @@
     solve(v) {
       const A = get(v, 'a'), B = get(v, 'b'), C = get(v, 'c'), AB = cx(A, B), BC = cx(B, C), L = cx(AB, C), R = cx(A, BC), eq = same(L, R);
       return { steps: [
-        crossLine(A, B, 'A', 'B'), `(A × B) × C = ${vec(AB)} × ${vec(C)} = ${vec(L)}`,
-        crossLine(B, C, 'B', 'C'), `A × (B × C) = ${vec(A)} × ${vec(BC)} = ${vec(R)}`,
-        eq ? 'For these vectors the two happen to be equal. That does not prove associativity: try A = x̂, B = x̂, C = ŷ.' : `The results differ: ${vec(L)} ≠ ${vec(R)}. One counterexample is enough, so the cross product is NOT associative.`,
+        crossLine(A, B, 'A', 'B'), `(A × B) × C = ${pv(AB)} × ${pv(C)} = ${vec(L)}`,
+        crossLine(B, C, 'B', 'C'), `A × (B × C) = ${pv(A)} × ${pv(BC)} = ${vec(R)}`,
+        eq ? 'For these vectors the two happen to be equal. That does not prove associativity: try A = x̂, B = x̂, C = ŷ.' : `The results differ: ${pv(L)} ≠ ${pv(R)}. One counterexample is enough, so the cross product is NOT associative.`,
         `Why: by the BAC-CAB rule, A × (B × C) − (A × B) × C = A(B · C) − C(A · B) = B × (A × C). Here B × (A × C) = ${vec(cx(B, cx(A, C)))}, so the two are equal only when this is zero.`],
         results: [['(A × B) × C', vec(L)], ['A × (B × C)', vec(R)], ['Associative here?', eq ? 'Equal for these vectors' : 'No: counterexample']] };
     } };
@@ -161,7 +167,7 @@
       return { steps: [
         crossLine(B, C, 'B', 'C'),
         `Scalar triple product: A · (B × C) = ${prods(A, BC)} = ${n(vol)}, so the box on A, B, C has volume ${n(Math.abs(vol))}${Math.abs(vol) < 1e-12 ? ' (the vectors are coplanar)' : ''}.`,
-        `Problem 1.5, left side: A × (B × C) = ${vec(A)} × ${vec(BC)} = ${vec(L)}`,
+        `Problem 1.5, left side: A × (B × C) = ${pv(A)} × ${pv(BC)} = ${vec(L)}`,
         `Right side: A · C = ${n(dt(A, C))}, A · B = ${n(dt(A, B))}, so B(A · C) − C(A · B) = ${vec(R)}`,
         same(L, R) ? 'Both sides agree: BAC-CAB holds. ✓' : 'The sides differ (check the inputs).',
         `Problem 1.6: A × (B × C) = ${vec(J[0])}, B × (C × A) = ${vec(J[1])}, C × (A × B) = ${vec(J[2])}`,
@@ -177,7 +183,7 @@
         `Separation vector (script r) = r − r′, from the source to the field point.`,
         `= (${n(F[0])} − ${p(S0[0])}) x̂ + (${n(F[1])} − ${p(S0[1])}) ŷ + (${n(F[2])} − ${p(S0[2])}) ẑ = ${vec(R)}`,
         `Magnitude = √(${R.map(x => p(x) + '²').join(' + ')}) = ${n(m)}`,
-        m ? `Unit vector = ${vec(R)} / ${n(m)} = ${vec(R.map(x => x / m))}` : 'The points coincide, so there is no direction.'],
+        m ? `Unit vector = ${pv(R)} / ${n(m)} = ${vec(R.map(x => x / m))}` : 'The points coincide, so there is no direction.'],
         results: [['Separation vector', vec(R)], ['Magnitude', n(m)], ['Unit vector', m ? vec(R.map(x => x / m)) : '—']] };
     } };
 
@@ -209,7 +215,7 @@
         `(∇ × F)_z = ∂F_y/∂x − ∂Fₓ/∂y = (${show(d(F[1], 'x'))}) − (${show(d(F[0], 'y'))}) = ${show(cu[2])}`,
         `At (${n(v.x)}, ${n(v.y)}, ${n(v.z)}): ∇ · F = ${n(at(div))}, ∇ × F = ${vec(cu.map(at))}`,
         `Check: ∇ · (∇ × F) = ${show(divcurl)}, as it must be for any field.`],
-        results: [['∇ · F', show(div)], ['∇ × F', `(${cu.map(show).join(', ')})`], ['∇ · F at the point', n(at(div))], ['∇ × F at the point', vec(cu.map(at))],
+        results: [['∇ · F', show(div)], ['∇ × F', cu.map((c, i) => `(${show(c)}) ${['x̂', 'ŷ', 'ẑ'][i]}`).join(' + ')], ['∇ · F at the point', n(at(div))], ['∇ × F at the point', vec(cu.map(at))],
           ['Verdict', !div.length && !cu.some(c => c.length) ? 'Divergenceless and curl-free' : !cu.some(c => c.length) ? 'Curl-free: F can be written as −∇V' : !div.length ? 'Divergenceless: F can be written as ∇ × A' : 'Has both divergence and curl']] };
     } };
 
@@ -225,7 +231,7 @@
       const r = Math.hypot(x, y, z), s = Math.hypot(x, y), th = r ? todeg(Math.acos(z / r)) : 0, ph = (todeg(Math.atan2(y, x)) + 360) % 360;
       st.push(`r = √(x² + y² + z²) = ${n(r)}`, `θ = cos⁻¹(z/r) = ${n(th)}°`, `s = √(x² + y²) = ${n(s)}`, `φ = tan⁻¹(y/x), in the right quadrant = ${n(ph)}°`,
         `Volume element here: spherical dτ = r² sin θ dr dθ dφ = ${n(r * r * Math.sin(deg(th)))} dr dθ dφ; cylindrical dτ = s ds dφ dz = ${n(s)} ds dφ dz`);
-      return { steps: st, results: [['Cartesian', vec([x, y, z])], ['Spherical (r, θ, φ)', `(${n(r)}, ${n(th)}°, ${n(ph)}°)`], ['Cylindrical (s, φ, z)', `(${n(s)}, ${n(ph)}°, ${n(z)})`]] };
+      return { steps: st, results: [['Cartesian (x, y, z)', `(${n(x)}, ${n(y)}, ${n(z)})`], ['Spherical (r, θ, φ)', `(${n(r)}, ${n(th)}°, ${n(ph)}°)`], ['Cylindrical (s, φ, z)', `(${n(s)}, ${n(ph)}°, ${n(z)})`]] };
     } };
 
   /* ================= Module 2: electrostatics ================= */
@@ -239,14 +245,14 @@
         const dx = v.px - c.x, dy = v.py - c.y, r = Math.hypot(dx, dy);
         if (r < 1e-9) throw new Error(`P sits on q${c.i}: the field there is infinite.`);
         const e = K * c.q / (r * r); Ex += e * dx / r; Ey += e * dy / r; V += K * c.q / r;
-        st.push(`q${c.i}: separation vector 𝓇 = P − r${c.i} = (${n(dx)}, ${n(dy)}) m, 𝓇 = ${n(r)} m. E${c.i} = k|q|/𝓇² = ${n(Math.abs(e))} N/C along ${q2s(c.q)}𝓇̂ ⇒ (${n(e * dx / r)}, ${n(e * dy / r)}) N/C;  V${c.i} = kq/𝓇 = ${n(K * c.q / r)} V`);
+        st.push(`q${c.i}: separation vector 𝓇 = P − r${c.i} = ${vec([dx, dy, 0], 'm')}, 𝓇 = ${n(r)} m. E${c.i} = k|q|/𝓇² = ${n(Math.abs(e))} N/C along ${q2s(c.q)}𝓇̂ ⇒ ${vec([e * dx / r, e * dy / r, 0], 'N/C')};  V${c.i} = kq/𝓇 = ${n(K * c.q / r)} V`);
       }
-      st.push(`Add the vectors: E = (${n(Ex)}, ${n(Ey)}) N/C. Add the numbers: V = ${n(V)} V.`);
+      st.push(`Add the vectors: E = ${vec([Ex, Ey, 0], 'N/C')}. Add the numbers: V = ${n(V)} V.`);
       let W = 0; const pairs = [];
       for (let a = 0; a < Q.length; a++) for (let b = a + 1; b < Q.length; b++) { const r = Math.hypot(Q[a].x - Q[b].x, Q[a].y - Q[b].y); if (r < 1e-12) throw new Error('Two charges are at the same place.'); const w = K * Q[a].q * Q[b].q / r; W += w; pairs.push(`kq${Q[a].i}q${Q[b].i}/𝓇 = ${n(w)} J`); }
       if (pairs.length) st.push(`Energy to assemble the charges: W = Σ over pairs kqᵢqⱼ/𝓇ᵢⱼ = ${pairs.join(' + ')} = ${n(W)} J`);
       const ang = (todeg(Math.atan2(Ey, Ex)) + 360) % 360;
-      return { steps: st, results: [['E at P', `(${n(Ex)}, ${n(Ey)}) N/C`], ['|E|', `${n(Math.hypot(Ex, Ey))} N/C at ${n(ang)}° from +x`], ['V at P', `${n(V)} V`], ...(pairs.length ? [['Assembly energy W', `${n(W)} J`]] : [])] };
+      return { steps: st, results: [['E at P', vec([Ex, Ey, 0], 'N/C')], ['|E|', `${n(Math.hypot(Ex, Ey))} N/C at ${n(ang)}° from +x`], ['V at P', `${n(V)} V`], ...(pairs.length ? [['Assembly energy W', `${n(W)} J`]] : [])] };
     } };
   const q2s = q => q > 0 ? '+' : '−';
 
