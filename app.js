@@ -67,6 +67,8 @@
       blurb: 'Â = A/|A| points along A with length 1, its tip on the unit sphere. Stretch A and Â does not change.', tries: ['Scale A by 2: |A| doubles, Â stays put.', 'Choose "Â and its components": they are the cosines of the angles A makes with the axes.'] },
     { id: 'vecadd', title: 'Adding vectors: head to tail', type: 'vecadd', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
       blurb: 'Join B to the head of A to get A + B. See why B + A gives the same arrow, and how A − B = A + (−B).', tries: ['Point B opposite to A: |A + B| is smaller than either one.', 'Point them the same way: |A + B| = |A| + |B|, the only case where lengths simply add.'] },
+    { id: 'vecscale', title: 'Multiplying a vector by a scalar', type: 'vecscale', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'Stretch, shrink and reverse A by multiplying it with a number a, and check that a(A + B) = aA + aB.', tries: ['Set a = −1: you get −A, same length, opposite way.', 'Set a = 0.5: A keeps its direction and halves its length.'] },
     { id: 'lineint', title: 'Line integrals and path independence', type: 'lineint', preset: { f: 'grad' }, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
       blurb: 'Add up F · dl along three different paths between the same two points.', tries: ['For a gradient field, all three paths give the same number.', 'Switch to the swirling field: now the answer depends on the path.'] },
     { id: 'coords3d', title: 'Spherical and cylindrical coordinates', type: 'coords3d', preset: { sys: 'sph' }, k: 'PHY4CJ203-0', lesson: 3, pic: T.orbit,

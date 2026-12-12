@@ -303,7 +303,7 @@
         g += arr(O, sA, C.sky) + lab(O, sA, 'A', C.sky, -1) + arr(sA, [sA[0] + nB[0], sA[1] + nB[1]], C.pos) + lab(sA, sR, '−B', C.pos, -1);
         g += arr(O, sR, C.gold, 3.6) + lab(O, sR, 'A − B', C.gold, 1);
       }
-      if (k < 0.999) g += text(W - 12, H - 10, `drawn at ${f2(k * 100, 0)}% scale`, '#9aa4c7', 11, 'end');
+      if (k < 0.95) g += text(W - 12, H - 10, `drawn at ${f2(k * 100, 0)}% scale`, '#9aa4c7', 11, 'end');
       ui.svg.innerHTML = g;
       const ang = Math.abs(((tb - ta) % 360 + 540) % 360 - 180), nm = mode === 'sub' ? 'A − B' : 'A + B';
       const sg = v => (v < 0 ? '− ' : '+ ') + f2(Math.abs(v));
@@ -313,5 +313,63 @@
     ui.onChange(draw); draw();
   };
 
-  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd });
+  /* Multiplication of a vector by a scalar: stretch, shrink, reverse; distributive law */
+  window.mountVecScale = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: multiplying a vector by a scalar',
+      'Move the scalar a. A positive a stretches or shrinks A along its own line; a negative a also turns it round; a = 0 gives the zero vector.',
+      [{ type: 'select', key: 'mode', label: 'Show', value: preset.mode || 'scale', options: [['scale', 'aA: stretch, shrink, reverse'], ['comp', 'aA in components'], ['dist', 'a(A + B) = aA + aB']] },
+       { key: 'k', label: 'Scalar a', min: -3, max: 3, step: 0.25, value: preset.k ?? 2 },
+       { key: 'a', label: '|A|', min: 0.5, max: 2.5, step: 0.1, value: 1.5 },
+       { key: 'ta', label: 'Direction of A (°)', min: 0, max: 360, step: 5, value: 30 },
+       { key: 'b', label: '|B|', min: 0.5, max: 2.5, step: 0.1, value: 1.2 },
+       { key: 'tb', label: 'Direction of B (°)', min: 0, max: 360, step: 5, value: 110 }]);
+    const labs = [...el.querySelectorAll('.controls label')];
+    { const top = document.createElement('div'), drops = document.createElement('div'), ctr = el.querySelector('.controls');
+      el.classList.add('va'); top.className = 'dp-top'; drops.className = 'dp-drops'; ctr.classList.add('dp-sliders'); ui.ro.replaceWith(top); top.append(ui.ro, drops); drops.append(labs[0]); }
+    const S = 46, ox = W / 2, oy = H / 2 + 10, X = x => ox + x * S, Y = y => oy - y * S;
+    const arr = (p, q, c, w = 3, op = 1) => (Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-6 ? '' : arrow(X(p[0]), Y(p[1]), X(q[0]), Y(q[1]), c, op, w));
+    const lab = (p, q, s2, c, side = 1) => { const mx = (X(p[0]) + X(q[0])) / 2, my = (Y(p[1]) + Y(q[1])) / 2; let nx = -(Y(q[1]) - Y(p[1])), ny = X(q[0]) - X(p[0]); const l = Math.hypot(nx, ny) || 1; return text(mx + side * 16 * nx / l, my + side * 16 * ny / l + 4, s2, c, 14); };
+    const draw = () => {
+      const { mode, k, a, ta, b, tb } = ui.p, O = [0, 0], dist = mode === 'dist';
+      labs.forEach((l, i) => { if (i >= 4) l.style.display = dist ? '' : 'none'; });
+      el.querySelector('.dp-sliders').style.setProperty('--cols', dist ? 5 : 3);
+      const A = [a * Math.cos(rad(ta)), a * Math.sin(rad(ta))], B = [b * Math.cos(rad(tb)), b * Math.sin(rad(tb))];
+      const kA = A.map(t => k * t), kB = B.map(t => k * t), S1 = [A[0] + B[0], A[1] + B[1]], kS = S1.map(t => k * t);
+      const pts = dist ? [O, A, B, S1, kA, kS, [kA[0] + kB[0], kA[1] + kB[1]]] : [O, A, kA, A.map(t => -t)];
+      const ext = Math.max(...pts.map(p => Math.max(Math.abs(p[0]) / 6, Math.abs(p[1]) / 2.8)), 0.6), sc = 1 / ext, z = p => p.map(t => t * sc);
+      let g = '';
+      for (let x = -6; x <= 6; x++) g += line(X(x), Y(-3), X(x), Y(3), 'rgba(255,255,255,.04)', 1);
+      for (let y = -3; y <= 3; y++) g += line(X(-6.5), Y(y), X(6.5), Y(y), 'rgba(255,255,255,.04)', 1);
+      g += line(X(-6.5), Y(0), X(6.5), Y(0), 'rgba(232,236,255,.18)', 1) + line(X(0), Y(-3.2), X(0), Y(3.2), 'rgba(232,236,255,.18)', 1);
+      const kc = k > 0 ? C.gold : k < 0 ? C.pos : C.ink, ks = f2(k, 2).replace(/\.?0+$/, '');
+      if (!dist) {
+        // the line A lives on
+        const u = [Math.cos(rad(ta)), Math.sin(rad(ta))];
+        g += line(X(-7 * u[0]), Y(-7 * u[1]), X(7 * u[0]), Y(7 * u[1]), 'rgba(232,236,255,.08)', 1, DASH);
+        g += arr(O, z(kA), kc, 5, 0.9) + arr(O, z(A), C.sky, 2.6);
+        g += lab(O, z(A), 'A', C.sky, 1);
+        if (Math.abs(k) > 1e-9) { const t = z(kA); g += text(X(t[0]) + 10 * Math.sign(t[0] || 1), Y(t[1]) - 10, `${ks}A`, kc, 15, t[0] >= 0 ? 'start' : 'end'); }
+        else g += `<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="${C.ink}"/>` + text(X(0) + 10, Y(0) + 18, '0A = 0 (zero vector)', C.ink, 13, 'start');
+        if (mode === 'comp') {
+          const zA = z(A), zk = z(kA);
+          g += line(X(zk[0]), Y(zk[1]), X(zk[0]), Y(0), kc, 1.5, DASH) + line(X(0), Y(0), X(zk[0]), Y(0), kc, 5, 'stroke-opacity=".5"') + line(X(0), Y(0), X(0), Y(zk[1]), kc, 5, 'stroke-opacity=".5"') + line(X(zk[0]), Y(zk[1]), X(0), Y(zk[1]), kc, 1.5, DASH);
+          g += line(X(zA[0]), Y(zA[1]), X(zA[0]), Y(0), C.sky, 1.2, DASH) + line(X(zA[0]), Y(zA[1]), X(0), Y(zA[1]), C.sky, 1.2, DASH);
+        }
+      } else {
+        const zA = z(A), zB = z(B), zS = z(S1), zkA = z(kA), zkS = z(kS);
+        g += arr(O, zA, C.sky, 2, 0.5) + arr(zA, zS, C.violet, 2, 0.5) + arr(O, zS, C.ink, 2, 0.5) + lab(O, zS, 'A + B', C.ink, -1);
+        g += arr(O, zkA, C.sky, 3.4) + lab(O, zkA, `${ks}A`, C.sky, 1) + arr(zkA, zkS, C.violet, 3.4) + lab(zkA, zkS, `${ks}B`, C.violet, 1);
+        g += arr(O, zkS, C.gold, 4) + text(X(zkS[0]) + 10, Y(zkS[1]) - 8, `${ks}(A + B)`, C.gold, 14, 'start');
+      }
+      if (sc < 0.95) g += text(W - 12, H - 10, `drawn at ${f2(sc * 100, 0)}% scale`, '#9aa4c7', 11, 'end');
+      ui.svg.innerHTML = g;
+      const dir = k > 0 ? 'same as A' : k < 0 ? 'opposite to A' : 'none (zero vector)';
+      if (mode === 'comp') return readouts(ui.ro, [['(aA)<sub>x</sub> = a A<sub>x</sub>', `${ks} × ${f2(A[0])} = ${f2(kA[0])}`], ['(aA)<sub>y</sub> = a A<sub>y</sub>', `${ks} × ${f2(A[1])} = ${f2(kA[1])}`], ['|aA| = |a| |A|', f2(Math.abs(k) * a)], ['Direction', dir]]);
+      if (dist) return readouts(ui.ro, [['a(A + B)', `(${f2(kS[0])}, ${f2(kS[1])})`], ['aA + aB', `(${f2(kA[0] + kB[0])}, ${f2(kA[1] + kB[1])})`], ['Equal?', 'yes, always']]);
+      readouts(ui.ro, [['a', ks], ['|A|', f2(a)], ['|aA| = |a| |A|', f2(Math.abs(k) * a)], ['Direction of aA', dir]]);
+    };
+    ui.onChange(draw); draw();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd, vecscale: window.mountVecScale });
 }
