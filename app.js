@@ -321,6 +321,79 @@
       ${lessons ? `<span class="tag">${lessons} interactive module${lessons > 1 ? 's' : ''}</span>` : ''}</a>`;
   }
 
+  // Home page "streaming rows": short course blurbs, poster motif and hue
+  const COURSE_INFO = {
+    PHY1CJ101: ['Motion, forces, energy and momentum: the toolkit every later course builds on.', 'orbit', 200],
+    PHY2CJ101: ['Diodes, transistors, rectifiers and amplifiers, from the circuit up.', 'circuit', 165],
+    PHY3CJ201: ['Rotation, gravitation, oscillations and fluids, worked out with Newton’s laws.', 'spin', 220],
+    PHY3CJ202: ['Solve physics problems with code: numerical methods, plotting and simulation.', 'grid', 140],
+    PHY4CJ203: ['Electric and magnetic fields, potentials and circuits, built from vector calculus.', 'field', 195],
+    PHY4CJ204: ['Central forces, Kepler orbits, waves and rotating frames.', 'ellipse', 255],
+    PHY4CJ205: ['Relativity, photons, matter waves and the first models of the atom.', 'atom', 280],
+    PHY5CJ301: ['Maxwell’s equations, electromagnetic waves and fields in matter.', 'wave', 210],
+    PHY5CJ302: ['Interference, diffraction, polarisation and how light carries information.', 'rings', 45],
+    PHY5CJ303: ['Wavefunctions, operators and the Schrödinger equation in action.', 'packet', 265],
+    PHY6CJ304: ['Heat, work, entropy and the laws that govern every engine.', 'flame', 18],
+    PHY6CJ305: ['Op-amps, digital logic and the electronics behind modern instruments.', 'chip', 155],
+    PHY6CJ306: ['Inside the nucleus: decay, reactions and the fundamental particles.', 'nucleus', 330],
+    PHY7CJ401: ['Vectors, matrices, special functions and the maths physicists use daily.', 'sigma', 230],
+    PHY7CJ402: ['Lagrangian and Hamiltonian mechanics: physics from a single principle.', 'phase', 205],
+    PHY7CJ403: ['Angular momentum, spin, perturbation theory and scattering.', 'spinor', 275],
+    PHY7CJ404: ['From many particles to temperature: ensembles, entropy and quantum gases.', 'dots', 175],
+    PHY7CJ405: ['Communication, microprocessors and advanced electronic systems.', 'signal', 150],
+    PHY8CJ406: ['Crystals, bands and the physics of solids, semiconductors and magnets.', 'lattice', 190],
+    PHY8CJ407: ['How atoms and molecules absorb and emit light, and what the spectra tell us.', 'spectrum', 300],
+    PHY8CJ408: ['Radiation, relativistic electrodynamics and fields at full strength.', 'burst', 240]
+  };
+  function posterArt(kind, h) {
+    const a = `hsl(${h} 90% 65%)`, b = `hsl(${(h + 50) % 360} 80% 70%)`, st = `fill="none" stroke="${a}" stroke-width="2"`;
+    const m = {
+      orbit: `<ellipse cx="60" cy="60" rx="44" ry="18" ${st} transform="rotate(-20 60 60)"/><circle cx="60" cy="60" r="9" fill="${b}"/><circle cx="101" cy="45" r="4" fill="${a}"/>`,
+      circuit: `<path d="M14 60h24l6-12 8 24 8-24 8 24 6-12h22" ${st}/><path d="M60 20v18M60 82v18M50 38h20M54 44h12" ${st}/>`,
+      spin: `<circle cx="60" cy="60" r="34" ${st}/><path d="M60 26a34 34 0 0 1 30 18" fill="none" stroke="${b}" stroke-width="5"/><circle cx="60" cy="60" r="5" fill="${b}"/>`,
+      grid: `<path d="M10 90 Q35 20 60 60 T110 30" ${st}/>${[20, 40, 60, 80, 100].map(x => `<circle cx="${x}" cy="${[78, 48, 60, 55, 33][x / 20 - 1]}" r="3.5" fill="${b}"/>`).join('')}`,
+      field: `${[-1, 1].map(s => `<circle cx="${60 + s * 26}" cy="60" r="8" fill="${s > 0 ? b : a}"/>`).join('')}${[-30, -15, 15, 30].map(d => `<path d="M42 ${60 + d / 3} Q60 ${60 + d * 1.6} 78 ${60 + d / 3}" ${st}/>`).join('')}`,
+      ellipse: `<ellipse cx="60" cy="60" rx="48" ry="28" ${st}/><circle cx="36" cy="60" r="8" fill="${b}"/><circle cx="104" cy="52" r="4" fill="${a}"/>`,
+      atom: `${[0, 60, 120].map(r => `<ellipse cx="60" cy="60" rx="46" ry="15" ${st} transform="rotate(${r} 60 60)"/>`).join('')}<circle cx="60" cy="60" r="7" fill="${b}"/>`,
+      wave: `<path d="M8 60 Q21 25 34 60 T60 60 T86 60 T112 60" ${st}/><path d="M8 60 Q21 85 34 60 T60 60 T86 60 T112 60" fill="none" stroke="${b}" stroke-width="2" opacity=".7"/>`,
+      rings: `${[10, 20, 30, 40, 50].map(r => `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${r % 20 ? a : b}" stroke-width="3" opacity="${1 - r / 70}"/>`).join('')}`,
+      packet: `<path d="M8 70 ${Array.from({ length: 52 }, (_, i) => { const x = 8 + i * 2, u = (x - 60) / 18; return `L${x} ${(70 - 40 * Math.exp(-u * u) * Math.cos(u * 4)).toFixed(1)}`; }).join(' ')}" ${st}/>`,
+      flame: `<path d="M60 18c14 22 26 32 26 52a26 26 0 0 1-52 0c0-14 10-20 14-34 4 10 8 14 12 14 0-10-4-20 0-32z" fill="none" stroke="${a}" stroke-width="2.5"/><path d="M60 62c6 8 10 12 10 20a10 10 0 0 1-20 0c0-8 6-12 10-20z" fill="${b}"/>`,
+      chip: `<rect x="34" y="34" width="52" height="52" rx="6" ${st}/>${[44, 56, 68, 80].map(v => `<path d="M${v - 2} 34v-12M${v - 2} 86v12M34 ${v - 2}h-12M86 ${v - 2}h12" ${st}/>`).join('')}<rect x="48" y="48" width="24" height="24" fill="${b}" opacity=".6"/>`,
+      nucleus: `${[[52, 54], [66, 52], [58, 66], [70, 66], [48, 68], [62, 40]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="9" fill="${i % 2 ? a : b}"/>`).join('')}<path d="M88 30l14-14M92 40l20-4" ${st}/>`,
+      sigma: `<text x="60" y="80" text-anchor="middle" font-size="64" font-family="Sora,sans-serif" fill="${a}">∑</text><text x="96" y="40" font-size="20" fill="${b}">∞</text>`,
+      phase: `${[14, 26, 38].map(r => `<ellipse cx="60" cy="60" rx="${r * 1.3}" ry="${r}" ${st} opacity="${1.2 - r / 40}"/>`).join('')}<path d="M10 60h100M60 14v92" stroke="${b}" stroke-width="1" opacity=".5"/>`,
+      spinor: `<path d="M60 96V26" stroke="${b}" stroke-width="3"/><path d="M52 34l8-10 8 10" fill="none" stroke="${b}" stroke-width="3"/><ellipse cx="60" cy="60" rx="34" ry="11" ${st}/>`,
+      dots: `${Array.from({ length: 26 }, (_, i) => `<circle cx="${14 + (i * 37) % 92}" cy="${16 + (i * 53) % 88}" r="${2 + i % 3}" fill="${i % 3 ? a : b}"/>`).join('')}`,
+      signal: `<path d="M10 70h14v-30h14v30h14v-30h14v30h14v-30h14v30h12" ${st}/><path d="M10 96 Q35 80 60 96 T110 96" fill="none" stroke="${b}" stroke-width="2"/>`,
+      lattice: `${[30, 60, 90].map(x => [30, 60, 90].map(y => `<circle cx="${x}" cy="${y}" r="6" fill="${(x + y) % 60 ? a : b}"/>`).join('')).join('')}<path d="M30 30h60v60H30zM30 60h60M60 30v60" fill="none" stroke="${a}" stroke-width="1" opacity=".5"/>`,
+      spectrum: `${Array.from({ length: 12 }, (_, i) => `<rect x="${12 + i * 8}" y="30" width="5" height="60" fill="hsl(${i * 25} 90% 62%)" opacity="${[1, .3, .9, .2, .5, 1, .25, .8, .3, .6, 1, .4][i]}"/>`).join('')}`,
+      burst: `${Array.from({ length: 12 }, (_, i) => { const t = i * Math.PI / 6; return `<path d="M${(60 + 14 * Math.cos(t)).toFixed(1)} ${(60 + 14 * Math.sin(t)).toFixed(1)}L${(60 + 46 * Math.cos(t)).toFixed(1)} ${(60 + 46 * Math.sin(t)).toFixed(1)}" stroke="${i % 2 ? a : b}" stroke-width="2"/>`; }).join('')}<circle cx="60" cy="60" r="8" fill="${b}"/>`
+    };
+    return `<svg viewBox="0 0 120 120" aria-hidden="true">${m[kind] || m.atom}</svg>`;
+  }
+  function poster(c) {
+    const [desc, art, h] = COURSE_INFO[c.code] || ['', 'atom', 210];
+    const n = courseDone(c), lessons = c.modules.filter((_, i) => CHAPTERS.includes(key(c.code, i))).length;
+    return `<a class="poster" href="#c-${esc(c.code)}" style="--h:${h}">
+      <div class="art">${posterArt(art, h)}<span class="sem">Sem ${esc(c.semester)}</span>${lessons ? '<span class="live">Interactive</span>' : ''}</div>
+      <div class="pbody"><div class="code">${esc(c.code)}</div><h3>${esc(c.title)}</h3><p>${esc(desc)}</p>
+      <div class="pfoot"><span>${c.modules.length} modules${n ? ` · ${n} studied` : ''}</span><span class="go">Open course →</span></div></div></a>`;
+  }
+  function shelf(title, sub, list, id) {
+    return `<section class="shelf" aria-label="${esc(title)}"><div class="wrap"><div class="shelf-head"><div><h2>${esc(title)}</h2>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}</div>
+      <div class="shelf-nav"><button type="button" data-dir="-1" aria-label="Scroll ${esc(title)} left">‹</button><button type="button" data-dir="1" aria-label="Scroll ${esc(title)} right">›</button></div></div></div>
+      <div class="rail" id="${id}">${list.map(poster).join('')}</div></section>`;
+  }
+  function wireShelves() {
+    document.querySelectorAll('.shelf').forEach(sh => {
+      const rail = sh.querySelector('.rail');
+      sh.querySelectorAll('.shelf-nav button').forEach(b => b.onclick = () => rail.scrollBy({ left: +b.dataset.dir * rail.clientWidth * 0.85, behavior: 'smooth' }));
+      const nav = sh.querySelector('.shelf-nav'), fit = () => { nav.style.visibility = rail.scrollWidth > rail.clientWidth + 4 ? '' : 'hidden'; };
+      fit(); addEventListener('resize', fit);
+    });
+  }
+
   function home() {
     const semCs = bySem(mySem);
     view.innerHTML = `
@@ -332,12 +405,10 @@
         <div class="chips">${['Harmonic motion', 'Photoelectric effect', 'Wheatstone bridge', 'Kepler'].map(t => `<a class="chip" href="#search=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>
       </div>${ATOM}</div></section>
 
-      <section class="band"><div class="wrap"><div class="pillars">
-        <a class="glass pillar" href="#library"><div class="ic" style="background:#38bdf8">1</div><h3>Study materials</h3><p>Every core course and module, with concept lessons and practice problems.</p><span class="more">Browse the library</span></a>
-        <a class="glass pillar" href="#lab"><div class="ic" style="background:#a78bfa">2</div><h3>Simulation lab</h3><p>Concept clarifiers: change one thing and see what happens. ${SIMS.length} simulators and growing.</p><span class="more">Open the lab</span></a>
-        <a class="glass pillar" href="#notes"><div class="ic" style="background:#e8ecff">3</div><h3>Teacher's notes</h3><p>Notes, tips and exam pointers from your teacher for each module.</p><span class="more">Read notes</span></a>
-        <a class="glass pillar" href="#ask"><div class="ic" style="background:var(--grad)">?</div><h3>Ask a doubt</h3><p>An AI tutor that answers questions on the topic you're studying.</p><span class="more">Ask now</span></a>
-      </div></div></section>
+      <div class="shelves">
+        ${shelf(`Semester ${mySem}: your courses`, 'Change your semester from the menu at the top.', semCs, 'rail-mine')}
+        ${[['Year 1', ['I', 'II']], ['Year 2', ['III', 'IV']], ['Year 3', ['V', 'VI']], ['Year 4', ['VII', 'VIII']]].map(([y, ss], i) => shelf(y, `Semesters ${ss.join(' and ')}`, ss.flatMap(bySem), 'rail-' + i)).join('')}
+      </div>
 
       <section class="band"><div class="wrap">
         <div class="sec-head row-head"><div><div class="kicker">Concept clarifiers</div><h2>Simulation lab</h2><p class="sub">Pick a concept and play with it</p></div><a class="btn ghost" href="#lab">All ${SIMS.length} simulators</a></div>
@@ -347,13 +418,9 @@
       <section class="band"><div class="wrap two">
         <div><div class="kicker">From your teacher</div><h2>Latest notes</h2><div class="glass notelist" id="latest"><p class="meta pad">Loading notes…</p></div></div>
         <div><div class="kicker">Doubt clearer</div><h2>Ask a doubt</h2><div id="homechat"></div></div>
-      </div></section>
-
-      <section class="band"><div class="wrap">
-        <div class="sec-head"><h2>Semester ${esc(mySem)}: your courses</h2><p class="sub">Change your semester from the menu at the top.</p></div>
-        <div class="grid">${semCs.map(courseCard).join('')}</div>
       </div></section>`;
     wireSearch();
+    wireShelves();
     chatBox(document.getElementById('homechat'), null, { noFocus: true });
     loadNotes().then(({ notes, failed }) => {
       const el = document.getElementById('latest'); if (!el) return;
