@@ -696,6 +696,33 @@
   semSel.value = mySem;
   semSel.addEventListener('change', () => { mySem = semSel.value; store.set('bscphys-semester', mySem); route(); });
 
+  /* smooth open/close for collapsible notes */
+  document.addEventListener('click', e => {
+    const s = e.target.closest('.notefold > summary'); if (!s) return;
+    const d = s.parentElement, body = d.querySelector(':scope > .foldbody');
+    e.preventDefault();
+    const closing = d.classList.contains('is-open');
+    d.classList.toggle('is-open', !closing);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !d.animate) { d.open = !closing; return; }
+    if (d._anim) d._anim.cancel();
+    if (d._fade) d._fade.cancel();
+    const start = d.offsetHeight, edge = d.offsetHeight - d.clientHeight;
+    d.style.overflow = 'hidden'; d.style.height = start + 'px';
+    if (!closing) d.open = true;
+    const end = closing ? s.offsetHeight + edge : s.offsetHeight + body.offsetHeight + edge;
+    const ms = Math.min(750, 320 + Math.abs(end - start) * 0.12);
+    d._anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: ms, easing: closing ? 'cubic-bezier(.4,0,.2,1)' : 'cubic-bezier(.16,1,.3,1)' });
+    d._fade = body.animate(closing
+      ? { opacity: [1, 0], transform: ['translateY(0)', 'translateY(-10px)'] }
+      : { opacity: [0, 1], transform: ['translateY(-14px) scale(.99)', 'translateY(0) scale(1)'], filter: ['blur(3px)', 'blur(0)'] },
+      { duration: closing ? ms * 0.6 : ms * 1.1, easing: 'ease-out', fill: closing ? 'forwards' : 'none' });
+    d._anim.onfinish = () => {
+      if (closing) d.open = false;
+      d.style.height = d.style.overflow = ''; d._anim = null;
+      if (closing && d._fade) { d._fade.cancel(); d._fade = null; }
+    };
+  });
+
   fetch('data/syllabus.json').then(r => r.json()).then(d => { courses = d; route(); window.addEventListener('hashchange', route); })
     .catch(() => { view.innerHTML = '<p class="loading">Could not load the syllabus data.</p>'; });
 }

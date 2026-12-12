@@ -336,9 +336,17 @@ pre code{background:none;padding:0}
 .notefold summary::-webkit-details-marker{display:none}
 .notefold summary h2{margin:6px 0 0}
 .notefold summary:hover h2{color:var(--sky)}
-.fold-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:transform .2s}
+.notefold{transition:border-color .35s,box-shadow .35s,background .35s}
+.notefold summary{transition:padding .3s}
+.notefold summary h2{transition:color .25s}
+.notefold.is-open{border-color:rgba(56,189,248,.45);box-shadow:0 0 0 1px rgba(56,189,248,.12),0 12px 40px -12px rgba(56,189,248,.35),0 0 60px -20px rgba(167,139,250,.45)}
+.notefold.is-open summary h2{color:var(--sky)}
+.fold-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;position:relative;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s,box-shadow .3s}
 .fold-btn::before{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
-.notefold[open] .fold-btn{transform:rotate(180deg)}
+.notefold summary:hover .fold-btn{border-color:var(--sky);box-shadow:0 0 14px rgba(56,189,248,.45)}
+.notefold.is-open .fold-btn{transform:rotate(180deg);background:var(--grad);border-color:transparent;box-shadow:0 0 18px rgba(56,189,248,.5)}
+.notefold.is-open .fold-btn::before{border-color:#070b1a}
+.notefold .foldbody{transform-origin:top center}
 .notefold .foldbody{padding:0 24px 24px;border-top:1px solid var(--line)}
 .sim.vc .dp-top .readouts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sim.uv .dp-top .readouts{grid-template-columns:repeat(5,minmax(0,1fr))}
