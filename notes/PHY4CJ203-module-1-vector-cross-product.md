@@ -1,0 +1,111 @@
+---
+title: "Cross Product of Vectors"
+date: 2026-12-12
+order: 5
+---
+
+Reference: Griffiths, *Introduction to Electrodynamics*, section 1.1.1 (vector operations, part iv) and section 1.1.2 (Eqs. 1.12 to 1.14). This note explains the ideas in my own words.
+
+The **cross product** (also called the **vector product**) combines two vectors **A** and **B** into a **new vector**, written **A** × **B**. The dot product tells us how much two vectors point *along* each other, and the answer is a number. The cross product tells us how much they point *across* each other, and the answer is a vector perpendicular to both.
+
+## 1. Geometric definition
+
+For two vectors **A** and **B** with an angle θ between them (0° ≤ θ ≤ 180°), placed tail to tail:
+
+$$
+A × B = |A| |B| sin θ n̂
+$$
+
+- **Magnitude:** |**A** × **B**| = AB sin θ.
+- **Direction:** n̂ is a unit vector **perpendicular to the plane** that contains **A** and **B**.
+
+There are two directions perpendicular to a plane, one on each side. The **right-hand rule** picks one of them: point the fingers of your right hand along **A**, then curl them (through the smaller angle) towards **B**. Your thumb then points along **A** × **B**.
+
+## 2. Meaning of the magnitude: an area
+
+**A** and **B** are two sides of a parallelogram. Its base is |**A**| and its height is |**B**| sin θ, so
+
+$$
+|A × B| = |A| (|B| sin θ) = area of the parallelogram formed by A and B
+$$
+
+The cross product is therefore an **area with a direction**. Its length is the area, and it points straight out of the surface.
+
+Try it below. The shaded parallelogram is spanned by **A** and **B**, and the gold arrow is **A** × **B**. Use **Tilt the plane** and drag the picture to see that **A** × **B** always stays perpendicular to the plane.
+
+[[sim:crossprod]]
+
+## 3. Effect of the angle θ
+
+The size of the cross product depends on sin θ, so it behaves opposite to the dot product:
+
+| Angle θ | Alignment | Parallelogram | \|A × B\| |
+|---|---|---|---|
+| 0° | Parallel | Flattened to a line, no area | 0 |
+| 0° < θ < 90° | Partly aligned | Grows as θ increases | Between 0 and AB |
+| 90° | Perpendicular | A rectangle, largest area | Largest: AB |
+| 90° < θ < 180° | Partly opposed | Shrinks again | Between 0 and AB |
+| 180° | Anti-parallel | Flattened again | 0 |
+
+In particular, **A** × **A** = **0** for any vector **A**. Two parallel vectors always have a zero cross product.
+
+## 4. Properties
+
+- **Order matters (anticommutative):** **B** × **A** = −(**A** × **B**). Curling from **B** to **A** turns your hand over, so the thumb points the other way. In the window, choose **"A × B and B × A"**.
+- **Distributive:** **A** × (**B** + **C**) = **A** × **B** + **A** × **C**.
+- **Scalars come out:** (a**A**) × **B** = a(**A** × **B**).
+- **Not associative:** (**A** × **B**) × **C** is in general **not** equal to **A** × (**B** × **C**). The brackets matter.
+- **Perpendicular to both:** **A** · (**A** × **B**) = 0 and **B** · (**A** × **B**) = 0. The last readout in the window always shows 0.
+
+## 5. Cross products of the unit vectors
+
+For the unit vectors of a right-handed coordinate system:
+
+$$
+x̂ × x̂ = ŷ × ŷ = ẑ × ẑ = 0
+x̂ × ŷ = ẑ,   ŷ × ẑ = x̂,   ẑ × x̂ = ŷ
+ŷ × x̂ = −ẑ,   ẑ × ŷ = −x̂,   x̂ × ẑ = −ŷ
+$$
+
+An easy way to remember this: go round the cycle **x → y → z → x**. Going forwards gives a plus sign, and going backwards gives a minus sign.
+
+## 6. Component form
+
+Write **A** = A_x x̂ + A_y ŷ + A_z ẑ and **B** = B_x x̂ + B_y ŷ + B_z ẑ. Multiply out using the unit-vector table above:
+
+$$
+A × B = (A_yB_z − A_zB_y) x̂ + (A_zB_x − A_xB_z) ŷ + (A_xB_y − A_yB_x) ẑ
+$$
+
+This is the same as expanding a 3 × 3 determinant:
+
+| x̂ | ŷ | ẑ |
+|---|---|---|
+| A_x | A_y | A_z |
+| B_x | B_y | B_z |
+
+Expand along the top row: x̂(A_yB_z − A_zB_y) − ŷ(A_xB_z − A_zB_x) + ẑ(A_xB_y − A_yB_x).
+
+## 7. Worked examples
+
+### Example A: two vectors in a plane
+
+Let **A** = 2x̂ and **B** = 3ŷ (perpendicular, θ = 90°).
+
+1. Geometric form: |**A** × **B**| = (2)(3) sin 90° = 6. By the right-hand rule (x towards y), it points along +ẑ. So **A** × **B** = 6ẑ.
+2. Component check: (0·0 − 0·3)x̂ + (0·0 − 2·0)ŷ + (2·3 − 0·0)ẑ = 6ẑ.
+3. Reversed order: **B** × **A** = −6ẑ.
+
+In the window, set |**A**| = 2, |**B**| = 1.5 and θ = 90°. The area readout gives 2 × 1.5 = 3.00, the largest possible for these lengths, and the gold arrow points straight up the z-axis.
+
+### Example B: a general 3D case
+
+Let **A** = x̂ + 2ŷ + 3ẑ and **B** = 4x̂ + 5ŷ + 6ẑ.
+
+1. x-component: A_yB_z − A_zB_y = (2)(6) − (3)(5) = −3.
+2. y-component: A_zB_x − A_xB_z = (3)(4) − (1)(6) = 6.
+3. z-component: A_xB_y − A_yB_x = (1)(5) − (2)(4) = −3.
+
+So **A** × **B** = −3x̂ + 6ŷ − 3ẑ. Check that it is perpendicular to **A**: **A** · (**A** × **B**) = −3 + 12 − 9 = 0. ✓
+
+> **Physical applications:** the cross product appears wherever something turns or curves. Torque: **τ** = **r** × **F**. Angular momentum: **L** = **r** × **p**. The magnetic force on a moving charge: **F** = q**v** × **B**. That last one is central to Electrodynamics I: a magnetic field pushes a charge sideways, perpendicular to its velocity, so the magnetic force does no work.

@@ -371,5 +371,65 @@
     ui.onChange(draw); draw();
   };
 
-  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd, vecscale: window.mountVecScale });
+  /* Cross product: A × B is perpendicular to both, |A × B| = area of the parallelogram, right-hand rule */
+  window.mountCrossProd = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: the cross product A × B',
+      'A (blue) and B (violet) span the shaded parallelogram. A × B (gold) stands perpendicular to it, with length equal to its area. Curl the fingers of your right hand from A to B: your thumb points along A × B. Drag the picture to turn it.',
+      [{ type: 'select', key: 'mode', label: 'Show', value: preset.mode || 'ab', options: [['ab', 'A × B'], ['ba', 'B × A (reversed)'], ['both', 'A × B and B × A']] },
+       { key: 'a', label: '|A|', min: 0.5, max: 2.5, step: 0.1, value: preset.a ?? 2 },
+       { key: 'b', label: '|B|', min: 0.5, max: 2.5, step: 0.1, value: preset.b ?? 1.5 },
+       { key: 'th', label: 'Angle θ (°)', min: 0, max: 180, step: 1, value: preset.th ?? 60 },
+       { key: 'tilt', label: 'Tilt the plane (°)', min: 0, max: 90, step: 1, value: 0 },
+       { key: 'yaw', label: 'Turn view (°)', min: 0, max: 360, step: 1, value: 300 }]);
+    { const labs = [...el.querySelectorAll('.controls label')], top = document.createElement('div'), drops = document.createElement('div'), ctr = el.querySelector('.controls');
+      el.classList.add('uv'); top.className = 'dp-top'; drops.className = 'dp-drops'; ctr.classList.add('dp-sliders'); ctr.style.setProperty('--cols', 5); ui.ro.replaceWith(top); top.append(ui.ro, drops); drops.append(labs[0]); }
+    const ELEV = rad(22);
+    const cross = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const draw = () => {
+      const { mode, a, b, th, tilt, yaw } = ui.p, t = rad(tilt), q = rad(th);
+      const e1 = [1, 0, 0], e2 = [0, Math.cos(t), Math.sin(t)];
+      const A = e1.map(v => a * v), B = e1.map((v, i) => b * (Math.cos(q) * v + Math.sin(q) * e2[i]));
+      const AxB = cross(A, B), BxA = AxB.map(v => -v), area = Math.hypot(...AxB);
+      const ps = rad(yaw), h1 = [-Math.sin(ps), Math.cos(ps), 0], h2 = [-Math.sin(ELEV) * Math.cos(ps), -Math.sin(ELEV) * Math.sin(ps), Math.cos(ELEV)];
+      const reach = Math.max(1.6, a, b, area), sc = 118 / reach, U = 26 / sc;
+      const P = p => [W / 2 + sc * (p[0] * h1[0] + p[1] * h1[1]), H / 2 + 10 - sc * (p[0] * h2[0] + p[1] * h2[1] + p[2] * h2[2])];
+      const L = (p1, p2, c, w, x) => line(...P(p1), ...P(p2), c, w, x), ext = reach * 1.1;
+      let g = '';
+      [['x', [1, 0, 0]], ['y', [0, 1, 0]], ['z', [0, 0, 1]]].forEach(([n, d]) => {
+        g += L(d.map(v => -v * ext), d.map(v => v * ext), 'rgba(232,236,255,.25)', 1.1);
+        const tip = P(d.map(v => v * (ext + 0.08 * reach))); g += text(tip[0], tip[1] + 4, n, '#9aa4c7', 13);
+      });
+      const S1 = A.map((v, i) => v + B[i]);
+      g += poly([P([0, 0, 0]), P(A), P(S1), P(B)], C.gold, 0.2) + L(A, S1, 'rgba(232,236,255,.35)', 1, DASH) + L(B, S1, 'rgba(232,236,255,.35)', 1, DASH);
+      // right-hand-rule arc from A to B (or B to A)
+      if (th > 3 && th < 177) {
+        const r = Math.min(a, b) * 0.45, pts = [], rev = mode === 'ba';
+        for (let k = 0; k <= 24; k++) { const f = (rev ? (1 - k / 24) : k / 24) * q; pts.push(P(e1.map((v, i) => r * (Math.cos(f) * v + Math.sin(f) * e2[i])))); }
+        g += `<polyline points="${pts.map(z => z.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${C.ink}" stroke-width="1.6"/>`;
+        const pe = pts[24], pp = pts[21]; g += arrow(pp[0], pp[1], pe[0], pe[1], C.ink, 1, 1.6);
+        const mid = pts[12]; g += text(mid[0] + 6, mid[1] - 6, 'θ', C.ink, 13, 'start');
+      }
+      const o = P([0, 0, 0]);
+      const tA = P(A), tB = P(B); g += arrow(o[0], o[1], tA[0], tA[1], C.sky, 1, 3.2) + text(tA[0] + 10, tA[1] + 16, 'A', C.sky, 15) + arrow(o[0], o[1], tB[0], tB[1], C.violet, 1, 3.2) + text(tB[0] - 10, tB[1] - 8, 'B', C.violet, 15);
+      if (area > 1e-6) {
+        if (mode !== 'ba') { const t2 = P(AxB); g += arrow(o[0], o[1], t2[0], t2[1], C.gold, 1, 3.8) + text(t2[0] + 10, t2[1] - 6, 'A × B', C.gold, 15, 'start'); }
+        if (mode !== 'ab') { const t3 = P(BxA); g += arrow(o[0], o[1], t3[0], t3[1], C.pos, 1, 3.8) + text(t3[0] + 10, t3[1] + 14, 'B × A', C.pos, 15, 'start'); }
+      } else g += text(o[0] + 12, o[1] - 12, 'A × B = 0 (parallel)', C.gold, 14, 'start');
+      ui.svg.innerHTML = g;
+      const V = mode === 'ba' ? BxA : AxB, nm = mode === 'ba' ? 'B × A' : 'A × B';
+      readouts(ui.ro, [[`|${nm}| = AB sin θ`, f2(area)], [`(${nm})<sub>x</sub>`, f2(V[0])], [`(${nm})<sub>y</sub>`, f2(V[1])], [`(${nm})<sub>z</sub>`, f2(V[2])], ['A · (A × B)', f2(A[0] * AxB[0] + A[1] * AxB[1] + A[2] * AxB[2])]]);
+    };
+    let drag = null;
+    ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab';
+    ui.svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw: ui.p.yaw }; ui.svg.setPointerCapture(e.pointerId); });
+    ui.svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      ui.p.yaw = Math.round(((drag.yaw - (e.clientX - drag.x) * 0.6) % 360 + 360) % 360);
+      el.querySelector('[data-k="yaw"]').value = ui.p.yaw; el.querySelector('[data-v="yaw"]').textContent = '= ' + ui.p.yaw; draw();
+    });
+    const end = () => { drag = null; }; ui.svg.addEventListener('pointerup', end); ui.svg.addEventListener('pointercancel', end);
+    ui.onChange(draw); draw();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd, vecscale: window.mountVecScale, crossprod: window.mountCrossProd });
 }

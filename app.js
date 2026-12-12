@@ -69,6 +69,8 @@
       blurb: 'Join B to the head of A to get A + B. See why B + A gives the same arrow, and how A − B = A + (−B).', tries: ['Point B opposite to A: |A + B| is smaller than either one.', 'Point them the same way: |A + B| = |A| + |B|, the only case where lengths simply add.'] },
     { id: 'vecscale', title: 'Multiplying a vector by a scalar', type: 'vecscale', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
       blurb: 'Stretch, shrink and reverse A by multiplying it with a number a, and check that a(A + B) = aA + aB.', tries: ['Set a = −1: you get −A, same length, opposite way.', 'Set a = 0.5: A keeps its direction and halves its length.'] },
+    { id: 'crossprod', title: 'Cross product in 3D', type: 'crossprod', preset: {}, k: 'PHY4CJ203-0', lesson: 0, pic: T.vec,
+      blurb: 'A × B stands perpendicular to A and B, with length equal to the area of their parallelogram. Flip the order and it points the other way.', tries: ['Set θ = 90°: the area, and |A × B|, is largest.', 'Set θ = 0° or 180°: parallel vectors have zero cross product.'] },
     { id: 'lineint', title: 'Line integrals and path independence', type: 'lineint', preset: { f: 'grad' }, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
       blurb: 'Add up F · dl along three different paths between the same two points.', tries: ['For a gradient field, all three paths give the same number.', 'Switch to the swirling field: now the answer depends on the path.'] },
     { id: 'coords3d', title: 'Spherical and cylindrical coordinates', type: 'coords3d', preset: { sys: 'sph' }, k: 'PHY4CJ203-0', lesson: 3, pic: T.orbit,
