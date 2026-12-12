@@ -698,10 +698,11 @@
 
   /* smooth open/close for collapsible notes */
   document.addEventListener('click', e => {
-    const s = e.target.closest('.notefold > summary'); if (!s) return;
-    const d = s.parentElement, body = d.querySelector(':scope > .foldbody');
+    const s = e.target.closest('details > summary'); if (!s) return;
+    const d = s.parentElement, body = d.querySelector(':scope > .foldbody') || s.nextElementSibling;
+    if (!body) return;
     e.preventDefault();
-    const closing = d.classList.contains('is-open');
+    const closing = d.classList.contains('is-open') || (d.open && !d._anim);
     d.classList.toggle('is-open', !closing);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !d.animate) { d.open = !closing; return; }
     if (d._anim) d._anim.cancel();

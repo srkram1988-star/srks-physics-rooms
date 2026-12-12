@@ -251,7 +251,12 @@ pre code{background:none;padding:0}
 @media(max-width:900px){.simpage{grid-template-columns:minmax(0,1fr)}}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.pills .tag{margin-top:0}
 .module details{color:var(--muted);font-size:14px;margin-bottom:12px}
-.module summary{cursor:pointer}
+.module summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;transition:color .25s}
+.module summary::-webkit-details-marker{display:none}
+.module summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.module summary:hover,.module details.is-open summary{color:var(--sky)}
+.module details.is-open summary::before{transform:rotate(45deg)}
+.module details ul{transform-origin:top}
 .tabs{flex-wrap:wrap;border-radius:24px}
 @media(max-width:600px){.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%}.tabs button{flex:none;padding:0 16px}}
 .units{margin-bottom:16px}
@@ -281,7 +286,7 @@ pre code{background:none;padding:0}
 .solver-res span{display:block;font-size:12px;color:var(--muted)}
 .solver-res b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .solver-steps{margin-top:12px}
-.solver-steps summary{cursor:pointer;color:var(--sky);font-weight:600;font-size:14px}
+.solver-steps summary{cursor:pointer;transition:color .25s;color:var(--sky);font-weight:600;font-size:14px}
 .solver-steps ol{margin:8px 0 0;padding-left:22px;color:#cdd3ee;font-size:15px}
 .solver-steps li{margin:6px 0;overflow-wrap:anywhere}
 .solver-err{background:var(--bad-soft);border:1px solid var(--bad);border-radius:12px;padding:10px 14px;color:#fecaca}
