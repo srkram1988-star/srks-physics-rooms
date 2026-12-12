@@ -77,16 +77,64 @@ $$
 A × B = (A_yB_z − A_zB_y) x̂ + (A_zB_x − A_xB_z) ŷ + (A_xB_y − A_yB_x) ẑ
 $$
 
-This is the same as expanding a 3 × 3 determinant:
+These nine products are easy to mix up. Section 7 gives a neat way to set out the same calculation.
 
-| x̂ | ŷ | ẑ |
-|---|---|---|
-| A_x | A_y | A_z |
-| B_x | B_y | B_z |
+## 7. Matrix form of A × B
 
-Expand along the top row: x̂(A_yB_z − A_zB_y) − ŷ(A_xB_z − A_zB_x) + ẑ(A_xB_y − A_yB_x).
+### (a) As a 3 × 3 determinant
 
-## 7. Worked examples
+Write the unit vectors in the top row, the components of **A** in the middle row and the components of **B** in the bottom row:
+
+$$
+A × B = [[det x̂, ŷ, ẑ; A_x, A_y, A_z; B_x, B_y, B_z]]
+$$
+
+**Step 1: expand along the top row.** Each unit vector multiplies the small 2 × 2 determinant left over when you cover up its row and its column. The signs go **+ − +** across the top row.
+
+$$
+A × B = x̂ [[det A_y, A_z; B_y, B_z]] − ŷ [[det A_x, A_z; B_x, B_z]] + ẑ [[det A_x, A_y; B_x, B_y]]
+$$
+
+**Step 2: work out each 2 × 2 determinant.** Multiply down the main diagonal and subtract the product of the other diagonal:
+
+$$
+[[det a, b; c, d]] = ad − bc
+$$
+
+**Step 3: collect the terms.**
+
+$$
+A × B = x̂ (A_yB_z − A_zB_y) − ŷ (A_xB_z − A_zB_x) + ẑ (A_xB_y − A_yB_x)
+$$
+
+This is exactly the component form of section 6. The minus sign in front of ŷ simply turns (A_xB_z − A_zB_x) into (A_zB_x − A_xB_z).
+
+**Worked example.** For **A** = x̂ + 2ŷ + 3ẑ and **B** = 4x̂ + 5ŷ + 6ẑ:
+
+$$
+A × B = [[det x̂, ŷ, ẑ; 1, 2, 3; 4, 5, 6]]
+= x̂ [[det 2, 3; 5, 6]] − ŷ [[det 1, 3; 4, 6]] + ẑ [[det 1, 2; 4, 5]]
+= x̂ (12 − 15) − ŷ (6 − 12) + ẑ (5 − 8)
+= −3x̂ + 6ŷ − 3ẑ
+$$
+
+### (b) As a matrix times a column
+
+The same result can be written as a matrix acting on **B**. Build a 3 × 3 matrix from the components of **A** (zeros on the diagonal, and each entry the negative of its mirror image), then multiply it by **B** written as a column:
+
+$$
+A × B = [[mat 0, −A_z, A_y; A_z, 0, −A_x; −A_y, A_x, 0]] [[mat B_x; B_y; B_z]] = [[mat A_yB_z − A_zB_y; A_zB_x − A_xB_z; A_xB_y − A_yB_x]]
+$$
+
+Each row of the matrix times the column gives one component of **A** × **B**. For the same **A** = (1, 2, 3) and **B** = (4, 5, 6):
+
+$$
+A × B = [[mat 0, −3, 2; 3, 0, −1; −2, 1, 0]] [[mat 4; 5; 6]] = [[mat 0 − 15 + 12; 12 + 0 − 6; −8 + 5 + 0]] = [[mat −3; 6; −3]]
+$$
+
+Both methods give **A** × **B** = −3x̂ + 6ŷ − 3ẑ.
+
+## 8. Worked examples
 
 ### Example A: two vectors in a plane
 

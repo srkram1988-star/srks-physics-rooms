@@ -206,7 +206,7 @@
         flush();
         const end = t, body = [];
         while (++i < lines.length && lines[i].trim() !== end) body.push(lines[i]);
-        out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
+        out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/\[\[(det|mat)\s+([^\]]+)\]\]/g, (_, k, b) => { const rows = b.split(';').map(r => r.split(',').map(c => c.trim())); return `<span class="mx ${k}" style="--c:${rows[0].length}">${rows.map(r => r.map(c => `<span>${c}</span>`).join('')).join('')}</span>`; }).replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
         continue;
       }
       if (!t) { flush(); continue; }
