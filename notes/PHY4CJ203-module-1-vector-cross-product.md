@@ -49,6 +49,22 @@ The size of the cross product depends on sin θ, so it behaves opposite to the d
 
 In particular, **A** × **A** = **0** for any vector **A**. Two parallel vectors always have a zero cross product.
 
+### 3.1 Zero cross product means parallel
+
+> **Parallel vectors:** if the cross product of two **non-zero** vectors **A** and **B** is zero, the vectors are parallel. The angle between them is θ = 0°.
+
+Why this works: |A × B| = |A| |B| sin θ. If both vectors are non-zero, then |A| and |B| are not zero, so the only way the cross product can be zero is sin θ = 0. Between 0° and 180°, that happens at θ = 0°, when the vectors point the same way. It also happens at θ = 180°, when they point in exactly opposite directions (anti-parallel). Both cases lie along the same line, so they are often grouped together as "parallel". The rule also works the other way round: if two vectors are parallel, their cross product is zero.
+
+The words "non-zero" matter. The zero vector gives a cross product of **0** with every vector, but it has no direction, so it makes no sense to call it parallel to anything.
+
+**Examples:**
+
+1. Any vector with itself: x̂ × x̂ = 0, and **A** × **A** = **0** in general, since θ = 0°.
+2. Let **A** = x̂ + 2ŷ + 3ẑ and **B** = 2x̂ + 4ŷ + 6ẑ = 2**A**. Then **A** × **B** = (2·6 − 3·4)x̂ + (3·2 − 1·6)ŷ + (1·4 − 2·2)ẑ = 0x̂ + 0ŷ + 0ẑ = **0**. Neither vector is zero, so they are parallel (θ = 0°).
+3. Let **A** = 2x̂ − ŷ and **B** = −4x̂ + 2ŷ = −2**A**. Then the z-component is (2)(2) − (−1)(−4) = 4 − 4 = 0, and the other two components are 0 as well, so **A** × **B** = **0**. Here **B** points the opposite way, so θ = 180° (anti-parallel).
+
+This gives a quick test for parallel vectors: one vector is a multiple of the other exactly when their cross product is zero. In the window above, set θ = 0° (or 180°): the parallelogram flattens to a line and the |**A** × **B**| readout drops to 0.
+
 ## 4. Properties
 
 - **Order matters (anticommutative):** **B** × **A** = −(**A** × **B**). Curling from **B** to **A** turns your hand over, so the thumb points the other way. In the window, choose **"A × B and B × A"**.
