@@ -1,0 +1,15 @@
+name = "physics-rooms-tutor"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Sites allowed to call the tutor. Add more, separated by commas.
+ALLOWED_ORIGINS = "https://srkram1988-star.github.io,http://localhost:8099"
+# The Claude model the tutor uses.
+MODEL = "claude-opus-5-5"
+# Questions one visitor may ask per hour.
+HOURLY_LIMIT = "30"
+
+# The Anthropic API key is NOT stored here. Add it once with:
+#   npx wrangler secret put ANTHROPIC_API_KEY

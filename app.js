@@ -1,13 +1,15 @@
 {
-  // Chapters with full lessons. Add a file to data/ named <CODE>-<moduleIndex>.json and list it here.
+  // Modules with full concept lessons. Add data/<CODE>-<moduleIndex>.json and list it here.
   const CHAPTERS = ['PHY4CJ203-0', 'PHY4CJ203-1', 'PHY4CJ203-2', 'PHY4CJ203-3', 'PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3', 'PHY4CJ205-0', 'PHY4CJ205-1', 'PHY4CJ205-2', 'PHY4CJ205-3'];
   const SEMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  const CFG = window.PHYSICS_ROOMS || {};
+  const REPO = CFG.repo || 'srkram1988-star/srks-physics-rooms', BRANCH = CFG.branch || 'main';
   const view = document.getElementById('view');
   const semSel = document.getElementById('sem');
   let courses = [];
   const chapterCache = {};
 
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -20,141 +22,420 @@
   const courseDone = c => c.modules.filter((_, i) => isDone(key(c.code, i))).length;
   const bySem = s => courses.filter(c => c.semester === s);
   const bar = f => `<div class="bar"><i style="width:${Math.round(f * 100)}%"></i></div>`;
+  const splitKey = k => { const m = /^(.+)-(\d+)$/.exec(k); return m ? { code: m[1], idx: +m[2] } : null; };
+  const modOf = k => { const s = splitKey(k); const c = s && courses.find(x => x.code === s.code); return c && c.modules[s.idx] ? { c, m: c.modules[s.idx], idx: s.idx } : null; };
+  const getChapter = async k => chapterCache[k] || (chapterCache[k] = await fetch(`data/${k}.json`).then(r => r.json()));
 
-  const ring = f => `<div class="ring" style="--p:${Math.round(f * 100)}"><b>${Math.round(f * 100)}%</b></div>`;
+  /* ---------- simulation lab ---------- */
+  const T = {
+    wave: `<path d="M0 55 C 10 10,20 10,30 55 S50 100,60 55 S80 25,90 55 S110 80,120 55 S140 40,150 55 S170 65,180 55 S195 52,200 55" fill="none" stroke="#38bdf8" stroke-width="2.5"/><path d="M0 12 Q100 45 200 52" fill="none" stroke="#a78bfa" stroke-dasharray="4 4"/>`,
+    drive: `<path d="M0 55 C 12 45,22 45,30 55 S48 70,60 55 S78 25,90 55 S108 95,120 55 S138 10,150 55 S168 100,180 55 S195 15,200 30" fill="none" stroke="#38bdf8" stroke-width="2.5"/><text x="118" y="104" fill="#a78bfa" font-size="12">resonance</text>`,
+    orbit: `<ellipse cx="110" cy="55" rx="70" ry="38" fill="none" stroke="#38bdf8" stroke-opacity=".7"/><circle cx="80" cy="55" r="7" fill="#fde68a"/><circle cx="180" cy="55" r="5" fill="#38bdf8"/><path d="M80 55 L170 40 L178 52Z" fill="#a78bfa" fill-opacity=".35"/>`,
+    string: `<path d="M20 55 Q 45 15 70 55 T 120 55 T 170 55" fill="none" stroke="#38bdf8" stroke-width="2.5"/><path d="M20 55 Q 45 95 70 55 T 120 55 T 170 55" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="20" cy="55" r="3" fill="#e8ecff"/><circle cx="170" cy="55" r="3" fill="#e8ecff"/>`,
+    frame: `<circle cx="100" cy="55" r="42" fill="none" stroke="#9aa4c7" stroke-opacity=".6"/><path d="M100 55 C 115 40,130 45,135 30" fill="none" stroke="#38bdf8" stroke-width="2.5"/><path d="M100 55 L140 55" stroke="#a78bfa" stroke-dasharray="4 4"/><path d="M60 20 A 50 50 0 0 1 96 8" fill="none" stroke="#e8ecff" stroke-opacity=".6" marker-end=""/>`,
+    field: `<path d="M70 55 C 90 20,110 20,130 55" fill="none" stroke="#a78bfa"/><path d="M70 55 C 90 90,110 90,130 55" fill="none" stroke="#a78bfa"/><path d="M70 55 C 85 5,115 5,130 55" fill="none" stroke="#a78bfa" stroke-opacity=".5"/><path d="M70 55 H130" stroke="#a78bfa"/><circle cx="70" cy="55" r="10" fill="#38bdf8"/><circle cx="130" cy="55" r="10" fill="#a78bfa"/>`,
+    bridge: `<path d="M40 55 L100 20 L160 55 L100 90 Z" fill="none" stroke="#9aa4c7"/><line x1="100" y1="20" x2="100" y2="90" stroke="#38bdf8" stroke-width="2"/><circle cx="100" cy="55" r="9" fill="#070b1a" stroke="#38bdf8"/><text x="96" y="59" fill="#38bdf8" font-size="10">G</text>`,
+    clock: `<circle cx="60" cy="55" r="30" fill="none" stroke="#38bdf8"/><line x1="60" y1="55" x2="60" y2="32" stroke="#38bdf8" stroke-width="2"/><circle cx="140" cy="55" r="30" fill="none" stroke="#a78bfa"/><line x1="140" y1="55" x2="156" y2="42" stroke="#a78bfa" stroke-width="2"/>`,
+    photo: `<rect x="120" y="20" width="12" height="70" fill="#9aa4c7"/><path d="M20 30 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="160" cy="40" r="4" fill="#38bdf8"/><circle cx="175" cy="65" r="4" fill="#38bdf8"/><path d="M134 40 H150 M134 65 H165" stroke="#38bdf8" stroke-dasharray="3 3"/>`,
+    bohr: `<line x1="40" y1="95" x2="160" y2="95" stroke="#9aa4c7"/><line x1="40" y1="45" x2="160" y2="45" stroke="#9aa4c7"/><line x1="40" y1="30" x2="160" y2="30" stroke="#9aa4c7"/><line x1="40" y1="22" x2="160" y2="22" stroke="#9aa4c7" stroke-opacity=".6"/><line x1="100" y1="45" x2="100" y2="88" stroke="#38bdf8" stroke-width="2"/><rect x="172" y="25" width="14" height="70" rx="4" fill="#ef4444"/>`,
+  };
+  const SIMS = [
+    { id: 'damping', title: 'Damped oscillator', type: 'spring', preset: { m: 1, k: 20, b: 1, locked: ['drive'] }, k: 'PHY4CJ204-1', lesson: 2, pic: T.wave,
+      blurb: 'A mass on a spring with friction. See underdamped, critical and overdamped motion.', tries: ['Raise the damping b slowly and find where the oscillation just stops overshooting.', 'Compare how fast the envelope decays with b = 0.5 and b = 2.'] },
+    { id: 'resonance', title: 'Driven oscillator and resonance', type: 'spring', preset: { m: 1, k: 20, b: 0.5, drive: true, F0: 2, wd: 3 }, k: 'PHY4CJ204-1', lesson: 3, pic: T.drive,
+      blurb: 'Push the oscillator with a periodic force and watch the amplitude peak near the natural frequency.', tries: ['Move the drive frequency towards √(k/m) ≈ 4.5 rad/s.', 'Reduce the damping and notice the peak gets taller and sharper.'] },
+    { id: 'kepler', title: 'Kepler orbits', type: 'orbit', preset: { f: 1.2 }, k: 'PHY4CJ204-0', lesson: 0, pic: T.orbit,
+      blurb: 'Launch a planet with different speeds. Equal-time wedges show Kepler’s second law.', tries: ['Set the launch speed to exactly circular, then to 1.41 times it (escape).', 'Check that the shaded wedges have equal areas.'] },
+    { id: 'standing', title: 'Standing waves on a string', type: 'wave', preset: { n: 3, T: 100, mu: 10, parts: true }, k: 'PHY4CJ204-2', lesson: 3, pic: T.string,
+      blurb: 'Two travelling waves add up to a standing wave with fixed nodes.', tries: ['Turn on the two travelling parts and watch them pass through each other.', 'Change the tension and see the frequency change.'] },
+    { id: 'rotating', title: 'Rotating frame (Coriolis)', type: 'frame', preset: { w: 1.2, v: 0.6 }, k: 'PHY4CJ204-3', lesson: 2, pic: T.frame,
+      blurb: 'A ball rolled across a merry-go-round, seen from the ground and from the turning platform.', tries: ['Set the rotation to zero: both views agree.', 'Speed up the rotation and watch the curved path in the rotating view.'] },
+    { id: 'fieldlines', title: 'Electric field lines', type: 'field', preset: { q1: 2, q2: -2 }, k: 'PHY4CJ203-1', lesson: 0, pic: T.field,
+      blurb: 'Field lines of two point charges, for any sign and size.', tries: ['Make both charges positive and find the neutral point.', 'Make one charge much larger: far away it looks like a single charge.'] },
+    { id: 'wheatstone', title: 'Wheatstone bridge', type: 'bridge', preset: { R: 20, X: 47 }, k: 'PHY4CJ203-3', lesson: 0, pic: T.bridge,
+      blurb: 'Balance the bridge so no current flows through the galvanometer, and read the unknown resistance.', tries: ['Adjust R until the galvanometer reads zero.', 'Check that P/Q = R/X at balance.'] },
+    { id: 'dilation', title: 'Time dilation', type: 'dilation', preset: { b: 0.8 }, k: 'PHY4CJ205-0', lesson: 1, pic: T.clock,
+      blurb: 'A moving clock ticks slower. See how the Lorentz factor grows with speed.', tries: ['Set v = 0.6c: γ should be exactly 1.25.', 'Push v towards c and watch γ shoot up.'] },
+    { id: 'photoelectric', title: 'Photoelectric effect', type: 'photo', preset: { f: 7, I: 5, phi: 2.28 }, k: 'PHY4CJ205-1', lesson: 1, pic: T.photo,
+      blurb: 'Shine light on a metal. Only frequency, not brightness, decides whether electrons come out.', tries: ['Lower the frequency below the threshold: brightness no longer helps.', 'Switch metals and compare their work functions.'] },
+    { id: 'hydrogen', title: 'Hydrogen spectrum (Bohr)', type: 'bohr', preset: { u: 3, l: 2 }, k: 'PHY4CJ205-3', lesson: 2, pic: T.bohr,
+      blurb: 'Electron jumps between Bohr levels and the colour of the light they give out.', tries: ['Jump from n = 3 to n = 2: that is the red Hα line at 656 nm.', 'Jumps that end on n = 1 are ultraviolet (the Lyman series).'] },
+  ];
+  const MOUNT = () => ({ spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
+  const mountSims = root => root.querySelectorAll('.sim').forEach(el => (MOUNT()[el.dataset.type] || window.mountOscillator)(el, JSON.parse(el.dataset.preset)));
+  const simBox = (type, preset) => `<div class="sim" data-type="${esc(type)}" data-preset='${esc(JSON.stringify(preset || {}))}'></div>`;
+  const courseTitle = k => (modOf(k) || {}).c?.title || '';
+  const simCard = s => `<a class="glass labcard" href="#sim-${s.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${s.pic}</svg><h4>${esc(s.title)}</h4><small>${esc(courseTitle(s.k))}</small></a>`;
+
+  /* ---------- markdown (teacher's notes, tutor replies) ---------- */
+  function inline(s, base) {
+    return s
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img alt="${a}" src="${safeUrl(u, base)}" loading="lazy">`)
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${safeUrl(u, base)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
+  }
+  function safeUrl(u, base) {
+    if (/^(https?:|#)/i.test(u)) return u;
+    if (/^[a-z]+:/i.test(u)) return '#';
+    return (base || '') + u;
+  }
+  function md(src, base) {
+    const lines = esc(src).split(/\r?\n/);
+    let out = '', para = [], list = null;
+    const flush = () => {
+      if (para.length) { out += `<p>${inline(para.join(' '), base)}</p>`; para = []; }
+      if (list) { out += `</${list}>`; list = null; }
+    };
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i], t = l.trim();
+      if (t === '$$' || t === '```') {
+        flush();
+        const end = t, body = [];
+        while (++i < lines.length && lines[i].trim() !== end) body.push(lines[i]);
+        out += end === '$$' ? `<div class="formula">${body.join('<br>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
+        continue;
+      }
+      if (!t) { flush(); continue; }
+      let m;
+      if ((m = /^(#{1,4})\s+(.*)$/.exec(t))) { flush(); const n = Math.min(4, m[1].length + 1); out += `<h${n}>${inline(m[2], base)}</h${n}>`; continue; }
+      if ((m = /^&gt;\s?(.*)$/.exec(t))) { flush(); out += `<div class="tip note-tip">${inline(m[1], base)}</div>`; continue; }
+      if ((m = /^[-*]\s+(.*)$/.exec(t)) || (m = /^\d+[.)]\s+(.*)$/.exec(t))) {
+        if (para.length) { out += `<p>${inline(para.join(' '), base)}</p>`; para = []; }
+        const want = /^\d/.test(t) ? 'ol' : 'ul';
+        if (list !== want) { if (list) out += `</${list}>`; out += `<${want}>`; list = want; }
+        out += `<li>${inline(m[1], base)}</li>`;
+        continue;
+      }
+      if (list) { out += `</${list}>`; list = null; }
+      para.push(t);
+    }
+    flush();
+    return out;
+  }
+
+  /* ---------- teacher's notes ---------- */
+  const NOTE_RE = /^(PHY\dCJ\d{3})-module-(\d+)(?:-([^.]*))?\.(md|pdf)$/i;
+  let notesP = null;
+  const pretty = s => (s || '').replace(/[-_]+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
+  async function listNoteFiles() {
+    if (Array.isArray(CFG.notesFiles)) return CFG.notesFiles;
+    try {
+      const c = JSON.parse(sessionStorage.getItem('pr-notes') || 'null');
+      if (c && Date.now() - c.t < 5 * 60e3) return c.files;
+    } catch {}
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/notes?ref=${BRANCH}`);
+    if (!r.ok) throw new Error('list');
+    const files = (await r.json()).filter(f => f.type === 'file').map(f => f.name);
+    try { sessionStorage.setItem('pr-notes', JSON.stringify({ t: Date.now(), files })); } catch {}
+    return files;
+  }
+  function loadNotes() {
+    return notesP || (notesP = (async () => {
+      let files;
+      try { files = await listNoteFiles(); } catch { return { notes: [], failed: true }; }
+      files = files.filter(f => /\.(md|pdf)$/i.test(f) && f.toLowerCase() !== 'readme.md');
+      const notes = await Promise.all(files.map(async file => {
+        const m = NOTE_RE.exec(file);
+        const n = { file, code: m ? m[1].toUpperCase() : null, module: m ? +m[2] : null, pdf: /\.pdf$/i.test(file), title: '', date: '', body: '' };
+        n.k = n.code ? key(n.code, n.module - 1) : null;
+        if (n.pdf) { n.title = pretty(m ? m[3] : file.replace(/\.pdf$/i, '')) || `Module ${n.module} notes`; return n; }
+        try {
+          let text = await fetch(`notes/${encodeURIComponent(file)}`).then(r => r.ok ? r.text() : '');
+          const fm = /^---\s*\n([\s\S]*?)\n---\s*\n?/.exec(text);
+          if (fm) {
+            text = text.slice(fm[0].length);
+            fm[1].split('\n').forEach(line => { const p = /^(\w+):\s*(.*)$/.exec(line.trim()); if (p) n[p[1].toLowerCase() === 'title' ? 'title' : p[1].toLowerCase() === 'date' ? 'date' : '_'] = p[2].replace(/^["']|["']$/g, ''); });
+          }
+          if (!n.title) { const h = /^#\s+(.+)$/m.exec(text); n.title = h ? h[1] : pretty(m ? m[3] : file.replace(/\.md$/i, '')) || `Module ${n.module} notes`; }
+          n.body = text;
+        } catch {}
+        return n;
+      }));
+      notes.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.file.localeCompare(b.file));
+      return { notes };
+    })());
+  }
+  const fmtDate = d => { const t = Date.parse(d); return isNaN(t) ? '' : new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const noteMeta = n => { const mo = n.k && modOf(n.k); return [mo ? `${mo.c.title} · Module ${n.module}` : 'General', fmtDate(n.date), n.pdf ? 'PDF' : ''].filter(Boolean).join(' · '); };
+  const noteRow = n => `<a class="note" href="#n-${encodeURIComponent(n.file)}"><span class="badge2">${n.pdf ? 'PDF' : 'Note'}</span><div><b>${esc(n.title)}</b><small>${esc(noteMeta(n))}</small></div></a>`;
+  const noteBody = n => n.pdf
+    ? `<div class="pdfbox"><object data="notes/${encodeURIComponent(n.file)}" type="application/pdf"><p class="meta">This browser can't show the PDF here.</p></object><a class="btn ghost" href="notes/${encodeURIComponent(n.file)}" target="_blank" rel="noopener">Open the PDF</a></div>`
+    : `<div class="notebody">${md(n.body, 'notes/')}</div>`;
+  const newNoteUrl = (file, title) => `https://github.com/${REPO}/new/${BRANCH}/notes?filename=${encodeURIComponent(file)}&value=${encodeURIComponent(`---\ntitle: ${title}\ndate: ${new Date().toISOString().slice(0, 10)}\n---\n\nWrite your note here.\n`)}`;
+
+  /* ---------- AI tutor chat ---------- */
+  const chats = {};
+  function chatBox(el, topic, opts = {}) {
+    const id = topic ? topic.id : 'general';
+    const log = chats[id] || (chats[id] = []);
+    const label = topic ? topic.module : 'any physics topic';
+    const on = !!CFG.tutorUrl;
+    const starters = topic
+      ? ['Explain this module in simple words', 'What are the most important formulas here?', 'Give me one exam-style question to try']
+      : ['Why is the sky blue?', 'What is the difference between mass and weight?', 'Explain Gauss’s law simply'];
+    el.innerHTML = `<div class="glass chat">
+      <div class="chat-head"><b>Ask a doubt</b><small>about ${esc(label)}</small></div>
+      <div class="msgs" aria-live="polite"></div>
+      <div class="starters">${starters.map(s => `<button type="button" class="chip">${esc(s)}</button>`).join('')}</div>
+      <form class="ask-form"><input name="q" autocomplete="off" maxlength="2000" placeholder="${on ? `Type your question about ${esc(label)}…` : 'The AI tutor is not switched on yet'}" ${on ? '' : 'disabled'} aria-label="Your question"><button class="btn" ${on ? '' : 'disabled'}>Ask</button></form>
+      <p class="fine">AI answers can be wrong. Check with your notes or teacher.</p></div>`;
+    const msgs = el.querySelector('.msgs'), form = el.querySelector('form'), input = form.q, startersEl = el.querySelector('.starters');
+    const draw = (busy) => {
+      msgs.innerHTML = (log.length ? '' : `<div class="msg bot">${on ? `Hi! Ask me anything about ${esc(label)}. I explain step by step.` : 'The AI tutor will answer questions here once it is switched on. Until then, try the notes, concepts and simulator for this topic.'}</div>`)
+        + log.map(m => `<div class="msg ${m.role === 'user' ? 'me' : m.err ? 'bot err' : 'bot'}">${m.role === 'user' ? esc(m.content) : md(m.content)}</div>`).join('')
+        + (busy ? '<div class="msg bot typing"><i></i><i></i><i></i></div>' : '');
+      msgs.scrollTop = msgs.scrollHeight;
+      startersEl.hidden = !on || log.length > 0;
+    };
+    const ask = async q => {
+      q = q.trim(); if (!q || !on) return;
+      log.push({ role: 'user', content: q }); input.value = ''; input.disabled = true; draw(true);
+      try {
+        const r = await fetch(CFG.tutorUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic: topic ? { course: topic.course, module: topic.module, units: topic.units } : null, messages: log.filter(m => !m.err).map(({ role, content }) => ({ role, content })) }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.reply) log.push({ role: 'assistant', content: d.reply });
+        else { log.push({ role: 'assistant', content: d.error || 'The tutor could not answer just now. Please try again.', err: true }); }
+      } catch { log.push({ role: 'assistant', content: 'Could not reach the tutor. Check your internet connection and try again.', err: true }); }
+      input.disabled = false; draw(false); if (!opts.noFocus) input.focus();
+    };
+    form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+    startersEl.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+    draw(false);
+    return { ask, fill: q => { input.value = q; input.focus(); } };
+  }
+  const topicFor = k => { const mo = modOf(k); return mo && { id: k, course: `${mo.c.code} ${mo.c.title}`, module: mo.m.module, units: mo.m.units }; };
+
+  /* ---------- pages ---------- */
+  const ATOM = `<div class="atom" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><radialGradient id="cg"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs>
+    <circle class="core" cx="200" cy="200" r="80" fill="url(#cg)"/><circle cx="200" cy="200" r="22" fill="#e8ecff"/>
+    <g class="orb o1"><ellipse cx="200" cy="200" rx="170" ry="60" fill="none" stroke="#38bdf8" stroke-opacity=".55" transform="rotate(25 200 200)"/><circle cx="352" cy="270" r="9" fill="#38bdf8"/></g>
+    <g class="orb o2"><ellipse cx="200" cy="200" rx="170" ry="60" fill="none" stroke="#a78bfa" stroke-opacity=".55" transform="rotate(-35 200 200)"/><circle cx="66" cy="300" r="7" fill="#a78bfa"/></g>
+    <g class="orb o3"><ellipse cx="200" cy="200" rx="170" ry="60" fill="none" stroke="#e8ecff" stroke-opacity=".3" transform="rotate(90 200 200)"/><circle cx="200" cy="30" r="6" fill="#e8ecff"/></g></svg></div>`;
+  const searchForm = (q = '') => `<form class="search" data-search><input name="q" value="${esc(q)}" placeholder="Search a topic: Coriolis force, Bohr model, Gauss's law…" aria-label="Search topics"><button class="btn">Search</button></form>`;
+  const wireSearch = () => view.querySelectorAll('[data-search]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const q = f.q.value.trim(); if (q) location.hash = 'search=' + encodeURIComponent(q); }));
 
   function courseCard(c) {
     const n = courseDone(c), lessons = c.modules.filter((_, i) => CHAPTERS.includes(key(c.code, i))).length;
-    return `<a class="card" href="#c-${esc(c.code)}">${ring(n / c.modules.length)}
-      <div><div class="code">${esc(c.code)}</div><h3>${esc(c.title)}</h3>
+    return `<a class="card" href="#c-${esc(c.code)}"><div class="code">${esc(c.code)}</div><h3>${esc(c.title)}</h3>
       <div class="meta">${n} of ${c.modules.length} modules studied</div>${bar(n / c.modules.length)}
-      ${lessons ? `<span class="tag">${lessons} interactive lesson${lessons > 1 ? 's' : ''}</span>` : ''}</div></a>`;
+      ${lessons ? `<span class="tag">${lessons} interactive module${lessons > 1 ? 's' : ''}</span>` : ''}</a>`;
   }
 
-  const PICS = {
-    osc: `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0b1124"/><line x1="0" y1="100" x2="320" y2="100" stroke="#1e2a44"/><path d="M0 100 C 12 20,24 20,36 100 S60 172,72 100 S96 40,108 100 S132 150,144 100 S168 64,180 100 S204 132,216 100 S240 80,252 100 S276 116,288 100 S312 94,320 100" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M0 22 Q160 80 320 95" fill="none" stroke="#a78bfa" stroke-dasharray="5 5"/><path d="M0 178 Q160 120 320 105" fill="none" stroke="#a78bfa" stroke-dasharray="5 5"/></svg>`,
-    field: `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0b1124"/>${[-60,-35,-15,0,15,35,60].map(d => `<path d="M100 100 C 140 ${100 + d * 1.6}, 180 ${100 + d * 1.6}, 220 100" fill="none" stroke="#a78bfa" stroke-opacity=".8"/>`).join('')}${[0,1,2,3,4,5,6,7].map(i => `<line x1="100" y1="100" x2="${100 - 70 * Math.cos(i * 0.45 + 1.2)}" y2="${100 - 70 * Math.sin(i * 0.45 + 1.2) * (i % 2 ? 1 : -1)}" stroke="#a78bfa" stroke-opacity=".35"/>`).join('')}<circle cx="100" cy="100" r="16" fill="#38bdf8"/><text x="100" y="106" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">+</text><circle cx="220" cy="100" r="16" fill="#a78bfa"/><text x="220" y="106" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">−</text></svg>`,
-    atom: `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0b1124"/>${[30, 55, 80].map((r, i) => `<circle cx="110" cy="100" r="${r}" fill="none" stroke="#9aa4c7" stroke-opacity="${0.6 - i * 0.15}"/>`).join('')}<circle cx="110" cy="100" r="9" fill="#38bdf8"/><circle cx="190" cy="100" r="6" fill="#a78bfa"/><path d="M196 96 q10 -18 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#38bdf8" stroke-width="2.5"/><text x="232" y="128" fill="#9aa4c7" font-size="14" font-family="serif" font-style="italic">E = hν</text></svg>`,
-  };
-
   function home() {
-    const total = courses.reduce((a, c) => a + c.modules.length, 0);
-    const semCs = bySem(mySem), nextC = semCs.find(c => c.modules.some((_, i) => CHAPTERS.includes(key(c.code, i)))) || semCs[0];
-    const years = [['Year 1', ['I', 'II']], ['Year 2', ['III', 'IV']], ['Year 3', ['V', 'VI']], ['Year 4', ['VII', 'VIII']]];
+    const semCs = bySem(mySem);
     view.innerHTML = `
-      <section class="hero"><div class="wrap">
-        <div>
-          <span class="badge">Calicut University · BSc Physics Honours</span>
-          <h1>Understand physics, <span class="grad">don't just memorise it.</span></h1>
-          <p>Visual lessons, live simulations and practice problems for every core course in your syllabus.</p>
-          <div class="btn-row"><a class="btn" href="#c-${esc(nextC.code)}">Continue Semester ${esc(mySem)}</a><a class="btn ghost" href="#l-PHY4CJ204-1">Explore simulations</a></div>
-        </div>
-        <div class="atom" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><radialGradient id="cg"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs>
-          <circle class="core" cx="200" cy="200" r="80" fill="url(#cg)"/><circle cx="200" cy="200" r="22" fill="#e8ecff"/>
-          <g class="orb o1"><ellipse cx="200" cy="200" rx="170" ry="60" fill="none" stroke="#38bdf8" stroke-opacity=".55" transform="rotate(25 200 200)"/><circle cx="352" cy="270" r="9" fill="#38bdf8"/></g>
-          <g class="orb o2"><ellipse cx="200" cy="200" rx="170" ry="60" fill="none" stroke="#a78bfa" stroke-opacity=".55" transform="rotate(-35 200 200)"/><circle cx="66" cy="300" r="7" fill="#a78bfa"/></g>
-          <g class="orb o3"><ellipse cx="200" cy="200" rx="170" ry="60" fill="none" stroke="#e8ecff" stroke-opacity=".3" transform="rotate(90 200 200)"/><circle cx="200" cy="30" r="6" fill="#e8ecff"/></g>
-        </svg></div>
-      </div></section>
-      <div class="stats"><div class="wrap">
-        <div class="glass"><b>${courses.length}</b><span>core courses</span></div>
-        <div class="glass"><b>${total}</b><span>modules across 8 semesters</span></div>
-        <div class="glass"><b>${CHAPTERS.length}</b><span>interactive lessons so far</span></div>
-        <div class="glass"><b>${Object.keys(done).length}</b><span>modules you've studied</span></div>
-      </div></div>
+      <section class="hero"><div class="wrap"><div>
+        <span class="badge">BSc Physics Honours · Calicut University syllabus</span>
+        <h1>Every concept, <span class="grad">made visible.</span></h1>
+        <p>Study materials, teacher's notes, interactive simulators and an AI doubt-clearer for every core course, all in one place.</p>
+        ${searchForm()}
+        <div class="chips">${['Harmonic motion', 'Photoelectric effect', 'Wheatstone bridge', 'Kepler'].map(t => `<a class="chip" href="#search=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>
+      </div>${ATOM}</div></section>
+
+      <section class="band"><div class="wrap"><div class="pillars">
+        <a class="glass pillar" href="#library"><div class="ic" style="background:#38bdf8">1</div><h3>Study materials</h3><p>Every core course and module, with concept lessons and practice problems.</p><span class="more">Browse the library</span></a>
+        <a class="glass pillar" href="#lab"><div class="ic" style="background:#a78bfa">2</div><h3>Simulation lab</h3><p>Concept clarifiers: change one thing and see what happens. ${SIMS.length} simulators and growing.</p><span class="more">Open the lab</span></a>
+        <a class="glass pillar" href="#notes"><div class="ic" style="background:#e8ecff">3</div><h3>Teacher's notes</h3><p>Notes, tips and exam pointers from your teacher for each module.</p><span class="more">Read notes</span></a>
+        <a class="glass pillar" href="#ask"><div class="ic" style="background:var(--grad)">?</div><h3>Ask a doubt</h3><p>An AI tutor that answers questions on the topic you're studying.</p><span class="more">Ask now</span></a>
+      </div></div></section>
 
       <section class="band"><div class="wrap">
-        <div class="sec-head"><div><div class="kicker">Featured</div><h2>What's new this week</h2><p class="sub">Semester IV is now complete: all three courses, every module</p></div></div>
-        <div class="stories">
-          <a class="story glass" href="#l-PHY4CJ204-1"><div class="pic">${PICS.osc}</div><div class="tagline">Mechanics II · Now available</div>
-            <h3>Why a shock absorber is tuned to critical damping</h3><p>Six short lessons on oscillators, from springs and pendulums to resonance in LCR circuits, with a simulator you can drive yourself and 12 practice problems.</p></a>
-          <a class="story glass" href="#l-PHY4CJ203-1"><div class="pic">${PICS.field}</div><div class="tagline">Electrodynamics I · Now available</div>
-            <h3>Electric fields you can see</h3><p>Vector analysis, electrostatics, magnetostatics and bridges, with a live field-line map and a Wheatstone bridge you can balance.</p></a>
-          <a class="story glass" href="#l-PHY4CJ205-3"><div class="pic">${PICS.atom}</div><div class="tagline">Modern Physics · Now available</div>
-            <h3>From photons to the Bohr atom</h3><p>Relativity, photons, matter waves and the Bohr atom, with time-dilation, photoelectric and hydrogen-spectrum simulators.</p></a>
-        </div>
+        <div class="sec-head row-head"><div><div class="kicker">Concept clarifiers</div><h2>Simulation lab</h2><p class="sub">Pick a concept and play with it</p></div><a class="btn ghost" href="#lab">All ${SIMS.length} simulators</a></div>
+        <div class="lab">${SIMS.slice(0, 4).map(simCard).join('')}</div>
+      </div></section>
+
+      <section class="band"><div class="wrap two">
+        <div><div class="kicker">From your teacher</div><h2>Latest notes</h2><div class="glass notelist" id="latest"><p class="meta pad">Loading notes…</p></div></div>
+        <div><div class="kicker">Doubt clearer</div><h2>Ask a doubt</h2><div id="homechat"></div></div>
       </div></section>
 
       <section class="band"><div class="wrap">
-        <div class="sec-head"><div><h2>Semester ${esc(mySem)}: your courses</h2><p class="sub">Change your semester from the menu at the top.</p></div></div>
+        <div class="sec-head"><h2>Semester ${esc(mySem)}: your courses</h2><p class="sub">Change your semester from the menu at the top.</p></div>
         <div class="grid">${semCs.map(courseCard).join('')}</div>
-      </div></section>
-
-      <section class="band" id="all"><div class="wrap">
-        <div class="sec-head"><div><h2>Course catalogue</h2><p class="sub">Major core courses of the BSc Physics Honours programme, University of Calicut (CUFYUGP 2024)</p></div></div>
-        <div class="years">${years.map(([y, sems]) => `<div class="year glass"><h3>${y}</h3>${sems.map(s => `<h4>Semester ${s}</h4>${bySem(s).map(c => `<a href="#c-${esc(c.code)}"><small>${esc(c.code)}</small>${esc(c.title)}</a>`).join('')}`).join('')}</div>`).join('')}</div>
-      </div></section>
-
-      <section class="band" id="how"><div class="wrap">
-        <div class="sec-head"><div><h2>How it works</h2><p class="sub">Every module follows the same four steps.</p></div></div>
-        <div class="grid">
-          ${[['Learn', 'Short lessons, one per syllabus unit, with the key equations and what they mean.'],
-             ['Try', 'Live simulations: change a parameter and watch the system respond.'],
-             ['Practise', 'Exam-style problems with a full worked solution after each answer.'],
-             ['Track', 'Tick off modules as you go and see your progress for each course and semester.']]
-            .map(([h, t], i) => `<div class="card"><div class="step-n">${i + 1}</div><h3>${h}</h3><p class="meta">${t}</p></div>`).join('')}
-        </div>
       </div></section>`;
-    if (location.hash === '#all' || location.hash === '#how') document.getElementById(location.hash.slice(1)).scrollIntoView();
+    wireSearch();
+    chatBox(document.getElementById('homechat'), null, { noFocus: true });
+    loadNotes().then(({ notes, failed }) => {
+      const el = document.getElementById('latest'); if (!el) return;
+      el.innerHTML = notes.length ? notes.slice(0, 4).map(noteRow).join('') + `<a class="note more-row" href="#notes">All teacher's notes</a>`
+        : `<p class="meta pad">${failed ? 'Notes could not be loaded right now.' : 'No notes yet. Your teacher’s notes will appear here.'}</p>`;
+    });
+  }
+
+  function library() {
+    const years = [['Year 1', ['I', 'II']], ['Year 2', ['III', 'IV']], ['Year 3', ['V', 'VI']], ['Year 4', ['VII', 'VIII']]];
+    const total = courses.reduce((a, c) => a + c.modules.length, 0);
+    view.innerHTML = `<div class="wrap">
+      <div class="page-head"><div class="kicker">Study materials</div><h1 class="page-title">The library</h1>
+        <p class="sub">${courses.length} core courses, ${total} modules. Each module has its syllabus, teacher's notes and an AI tutor; ${CHAPTERS.length} also have full concept lessons, simulators and practice.</p>${searchForm()}</div>
+      <section class="band"><h2>Semester ${esc(mySem)}</h2><br><div class="grid">${bySem(mySem).map(courseCard).join('')}</div></section>
+      <section class="band"><h2>All courses</h2><br>
+        <div class="years">${years.map(([y, sems]) => `<div class="year glass"><h3>${y}</h3>${sems.map(s => `<h4>Semester ${s}</h4>${bySem(s).map(c => `<a href="#c-${esc(c.code)}"><small>${esc(c.code)}</small>${esc(c.title)}</a>`).join('')}`).join('')}</div>`).join('')}</div>
+      </section></div>`;
+    wireSearch();
+  }
+
+  function lab() {
+    const groups = {};
+    SIMS.forEach(s => (groups[courseTitle(s.k)] = groups[courseTitle(s.k)] || []).push(s));
+    view.innerHTML = `<div class="wrap">
+      <div class="page-head"><div class="kicker">Concept clarifiers</div><h1 class="page-title">Simulation lab</h1>
+        <p class="sub">Each simulator isolates one idea. Change a value, predict what will happen, then watch.</p></div>
+      ${Object.entries(groups).map(([t, list]) => `<section class="band"><h2>${esc(t)}</h2><br><div class="lab">${list.map(simCard).join('')}</div></section>`).join('')}
+    </div>`;
+  }
+
+  function simPage(id) {
+    const s = SIMS.find(x => x.id === id); if (!s) return notFound();
+    const mo = modOf(s.k);
+    view.innerHTML = `<div class="wrap">
+      <div class="crumbs"><a href="#lab">Simulation lab</a> › ${esc(mo.c.title)}</div>
+      <div class="lesson-head"><div class="code">${esc(mo.c.code)} · Module ${mo.idx + 1}: ${esc(mo.m.module)}</div><h1 class="page-title">${esc(s.title)}</h1><p>${esc(s.blurb)}</p></div>
+      <div class="simpage">
+        <div>${simBox(s.type, s.preset)}</div>
+        <aside>
+          <div class="glass pad"><h3>Things to try</h3><ol>${s.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+            <a class="btn ghost" href="#l-${s.k}/concepts">Read the concept</a></div>
+          <div id="simchat"></div>
+        </aside>
+      </div></div>`;
+    mountSims(view);
+    chatBox(document.getElementById('simchat'), topicFor(s.k), { noFocus: true });
+  }
+
+  async function notesPage() {
+    view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">From your teacher</div><h1 class="page-title">Teacher's notes</h1>
+      <p class="sub">Notes, tips and exam pointers for each module. <a href="#notes-help">Teachers: how to add a note</a></p></div><div id="nl"><p class="loading">Loading notes…</p></div></div>`;
+    const { notes, failed } = await loadNotes();
+    const el = document.getElementById('nl'); if (!el) return;
+    if (!notes.length) { el.innerHTML = `<p class="loading">${failed ? 'Notes could not be loaded right now. Please try again later.' : 'No notes yet.'}</p>`; return; }
+    const groups = {};
+    notes.forEach(n => { const mo = n.k && modOf(n.k); const g = mo ? `${mo.c.code} · ${mo.c.title}` : 'General notes'; (groups[g] = groups[g] || []).push(n); });
+    el.innerHTML = Object.keys(groups).sort().map(g => `<section class="band"><h2>${esc(g)}</h2><br><div class="glass notelist">${groups[g].map(noteRow).join('')}</div></section>`).join('');
+  }
+
+  async function notePage(file) {
+    view.innerHTML = '<p class="loading">Loading note…</p>';
+    const { notes } = await loadNotes();
+    const n = notes.find(x => x.file === file); if (!n) return notFound();
+    const mo = n.k && modOf(n.k);
+    view.innerHTML = `<div class="wrap">
+      <div class="crumbs"><a href="#notes">Teacher's notes</a>${mo ? ` › <a href="#l-${n.k}">${esc(mo.c.title)}, module ${n.module}</a>` : ''}</div>
+      <article class="lesson notepage"><div class="unit">${esc(noteMeta(n))}</div><h1 class="page-title">${esc(n.title)}</h1>${noteBody(n)}</article>
+      ${mo ? `<a class="btn ghost" href="#l-${n.k}">Open this module</a>` : ''}</div>`;
+  }
+
+  function notesHelp() {
+    const sample = courses.find(c => c.code === 'PHY4CJ204') || courses[0];
+    view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">For teachers</div><h1 class="page-title">How to add a note</h1>
+      <p class="sub">Notes live in the <b>notes</b> folder of the site's GitHub repository. Anything you add there shows up on the site within a minute or two.</p></div>
+      <div class="steps">
+        <div class="glass pad"><div class="step-n">1</div><h3>Open the module</h3><p class="meta">Go to the module on this site, open the <b>Teacher's notes</b> tab and press <b>Add a note</b>. GitHub opens with the file name and a template filled in.</p></div>
+        <div class="glass pad"><div class="step-n">2</div><h3>Write</h3><p class="meta">Type your note. Use <code>## </code> for headings, <code>- </code> for lists, <code>**bold**</code>, and a line starting with <code>&gt;</code> for a highlighted tip. Put an equation between two <code>$$</code> lines.</p></div>
+        <div class="glass pad"><div class="step-n">3</div><h3>Commit</h3><p class="meta">Press <b>Commit changes</b>. That's it. To edit later, open the note's file on GitHub and press the pencil.</p></div>
+      </div>
+      <section class="band"><h2>PDFs and scanned notes</h2><p class="sub">Use <a href="https://github.com/${REPO}/upload/${BRANCH}/notes" target="_blank" rel="noopener">Upload files</a> and name the file like <code>${esc(sample.code)}-module-2-handout.pdf</code>. The number is the module number from the syllabus.</p></section>
+      <section class="band"><h2>File names</h2><div class="glass pad"><p><code>${esc(sample.code)}-module-2.md</code> is a note for ${esc(sample.title)}, module 2.<br><code>${esc(sample.code)}-module-2-exam-tips.md</code> is a second note on the same module.<br>Any other name, such as <code>study-plan.md</code>, appears under General notes.</p></div></section>
+    </div>`;
+  }
+
+  function askPage() {
+    const opts = courses.map(c => `<optgroup label="Semester ${esc(c.semester)} · ${esc(c.title)}">${c.modules.map((m, i) => `<option value="${key(c.code, i)}">${esc(c.title)}: ${esc(m.module)}</option>`).join('')}</optgroup>`).join('');
+    const pick = store.get('pr-ask-topic', '');
+    view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">Doubt clearer</div><h1 class="page-title">Ask a doubt</h1>
+      <p class="sub">Choose what you're studying so the tutor answers at the right level, then ask.</p>
+      <label class="topicpick">Topic <select id="topic"><option value="">Any physics topic</option>${opts}</select></label></div>
+      <div id="askchat" class="askwide"></div></div>`;
+    const sel = document.getElementById('topic');
+    sel.value = modOf(pick) ? pick : '';
+    const draw = () => chatBox(document.getElementById('askchat'), sel.value ? topicFor(sel.value) : null);
+    sel.addEventListener('change', () => { store.set('pr-ask-topic', sel.value); draw(); });
+    draw();
   }
 
   function course(code) {
     const c = courses.find(x => x.code === code);
     if (!c) return notFound();
-    const render = () => {
+    const render = notes => {
       view.innerHTML = `<div class="wrap">
-        <div class="crumbs"><a href="#">All courses</a> › Semester ${esc(c.semester)}</div>
-        <div class="course-head"><div><div class="code">${esc(c.code)}</div><h1 class="page-title">${esc(c.title)}</h1>
-          <div>${courseDone(c)} of ${c.modules.length} modules studied</div></div>${ring(courseDone(c) / c.modules.length)}</div>
+        <div class="crumbs"><a href="#library">Library</a> › Semester ${esc(c.semester)}</div>
+        <div class="course-head"><div class="code">${esc(c.code)}</div><h1 class="page-title">${esc(c.title)}</h1>
+          <div class="meta">${courseDone(c)} of ${c.modules.length} modules studied</div>${bar(courseDone(c) / c.modules.length)}</div>
         ${c.modules.map((m, i) => {
-          const k = key(c.code, i), has = CHAPTERS.includes(k);
+          const k = key(c.code, i), has = CHAPTERS.includes(k), nn = notes.filter(n => n.k === k).length, ns = SIMS.filter(s => s.k === k).length;
           return `<div class="module">
             <button class="check" data-k="${k}" aria-pressed="${isDone(k)}" aria-label="Mark module ${i + 1} studied">${isDone(k) ? '✓' : ''}</button>
             <div><h3>Module ${i + 1}: ${esc(m.module)}</h3>
-              ${m.units.length ? `<ul>${m.units.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}
-              ${has ? `<a class="btn" href="#l-${k}">Open lesson, simulator and practice</a>` : '<div class="soon">Lesson coming soon</div>'}
+              <div class="pills">${nn ? `<span class="tag">${nn} teacher's note${nn > 1 ? 's' : ''}</span>` : ''}${has ? '<span class="tag">Concept lessons</span><span class="tag">Practice</span>' : ''}${ns ? `<span class="tag">${ns} simulator${ns > 1 ? 's' : ''}</span>` : ''}<span class="tag">AI tutor</span></div>
+              ${m.units.length ? `<details><summary>${m.units.length} syllabus units</summary><ul>${m.units.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}
+              <a class="btn" href="#l-${k}">Open module</a>
             </div></div>`;
         }).join('')}</div>`;
-      view.querySelectorAll('.check').forEach(b => b.addEventListener('click', () => { toggle(b.dataset.k); render(); }));
+      view.querySelectorAll('.check').forEach(b => b.addEventListener('click', () => { toggle(b.dataset.k); render(notes); }));
     };
-    render();
+    render([]);
+    loadNotes().then(({ notes }) => { if (location.hash === '#c-' + code) render(notes); });
   }
 
   function block(b) {
     if (b.kind === 'text') return `<p>${esc(b.text)}</p>`;
     if (b.kind === 'formula') return `<div class="formula">${esc(b.text)}${b.note ? `<small>${esc(b.note)}</small>` : ''}</div>`;
     if (b.kind === 'tip') return `<div class="tip">${esc(b.text)}</div>`;
-    if (b.kind === 'sim') return `<div class="sim" data-type="${esc(b.type || 'spring')}" data-preset='${esc(JSON.stringify(b.preset || {}))}'></div>`;
+    if (b.kind === 'sim') return simBox(b.type || 'spring', b.preset);
     return '';
   }
 
-  async function lesson(k) {
-    if (!CHAPTERS.includes(k)) return notFound();
-    view.innerHTML = '<p class="loading">Loading lesson…</p>';
-    const ch = chapterCache[k] || (chapterCache[k] = await fetch(`data/${k}.json`).then(r => r.json()));
-    const c = courses.find(x => x.code === ch.courseCode);
-    let tab = 'learn', score = { right: 0, tried: 0 };
+  async function moduleView(k, wantTab) {
+    const mo = modOf(k); if (!mo) return notFound();
+    const { c, m, idx } = mo;
+    const has = CHAPTERS.includes(k);
+    view.innerHTML = '<p class="loading">Loading module…</p>';
+    const [ch, { notes: all }] = await Promise.all([has ? getChapter(k) : null, loadNotes()]);
+    if (location.hash.slice(1).split('/')[0] !== 'l-' + k) return;
+    const notes = all.filter(n => n.k === k), sims = SIMS.filter(s => s.k === k), topic = topicFor(k);
+    const tabs = [['notes', `Teacher's notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', 'Simulator']] : []), ...(ch ? [['practice', `Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
+    let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
+    let score = { right: 0, tried: 0 }, chat = null;
+    const addUrl = newNoteUrl(`${c.code}-module-${idx + 1}${notes.length ? '-' + (notes.length + 1) : ''}.md`, m.module);
+
+    const panel = () => {
+      if (tab === 'notes') return notes.length
+        ? notes.map(n => `<article class="lesson"><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2>${noteBody(n)}</article>`).join('') + `<a class="linkbtn small" href="${addUrl}" target="_blank" rel="noopener">Teachers: add another note</a>`
+        : `<div class="glass pad empty"><h3>No teacher's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
+           <a class="btn ghost" href="${addUrl}" target="_blank" rel="noopener">Teachers: add a note</a> <a class="linkbtn" href="#notes-help">How it works</a></div>`;
+      if (tab === 'concepts') {
+        const units = m.units.length ? `<div class="glass pad units"><h3>Syllabus units</h3><p class="meta">Tap a unit to ask the AI tutor about it.</p><div class="unitlist">${m.units.map(u => `<button class="unitbtn" data-unit="${esc(u)}">${esc(u)}<span>Ask</span></button>`).join('')}</div></div>` : '';
+        if (!ch) return `<div class="glass pad empty"><h3>Interactive concept lessons for this module are coming</h3><p class="meta">Until then, use the syllabus units below with the AI tutor${notes.length ? ', and read the teacher’s notes' : ''}.</p></div>${units}`;
+        return `<div class="lesson-layout">
+          <nav class="toc">${ch.lessons.map((l, i) => `<a href="#" data-jump="u${i}"><small>${esc(l.unit)}</small>${esc(l.title)}</a>`).join('')}</nav>
+          <div>${ch.lessons.map((l, i) => `<article class="lesson" id="u${i}"><div class="unit">${esc(l.unit)}</div><h2>${esc(l.title)}</h2>${l.blocks.map(block).join('')}</article>`).join('')}${units}</div></div>`;
+      }
+      if (tab === 'sim') return sims.map(s => `<div class="simpage"><div><h2 class="simtitle">${esc(s.title)}</h2><p class="meta">${esc(s.blurb)}</p>${simBox(s.type, s.preset)}</div>
+          <aside><div class="glass pad"><h3>Things to try</h3><ol>${s.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></aside></div>`).join('');
+      if (tab === 'practice') return `<div class="score"><span id="score">Score: 0 / 0</span><button class="linkbtn" data-restart>Start over</button></div>
+        ${ch.problems.map((p, i) => `<div class="problem" data-p="${i}"><div class="unit">Q${i + 1} · ${esc(p.unit)}</div><p>${esc(p.question)}</p>
+          ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`).join('')}`;
+      return '<div id="modchat" class="askwide"></div>';
+    };
+
     const render = () => {
+      history.replaceState(null, '', `#l-${k}/${tab}`);
       view.innerHTML = `<div class="wrap">
-        <div class="crumbs"><a href="#">All courses</a> › <a href="#c-${esc(c.code)}">${esc(c.title)}</a></div>
-        <div class="lesson-head"><div class="code" style="color:var(--lime)">${esc(c.code)} · ${esc(c.title)}</div><h1 class="page-title">${esc(ch.title)}</h1><p>${esc(ch.summary)}</p></div>
-        <div class="tabs" role="tablist">
-          <button role="tab" data-tab="learn" aria-selected="${tab === 'learn'}">Learn</button>
-          <button role="tab" data-tab="practice" aria-selected="${tab === 'practice'}">Practice (${ch.problems.length})</button>
-        </div>
-        ${tab === 'learn' ? `<div class="lesson-layout">
-            <nav class="toc">${ch.lessons.map((l, i) => `<a href="#l-${k}" data-jump="u${i}"><small>${esc(l.unit)}</small>${esc(l.title)}</a>`).join('')}</nav>
-            <div>${ch.lessons.map((l, i) => `<article class="lesson" id="u${i}"><div class="unit">${esc(l.unit)}</div><h2>${esc(l.title)}</h2>${l.blocks.map(block).join('')}</article>`).join('')}</div>
-          </div>`
-        : `<div class="score"><span id="score">Score: 0 / 0</span><button class="linkbtn" data-restart>Start over</button></div>
-           ${ch.problems.map((p, i) => `<div class="problem" data-p="${i}"><div class="unit">Q${i + 1} · ${esc(p.unit)}</div><p>${esc(p.question)}</p>
-             ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`).join('')}`}
+        <div class="crumbs"><a href="#library">Library</a> › <a href="#c-${esc(c.code)}">${esc(c.title)}</a></div>
+        <div class="lesson-head"><div class="code">${esc(c.code)} · ${esc(c.title)} · Module ${idx + 1}</div><h1 class="page-title">${esc(ch ? ch.title : m.module)}</h1><p>${esc(ch ? ch.summary : `${m.units.length} syllabus units. Notes, concept help and an AI tutor for this module.`)}</p></div>
+        <div class="tabs" role="tablist">${tabs.map(([id, label]) => `<button role="tab" data-tab="${id}" aria-selected="${tab === id}">${label}</button>`).join('')}</div>
+        <div class="panel">${panel()}</div>
         <div class="done-row"><button class="btn dark" data-done>${isDone(k) ? '✓ Module marked as studied' : 'Mark this module as studied'}</button></div>
       </div>`;
       view.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; score = { right: 0, tried: 0 }; render(); }));
       view.querySelector('[data-done]').addEventListener('click', () => { toggle(k); render(); });
       view.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); }));
-      view.querySelectorAll('.sim').forEach(el => ({ spring: mountOscillator, orbit: mountOrbit, wave: mountWave, frame: mountFrame, field: mountField, bridge: mountBridge, dilation: mountDilation, photo: mountPhoto, bohr: mountBohr }[el.dataset.type] || mountOscillator)(el, JSON.parse(el.dataset.preset)));
+      view.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => { tab = 'ask'; render(); chat && chat.fill(`Explain "${b.dataset.unit.replace(/^\d+\.\s*/, '')}" step by step.`); }));
+      mountSims(view);
+      const mc = document.getElementById('modchat'); chat = mc ? chatBox(mc, topic) : null;
       const restart = view.querySelector('[data-restart]');
       if (restart) restart.addEventListener('click', () => { score = { right: 0, tried: 0 }; render(); });
       view.querySelectorAll('.problem').forEach(card => {
@@ -172,19 +453,49 @@
     render();
   }
 
-  function notFound() { view.innerHTML = `<div class="wrap"><p class="loading">Page not found. <a href="#">Back to all courses</a></p></div>`; }
+  async function search(q) {
+    view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">Search</div><h1 class="page-title">Results for “${esc(q)}”</h1>${searchForm(q)}</div><div id="res"><p class="loading">Searching…</p></div></div>`;
+    wireSearch();
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const items = [];
+    courses.forEach(c => c.modules.forEach((m, i) => items.push({ kind: 'Module', title: m.module, sub: `${c.code} · ${c.title} · Module ${i + 1}`, text: `${c.title} ${m.units.join(' ')}`, href: `#l-${key(c.code, i)}`, rank: 2 })));
+    SIMS.forEach(s => items.push({ kind: 'Simulator', title: s.title, sub: courseTitle(s.k), text: s.blurb, href: `#sim-${s.id}`, rank: 1 }));
+    const [chs, { notes }] = await Promise.all([Promise.all(CHAPTERS.map(k => getChapter(k).catch(() => null))), loadNotes()]);
+    chs.forEach((ch, ci) => ch && ch.lessons.forEach(l => items.push({ kind: 'Concept', title: l.title, sub: `${courseTitle(CHAPTERS[ci])} · ${ch.title}`, text: l.blocks.map(b => b.text || '').join(' '), href: `#l-${CHAPTERS[ci]}/concepts`, rank: 1 })));
+    notes.forEach(n => items.push({ kind: "Teacher's note", title: n.title, sub: noteMeta(n), text: n.body, href: `#n-${encodeURIComponent(n.file)}`, rank: 0 }));
+    const hits = items.map(it => {
+      const t = it.title.toLowerCase(), all = `${t} ${it.sub} ${it.text}`.toLowerCase();
+      if (!words.every(w => all.includes(w))) return null;
+      return { ...it, score: words.filter(w => t.includes(w)).length * 10 - it.rank };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 40);
+    const el = document.getElementById('res'); if (!el) return;
+    el.innerHTML = hits.length ? `<div class="glass notelist">${hits.map(h => `<a class="note" href="${h.href}"><span class="badge2">${esc(h.kind)}</span><div><b>${esc(h.title)}</b><small>${esc(h.sub)}</small></div></a>`).join('')}</div>`
+      : `<div class="glass pad empty"><h3>Nothing found</h3><p class="meta">Try a shorter word, or ask the AI tutor directly.</p><a class="btn" href="#ask">Ask a doubt</a></div>`;
+  }
+
+  function notFound() { view.innerHTML = `<div class="wrap"><p class="loading">Page not found. <a href="#">Back to the home page</a></p></div>`; }
 
   function route() {
-    const h = location.hash.slice(1);
-    if (h.startsWith('c-')) course(h.slice(2));
-    else if (h.startsWith('l-')) lesson(h.slice(2));
+    const h = decodeURIComponent(location.hash.slice(1));
+    const [head, sub] = h.split('/');
+    document.querySelectorAll('.mainnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + head));
+    if (head.startsWith('c-')) course(head.slice(2));
+    else if (head.startsWith('l-')) moduleView(head.slice(2), sub);
+    else if (head.startsWith('sim-')) simPage(head.slice(4));
+    else if (h.startsWith('n-')) notePage(h.slice(2));
+    else if (h.startsWith('search=')) search(h.slice(7));
+    else if (head === 'library' || head === 'all') library();
+    else if (head === 'lab') lab();
+    else if (head === 'notes') notesPage();
+    else if (head === 'notes-help') notesHelp();
+    else if (head === 'ask') askPage();
     else home();
-    if (location.hash !== '#all' && location.hash !== '#how') window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }
 
   semSel.innerHTML = SEMS.map(s => `<option value="${s}">${s}</option>`).join('');
   semSel.value = mySem;
-  semSel.addEventListener('change', () => { mySem = semSel.value; store.set('bscphys-semester', mySem); if (!location.hash) home(); else location.hash = ''; });
+  semSel.addEventListener('change', () => { mySem = semSel.value; store.set('bscphys-semester', mySem); route(); });
 
   fetch('data/syllabus.json').then(r => r.json()).then(d => { courses = d; route(); window.addEventListener('hashchange', route); })
     .catch(() => { view.innerHTML = '<p class="loading">Could not load the syllabus data.</p>'; });

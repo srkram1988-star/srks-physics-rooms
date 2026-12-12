@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Physics Rooms</title>
-<meta name="claude:search" content="Physics Rooms is a study website for BSc Physics Honours core courses, in a dark space theme. Students browse courses by year and semester, track the modules they have studied, read visual lessons, use live simulations and try practice problems. Deep night-sky background with soft blue and violet glows, glass cards and an animated atom on the front page.">
+<meta name="claude:search" content="Physics Rooms is a study repository and concept clarifier for BSc Physics Honours core courses, in a dark space theme. It has a library of study materials for every module, a simulation lab of interactive concept simulators, teacher's notes for each module, and an AI tutor chat for clearing students' doubts. Deep night-sky background with soft blue and violet glows, glass cards and an animated atom on the front page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -17,22 +17,24 @@
     Physics Rooms
   </a>
   <nav class="mainnav">
-    <a href="#all">Courses</a>
-    <a class="opt-nav" href="#l-PHY4CJ204-1">Simulations</a>
-    <a class="opt-nav" href="#how">How it works</a>
+    <a href="#library">Study materials</a>
+    <a href="#lab">Simulation lab</a>
+    <a href="#notes">Teacher's notes</a>
+    <a href="#ask">Ask a doubt</a>
     <label class="sem-pick">Semester <select id="sem"></select></label>
   </nav>
 </div></header>
 <main id="view"><p class="loading">Loading the syllabus…</p></main>
 <footer class="foot"><div class="wrap">
   <div class="cols">
-    <div><h4>Physics Rooms</h4><p>An independent study companion for students following the University of Calicut BSc Physics Honours syllabus (CUFYUGP 2024). Your progress is saved in this browser only.</p></div>
-    <div><h4>Study</h4><a href="#all">Course catalogue</a><a href="#c-PHY4CJ204">Mechanics II</a><a href="#l-PHY4CJ204-1">Harmonic Motion lesson</a></div>
-    <div><h4>Years</h4><a href="#all">Year 1 · Semesters I–II</a><a href="#all">Year 2 · Semesters III–IV</a><a href="#all">Year 3 · Semesters V–VI</a><a href="#all">Year 4 · Semesters VII–VIII</a></div>
-    <div><h4>About</h4><a href="#how">How it works</a><a href="https://github.com/srkram1988-star/srks-physics-rooms">Source on GitHub</a></div>
+    <div><h4>Physics Rooms</h4><p>A study repository and concept clarifier for the University of Calicut BSc Physics Honours syllabus (CUFYUGP 2024). Your progress is saved in this browser only.</p></div>
+    <div><h4>Study</h4><a href="#library">Study materials</a><a href="#lab">Simulation lab</a><a href="#notes">Teacher's notes</a><a href="#ask">Ask a doubt</a></div>
+    <div><h4>Semester IV</h4><a href="#c-PHY4CJ203">Electrodynamics I</a><a href="#c-PHY4CJ204">Mechanics II</a><a href="#c-PHY4CJ205">Modern Physics</a></div>
+    <div><h4>For teachers</h4><a href="#notes-help">How to add a note</a><a href="https://github.com/srkram1988-star/srks-physics-rooms">Source on GitHub</a></div>
   </div>
   <div class="legal">Not an official university website. Course codes and titles follow the published syllabus.</div>
 </div></footer>
+<script src="config.js"></script>
 <script src="sim.js"></script>
 <script src="sims2.js"></script>
 <script src="sims3.js"></script>
