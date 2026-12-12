@@ -166,7 +166,7 @@
   const courseTitle = k => (modOf(k) || {}).c?.title || '';
   const simCard = s => `<a class="glass labcard" href="#sim-${s.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${s.pic || T.wave}</svg><h4>${esc(s.title)}</h4><small>${esc(courseTitle(s.k))}</small></a>`;
 
-  /* ---------- markdown (teacher's notes, tutor replies) ---------- */
+  /* ---------- markdown (SRK's notes, tutor replies) ---------- */
   function inline(s, base) {
     return s
       .replace(/`([^`]+)`/g, '<code>$1</code>')
@@ -228,7 +228,7 @@
     return out;
   }
 
-  /* ---------- teacher's notes ---------- */
+  /* ---------- SRK's notes ---------- */
   const NOTE_RE = /^(PHY\dCJ\d{3})-module-(\d+)(?:-([^.]*))?\.(md|pdf)$/i;
   let notesP = null;
   const pretty = s => (s || '').replace(/[-_]+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
@@ -416,7 +416,7 @@
       <section class="hero"><div class="wrap"><div>
         <span class="badge">BSc Physics Honours · Calicut University syllabus</span>
         <h1>Every concept, <span class="grad">made visible.</span></h1>
-        <p>Study materials, teacher's notes, interactive simulators and an AI doubt-clearer for every core course, all in one place.</p>
+        <p>Study materials, SRK's notes, interactive simulators and an AI doubt-clearer for every core course, all in one place.</p>
         ${searchForm()}
         <div class="chips">${['Harmonic motion', 'Photoelectric effect', 'Wheatstone bridge', 'Kepler'].map(t => `<a class="chip" href="#search=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>
       </div>${ATOM}</div></section>
@@ -432,7 +432,7 @@
       </div></section>
 
       <section class="band"><div class="wrap two">
-        <div><div class="kicker">From your teacher</div><h2>Latest notes</h2><div class="glass notelist" id="latest"><p class="meta pad">Loading notes…</p></div></div>
+        <div><div class="kicker">From SRK</div><h2>Latest notes</h2><div class="glass notelist" id="latest"><p class="meta pad">Loading notes…</p></div></div>
         <div><div class="kicker">Doubt clearer</div><h2>Ask a doubt</h2><div id="homechat"></div></div>
       </div></section>`;
     wireSearch();
@@ -440,8 +440,8 @@
     chatBox(document.getElementById('homechat'), null, { noFocus: true });
     loadNotes().then(({ notes, failed }) => {
       const el = document.getElementById('latest'); if (!el) return;
-      el.innerHTML = notes.length ? notes.slice(0, 4).map(noteRow).join('') + `<a class="note more-row" href="#notes">All teacher's notes</a>`
-        : `<p class="meta pad">${failed ? 'Notes could not be loaded right now.' : 'No notes yet. Your teacher’s notes will appear here.'}</p>`;
+      el.innerHTML = notes.length ? notes.slice(0, 4).map(noteRow).join('') + `<a class="note more-row" href="#notes">All SRK's notes</a>`
+        : `<p class="meta pad">${failed ? 'Notes could not be loaded right now.' : 'No notes yet. SRK’s notes will appear here.'}</p>`;
     });
   }
 
@@ -450,7 +450,7 @@
     const total = courses.reduce((a, c) => a + c.modules.length, 0);
     view.innerHTML = `<div class="wrap">
       <div class="page-head"><div class="kicker">Study materials</div><h1 class="page-title">The library</h1>
-        <p class="sub">${courses.length} core courses, ${total} modules. Each module has its syllabus, teacher's notes and an AI tutor; ${CHAPTERS.length} also have full concept lessons, simulators and practice.</p>${searchForm()}</div>
+        <p class="sub">${courses.length} core courses, ${total} modules. Each module has its syllabus, SRK's notes and an AI tutor; ${CHAPTERS.length} also have full concept lessons, simulators and practice.</p>${searchForm()}</div>
       <section class="band"><h2>Semester ${esc(mySem)}</h2><br><div class="grid">${bySem(mySem).map(courseCard).join('')}</div></section>
       <section class="band"><h2>All courses</h2><br>
         <div class="years">${years.map(([y, sems]) => `<div class="year glass"><h3>${y}</h3>${sems.map(s => `<h4>Semester ${s}</h4>${bySem(s).map(c => `<a href="#c-${esc(c.code)}"><small>${esc(c.code)}</small>${esc(c.title)}</a>`).join('')}`).join('')}</div>`).join('')}</div>
@@ -489,7 +489,7 @@
   }
 
   async function notesPage() {
-    view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">From your teacher</div><h1 class="page-title">Teacher's notes</h1>
+    view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">From SRK</div><h1 class="page-title">SRK's Notes</h1>
       <p class="sub">Notes, tips and exam pointers for each module. <a href="#notes-help">Teachers: how to add a note</a></p></div><div id="nl"><p class="loading">Loading notes…</p></div></div>`;
     const { notes, failed } = await loadNotes();
     const el = document.getElementById('nl'); if (!el) return;
@@ -505,7 +505,7 @@
     const n = notes.find(x => x.file === file); if (!n) return notFound();
     const mo = n.k && modOf(n.k);
     view.innerHTML = `<div class="wrap">
-      <div class="crumbs"><a href="#notes">Teacher's notes</a>${mo ? ` › <a href="#l-${n.k}">${esc(mo.c.title)}, module ${n.module}</a>` : ''}</div>
+      <div class="crumbs"><a href="#notes">SRK's Notes</a>${mo ? ` › <a href="#l-${n.k}">${esc(mo.c.title)}, module ${n.module}</a>` : ''}</div>
       <article class="lesson notepage"><div class="unit">${esc(noteMeta(n))}</div><h1 class="page-title">${esc(n.title)}</h1>${noteBody(n)}</article>
       ${mo ? `<a class="btn ghost" href="#l-${n.k}">Open this module</a>` : ''}</div>`;
     mountSims(view);
@@ -516,7 +516,7 @@
     view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">For teachers</div><h1 class="page-title">How to add a note</h1>
       <p class="sub">Notes live in the <b>notes</b> folder of the site's GitHub repository. Anything you add there shows up on the site within a minute or two.</p></div>
       <div class="steps">
-        <div class="glass pad"><div class="step-n">1</div><h3>Open the module</h3><p class="meta">Go to the module on this site, open the <b>Teacher's notes</b> tab and press <b>Add a note</b>. GitHub opens with the file name and a template filled in.</p></div>
+        <div class="glass pad"><div class="step-n">1</div><h3>Open the module</h3><p class="meta">Go to the module on this site, open the <b>SRK's Notes</b> tab and press <b>Add a note</b>. GitHub opens with the file name and a template filled in.</p></div>
         <div class="glass pad"><div class="step-n">2</div><h3>Write</h3><p class="meta">Type your note. Use <code>## </code> for headings, <code>- </code> for lists, <code>**bold**</code>, and a line starting with <code>&gt;</code> for a highlighted tip. Put an equation between two <code>$$</code> lines.</p></div>
         <div class="glass pad"><div class="step-n">3</div><h3>Commit</h3><p class="meta">Press <b>Commit changes</b>. That's it. To edit later, open the note's file on GitHub and press the pencil.</p></div>
       </div>
@@ -552,7 +552,7 @@
           return `<div class="module">
             <button class="check" data-k="${k}" aria-pressed="${isDone(k)}" aria-label="Mark module ${i + 1} studied">${isDone(k) ? '✓' : ''}</button>
             <div><h3>Module ${i + 1}: ${esc(m.module)}</h3>
-              <div class="pills">${nn ? `<span class="tag">${nn} teacher's note${nn > 1 ? 's' : ''}</span>` : ''}${has ? '<span class="tag">Concept lessons</span><span class="tag">Practice</span>' : ''}${ns ? `<span class="tag">${ns} simulator${ns > 1 ? 's' : ''}</span>` : ''}${(SOLVER_SETS[k] || []).length ? `<span class="tag">${SOLVER_SETS[k].length} problem solvers</span>` : ''}<span class="tag">AI tutor</span></div>
+              <div class="pills">${nn ? `<span class="tag">${nn} SRK's note${nn > 1 ? 's' : ''}</span>` : ''}${has ? '<span class="tag">Concept lessons</span><span class="tag">Practice</span>' : ''}${ns ? `<span class="tag">${ns} simulator${ns > 1 ? 's' : ''}</span>` : ''}${(SOLVER_SETS[k] || []).length ? `<span class="tag">${SOLVER_SETS[k].length} problem solvers</span>` : ''}<span class="tag">AI tutor</span></div>
               ${m.units.length ? `<details><summary>${m.units.length} syllabus units</summary><ul>${m.units.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}
               <a class="btn" href="#l-${k}">Open module</a>
             </div></div>`;
@@ -580,7 +580,7 @@
     const [ch, { notes: all }] = await Promise.all([has ? getChapter(k) : null, loadNotes()]);
     if (location.hash.slice(1).split('/')[0] !== 'l-' + k) return;
     const notes = all.filter(n => n.k === k), sims = SIMS.filter(s => s.k === k).sort((a, b) => a.lesson - b.lesson), solvers = SOLVER_SETS[k] || [], topic = topicFor(k);
-    const tabs = [['notes', `Teacher's notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
+    const tabs = [['notes', `SRK's Notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
     let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
     let score = { right: 0, tried: 0 }, chat = null;
     const addUrl = newNoteUrl(`${c.code}-module-${idx + 1}${notes.length ? '-' + (notes.length + 1) : ''}.md`, m.module);
@@ -588,11 +588,11 @@
     const panel = () => {
       if (tab === 'notes') return notes.length
         ? notes.map(n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`).join('') + `<a class="linkbtn small" href="${addUrl}" target="_blank" rel="noopener">Teachers: add another note</a>`
-        : `<div class="glass pad empty"><h3>No teacher's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
+        : `<div class="glass pad empty"><h3>No SRK's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
            <a class="btn ghost" href="${addUrl}" target="_blank" rel="noopener">Teachers: add a note</a> <a class="linkbtn" href="#notes-help">How it works</a></div>`;
       if (tab === 'concepts') {
         const units = m.units.length ? `<div class="glass pad units"><h3>Syllabus units</h3><p class="meta">Tap a unit to ask the AI tutor about it.</p><div class="unitlist">${m.units.map(u => `<button class="unitbtn" data-unit="${esc(u)}">${esc(u)}<span>Ask</span></button>`).join('')}</div></div>` : '';
-        if (!ch) return `<div class="glass pad empty"><h3>Interactive concept lessons for this module are coming</h3><p class="meta">Until then, use the syllabus units below with the AI tutor${notes.length ? ', and read the teacher’s notes' : ''}.</p></div>${units}`;
+        if (!ch) return `<div class="glass pad empty"><h3>Interactive concept lessons for this module are coming</h3><p class="meta">Until then, use the syllabus units below with the AI tutor${notes.length ? ', and read SRK’s notes' : ''}.</p></div>${units}`;
         return `<div class="lesson-layout">
           <nav class="toc">${ch.lessons.map((l, i) => `<a href="#" data-jump="u${i}"><small>${esc(l.unit)}</small>${esc(l.title)}</a>`).join('')}</nav>
           <div>${ch.lessons.map((l, i) => `<article class="lesson" id="u${i}"><div class="unit">${esc(l.unit)}</div><h2>${esc(l.title)}</h2>${l.blocks.map(block).join('')}</article>`).join('')}${units}</div></div>`;
@@ -649,7 +649,7 @@
     SIMS.forEach(s => items.push({ kind: 'Simulator', title: s.title, sub: courseTitle(s.k), text: s.blurb, href: `#sim-${s.id}`, rank: 1 }));
     const [chs, { notes }] = await Promise.all([Promise.all(CHAPTERS.map(k => getChapter(k).catch(() => null))), loadNotes()]);
     chs.forEach((ch, ci) => ch && ch.lessons.forEach(l => items.push({ kind: 'Concept', title: l.title, sub: `${courseTitle(CHAPTERS[ci])} · ${ch.title}`, text: l.blocks.map(b => b.text || '').join(' '), href: `#l-${CHAPTERS[ci]}/concepts`, rank: 1 })));
-    notes.forEach(n => items.push({ kind: "Teacher's note", title: n.title, sub: noteMeta(n), text: n.body, href: `#n-${encodeURIComponent(n.file)}`, rank: 0 }));
+    notes.forEach(n => items.push({ kind: "SRK's note", title: n.title, sub: noteMeta(n), text: n.body, href: `#n-${encodeURIComponent(n.file)}`, rank: 0 }));
     const hits = items.map(it => {
       const t = it.title.toLowerCase(), all = `${t} ${it.sub} ${it.text}`.toLowerCase();
       if (!words.every(w => all.includes(w))) return null;
