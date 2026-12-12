@@ -1,0 +1,325 @@
+{
+ "courseCode": "PHY4CJ204",
+ "moduleIndex": 0,
+ "title": "Central Force Motion: the Kepler Problem",
+ "summary": "Kepler's laws, why central forces conserve angular momentum, the effective potential, the orbit equation, and how ellipses fall out of the inverse-square law.",
+ "lessons": [
+  {
+   "unit": "Unit 1",
+   "title": "Kepler's laws",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "From Tycho Brahe's naked-eye observations, Kepler extracted three rules for planetary motion, decades before Newton explained them."
+    },
+    {
+     "kind": "formula",
+     "text": "1. Each planet moves on an ellipse with the Sun at one focus."
+    },
+    {
+     "kind": "formula",
+     "text": "2. The line from the Sun to a planet sweeps out equal areas in equal times."
+    },
+    {
+     "kind": "formula",
+     "text": "3. T² ∝ a³",
+     "note": "The square of the period is proportional to the cube of the semi-major axis"
+    },
+    {
+     "kind": "text",
+     "text": "This module derives all three from F = ma and an attractive force F = −k/r². For gravity, k = GMm."
+    },
+    {
+     "kind": "sim",
+     "type": "orbit",
+     "preset": {
+      "f": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 2",
+   "title": "Central forces",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A central force points along the line joining the particle to a fixed centre, and its size depends only on the distance r: F = F(r) r̂."
+    },
+    {
+     "kind": "text",
+     "text": "Its torque about the centre is r × F = 0, because r and F are parallel. So angular momentum is conserved:"
+    },
+    {
+     "kind": "formula",
+     "text": "L = r × p = constant"
+    },
+    {
+     "kind": "text",
+     "text": "Two consequences follow. The direction of L is fixed, so the motion stays in one plane. The size of L is fixed, which is Kepler's second law in disguise:"
+    },
+    {
+     "kind": "formula",
+     "text": "dA/dt = L / 2m = constant",
+     "note": "Areal velocity: equal areas in equal times, for ANY central force"
+    },
+    {
+     "kind": "tip",
+     "text": "In the simulator, the shaded wedges are swept in equal times. Near the star they are short and fat; far away they are long and thin, but their areas match."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 3",
+   "title": "The equation of motion",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Use polar coordinates (r, θ) in the plane of the orbit. The acceleration has a radial and a sideways part:"
+    },
+    {
+     "kind": "formula",
+     "text": "m [ d²r/dt² − r (dθ/dt)² ] = F(r)",
+     "note": "Radial equation"
+    },
+    {
+     "kind": "formula",
+     "text": "m [ r d²θ/dt² + 2 (dr/dt)(dθ/dt) ] = 0",
+     "note": "Transverse equation"
+    },
+    {
+     "kind": "text",
+     "text": "The transverse equation is the same as d/dt (m r² dθ/dt) = 0, so L = m r² dθ/dt is constant. Use this to remove dθ/dt from the radial equation:"
+    },
+    {
+     "kind": "formula",
+     "text": "m d²r/dt² − L²/(m r³) = F(r)"
+    },
+    {
+     "kind": "text",
+     "text": "This is now a one-dimensional problem in r alone. The extra term L²/(mr³) acts like an outward push: the centrifugal term."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 4",
+   "title": "Energy and the effective potential",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Energy is conserved too. Writing the kinetic energy in polar form and using L:"
+    },
+    {
+     "kind": "formula",
+     "text": "E = ½ m (dr/dt)² + L²/(2 m r²) + U(r)"
+    },
+    {
+     "kind": "formula",
+     "text": "U_eff(r) = L²/(2 m r²) − k/r",
+     "note": "Effective potential for gravity"
+    },
+    {
+     "kind": "text",
+     "text": "The radial motion is like a particle of energy E rolling in the well U_eff. Where E = U_eff, dr/dt = 0: these are the turning points (perihelion and aphelion)."
+    },
+    {
+     "kind": "text",
+     "text": "If E equals the minimum of U_eff, r never changes: a circular orbit at r = L²/(mk). If U_eff_min < E < 0 the orbit is bound between two radii. If E ≥ 0 the particle comes in once and escapes."
+    },
+    {
+     "kind": "tip",
+     "text": "Raise the launch speed past about 1.41 × circular speed. The energy turns positive and the planet escapes on a hyperbola."
+    }
+   ]
+  },
+  {
+   "unit": "Units 5 to 6",
+   "title": "Solving for the orbit",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "We usually want the shape r(θ), not r(t). Substitute u = 1/r and use dθ/dt = L u²/m. The radial equation becomes the Binet equation:"
+    },
+    {
+     "kind": "formula",
+     "text": "d²u/dθ² + u = − m F(1/u) / (L² u²)"
+    },
+    {
+     "kind": "text",
+     "text": "For F = −k/r² = −k u², the right-hand side is the constant mk/L². That is a simple harmonic equation in θ with a shifted centre, so"
+    },
+    {
+     "kind": "formula",
+     "text": "u = (mk/L²) (1 + e cos θ)    ⇒    r = α / (1 + e cos θ)",
+     "note": "α = L²/(mk), θ measured from perihelion"
+    },
+    {
+     "kind": "formula",
+     "text": "e = √(1 + 2 E L² / (m k²))",
+     "note": "Eccentricity is fixed by energy and angular momentum"
+    },
+    {
+     "kind": "text",
+     "text": "e = 0 gives a circle, 0 < e < 1 an ellipse (E < 0), e = 1 a parabola (E = 0), and e > 1 a hyperbola (E > 0)."
+    }
+   ]
+  },
+  {
+   "unit": "Units 7 to 8",
+   "title": "The ellipse and Kepler's laws revisited",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "For 0 < e < 1, r = α/(1 + e cos θ) is an ellipse with one focus at the force centre. Its closest and farthest distances are:"
+    },
+    {
+     "kind": "formula",
+     "text": "r_min = α/(1 + e),   r_max = α/(1 − e),   a = α/(1 − e²),   b = a √(1 − e²)"
+    },
+    {
+     "kind": "text",
+     "text": "Energy depends only on a: E = −k/(2a). Integrating the areal velocity over one orbit, (L/2m) T = πab, gives the third law:"
+    },
+    {
+     "kind": "formula",
+     "text": "T² = (4π² m / k) a³ = 4π² a³ / (G M)",
+     "note": "Same a gives the same period, whatever the eccentricity"
+    },
+    {
+     "kind": "tip",
+     "text": "Try speeds of 0.8 and 1.15 in the simulator. They give different shapes, and the period readout tracks a^(3/2)."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "cf1",
+   "unit": "Units 7 to 8",
+   "question": "A planet orbits the Sun with semi-major axis 4 AU. What is its period? (Earth: 1 AU, 1 year)",
+   "options": [
+    "2 years",
+    "4 years",
+    "8 years",
+    "16 years"
+   ],
+   "answer": 2,
+   "solution": [
+    "T² ∝ a³, so T = (4)^(3/2) years",
+    "4^(3/2) = (√4)³ = 2³ = 8 years"
+   ]
+  },
+  {
+   "id": "cf2",
+   "unit": "Unit 2",
+   "question": "A comet is 0.5 AU from the Sun at perihelion and 5 AU at aphelion. How does its aphelion speed compare with its perihelion speed?",
+   "options": [
+    "Same",
+    "10 times smaller",
+    "100 times smaller",
+    "√10 times smaller"
+   ],
+   "answer": 1,
+   "solution": [
+    "At both apsides the velocity is perpendicular to r, so L = m r v",
+    "Conserving L: v_a = v_p r_p / r_a = v_p × 0.5/5 = v_p/10"
+   ]
+  },
+  {
+   "id": "cf3",
+   "unit": "Units 7 to 8",
+   "question": "An orbit has r_min = 1 AU and r_max = 3 AU. What is its eccentricity?",
+   "options": [
+    "0.25",
+    "0.33",
+    "0.5",
+    "0.67"
+   ],
+   "answer": 2,
+   "solution": [
+    "r_min = a(1 − e), r_max = a(1 + e)",
+    "e = (r_max − r_min)/(r_max + r_min) = 2/4 = 0.5"
+   ]
+  },
+  {
+   "id": "cf4",
+   "unit": "Unit 4",
+   "question": "For U_eff = L²/(2mr²) − k/r, at what radius is the orbit circular?",
+   "options": [
+    "r = L/(mk)",
+    "r = L²/(mk)",
+    "r = mk/L²",
+    "r = L²/(2mk)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Circular orbit: dU_eff/dr = 0",
+    "−L²/(m r³) + k/r² = 0  ⇒  r = L²/(mk)"
+   ]
+  },
+  {
+   "id": "cf5",
+   "unit": "Units 5 to 6",
+   "question": "A comet has total energy E = 0 in the Sun's field. What shape is its path?",
+   "options": [
+    "Circle",
+    "Ellipse",
+    "Parabola",
+    "Hyperbola"
+   ],
+   "answer": 2,
+   "solution": [
+    "e = √(1 + 2EL²/(mk²)) = 1 when E = 0",
+    "e = 1 is a parabola: it just escapes with zero speed at infinity"
+   ]
+  },
+  {
+   "id": "cf6",
+   "unit": "Unit 4",
+   "question": "A satellite moves in a circular orbit at 7.7 km/s. What speed would it need, at the same height, to escape?",
+   "options": [
+    "7.7 km/s",
+    "10.9 km/s",
+    "15.4 km/s",
+    "11.2 km/s exactly"
+   ],
+   "answer": 1,
+   "solution": [
+    "Circular: v_c² = GM/r. Escape (E = 0): v_e² = 2GM/r",
+    "v_e = √2 v_c = 1.414 × 7.7 ≈ 10.9 km/s"
+   ]
+  },
+  {
+   "id": "cf7",
+   "unit": "Unit 2",
+   "question": "Why does a particle under a central force always move in a plane?",
+   "options": [
+    "Energy is conserved",
+    "The force is inverse-square",
+    "The direction of angular momentum is fixed",
+    "Linear momentum is conserved"
+   ],
+   "answer": 2,
+   "solution": [
+    "Torque r × F = 0 for a central force, so L is constant in direction and size",
+    "r is always perpendicular to the fixed vector L, so r stays in the plane perpendicular to L"
+   ]
+  },
+  {
+   "id": "cf8",
+   "unit": "Units 7 to 8",
+   "question": "Find the radius of a geostationary orbit. (GM_earth = 3.99 × 10¹⁴ m³/s², T = 86 164 s)",
+   "options": [
+    "6 400 km",
+    "36 000 km",
+    "42 200 km",
+    "384 000 km"
+   ],
+   "answer": 2,
+   "solution": [
+    "r³ = GM T² / 4π² = (3.99e14)(86 164)² / 39.48",
+    "r³ ≈ 7.50 × 10²² m³, so r ≈ 4.22 × 10⁷ m = 42 200 km from Earth's centre (about 35 800 km above the surface)"
+   ]
+  }
+ ]
+}

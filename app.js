@@ -1,6 +1,6 @@
 {
   // Chapters with full lessons. Add a file to data/ named <CODE>-<moduleIndex>.json and list it here.
-  const CHAPTERS = ['PHY4CJ204-1'];
+  const CHAPTERS = ['PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3'];
   const SEMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   const view = document.getElementById('view');
   const semSel = document.getElementById('sem');
@@ -124,7 +124,7 @@
     if (b.kind === 'text') return `<p>${esc(b.text)}</p>`;
     if (b.kind === 'formula') return `<div class="formula">${esc(b.text)}${b.note ? `<small>${esc(b.note)}</small>` : ''}</div>`;
     if (b.kind === 'tip') return `<div class="tip">${esc(b.text)}</div>`;
-    if (b.kind === 'sim') return `<div class="sim" data-preset='${esc(JSON.stringify(b.preset))}'></div>`;
+    if (b.kind === 'sim') return `<div class="sim" data-type="${esc(b.type || 'spring')}" data-preset='${esc(JSON.stringify(b.preset || {}))}'></div>`;
     return '';
   }
 
@@ -154,7 +154,7 @@
       view.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; score = { right: 0, tried: 0 }; render(); }));
       view.querySelector('[data-done]').addEventListener('click', () => { toggle(k); render(); });
       view.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); }));
-      view.querySelectorAll('.sim').forEach(el => mountOscillator(el, JSON.parse(el.dataset.preset)));
+      view.querySelectorAll('.sim').forEach(el => ({ spring: mountOscillator, orbit: mountOrbit, wave: mountWave, frame: mountFrame }[el.dataset.type] || mountOscillator)(el, JSON.parse(el.dataset.preset)));
       const restart = view.querySelector('[data-restart]');
       if (restart) restart.addEventListener('click', () => { score = { right: 0, tried: 0 }; render(); });
       view.querySelectorAll('.problem').forEach(card => {

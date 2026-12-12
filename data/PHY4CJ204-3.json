@@ -1,0 +1,287 @@
+{
+ "courseCode": "PHY4CJ204",
+ "moduleIndex": 3,
+ "title": "Accelerated Reference Frames",
+ "summary": "Linear acceleration and rotating frames, the fictitious forces they bring (centrifugal, Coriolis), plumb bobs, falling bodies and the Foucault pendulum.",
+ "lessons": [
+  {
+   "unit": "Unit 21",
+   "title": "A linearly accelerating frame",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Newton's laws hold in inertial frames. In a frame accelerating with A (a car, a lift), objects behave as if an extra force acted on them:"
+    },
+    {
+     "kind": "formula",
+     "text": "m a′ = F − m A",
+     "note": "a′ is the acceleration measured in the accelerating frame"
+    },
+    {
+     "kind": "text",
+     "text": "The term −mA is a fictitious (inertial) force. Nothing pushes; it is the frame that accelerates. A pendulum hanging in a car that accelerates forward tilts backwards by"
+    },
+    {
+     "kind": "formula",
+     "text": "tan θ = A / g"
+    },
+    {
+     "kind": "text",
+     "text": "In a lift accelerating upward at A, the apparent weight is m(g + A): you feel heavier."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 22",
+   "title": "A rotating coordinate frame",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Let a frame rotate with angular velocity Ω. The rate of change of any vector seen from the ground equals its rate seen in the rotating frame plus the rotation itself:"
+    },
+    {
+     "kind": "formula",
+     "text": "(dQ/dt)_ground = (dQ/dt)_rot + Ω × Q"
+    },
+    {
+     "kind": "text",
+     "text": "Applying this twice to the position r gives the acceleration seen from the ground in terms of what a rotating observer measures:"
+    },
+    {
+     "kind": "formula",
+     "text": "a_ground = a_rot + 2 Ω × v_rot + Ω × (Ω × r) + (dΩ/dt) × r"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 23",
+   "title": "Fictitious forces",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Rearranging, a rotating observer writes Newton's law with three extra terms:"
+    },
+    {
+     "kind": "formula",
+     "text": "m a_rot = F − 2m Ω × v_rot − m Ω × (Ω × r) − m (dΩ/dt) × r"
+    },
+    {
+     "kind": "formula",
+     "text": "Coriolis:  −2m Ω × v_rot",
+     "note": "Acts only on moving objects, sideways to their velocity"
+    },
+    {
+     "kind": "formula",
+     "text": "Centrifugal:  −m Ω × (Ω × r)",
+     "note": "Points away from the axis, size m Ω² ρ"
+    },
+    {
+     "kind": "formula",
+     "text": "Azimuthal:  −m (dΩ/dt) × r",
+     "note": "Only when the spin rate changes"
+    },
+    {
+     "kind": "tip",
+     "text": "Watch the puck in the simulator. From the ground it goes straight. On the platform it curves to the right: that curve is what the Coriolis force 'explains'."
+    },
+    {
+     "kind": "sim",
+     "type": "frame",
+     "preset": {
+      "w": 1.2,
+      "v": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 24",
+   "title": "Centrifugal force and the plumb bob",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Earth spins once per sidereal day, Ω = 7.29 × 10⁻⁵ rad/s. A plumb bob at rest on the surface feels gravity plus the centrifugal force, so 'down' does not point exactly to Earth's centre."
+    },
+    {
+     "kind": "formula",
+     "text": "Ω² R ≈ 0.034 m/s² at the equator",
+     "note": "About 0.3% of g"
+    },
+    {
+     "kind": "text",
+     "text": "Effective gravity is smallest at the equator. The plumb line deviates from the true vertical by at most about 0.1°, at latitude 45°. This, plus Earth's bulge, is why g is about 9.78 m/s² at the equator and 9.83 m/s² at the poles."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 25",
+   "title": "The Coriolis force: falling bodies and projectiles",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A stone dropped from height h lands slightly east of the point directly below. At the top it moves east a little faster than the ground (it is farther from the axis). At latitude λ the deflection is"
+    },
+    {
+     "kind": "formula",
+     "text": "d = (1/3) Ω g t³ cos λ,   t = √(2h/g)"
+    },
+    {
+     "kind": "text",
+     "text": "In the northern hemisphere, anything moving horizontally is deflected to the right; in the southern hemisphere, to the left. This shapes trade winds and the spin of cyclones."
+    },
+    {
+     "kind": "formula",
+     "text": "Horizontal Coriolis acceleration = 2 Ω v sin λ"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 26",
+   "title": "The Foucault pendulum",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A long pendulum swings in a plane fixed relative to the stars, while Earth turns beneath it. At latitude λ, its plane of swing appears to rotate at"
+    },
+    {
+     "kind": "formula",
+     "text": "Ω_precession = Ω sin λ,    T_precession = (1 sidereal day) / sin λ"
+    },
+    {
+     "kind": "text",
+     "text": "At the North Pole the plane turns once a day. At the equator it does not turn at all. In 1851 this was the first lab demonstration that Earth rotates."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "fr1",
+   "unit": "Unit 21",
+   "question": "A car accelerates at 2 m/s². At what angle from the vertical does a pendulum hanging inside it settle? (g = 9.8 m/s²)",
+   "options": [
+    "5.8°",
+    "11.5°",
+    "20.4°",
+    "78.5°"
+   ],
+   "answer": 1,
+   "solution": [
+    "In the car frame: tan θ = A/g = 2/9.8 = 0.204",
+    "θ ≈ 11.5°, tilted towards the back"
+   ]
+  },
+  {
+   "id": "fr2",
+   "unit": "Unit 21",
+   "question": "A 60 kg student stands on scales in a lift that accelerates upward at 2 m/s². What do the scales read?",
+   "options": [
+    "468 N",
+    "588 N",
+    "708 N",
+    "120 N"
+   ],
+   "answer": 2,
+   "solution": [
+    "Apparent weight = m(g + A) = 60 × (9.8 + 2)",
+    "= 60 × 11.8 = 708 N"
+   ]
+  },
+  {
+   "id": "fr3",
+   "unit": "Unit 24",
+   "question": "How large is the centrifugal acceleration at the equator? (Ω = 7.29 × 10⁻⁵ rad/s, R = 6.37 × 10⁶ m)",
+   "options": [
+    "0.0034 m/s²",
+    "0.034 m/s²",
+    "0.34 m/s²",
+    "3.4 m/s²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Ω² R = (7.29 × 10⁻⁵)² × 6.37 × 10⁶",
+    "= 5.31 × 10⁻⁹ × 6.37 × 10⁶ ≈ 0.034 m/s²"
+   ]
+  },
+  {
+   "id": "fr4",
+   "unit": "Unit 25",
+   "question": "In the northern hemisphere, which way is a river flowing north deflected by the Coriolis force?",
+   "options": [
+    "West (left)",
+    "East (right)",
+    "Up",
+    "Not at all"
+   ],
+   "answer": 1,
+   "solution": [
+    "−2m Ω × v points to the right of v in the northern hemisphere",
+    "Moving north, right is east"
+   ]
+  },
+  {
+   "id": "fr5",
+   "unit": "Unit 26",
+   "question": "What is the precession period of a Foucault pendulum at latitude 30°?",
+   "options": [
+    "12 hours",
+    "24 hours",
+    "About 48 hours",
+    "It does not precess"
+   ],
+   "answer": 2,
+   "solution": [
+    "T = (1 sidereal day)/sin λ ≈ 23.9 h / 0.5",
+    "≈ 47.9 hours, about two days"
+   ]
+  },
+  {
+   "id": "fr6",
+   "unit": "Unit 26",
+   "question": "Where on Earth does a Foucault pendulum's plane of swing not rotate at all?",
+   "options": [
+    "North Pole",
+    "45° latitude",
+    "Equator",
+    "Everywhere it rotates once a day"
+   ],
+   "answer": 2,
+   "solution": [
+    "Precession rate = Ω sin λ",
+    "At the equator λ = 0, so sin λ = 0"
+   ]
+  },
+  {
+   "id": "fr7",
+   "unit": "Unit 25",
+   "question": "A stone is dropped from a 100 m tower on the equator. About how far east does it land?",
+   "options": [
+    "0.2 mm",
+    "2 mm",
+    "2 cm",
+    "20 cm"
+   ],
+   "answer": 2,
+   "solution": [
+    "t = √(2h/g) = √(200/9.8) ≈ 4.52 s, t³ ≈ 92.2 s³",
+    "d = (1/3) Ω g t³ cos 0 = (1/3)(7.29 × 10⁻⁵)(9.8)(92.2) ≈ 0.022 m ≈ 2 cm"
+   ]
+  },
+  {
+   "id": "fr8",
+   "unit": "Unit 23",
+   "question": "In a rotating frame, which fictitious force acts on an object that is at rest in that frame?",
+   "options": [
+    "Coriolis only",
+    "Centrifugal only",
+    "Both Coriolis and centrifugal",
+    "Neither"
+   ],
+   "answer": 1,
+   "solution": [
+    "Coriolis force is −2m Ω × v_rot, which is zero when v_rot = 0",
+    "The centrifugal force −m Ω × (Ω × r) still acts, pointing away from the axis"
+   ]
+  }
+ ]
+}
