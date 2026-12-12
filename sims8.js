@@ -255,5 +255,63 @@
     ui.onChange(draw); draw();
   };
 
-  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec });
+  /* Vector addition: head to tail, commutative (parallelogram), subtraction */
+  window.mountVecAdd = function (el, preset = {}) {
+    const ui = shell(el, 'Try it: adding two vectors',
+      'Place the tail of B at the head of A: the sum A + B runs from the tail of A to the head of B. Switch views to see that B + A lands on the same point, and that A − B is A + (−B).',
+      [{ type: 'select', key: 'mode', label: 'Show', value: preset.mode || 'ht', options: [['ht', 'A + B, head to tail'], ['comm', 'A + B and B + A (parallelogram)'], ['sub', 'A − B = A + (−B)'], ['comp', 'Adding components']] },
+       { key: 'a', label: '|A|', min: 0.5, max: 3.5, step: 0.1, value: 2.4 },
+       { key: 'ta', label: 'Direction of A (°)', min: 0, max: 360, step: 5, value: 15 },
+       { key: 'b', label: '|B|', min: 0.5, max: 3.5, step: 0.1, value: 1.8 },
+       { key: 'tb', label: 'Direction of B (°)', min: 0, max: 360, step: 5, value: 80 }]);
+    { const labs = [...el.querySelectorAll('.controls label')], top = document.createElement('div'), drops = document.createElement('div'), ctr = el.querySelector('.controls');
+      el.classList.add('va'); top.className = 'dp-top'; drops.className = 'dp-drops'; ctr.classList.add('dp-sliders'); ui.ro.replaceWith(top); top.append(ui.ro, drops); drops.append(labs[0]); }
+    const S = 46, ox = W / 2, oy = H / 2 + 10, X = x => ox + x * S, Y = y => oy - y * S;
+    const arr = (p, q, c, w = 3, op = 1) => arrow(X(p[0]), Y(p[1]), X(q[0]), Y(q[1]), c, op, w);
+    const lab = (p, q, s2, c, side = 1) => { const mx = (X(p[0]) + X(q[0])) / 2, my = (Y(p[1]) + Y(q[1])) / 2; let nx = -(Y(q[1]) - Y(p[1])), ny = X(q[0]) - X(p[0]); const l = Math.hypot(nx, ny) || 1; return text(mx + side * 16 * nx / l, my + side * 16 * ny / l + 4, s2, c, 14); };
+    const draw = () => {
+      const { mode, a, ta, b, tb } = ui.p, O = [0, 0];
+      const A = [a * Math.cos(rad(ta)), a * Math.sin(rad(ta))], B = [b * Math.cos(rad(tb)), b * Math.sin(rad(tb))];
+      const R = mode === 'sub' ? [A[0] - B[0], A[1] - B[1]] : [A[0] + B[0], A[1] + B[1]];
+      // fit everything on screen
+      const pts = [O, A, B, R, [A[0] + B[0], A[1] + B[1]], [-B[0], -B[1]]], room = mode === 'comp' ? [4.6, 2.2] : [6, 2.8], ext = Math.max(...pts.map(p => Math.max(Math.abs(p[0]) / room[0], Math.abs(p[1]) / room[1])), 0.6);
+      const k = 1 / ext, sA = A.map(t => t * k), sB = B.map(t => t * k), sR = R.map(t => t * k);
+      let g = '';
+      for (let x = -6; x <= 6; x++) g += line(X(x), Y(-3), X(x), Y(3), 'rgba(255,255,255,.04)', 1);
+      for (let y = -3; y <= 3; y++) g += line(X(-6.5), Y(y), X(6.5), Y(y), 'rgba(255,255,255,.04)', 1);
+      g += line(X(-6.5), Y(0), X(6.5), Y(0), 'rgba(232,236,255,.18)', 1) + line(X(0), Y(-3.2), X(0), Y(3.2), 'rgba(232,236,255,.18)', 1);
+      if (mode === 'ht' || mode === 'comp') {
+        g += arr(O, sA, C.sky) + lab(O, sA, 'A', C.sky, -1) + arr(sA, [sA[0] + sB[0], sA[1] + sB[1]], C.violet) + lab(sA, sR, 'B', C.violet, -1);
+        if (mode === 'comp') {
+          const yr = Math.min(0, sA[1], sR[1]) - 0.35, xr = Math.max(0, sA[0], sR[0]) + 0.35;   // a row under the picture, a column to its right
+          g += line(X(sA[0]), Y(sA[1]), X(sA[0]), Y(yr - 0.18), 'rgba(56,189,248,.35)', 1, DASH) + line(X(sR[0]), Y(sR[1]), X(sR[0]), Y(yr - 0.42), 'rgba(253,230,138,.35)', 1, DASH);
+          g += line(X(sA[0]), Y(sA[1]), X(xr + 0.18), Y(sA[1]), 'rgba(56,189,248,.35)', 1, DASH) + line(X(sR[0]), Y(sR[1]), X(xr + 0.42), Y(sR[1]), 'rgba(253,230,138,.35)', 1, DASH);
+          g += line(X(0), Y(yr), X(sA[0]), Y(yr), C.sky, 4) + line(X(sA[0]), Y(yr - 0.18), X(sR[0]), Y(yr - 0.18), C.violet, 4) + line(X(0), Y(yr - 0.42), X(sR[0]), Y(yr - 0.42), C.gold, 5);
+          g += line(X(xr), Y(0), X(xr), Y(sA[1]), C.sky, 4) + line(X(xr + 0.18), Y(sA[1]), X(xr + 0.18), Y(sR[1]), C.violet, 4) + line(X(xr + 0.42), Y(0), X(xr + 0.42), Y(sR[1]), C.gold, 5);
+          g += text(X(sR[0] / 2), Y(yr - 0.42) + 18, 'x-parts', '#9aa4c7', 11) + text(X(xr + 0.6), Y(sR[1] / 2) + 4, 'y-parts', '#9aa4c7', 11, 'start');
+        }
+        g += arr(O, sR, C.gold, 3.6) + lab(O, sR, 'A + B', C.gold, 1);
+      } else if (mode === 'comm') {
+        const T = [sA[0] + sB[0], sA[1] + sB[1]];
+        g += `<polygon points="${[O, sA, T, sB].map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}" fill="${C.gold}" fill-opacity=".06"/>`;
+        g += arr(O, sA, C.sky) + lab(O, sA, 'A', C.sky, -1) + arr(sA, T, C.violet) + lab(sA, T, 'B', C.violet, -1);
+        g += arr(O, sB, C.violet, 3, 0.55) + lab(O, sB, 'B', C.violet, 1) + arr(sB, T, C.sky, 3, 0.55) + lab(sB, T, 'A', C.sky, 1);
+        g += arr(O, T, C.gold, 3.6) + text(X(T[0]) + 10, Y(T[1]) - 8, 'A + B = B + A', C.gold, 14, 'start');
+      } else {
+        const nB = [-sB[0], -sB[1]];
+        g += arr(O, sB, C.violet, 2.4, 0.35) + lab(O, sB, 'B', C.violet, 1);
+        g += arr(O, sA, C.sky) + lab(O, sA, 'A', C.sky, -1) + arr(sA, [sA[0] + nB[0], sA[1] + nB[1]], C.pos) + lab(sA, sR, '−B', C.pos, -1);
+        g += arr(O, sR, C.gold, 3.6) + lab(O, sR, 'A − B', C.gold, 1);
+      }
+      if (k < 0.999) g += text(W - 12, H - 10, `drawn at ${f2(k * 100, 0)}% scale`, '#9aa4c7', 11, 'end');
+      ui.svg.innerHTML = g;
+      const ang = Math.abs(((tb - ta) % 360 + 540) % 360 - 180), nm = mode === 'sub' ? 'A − B' : 'A + B';
+      const sg = v => (v < 0 ? '− ' : '+ ') + f2(Math.abs(v));
+      if (mode === 'comp') return readouts(ui.ro, [['A<sub>x</sub> + B<sub>x</sub>', `${f2(A[0])} ${sg(B[0])} = ${f2(R[0])}`], ['A<sub>y</sub> + B<sub>y</sub>', `${f2(A[1])} ${sg(B[1])} = ${f2(R[1])}`], ['|A + B|', f2(Math.hypot(...R))], ['|A| + |B|', f2(a + b)], ['Angle A to B', `${f2(ang, 0)}°`]]);
+      readouts(ui.ro, [[`(${nm})<sub>x</sub>`, f2(R[0])], [`(${nm})<sub>y</sub>`, f2(R[1])], [`|${nm}|`, f2(Math.hypot(...R))], ['|A| + |B|', f2(a + b)], ['Angle A to B', `${f2(ang, 0)}°`]]);
+    };
+    ui.onChange(draw); draw();
+  };
+
+  window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { dotproj: window.mountDotProj, vecrot: window.mountVecRot, veccomp: window.mountVecComp, unitvec: window.mountUnitVec, vecadd: window.mountVecAdd });
 }

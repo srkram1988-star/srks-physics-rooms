@@ -341,3 +341,4 @@ pre code{background:none;padding:0}
 .sim.uv .dp-top .readouts{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:600px){.sim.uv .dp-top .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sim.uv .dp-top .readouts div:nth-child(5){grid-column:auto}
+.sim.va .dp-top .readouts{display:flex;flex-wrap:wrap}.sim.va .dp-top .readouts div{white-space:nowrap}
