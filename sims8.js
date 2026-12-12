@@ -668,10 +668,20 @@
         m ? `Check: |${SRH}|² = ${sep.map(v => num(Math.round(v * v / S * 1000) / 1000)).join(' + ')} = 1. ✓` : ''
       ].filter(Boolean);
       ol.innerHTML = steps.map(s => `<li>${s}</li>`).join('');
-      // picture: zoom in on the two points; r and r′ come in from the origin
-      const mid = rs.map((v, i) => (v + rf[i]) / 2), reach = Math.max(m * 0.45, 0.6);
-      const { P } = view3(yaw, reach, 0, mid);
+      // picture: origin, x/y/z axes and both points all in view
+      const big = Math.max(1, ...rs.map(Math.abs), ...rf.map(Math.abs)), far = Math.max(1, Math.hypot(...rs), Math.hypot(...rf));
+      const AX = big * 1.25, E = rad(22), ps = rad(yaw), h1 = [-Math.sin(ps), Math.cos(ps), 0], h2 = [-Math.sin(E) * Math.cos(ps), -Math.sin(E) * Math.sin(ps), Math.cos(E)];
+      const fitPts = [[0, 0, 0], rs, rf, [AX, 0, 0], [0, AX, 0], [0, 0, AX], [-AX * 0.35, 0, 0], [0, -AX * 0.35, 0], [0, 0, -AX * 0.2]];
+      const us = fitPts.map(q => dot3(q, h1)), vs = fitPts.map(q => dot3(q, h2));
+      const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
+      const sc = Math.min((W - 200) / Math.max(u1 - u0, 1e-6), (H - 100) / Math.max(v1 - v0, 1e-6));
+      const P = q => [W / 2 + 40 + sc * (dot3(q, h1) - (u0 + u1) / 2), H / 2 + 22 - sc * (dot3(q, h2) - (v0 + v1) / 2)];
+      void far;
       let s = '';
+      [['x', [1, 0, 0]], ['y', [0, 1, 0]], ['z', [0, 0, 1]]].forEach(([n, d]) => {
+        const a = P(mul3(-AX * 0.35, d)), b = P(mul3(AX, d)); s += line(...a, ...b, 'rgba(232,236,255,.35)', 1.2) + arrow(...P(mul3(AX * 0.97, d)), ...b, 'rgba(232,236,255,.5)', 1, 1.2) + text(b[0] + (b[0] >= a[0] ? 10 : -10), b[1] + 4, n, '#c7cdea', 15);
+        for (let t = 1; t <= Math.floor(AX); t += big > 12 ? 5 : big > 6 ? 2 : 1) { const q = P(mul3(t, d)); s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="1.6" fill="rgba(232,236,255,.45)"/>`; }
+      });
       const O = [0, 0, 0], oo = P(O);
       s += vec(P, rs, 'rgba(167,139,250,.7)', '', 2.4) + vec(P, rf, 'rgba(56,189,248,.7)', '', 2.4);
       if (oo[0] > 0 && oo[0] < W && oo[1] > 0 && oo[1] < H) s += text(oo[0] - 10, oo[1] + 16, 'O', C.ink, 13);
@@ -679,13 +689,14 @@
         const c1 = [rf[0], rs[1], rs[2]], c2 = [rf[0], rf[1], rs[2]];
         [[rs, c1, 'x − x′', sep[0]], [c1, c2, 'y − y′', sep[1]], [c2, rf, 'z − z′', sep[2]]].forEach(([u, v, l, d]) => {
           if (Math.abs(d) < 1e-9) return;
-          const a = P(u), b = P(v); s += line(...a, ...b, 'rgba(232,236,255,.55)', 1.4, DASH) + text((a[0] + b[0]) / 2 + 6, (a[1] + b[1]) / 2 + 16, `${l} = ${num(d)}`, '#cdd3ee', 12, 'start');
+          const a = P(u), b = P(v), sl = Math.hypot(...P(rf).map((x, i) => x - P(rs)[i])); s += line(...a, ...b, 'rgba(232,236,255,.55)', 1.4, DASH) + (sl < 120 ? '' : text((a[0] + b[0]) / 2 + 6, (a[1] + b[1]) / 2 + 16, `${l} = ${num(d)}`, '#cdd3ee', 12, 'start'));
         });
         const a = P(rs), b = P(rf), L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = L > 30 ? (L - 9) / L : 1; s += arrow(a[0], a[1], a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1]), C.gold, 1, 4) + text((a[0] + b[0]) / 2 - 8, (a[1] + b[1]) / 2 - 12, SRS, C.gold, 22, 'end');
       }
       s += dotPt(P, rs, C.violet, 7) + dotPt(P, rf, C.sky, 7);
       const a = P(rs), b = P(rf);
-      s += text(a[0] - 12, a[1] - 12, `source r′ (${rs.map(num).join(', ')})`, C.violet, 13, 'end') + text(b[0] + 12, b[1] - 12, `field point r (${rf.map(num).join(', ')})`, C.sky, 13, 'start');
+      s += text(a[0] - 10, a[1] - 10, 'r′', C.violet, 15, 'end') + text(b[0] + 10, b[1] - 10, 'r', C.sky, 15, 'start');
+      s += `<circle cx="22" cy="22" r="6" fill="${C.violet}"/>` + text(34, 27, `source point r′ = (${rs.map(num).join(', ')})`, C.violet, 14, 'start') + `<circle cx="22" cy="46" r="6" fill="${C.sky}"/>` + text(34, 51, `field point r = (${rf.map(num).join(', ')})`, C.sky, 14, 'start');
       svg.innerHTML = s;
     };
     el.querySelectorAll('[data-c]').forEach(i => i.addEventListener('input', solve));
