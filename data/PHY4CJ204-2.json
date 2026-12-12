@@ -51,6 +51,14 @@
      "text": "f(x − vt) is the shape f sliding to the right at speed v without changing; g(x + vt) slides to the left. The initial shape and velocity of the string fix f and g."
     },
     {
+     "kind": "sim",
+     "type": "pulses",
+     "preset": {
+      "a2": 0.7
+     },
+     "_u": 1
+    },
+    {
      "kind": "tip",
      "text": "Check it yourself: put y = f(x − vt) into the wave equation. Both sides give f″ times a factor, and they match when v² = T/μ."
     }
@@ -71,6 +79,14 @@
     {
      "kind": "text",
      "text": "Each term oscillates at its own frequency, so a plucked string sounds as a fundamental plus overtones. How strong each harmonic is depends on where and how you pluck."
+    },
+    {
+     "kind": "sim",
+     "type": "fourier",
+     "preset": {
+      "w": "square"
+     },
+     "_u": 1
     },
     {
      "kind": "tip",
@@ -139,6 +155,12 @@
      "kind": "formula",
      "text": "P = ½ μ ω² A² v",
      "note": "Average power carried along the string"
+    },
+    {
+     "kind": "sim",
+     "type": "waveenergy",
+     "preset": {},
+     "_u": 1
     },
     {
      "kind": "text",

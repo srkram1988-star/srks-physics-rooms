@@ -22,6 +22,12 @@
      "note": "Distance of closest approach for a head-on collision of a projectile with kinetic energy K"
     },
     {
+     "kind": "sim",
+     "type": "rutherford",
+     "preset": {},
+     "_u": 1
+    },
+    {
      "kind": "text",
      "text": "For 5 MeV alphas on gold (Z = 79), d_min ≈ 45 fm, so the nucleus must be smaller than that."
     }
@@ -42,6 +48,12 @@
     {
      "kind": "text",
      "text": "n_l = 1 gives the Lyman series (ultraviolet), n_l = 2 Balmer (visible), n_l = 3 Paschen (infrared), and so on."
+    },
+    {
+     "kind": "sim",
+     "type": "spectra",
+     "preset": {},
+     "_u": 1
     }
    ]
   },
@@ -92,6 +104,12 @@
     {
      "kind": "text",
      "text": "This was direct proof that atomic energy levels are discrete, using collisions rather than light."
+    },
+    {
+     "kind": "sim",
+     "type": "franckhertz",
+     "preset": {},
+     "_u": 1
     }
    ]
   },
@@ -110,6 +128,12 @@
     {
      "kind": "tip",
      "text": "Choose n = 7 → 2 in the simulator, then 7 → 1. The same upper level gives a violet visible line in one case and far-ultraviolet light in the other."
+    },
+    {
+     "kind": "sim",
+     "type": "correspondence",
+     "preset": {},
+     "_u": 1
     }
    ]
   }

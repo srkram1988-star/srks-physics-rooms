@@ -22,6 +22,12 @@
      "note": "Non-relativistic"
     },
     {
+     "kind": "sim",
+     "type": "davisson",
+     "preset": {},
+     "_u": 1
+    },
+    {
      "kind": "text",
      "text": "Davisson and Germer (1927) fired electrons at a nickel crystal and saw a diffraction peak exactly where de Broglie predicted. Electron, neutron and even molecule diffraction have since been seen. Everyday objects have far too small a wavelength to notice."
     }
@@ -43,6 +49,12 @@
     {
      "kind": "text",
      "text": "Combine with p = ħk and E = ħω and you get Heisenberg's relations. They are not about clumsy measurement: a particle simply does not have a sharp position and momentum at the same time."
+    },
+    {
+     "kind": "sim",
+     "type": "uncert",
+     "preset": {},
+     "_u": 1
     },
     {
      "kind": "formula",
@@ -67,6 +79,12 @@
     {
      "kind": "text",
      "text": "The individual crests move at the phase velocity, but nothing physical travels with them."
+    },
+    {
+     "kind": "sim",
+     "type": "packet",
+     "preset": {},
+     "_u": 1
     }
    ]
   },
@@ -86,6 +104,12 @@
     {
      "kind": "text",
      "text": "Amplitudes add, then you square: that is what makes interference possible."
+    },
+    {
+     "kind": "sim",
+     "type": "probability",
+     "preset": {},
+     "_u": 1
     }
    ]
   }

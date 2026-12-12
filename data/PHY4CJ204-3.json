@@ -22,6 +22,14 @@
      "text": "The term −mA is a fictitious (inertial) force. Nothing pushes; it is the frame that accelerates. A pendulum hanging in a car that accelerates forward tilts backwards by"
     },
     {
+     "kind": "sim",
+     "type": "accframe",
+     "preset": {
+      "a": 3
+     },
+     "_u": 1
+    },
+    {
      "kind": "formula",
      "text": "tan θ = A / g"
     },
@@ -46,6 +54,15 @@
     {
      "kind": "text",
      "text": "Applying this twice to the position r gives the acceleration seen from the ground in terms of what a rotating observer measures:"
+    },
+    {
+     "kind": "sim",
+     "type": "frame",
+     "preset": {
+      "w": 0.8,
+      "v": 0.4
+     },
+     "_u": 1
     },
     {
      "kind": "formula",
@@ -110,6 +127,14 @@
     {
      "kind": "text",
      "text": "Effective gravity is smallest at the equator. The plumb line deviates from the true vertical by at most about 0.1°, at latitude 45°. This, plus Earth's bulge, is why g is about 9.78 m/s² at the equator and 9.83 m/s² at the poles."
+    },
+    {
+     "kind": "sim",
+     "type": "plumb",
+     "preset": {
+      "lat": 45
+     },
+     "_u": 1
     }
    ]
   },
@@ -128,6 +153,14 @@
     {
      "kind": "text",
      "text": "In the northern hemisphere, anything moving horizontally is deflected to the right; in the southern hemisphere, to the left. This shapes trade winds and the spin of cyclones."
+    },
+    {
+     "kind": "sim",
+     "type": "coriolisfall",
+     "preset": {
+      "h": 100
+     },
+     "_u": 1
     },
     {
      "kind": "formula",
@@ -150,6 +183,14 @@
     {
      "kind": "text",
      "text": "At the North Pole the plane turns once a day. At the equator it does not turn at all. In 1851 this was the first lab demonstration that Earth rotates."
+    },
+    {
+     "kind": "sim",
+     "type": "foucault",
+     "preset": {
+      "lat": 11
+     },
+     "_u": 1
     }
    ]
   }

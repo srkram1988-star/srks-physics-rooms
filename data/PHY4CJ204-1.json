@@ -232,6 +232,12 @@
      "text": "Match the terms: inductance L acts like mass, resistance R like the damping b, and 1/C like the spring constant k."
     },
     {
+     "kind": "sim",
+     "type": "lcr",
+     "preset": {},
+     "_u": 1
+    },
+    {
      "kind": "formula",
      "text": "ω₀ = 1/√(LC)      γ = R/L      Q = ω₀L/R = (1/R)√(L/C)"
     },

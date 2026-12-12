@@ -16,6 +16,12 @@
      "kind": "formula",
      "text": "2 d sin θ = n λ",
      "note": "Bragg's law: reflections from planes d apart add up when the path difference is a whole number of wavelengths"
+    },
+    {
+     "kind": "sim",
+     "type": "bragg",
+     "preset": {},
+     "_u": 1
     }
    ]
   },
@@ -69,6 +75,12 @@
      "kind": "formula",
      "text": "P/A = σ T⁴,   σ = 5.67 × 10⁻⁸ W/m² K⁴",
      "note": "Stefan–Boltzmann law"
+    },
+    {
+     "kind": "sim",
+     "type": "blackbody",
+     "preset": {},
+     "_u": 1
     }
    ]
   },
@@ -84,6 +96,12 @@
      "kind": "formula",
      "text": "λ′ − λ = (h / m c)(1 − cos θ)",
      "note": "h/mc = 2.43 pm, the Compton wavelength of the electron"
+    },
+    {
+     "kind": "sim",
+     "type": "compton",
+     "preset": {},
+     "_u": 1
     }
    ]
   },
@@ -103,6 +121,12 @@
     {
      "kind": "text",
      "text": "Bremsstrahlung ('braking radiation') is the reverse of the photoelectric effect: decelerated electrons emit X-rays. Light shows wave behaviour (interference, diffraction) when it travels and particle behaviour when it exchanges energy with matter."
+    },
+    {
+     "kind": "sim",
+     "type": "doubleslit",
+     "preset": {},
+     "_u": 1
     }
    ]
   }

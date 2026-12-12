@@ -55,6 +55,14 @@
      "text": "L = r × p = constant"
     },
     {
+     "kind": "sim",
+     "type": "central",
+     "preset": {
+      "law": "lin"
+     },
+     "_u": 1
+    },
+    {
      "kind": "text",
      "text": "Two consequences follow. The direction of L is fixed, so the motion stays in one plane. The size of L is fixed, which is Kepler's second law in disguise:"
     },
@@ -88,6 +96,14 @@
      "note": "Transverse equation"
     },
     {
+     "kind": "sim",
+     "type": "twobody",
+     "preset": {
+      "m2": 0.4
+     },
+     "_u": 1
+    },
+    {
      "kind": "text",
      "text": "The transverse equation is the same as d/dt (m r² dθ/dt) = 0, so L = m r² dθ/dt is constant. Use this to remove dθ/dt from the radial equation:"
     },
@@ -117,6 +133,15 @@
      "kind": "formula",
      "text": "U_eff(r) = L²/(2 m r²) − k/r",
      "note": "Effective potential for gravity"
+    },
+    {
+     "kind": "sim",
+     "type": "effpot",
+     "preset": {
+      "L": 1,
+      "E": -0.3
+     },
+     "_u": 1
     },
     {
      "kind": "text",
@@ -149,6 +174,14 @@
      "text": "For F = −k/r² = −k u², the right-hand side is the constant mk/L². That is a simple harmonic equation in θ with a shifted centre, so"
     },
     {
+     "kind": "sim",
+     "type": "conic",
+     "preset": {
+      "e": 0.5
+     },
+     "_u": 1
+    },
+    {
      "kind": "formula",
      "text": "u = (mk/L²) (1 + e cos θ)    ⇒    r = α / (1 + e cos θ)",
      "note": "α = L²/(mk), θ measured from perihelion"
@@ -179,6 +212,14 @@
     {
      "kind": "text",
      "text": "Energy depends only on a: E = −k/(2a). Integrating the areal velocity over one orbit, (L/2m) T = πab, gives the third law:"
+    },
+    {
+     "kind": "sim",
+     "type": "kepler3",
+     "preset": {
+      "a": 1.2
+     },
+     "_u": 1
     },
     {
      "kind": "formula",

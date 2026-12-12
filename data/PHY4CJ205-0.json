@@ -21,6 +21,12 @@
      "text": "Postulate 1: the laws of physics are the same in all inertial frames."
     },
     {
+     "kind": "sim",
+     "type": "michelson",
+     "preset": {},
+     "_u": 1
+    },
+    {
      "kind": "formula",
      "text": "Postulate 2: the speed of light in vacuum is c in all inertial frames."
     }
@@ -97,6 +103,12 @@
      "note": "Holds for every particle; for a photon m = 0 and E = pc"
     },
     {
+     "kind": "sim",
+     "type": "relmom",
+     "preset": {},
+     "_u": 1
+    },
+    {
      "kind": "text",
      "text": "As v → c, γ → ∞, so it would take infinite energy to accelerate a massive particle to c."
     },
@@ -121,6 +133,12 @@
     {
      "kind": "text",
      "text": "Tests include: muons made high in the atmosphere reaching the ground (time dilation), atomic clocks flown round the world, and particle accelerators where the energy–momentum relation is used every day."
+    },
+    {
+     "kind": "sim",
+     "type": "muon",
+     "preset": {},
+     "_u": 1
     }
    ]
   }
