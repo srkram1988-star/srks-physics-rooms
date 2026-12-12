@@ -70,8 +70,8 @@
       const W = spring.clientWidth || 300, H = +spring.getAttribute('height'), gH = +graph.getAttribute('height');
       const a = analyse(p);
       const scale = Math.max(1.2, Math.min(a.amp * 1.3, 6));
-      const ink = opts.hero ? '#ffffff' : 'var(--ink)';
-      const blue = opts.hero ? '#ffffff' : 'var(--blue)';
+      const ink = '#ffffff';
+      const blue = '#c8ff3d';
       const eq = W * 0.58, px = W * 0.3 / scale, bw = 34 + p.m * 6;
       const bx = eq + s.x * px - bw / 2, end = Math.max(bx, 30);
       let d = `M12 ${H / 2}`;
@@ -80,14 +80,14 @@
       spring.innerHTML = `<rect x="0" y="0" width="10" height="${H}" style="fill:${ink}" opacity=".45"/>
         <line x1="${eq}" y1="0" x2="${eq}" y2="${H}" style="stroke:${ink}" stroke-dasharray="4 4" opacity=".35"/>
         <path d="${d}" style="fill:none;stroke:${ink}" stroke-width="2.2" opacity=".8"/>
-        <rect x="${bx}" y="${H / 2 - 20}" width="${bw}" height="40" rx="7" style="fill:${opts.hero ? '#f0563a' : blue}"/>`;
+        <rect x="${bx}" y="${H / 2 - 20}" width="${bw}" height="40" rx="7" style="fill:#ff4fa3"/>`;
       const y = v => (gH / 2 - v / scale * (gH / 2 - 6)).toFixed(1);
       const gx = t => (W - (s.t - t) / WINDOW * W).toFixed(1);
       let g = `<line x1="0" y1="${gH / 2}" x2="${W}" y2="${gH / 2}" style="stroke:${ink}" opacity=".25"/>`;
       if (!p.drive && p.b > 0 && a.regime === 'Underdamped') {
         const pts = [];
         for (let i = 0; i <= 40; i++) { const t = s.t - WINDOW + WINDOW * i / 40; if (t >= 0) pts.push(`${gx(t)},${y(Math.exp(-a.gamma * t / 2))}`); }
-        g += `<polyline points="${pts.join(' ')}" fill="none" stroke="#f0563a" stroke-dasharray="5 4"/>`;
+        g += `<polyline points="${pts.join(' ')}" fill="none" stroke="#3dd6ff" stroke-dasharray="5 4"/>`;
       }
       if (hist.length > 1) g += `<polyline points="${hist.map(h => gx(h.t) + ',' + y(h.x)).join(' ')}" style="fill:none;stroke:${blue}" stroke-width="2.4"/>`;
       graph.innerHTML = g;
