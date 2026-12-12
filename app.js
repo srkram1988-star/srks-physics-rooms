@@ -1,6 +1,6 @@
 {
   // Chapters with full lessons. Add a file to data/ named <CODE>-<moduleIndex>.json and list it here.
-  const CHAPTERS = ['PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3'];
+  const CHAPTERS = ['PHY4CJ203-0', 'PHY4CJ203-1', 'PHY4CJ203-2', 'PHY4CJ203-3', 'PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3', 'PHY4CJ205-0', 'PHY4CJ205-1', 'PHY4CJ205-2', 'PHY4CJ205-3'];
   const SEMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   const view = document.getElementById('view');
   const semSel = document.getElementById('sem');
@@ -59,19 +59,19 @@
       <div class="stats"><div class="wrap">
         <div class="glass"><b>${courses.length}</b><span>core courses</span></div>
         <div class="glass"><b>${total}</b><span>modules across 8 semesters</span></div>
-        <div class="glass"><b>12</b><span>practice problems with solutions</span></div>
+        <div class="glass"><b>${CHAPTERS.length}</b><span>interactive lessons so far</span></div>
         <div class="glass"><b>${Object.keys(done).length}</b><span>modules you've studied</span></div>
       </div></div>
 
       <section class="band"><div class="wrap">
-        <div class="sec-head"><div><div class="kicker">Featured</div><h2>What's new this week</h2><p class="sub">New and upcoming material for Semester IV students</p></div></div>
+        <div class="sec-head"><div><div class="kicker">Featured</div><h2>What's new this week</h2><p class="sub">Semester IV is now complete: all three courses, every module</p></div></div>
         <div class="stories">
           <a class="story glass" href="#l-PHY4CJ204-1"><div class="pic">${PICS.osc}</div><div class="tagline">Mechanics II · Now available</div>
             <h3>Why a shock absorber is tuned to critical damping</h3><p>Six short lessons on oscillators, from springs and pendulums to resonance in LCR circuits, with a simulator you can drive yourself and 12 practice problems.</p></a>
-          <a class="story glass" href="#c-PHY4CJ203"><div class="pic">${PICS.field}</div><div class="tagline">Electrodynamics I · Coming next</div>
-            <h3>Electric fields you can see</h3><p>Vector analysis, electrostatics and magnetostatics, built around interactive field-line maps.</p></a>
-          <a class="story glass" href="#c-PHY4CJ205"><div class="pic">${PICS.atom}</div><div class="tagline">Modern Physics · Coming next</div>
-            <h3>From photons to the Bohr atom</h3><p>Relativity, wave–particle duality and atomic models, with step-by-step derivations.</p></a>
+          <a class="story glass" href="#l-PHY4CJ203-1"><div class="pic">${PICS.field}</div><div class="tagline">Electrodynamics I · Now available</div>
+            <h3>Electric fields you can see</h3><p>Vector analysis, electrostatics, magnetostatics and bridges, with a live field-line map and a Wheatstone bridge you can balance.</p></a>
+          <a class="story glass" href="#l-PHY4CJ205-3"><div class="pic">${PICS.atom}</div><div class="tagline">Modern Physics · Now available</div>
+            <h3>From photons to the Bohr atom</h3><p>Relativity, photons, matter waves and the Bohr atom, with time-dilation, photoelectric and hydrogen-spectrum simulators.</p></a>
         </div>
       </div></section>
 
@@ -154,7 +154,7 @@
       view.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; score = { right: 0, tried: 0 }; render(); }));
       view.querySelector('[data-done]').addEventListener('click', () => { toggle(k); render(); });
       view.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); }));
-      view.querySelectorAll('.sim').forEach(el => ({ spring: mountOscillator, orbit: mountOrbit, wave: mountWave, frame: mountFrame }[el.dataset.type] || mountOscillator)(el, JSON.parse(el.dataset.preset)));
+      view.querySelectorAll('.sim').forEach(el => ({ spring: mountOscillator, orbit: mountOrbit, wave: mountWave, frame: mountFrame, field: mountField, bridge: mountBridge, dilation: mountDilation, photo: mountPhoto, bohr: mountBohr }[el.dataset.type] || mountOscillator)(el, JSON.parse(el.dataset.preset)));
       const restart = view.querySelector('[data-restart]');
       if (restart) restart.addEventListener('click', () => { score = { right: 0, tried: 0 }; render(); });
       view.querySelectorAll('.problem').forEach(card => {

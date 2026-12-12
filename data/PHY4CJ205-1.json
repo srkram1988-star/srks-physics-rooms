@@ -1,0 +1,235 @@
+{
+ "courseCode": "PHY4CJ205",
+ "moduleIndex": 1,
+ "title": "The Particle-Like Properties of Electromagnetic Radiation",
+ "summary": "The photoelectric effect, thermal (blackbody) radiation, the Compton effect, other photon processes, and the wave–particle question.",
+ "lessons": [
+  {
+   "unit": "Unit 10",
+   "title": "Review: waves and X-ray diffraction",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Light is an electromagnetic wave: it interferes and diffracts. X-rays have wavelengths comparable to the spacing of atoms, so a crystal acts as a 3D diffraction grating."
+    },
+    {
+     "kind": "formula",
+     "text": "2 d sin θ = n λ",
+     "note": "Bragg's law: reflections from planes d apart add up when the path difference is a whole number of wavelengths"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 11",
+   "title": "The photoelectric effect",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Light shining on a metal can knock out electrons. Classical waves predicted that brighter light would give faster electrons, and that any frequency would work if you waited. Experiment said otherwise."
+    },
+    {
+     "kind": "formula",
+     "text": "E_photon = h f = h c / λ",
+     "note": "hc ≈ 1240 eV nm"
+    },
+    {
+     "kind": "formula",
+     "text": "K_max = h f − φ = e V_s",
+     "note": "φ = work function, V_s = stopping potential"
+    },
+    {
+     "kind": "text",
+     "text": "Brighter light means more photons, so more electrons, but each electron's maximum energy depends only on frequency. Below the threshold f₀ = φ/h nothing comes out, however bright the light."
+    },
+    {
+     "kind": "sim",
+     "type": "photo",
+     "preset": {
+      "f": 7,
+      "I": 5,
+      "phi": 2.28
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 12",
+   "title": "Thermal radiation",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A hot object glows across a continuous spectrum. Classical physics predicted infinite energy at short wavelengths (the ultraviolet catastrophe). Planck fixed it by assuming energy comes in packets of hf."
+    },
+    {
+     "kind": "formula",
+     "text": "λ_max T = 2.898 × 10⁻³ m K",
+     "note": "Wien's displacement law"
+    },
+    {
+     "kind": "formula",
+     "text": "P/A = σ T⁴,   σ = 5.67 × 10⁻⁸ W/m² K⁴",
+     "note": "Stefan–Boltzmann law"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 13",
+   "title": "The Compton effect",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "X-rays scattered off electrons come out with a longer wavelength. Treating the X-ray as a particle with momentum h/λ, and using relativistic energy and momentum conservation, gives exactly the observed shift:"
+    },
+    {
+     "kind": "formula",
+     "text": "λ′ − λ = (h / m c)(1 − cos θ)",
+     "note": "h/mc = 2.43 pm, the Compton wavelength of the electron"
+    }
+   ]
+  },
+  {
+   "unit": "Units 14 to 15",
+   "title": "Other photon processes; particles or waves?",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "Pair production:  γ → e⁻ + e⁺,   needs E_γ ≥ 2mc² = 1.022 MeV",
+     "note": "Only near a nucleus, to conserve momentum"
+    },
+    {
+     "kind": "formula",
+     "text": "Annihilation:  e⁻ + e⁺ → 2γ,  each 0.511 MeV"
+    },
+    {
+     "kind": "text",
+     "text": "Bremsstrahlung ('braking radiation') is the reverse of the photoelectric effect: decelerated electrons emit X-rays. Light shows wave behaviour (interference, diffraction) when it travels and particle behaviour when it exchanges energy with matter."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "pp1",
+   "unit": "Unit 11",
+   "question": "What is the energy of a 500 nm photon?",
+   "options": [
+    "1.24 eV",
+    "2.48 eV",
+    "4.96 eV",
+    "0.62 eV"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = hc/λ = 1240 eV nm / 500 nm = 2.48 eV"
+   ]
+  },
+  {
+   "id": "pp2",
+   "unit": "Unit 11",
+   "question": "Light of 400 nm falls on sodium (φ = 2.28 eV). What is the maximum kinetic energy of the electrons?",
+   "options": [
+    "0.82 eV",
+    "3.10 eV",
+    "2.28 eV",
+    "No electrons are emitted"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = 1240/400 = 3.10 eV",
+    "K_max = 3.10 − 2.28 = 0.82 eV"
+   ]
+  },
+  {
+   "id": "pp3",
+   "unit": "Unit 11",
+   "question": "Above threshold, you double the light intensity. What happens?",
+   "options": [
+    "K_max doubles",
+    "Twice as many electrons, same K_max",
+    "Threshold frequency halves",
+    "Nothing"
+   ],
+   "answer": 1,
+   "solution": [
+    "More photons per second, so more electrons",
+    "Each photon still has hf, so K_max is unchanged"
+   ]
+  },
+  {
+   "id": "pp4",
+   "unit": "Unit 11",
+   "question": "What is the threshold wavelength for zinc (φ = 4.3 eV)?",
+   "options": [
+    "188 nm",
+    "288 nm",
+    "388 nm",
+    "533 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ₀ = hc/φ = 1240/4.3 ≈ 288 nm (ultraviolet)"
+   ]
+  },
+  {
+   "id": "pp5",
+   "unit": "Unit 12",
+   "question": "The Sun's surface is about 5800 K. Where does its spectrum peak?",
+   "options": [
+    "290 nm",
+    "500 nm",
+    "700 nm",
+    "1 μm"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ_max = 2.898 × 10⁻³/5800 ≈ 5.0 × 10⁻⁷ m = 500 nm"
+   ]
+  },
+  {
+   "id": "pp6",
+   "unit": "Unit 12",
+   "question": "If an object's absolute temperature doubles, its radiated power…",
+   "options": [
+    "doubles",
+    "quadruples",
+    "goes up 8 times",
+    "goes up 16 times"
+   ],
+   "answer": 3,
+   "solution": [
+    "P ∝ T⁴, so 2⁴ = 16"
+   ]
+  },
+  {
+   "id": "pp7",
+   "unit": "Unit 13",
+   "question": "What is the Compton shift for X-rays scattered at 90°?",
+   "options": [
+    "0",
+    "1.21 pm",
+    "2.43 pm",
+    "4.86 pm"
+   ],
+   "answer": 2,
+   "solution": [
+    "Δλ = (h/mc)(1 − cos 90°) = 2.43 pm × 1"
+   ]
+  },
+  {
+   "id": "pp8",
+   "unit": "Units 14 to 15",
+   "question": "What is the minimum photon energy for electron–positron pair production?",
+   "options": [
+    "0.511 MeV",
+    "1.022 MeV",
+    "13.6 eV",
+    "2.43 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "Must create two particles each of rest energy 0.511 MeV",
+    "E_min = 2 × 0.511 = 1.022 MeV (ignoring the nucleus's tiny recoil)"
+   ]
+  }
+ ]
+}

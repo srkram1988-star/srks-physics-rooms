@@ -1,0 +1,233 @@
+{
+ "courseCode": "PHY4CJ203",
+ "moduleIndex": 2,
+ "title": "Magnetostatics",
+ "summary": "The Lorentz force, the Biot–Savart law, divergence and curl of B (Ampère's law), the vector potential and magnetic boundary conditions.",
+ "lessons": [
+  {
+   "unit": "Unit 10",
+   "title": "The Lorentz force law",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "F = q (E + v × B)"
+    },
+    {
+     "kind": "text",
+     "text": "The magnetic part is always perpendicular to v, so magnetic forces do no work: they change the direction of motion, not the speed. A charge moving perpendicular to a uniform B goes round a circle:"
+    },
+    {
+     "kind": "formula",
+     "text": "r = m v / (q B),    ω = q B / m",
+     "note": "Cyclotron radius and frequency"
+    },
+    {
+     "kind": "formula",
+     "text": "Force on a wire:  F = I L × B"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 11",
+   "title": "The Biot–Savart law",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A steady current produces a magnetic field given by summing the contributions of each bit of wire:"
+    },
+    {
+     "kind": "formula",
+     "text": "B(r) = (μ₀/4π) ∫ I dl′ × (r − r′) / |r − r′|³",
+     "note": "μ₀ = 4π × 10⁻⁷ T m/A"
+    },
+    {
+     "kind": "formula",
+     "text": "Long straight wire:  B = μ₀ I / (2π s)",
+     "note": "Circles around the wire"
+    },
+    {
+     "kind": "formula",
+     "text": "Centre of a circular loop:  B = μ₀ I / (2R)"
+    },
+    {
+     "kind": "text",
+     "text": "Parallel currents attract; antiparallel currents repel. That is the opposite of like charges!"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 12",
+   "title": "Divergence and curl of B: Ampère's law",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "∇ · B = 0",
+     "note": "No magnetic monopoles: field lines never begin or end"
+    },
+    {
+     "kind": "formula",
+     "text": "∇ × B = μ₀ J    ⇔    ∮ B · dl = μ₀ I_enc",
+     "note": "Ampère's law"
+    },
+    {
+     "kind": "text",
+     "text": "With symmetry, Ampère's law gives fields quickly. Inside a long solenoid with n turns per metre:"
+    },
+    {
+     "kind": "formula",
+     "text": "B = μ₀ n I",
+     "note": "Uniform inside, nearly zero outside"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 13",
+   "title": "Vector potential and boundary conditions",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Since ∇ · B = 0, B can always be written as a curl:"
+    },
+    {
+     "kind": "formula",
+     "text": "B = ∇ × A,   with ∇ · A = 0 (Coulomb gauge):  ∇²A = −μ₀ J"
+    },
+    {
+     "kind": "text",
+     "text": "Each Cartesian component of A obeys a Poisson equation, just like V in electrostatics. Across a surface current K:"
+    },
+    {
+     "kind": "formula",
+     "text": "B⊥ is continuous;   B∥ jumps by μ₀ K"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "ms1",
+   "unit": "Unit 11",
+   "question": "What is the field 5 cm from a long straight wire carrying 10 A?",
+   "options": [
+    "4 × 10⁻⁵ T",
+    "4 × 10⁻⁴ T",
+    "2 × 10⁻⁵ T",
+    "1.3 × 10⁻⁵ T"
+   ],
+   "answer": 0,
+   "solution": [
+    "B = μ₀I/(2πs) = (2 × 10⁻⁷)(10)/0.05",
+    "= 4 × 10⁻⁵ T"
+   ]
+  },
+  {
+   "id": "ms2",
+   "unit": "Unit 10",
+   "question": "A proton (m = 1.67 × 10⁻²⁷ kg) moves at 10⁶ m/s perpendicular to a 0.1 T field. What is its orbit radius?",
+   "options": [
+    "1 cm",
+    "10 cm",
+    "1 m",
+    "1 mm"
+   ],
+   "answer": 1,
+   "solution": [
+    "r = mv/(qB) = (1.67 × 10⁻²⁷)(10⁶)/((1.6 × 10⁻¹⁹)(0.1))",
+    "≈ 0.104 m ≈ 10 cm"
+   ]
+  },
+  {
+   "id": "ms3",
+   "unit": "Unit 10",
+   "question": "How much work does a static magnetic field do on a moving charge?",
+   "options": [
+    "qvB per metre",
+    "Positive",
+    "Negative",
+    "None"
+   ],
+   "answer": 3,
+   "solution": [
+    "F = qv × B is always perpendicular to v, so F · v = 0 and no work is done"
+   ]
+  },
+  {
+   "id": "ms4",
+   "unit": "Unit 11",
+   "question": "What is the field at the centre of a circular loop of radius 10 cm carrying 1 A?",
+   "options": [
+    "6.3 × 10⁻⁶ T",
+    "2 × 10⁻⁶ T",
+    "1.26 × 10⁻⁵ T",
+    "6.3 × 10⁻⁷ T"
+   ],
+   "answer": 0,
+   "solution": [
+    "B = μ₀I/(2R) = (4π × 10⁻⁷)(1)/(0.2)",
+    "≈ 6.3 × 10⁻⁶ T"
+   ]
+  },
+  {
+   "id": "ms5",
+   "unit": "Unit 12",
+   "question": "A solenoid has 1000 turns per metre and carries 2 A. What is B inside?",
+   "options": [
+    "2.5 × 10⁻⁴ T",
+    "2.5 × 10⁻³ T",
+    "1.26 × 10⁻³ T",
+    "2.5 × 10⁻² T"
+   ],
+   "answer": 1,
+   "solution": [
+    "B = μ₀nI = (4π × 10⁻⁷)(1000)(2)",
+    "≈ 2.51 × 10⁻³ T"
+   ]
+  },
+  {
+   "id": "ms6",
+   "unit": "Unit 12",
+   "question": "What does ∇ · B = 0 tell us?",
+   "options": [
+    "B is uniform",
+    "There are no magnetic monopoles",
+    "Currents are steady",
+    "B does no work"
+   ],
+   "answer": 1,
+   "solution": [
+    "Zero divergence everywhere means no point sources or sinks of B: no isolated north or south poles"
+   ]
+  },
+  {
+   "id": "ms7",
+   "unit": "Unit 11",
+   "question": "Two long parallel wires carry currents in the same direction. They…",
+   "options": [
+    "attract",
+    "repel",
+    "feel no force",
+    "twist"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each wire sits in the other's field; F = IL × B points towards the other wire"
+   ]
+  },
+  {
+   "id": "ms8",
+   "unit": "Unit 13",
+   "question": "Across a sheet of surface current, which component of B is continuous?",
+   "options": [
+    "The tangential component",
+    "The normal component",
+    "Both",
+    "Neither"
+   ],
+   "answer": 1,
+   "solution": [
+    "B⊥ is continuous (from ∇ · B = 0)",
+    "B∥ jumps by μ₀K"
+   ]
+  }
+ ]
+}

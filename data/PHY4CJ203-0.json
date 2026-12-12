@@ -1,0 +1,248 @@
+{
+ "courseCode": "PHY4CJ203",
+ "moduleIndex": 0,
+ "title": "Vector Analysis",
+ "summary": "The maths toolkit of electrodynamics: dot and cross products, gradient, divergence and curl, the fundamental theorems, and spherical and cylindrical coordinates.",
+ "lessons": [
+  {
+   "unit": "Unit 1",
+   "title": "Vector algebra",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A vector has size and direction. Two products matter most:"
+    },
+    {
+     "kind": "formula",
+     "text": "A · B = AB cos θ = AxBx + AyBy + AzBz",
+     "note": "Dot product: a number, largest when A and B are parallel"
+    },
+    {
+     "kind": "formula",
+     "text": "A × B = AB sin θ n̂",
+     "note": "Cross product: a vector perpendicular to both, by the right-hand rule"
+    },
+    {
+     "kind": "formula",
+     "text": "x̂ × ŷ = ẑ,   ŷ × ẑ = x̂,   ẑ × x̂ = ŷ"
+    },
+    {
+     "kind": "text",
+     "text": "Useful identities: A · (B × C) is the volume of the box spanned by the three vectors, and A × (B × C) = B(A · C) − C(A · B), the 'BAC−CAB' rule."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 2",
+   "title": "Differential calculus",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The operator ∇ = x̂ ∂/∂x + ŷ ∂/∂y + ẑ ∂/∂z acts in three ways:"
+    },
+    {
+     "kind": "formula",
+     "text": "∇T  (gradient)",
+     "note": "Points in the direction of steepest increase of a scalar T; its size is the rate of increase"
+    },
+    {
+     "kind": "formula",
+     "text": "∇ · v  (divergence)",
+     "note": "How much v spreads out from a point: positive at a source, negative at a sink"
+    },
+    {
+     "kind": "formula",
+     "text": "∇ × v  (curl)",
+     "note": "How much v swirls around a point"
+    },
+    {
+     "kind": "text",
+     "text": "Two second-derivative facts are used constantly: the curl of a gradient is always zero, and the divergence of a curl is always zero."
+    },
+    {
+     "kind": "tip",
+     "text": "Picture v = (x, y, z): arrows pointing straight out. Its divergence is 3 and its curl is 0. Now picture v = (−y, x, 0): arrows circling the z-axis. Its divergence is 0 and its curl is 2ẑ."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 3",
+   "title": "Integral calculus",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Line, surface and volume integrals are tied together by three fundamental theorems, each saying 'the integral of a derivative over a region equals the values on its boundary':"
+    },
+    {
+     "kind": "formula",
+     "text": "∫ₐᵇ ∇T · dl = T(b) − T(a)",
+     "note": "Gradient theorem: the line integral of a gradient depends only on the endpoints"
+    },
+    {
+     "kind": "formula",
+     "text": "∫_V (∇ · v) dτ = ∮_S v · da",
+     "note": "Divergence (Gauss's) theorem"
+    },
+    {
+     "kind": "formula",
+     "text": "∫_S (∇ × v) · da = ∮_C v · dl",
+     "note": "Stokes' theorem"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 4",
+   "title": "Curvilinear coordinates",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Problems with spheres or cylinders are far easier in matching coordinates."
+    },
+    {
+     "kind": "formula",
+     "text": "Spherical (r, θ, φ):  dτ = r² sin θ dr dθ dφ"
+    },
+    {
+     "kind": "formula",
+     "text": "Cylindrical (s, φ, z):  dτ = s ds dφ dz"
+    },
+    {
+     "kind": "formula",
+     "text": "∇ · v = (1/r²) ∂(r² v_r)/∂r + …",
+     "note": "In spherical coordinates; the extra factors come from how the unit vectors change"
+    },
+    {
+     "kind": "text",
+     "text": "Remember that r̂, θ̂ and φ̂ change direction from point to point. You cannot pull them out of an integral as you can with x̂, ŷ, ẑ."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "va1",
+   "unit": "Unit 1",
+   "question": "A = (1, 2, 3) and B = (4, −5, 6). What is A · B?",
+   "options": [
+    "12",
+    "32",
+    "−6",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "A · B = 1×4 + 2×(−5) + 3×6",
+    "= 4 − 10 + 18 = 12"
+   ]
+  },
+  {
+   "id": "va2",
+   "unit": "Unit 1",
+   "question": "What is ẑ × x̂?",
+   "options": [
+    "ŷ",
+    "−ŷ",
+    "0",
+    "x̂"
+   ],
+   "answer": 0,
+   "solution": [
+    "Cyclic order x → y → z → x: x̂ × ŷ = ẑ, ŷ × ẑ = x̂, ẑ × x̂ = ŷ"
+   ]
+  },
+  {
+   "id": "va3",
+   "unit": "Unit 2",
+   "question": "Find ∇(x²y) at the point (1, 2, 0).",
+   "options": [
+    "(4, 1, 0)",
+    "(2, 1, 0)",
+    "(4, 2, 0)",
+    "(1, 4, 0)"
+   ],
+   "answer": 0,
+   "solution": [
+    "∇(x²y) = (2xy, x², 0)",
+    "At (1, 2, 0): (4, 1, 0)"
+   ]
+  },
+  {
+   "id": "va4",
+   "unit": "Unit 2",
+   "question": "What is the divergence of r = (x, y, z)?",
+   "options": [
+    "0",
+    "1",
+    "3",
+    "r"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇ · r = ∂x/∂x + ∂y/∂y + ∂z/∂z = 3"
+   ]
+  },
+  {
+   "id": "va5",
+   "unit": "Unit 2",
+   "question": "What is the curl of v = (−y, x, 0)?",
+   "options": [
+    "0",
+    "2ẑ",
+    "ẑ",
+    "−2ẑ"
+   ],
+   "answer": 1,
+   "solution": [
+    "(∇ × v)_z = ∂v_y/∂x − ∂v_x/∂y = 1 − (−1) = 2",
+    "The x and y parts vanish, so ∇ × v = 2ẑ"
+   ]
+  },
+  {
+   "id": "va6",
+   "unit": "Unit 2",
+   "question": "Which is always zero for any smooth scalar T?",
+   "options": [
+    "∇ · ∇T",
+    "∇ × ∇T",
+    "∇T",
+    "∇²T"
+   ],
+   "answer": 1,
+   "solution": [
+    "The curl of a gradient is identically zero",
+    "∇ · ∇T = ∇²T, the Laplacian, is not zero in general"
+   ]
+  },
+  {
+   "id": "va7",
+   "unit": "Unit 3",
+   "question": "The divergence theorem converts a volume integral of ∇ · v into…",
+   "options": [
+    "a line integral around a loop",
+    "the flux of v through the closing surface",
+    "the difference of v at two points",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "∫_V (∇ · v) dτ = ∮_S v · da: total outflow through the boundary surface"
+   ]
+  },
+  {
+   "id": "va8",
+   "unit": "Unit 4",
+   "question": "What is the volume element in spherical coordinates?",
+   "options": [
+    "dr dθ dφ",
+    "r dr dθ dφ",
+    "r² sin θ dr dθ dφ",
+    "r sin θ dr dθ dφ"
+   ],
+   "answer": 2,
+   "solution": [
+    "The sides of the small box are dr, r dθ and r sin θ dφ",
+    "Multiplying: r² sin θ dr dθ dφ"
+   ]
+  }
+ ]
+}

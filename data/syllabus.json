@@ -7,44 +7,44 @@
    {
     "module": "Newton’s Laws of Motion",
     "units": [
-     "Review of units, physical quantities and vectors",
-     "Force and Interactions",
-     "Newton’s First Law",
-     "Newton’s Second Law",
-     "Mass and Weight",
-     "Newton’s Third Law",
-     "Free-Body Diagrams"
+     "1. Review of units, physical quantities and vectors",
+     "2. Force and Interactions",
+     "3. Newton’s First Law",
+     "4. Newton’s Second Law",
+     "5. Mass and Weight",
+     "6. Newton’s Third Law",
+     "7. Free-Body Diagrams"
     ]
    },
    {
     "module": "Applying Newton’s Laws",
     "units": [
-     "Using Newton’s First Law: Particles in Equilibrium",
-     "Using Newton’s Second Law: Dynamics of Particles",
-     "Apparent Weight and Apparent Weightlessness",
-     "Friction Forces",
-     "Fluid Resistance and Terminal Speed",
-     "Dynamics of Circular Motion",
-     "The Fundamental Forces of Nature"
+     "8. Using Newton’s First Law: Particles in Equilibrium",
+     "9. Using Newton’s Second Law: Dynamics of Particles",
+     "10. Apparent Weight and Apparent Weightlessness",
+     "11. Friction Forces",
+     "12. Fluid Resistance and Terminal Speed",
+     "13. Dynamics of Circular Motion",
+     "14. The Fundamental Forces of Nature"
     ]
    },
    {
     "module": "Work and Kinetic Energy",
     "units": [
-     "Work",
-     "Kinetic Energy and the Work – Energy Theorem",
-     "Work and Energy with Varying Forces",
-     "Power"
+     "15. Work",
+     "16. Kinetic Energy and the Work – Energy Theorem",
+     "17. Work and Energy with Varying Forces",
+     "18. Power"
     ]
    },
    {
     "module": "Potential Energy and Energy Conservation",
     "units": [
-     "Gravitational Potential Energy",
-     "Elastic Potential Energy",
-     "Conservative and Nonconservative Forces",
-     "Force and Potential Energy",
-     "Energy Diagrams"
+     "19. Gravitational Potential Energy",
+     "20. Elastic Potential Energy",
+     "21. Conservative and Nonconservative Forces",
+     "22. Force and Potential Energy",
+     "23. Energy Diagrams"
     ]
    }
   ]
@@ -57,45 +57,40 @@
    {
     "module": "Semiconductor Physics",
     "units": [
-     "Semiconductor",
-     "P N Junction",
-     "Break down and Knee Voltage",
-     "Special Purpose diodes: LED and Photodiode"
+     "1. Semiconductor",
+     "2. P N Junction",
+     "3. Break down and Knee Voltage",
+     "4. Special Purpose diodes: LED and Photodiode"
     ]
    },
    {
     "module": "Semiconductor Diode Applications",
     "units": [
-     "Rectifier",
-     "Half Wave and Full Wave Rectifiers",
-     "Filter Circuits",
-     "Voltage Multipliers",
-     "Zener Diode as Voltage Stabiliser"
+     "5. Rectifier",
+     "6. Half Wave and Full Wave Rectifiers",
+     "7. Filter Circuits",
+     "8. Voltage Multipliers",
+     "9. Zener Diode as Voltage Stabiliser"
     ]
    },
    {
     "module": "Transistors",
     "units": [
-     "Transistor",
-     "Transistor Connections",
-     "Transistor as an amplifier",
-     "Faithful Amplification and transistor biasing"
+     "10. Transistor",
+     "11. Transistor Connections",
+     "12. Transistor as an amplifier",
+     "13. Faithful Amplification and transistor biasing",
+     "14. Methods of Transistor Biasing – Base resistor method, Voltage Divider method, Design of transistor biasing circuits"
     ]
    },
    {
     "module": "Digital Fundamentals",
     "units": [
-     "Analog and Digital Signals 2",
-     "Binary Number System",
-     "Decimal to Binary Conversion",
-     "Hexadecimal Number System",
-     "Binary-Coded Decimal Code",
-     "0 0 1",
-     "0 0 1",
-     "0 1 1",
-     "0 0 1",
-     "0 2 2",
-     "0 0 1"
+     "18. Analog and Digital Signals 2",
+     "19. Binary Number System",
+     "20. Decimal to Binary Conversion",
+     "21. Hexadecimal Number System",
+     "22. Binary-Coded Decimal Code"
     ]
    }
   ]
@@ -108,52 +103,52 @@
    {
     "module": "Momentum, Impulse and Collisions",
     "units": [
-     "Momentum and Impulse",
-     "Conservation of Momentum",
-     "Momentum Conservation and Collisions",
-     "Elastic Collisions",
-     "Centre of Mass",
-     "Rocket Propulsion"
+     "1. Momentum and Impulse",
+     "2. Conservation of Momentum",
+     "3. Momentum Conservation and Collisions",
+     "4. Elastic Collisions",
+     "5. Centre of Mass",
+     "6. Rocket Propulsion"
     ]
    },
    {
     "module": "Rotation of Rigid Bodies",
     "units": [
-     "Angular Velocity and Acceleration",
-     "Rotation with Constant Angular Acceleration",
-     "Relating Linear and Angular Kinematics",
-     "Energy in Rotational Motion",
-     "Parallel-Axis Theorem",
-     "Moment of Inertia Calculations"
+     "7. Angular Velocity and Acceleration",
+     "8. Rotation with Constant Angular Acceleration",
+     "9. Relating Linear and Angular Kinematics",
+     "10. Energy in Rotational Motion",
+     "11. Parallel-Axis Theorem",
+     "12. Moment of Inertia Calculations"
     ]
    },
    {
     "module": "Dynamics of Rotational Motion",
     "units": [
-     "Torque",
-     "Torque and Angular Acceleration for a Rigid Body",
-     "Rigid Body Rotation about a Moving Axis",
-     "Work and Power in Rotational Motion",
-     "Angular Momentum",
-     "Conservation of Angular Momentum",
-     "Gyroscopes and Precession"
+     "13. Torque",
+     "14. Torque and Angular Acceleration for a Rigid Body",
+     "15. Rigid Body Rotation about a Moving Axis",
+     "16. Work and Power in Rotational Motion",
+     "17. Angular Momentum",
+     "18. Conservation of Angular Momentum",
+     "19. Gyroscopes and Precession"
     ]
    },
    {
     "module": "The Gravitational Field",
     "units": [
-     "Newton’s Law of Universal Gravitation",
-     "The Gravitational Field and Field of an Extended Body",
-     "The Gravitational Potential",
-     "Field Lines and Equipotential Surfaces",
-     "The Newtonian Gravitational Field Equations",
-     "The Equations of Poisson and Laplace"
+     "19. Newton’s Law of Universal Gravitation",
+     "20. The Gravitational Field and Field of an Extended Body",
+     "21. The Gravitational Potential",
+     "22. Field Lines and Equipotential Surfaces",
+     "23. The Newtonian Gravitational Field Equations",
+     "24. The Equations of Poisson and Laplace"
     ]
    },
    {
     "module": "Open-Ended Module: Computational Projects",
     "units": [
-     "of Book"
+     "9. of Book"
     ]
    }
   ]
@@ -166,30 +161,43 @@
    {
     "module": "The Computational Thinking",
     "units": [
-     "Approach, Logical thinking, Algorithmic thinking"
+     "1. Approach, Logical thinking, Algorithmic thinking",
+     "2. Writing algorithm - Sum of Two Numbers, Factorial Calculation, Bubble Sort, Fibonacci series up to a given term [More algorithms other than listed here can be given as assignments and can be asked for examination as application level questions]."
     ]
    },
    {
     "module": "The Programming Language : Python",
     "units": [
-     "List, Set, Tuple, Dictionary",
-     "Flow of Control : Sequential, Selective (simple if, if-else, nested"
+     "3. Print command, Data types in Python, Variables, Input statements, eval() and type casting, String operations.",
+     "4. Operators and Operator precedence, Expressions and Statements, Formatted printing,",
+     "5. List, Set, Tuple, Dictionary",
+     "6. Flow of Control : Sequential, Selective (simple if, if-else, nested if, ladder if), Iterative (While, For), Continue, Break",
+     "7. File Input and Output, Pickling, User defined function. Built-in Functions.",
+     "8. Numpy : Arrays - creation, operations, eigenvalues solvers, dot, determinant, transpose, inverse, random number generation.",
+     "9. Matplotlib : Simple plot, Labelling axes, Title, Multiple plots, Subplots, Pie chart, Hist(), Polar plot, 3D plot - introduction"
     ]
    },
    {
     "module": "Computational Techniques for Experimental Physics",
     "units": [
-     "Programs : Interpolation using experimental data*",
-     "Programs : Curve fitting using experimental data*",
-     "Root Finding Methods - Bisection, Newton-Raphson."
+     "10. Importance of Numerical Methods in experiments, Discretisation, Accuracy considerations.",
+     "11. Interpolation - Forward Difference Method - Newton’s Formula for Interpolation.",
+     "12. Programs : Interpolation using experimental data*",
+     "13. Curve Fitting - Method of Least Squares : Linear, Linearization of Nonlinear Laws.",
+     "14. Programs : Curve fitting using experimental data*",
+     "15. Numerical Differentiation - 1st & 2nd order finite difference differentiation. Numerical Integration - Trapezoidal, Simpson’s 1/3 Methods.",
+     "16. Root Finding Methods - Bisection, Newton-Raphson."
     ]
    },
    {
     "module": "Computational Techniques for Theoretical Physics",
     "units": [
-     "Programs : Radioactive Decay*, Newton's Law of Cooling*",
-     "Solving 2nd Order ODE - Euler Method, Numerov's method",
-     "Programs : Value of Pi*, Radioactive Decay*"
+     "17. Importance of Simulation in Physics. Solving First order ODE - Euler Method, Second Order Range-Kutta Method",
+     "18. Programs : Radioactive Decay*, Newton's Law of Cooling*",
+     "19. Solving 2nd Order ODE - Euler Method, Numerov's method",
+     "20. Programs : Configuration and Phase Space Plots of Simple and Damped Harmonic Oscillator*",
+     "21. Monte Carlo Method : Simple Integration - Hit or Miss Method, Mean-value Method (only)",
+     "22. Programs : Value of Pi*, Radioactive Decay*"
     ]
    }
   ]
@@ -202,41 +210,43 @@
    {
     "module": "Vector Analysis",
     "units": [
-     "Vector Algebra",
-     "Differential Calculus",
-     "Integral Calculus",
-     "Curvilinear Coordinates"
+     "1. Vector Algebra",
+     "2. Differential Calculus",
+     "3. Integral Calculus",
+     "4. Curvilinear Coordinates"
     ]
    },
    {
     "module": "Electrostatics",
     "units": [
-     "The Electric Field",
-     "Divergence and Curl of Electrostatic Field",
-     "Electric Potential; Electrostatic Boundary Conditions",
-     "Work and Energy in Electrostatics",
-     "Conductors"
+     "5. The Electric Field",
+     "6. Divergence and Curl of Electrostatic Field",
+     "7. Electric Potential; Electrostatic Boundary Conditions",
+     "8. Work and Energy in Electrostatics",
+     "9. Conductors"
     ]
    },
    {
     "module": "Magnetostatics",
     "units": [
-     "The Lorentz Force Law",
-     "The Biot – Savart Law",
-     "Magnetic Vector Potential; Magnetostatic Boundary Conditions"
+     "10. The Lorentz Force Law",
+     "11. The Biot – Savart Law",
+     "12. The Divergence and Curl of B (up to the derivation of Eqn. 5.50); Ampere’s Law",
+     "13. Magnetic Vector Potential; Magnetostatic Boundary Conditions"
     ]
    },
    {
     "module": "Electrical Measurements",
     "units": [
-     "Kirchoff’s laws and Wheatstone’s Bridge",
-     "Carey Foster Bridge",
-     "Potentiometer",
-     "Network Analysis: Superposition Theorem",
-     "Thevenin’s Theorem, Norton’s theorem",
-     "Maxwell’s Loop Current Method",
-     "Torque on a Current loop in a Unifor, Magnetic field",
-     "Moving Coil Ballistic Galvanometer"
+     "14. Kirchoff’s laws and Wheatstone’s Bridge",
+     "15. Carey Foster Bridge",
+     "16. Potentiometer",
+     "17. Network Analysis: Superposition Theorem",
+     "18. Thevenin’s Theorem, Norton’s theorem",
+     "19. Maximum power transfer theorem",
+     "20. Maxwell’s Loop Current Method",
+     "21. Torque on a Current loop in a Uniform Magnetic field",
+     "22. Moving Coil Ballistic Galvanometer"
     ]
    }
   ]
@@ -249,45 +259,47 @@
    {
     "module": "Central Force Motion: the Kepler Problem",
     "units": [
-     "Kepler’s Laws",
-     "Central Forces",
-     "The Equation of Motion",
-     "Energy and the Effective Potential Energy",
-     "Solving the Radial Equation of Motion",
-     "The Equation of the Orbit",
-     "The Equation of an Ellipse",
-     "Kepler’s Laws Revisited"
+     "1. Kepler’s Laws",
+     "2. Central Forces",
+     "3. The Equation of Motion",
+     "4. Energy and the Effective Potential Energy",
+     "5. Solving the Radial Equation of Motion",
+     "6. The Equation of the Obit",
+     "7. The Equation of an Ellipse",
+     "8. Kepler’s Laws Revisited"
     ]
    },
    {
     "module": "Harmonic Motion",
     "units": [
-     "Springs and Pendulums",
-     "Solving the Differential Equation – Undamped Harmonic Oscillator",
-     "The Q Factor",
-     "Resonance in Electrical Circuits"
+     "9. Springs and Pendulums",
+     "10. Solving the Differential Equation – Undamped Harmonic Oscillator",
+     "11. Damped Harmonic Oscillator – Underdamped, Overdamped and Critically Damped Oscillators",
+     "12. The Forced Harmonic Oscillator – Forced Undamped and Forced Damped Oscillators",
+     "13. The Q Factor",
+     "14. Resonance in Electrical Circuits"
     ]
    },
    {
     "module": "Waves",
     "units": [
-     "A Wave in a Stretched String",
-     "Direct Solution of the Wave Equation",
-     "Fourier Series",
-     "Standing Waves and Traveling Waves",
-     "Standing Waves as a Special Case of Traveling Waves",
-     "Energy and Energy Flow"
+     "15. A Wave in a Stretched String",
+     "16. Direct Solution of the Wave Equation",
+     "17. Fourier Series",
+     "18. Standing Waves and Traveling Waves",
+     "19. Standing Waves as a Special Case of Traveling Waves",
+     "20. Energy and Energy Flow"
     ]
    },
    {
     "module": "Accelerated Reference Frames",
     "units": [
-     "A Linearly Accelerating Reference Frame",
-     "A Rotating Coordinate Frame",
-     "Fictitious Forces",
-     "Centrifugal Force and the Plumb Bob",
-     "The Coriolis Force – A Falling Body and A Projectile",
-     "The Foucault Pendulum"
+     "21. A Linearly Accelerating Reference Frame",
+     "22. A Rotating Coordinate Frame",
+     "23. Fictitious Forces",
+     "24. Centrifugal Force and the Plumb Bob",
+     "25. The Coriolis Force – A Falling Body and A Projectile",
+     "26. The Foucault Pendulum"
     ]
    }
   ]
@@ -300,44 +312,48 @@
    {
     "module": "The Special Theory of Relativity",
     "units": [
-     "Classical Relativity",
-     "The Michelson – Morley Experiment",
-     "The Twin Paradox",
-     "Relativistic Dynamics – Relativistic Momentum",
-     "Relativistic Kinetic Energy, Total Energy and Rest Energy",
-     "Conservation Laws in Relativistic Decays and Collisions",
-     "Experimental Tests of Special Relativity"
+     "1. Classical Relativity",
+     "2. The Michelson – Morley Experiment",
+     "3. Einstein’s Postulates and Its Consequences– Relativity of Time, Relativity of Length, Relativistic Velocity Addition, Relativistic Doppler Effect",
+     "4. The Lorentz Transformation and Derivations of Relativistic Effects from Lorentz Transformations – Length Contraction, Velocity Transformation, Time Dilation, Simultaneity and Clock Synchronization",
+     "5. The Twin Paradox",
+     "6. Relativistic Dynamics – Relativistic Momentum",
+     "7. Relativistic Kinetic Energy, Total Energy and Rest Energy",
+     "8. Conservation Laws in Relativistic Decays and Collisions",
+     "9. Experimental Tests of Special Relativity"
     ]
    },
    {
     "module": "The Particle-Like Properties of Electromagnetic Radiation",
     "units": [
-     "The Photoelectric Effect",
-     "Thermal Radiation",
-     "The Compton Effect",
-     "Other Photon processes",
-     "Particles or Waves"
+     "10. Review of Electromagnetic Waves, Interference and Diffraction, Crystal Diffraction of X-Rays",
+     "11. The Photoelectric Effect",
+     "12. Thermal Radiation",
+     "13. The Compton Effect",
+     "14. Other Photon processes",
+     "15. Particles or Waves"
     ]
    },
    {
     "module": "The Wave – Like Properties of Particles",
     "units": [
-     "De Broglie’s Hypothesis",
-     "Experimental Evidences for De Broglie waves",
-     "Uncertainty Relationships for Classical waves",
-     "Heisenberg Uncertainty Relationships",
-     "Wave Packets and the Motion of a Wave Packet",
-     "Probability and Randomness, and the Probability Amplitude"
+     "16. De Broglie’s Hypothesis",
+     "17. Experimental Evidences for De Broglie waves",
+     "18. Uncertainty Relationships for Classical waves",
+     "19. Heisenberg Uncertainty Relationships",
+     "20. Wave Packets and the Motion of a Wave Packet",
+     "21. Probability and Randomness, and the Probability Amplitude"
     ]
    },
    {
     "module": "The Rutherford – Bohr Model of the Atom",
     "units": [
-     "Line Spectra",
-     "The Bohr Model",
-     "The Franck – Hertz Experiment",
-     "The Correspondence Principle",
-     "The Failure of the Bohr Model"
+     "22. Basic Properties of Atoms – Scattering Experiments and the Thomson Model – The Rutherford Nuclear Atom – Rutherford Scattering Formula and Its Experimental Verification – The Closest Approach of a Projectile to the Nucleus",
+     "23. Line Spectra",
+     "24. The Bohr Model",
+     "25. The Franck – Hertz Experiment",
+     "26. The Correspondence Principle",
+     "27. The Failure of the Bohr Model"
     ]
    }
   ]
@@ -350,38 +366,42 @@
    {
     "module": "Electric and Magnetic Fields in Matter",
     "units": [
-     "Polarization",
-     "The Field of a Polarised Object",
-     "Magnetisation"
+     "1. Polarization",
+     "2. The Field of a Polarised Object",
+     "3. The Electric Displacement; Boundary Conditions; Susceptibility, Permittivity, Dielectric Constant of Linear Dielectrics",
+     "4. Magnetisation",
+     "5. The Field of a Magnetised Object, Physical Interpretation of Bound Currents (Physical concept only), Ampère’s Law in Magnetized Materials, Magnetic susceptibility and Permeability; Ferromagnetism"
     ]
    },
    {
     "module": "Electrodynamics",
     "units": [
-     "Ohm’s Law; Electromotive Force; Motional emf"
+     "6. Ohm’s Law; Electromotive Force; Motional emf",
+     "7. Electromagnetic Induction: Faraday’s Law; The Induced Electric Field; Inductance; Energy in Magnetic Fields Maxwell’s Equations: Electrodynamics before Maxwell; How Maxwell Fixed Ampere’s Law; Maxwell’s Equations; Maxwell’s Equations in Matter; Boundary Conditions"
     ]
    },
    {
     "module": "Electromagnetic Waves",
     "units": [
-     "Waves in One Dimension, Sinusoidal waves, Polarization of Waves",
-     "The Wave Equations for E and B",
-     "Monochromatic Plane Waves",
-     "Poynting’s Theorem",
-     "Energy and Momentum in Electromagnetic Waves",
-     "Propagation of Waves in Linear Media"
+     "9. Waves in One Dimension, Sinusoidal waves, Polarization of Waves",
+     "10. The Wave Equations for E and B",
+     "11. Monochromatic Plane Waves",
+     "12. Poynting’s Theorem",
+     "13. Energy and Momentum in Electromagnetic Waves",
+     "14. Propagation of Waves in Linear Media"
     ]
    },
    {
     "module": "Transient Circuits and Alternating Currents",
     "units": [
-     "Decay of Current in L-R, C-R and L-C Circuits (Relevant portions)",
-     "Alternating Current: EMF in a Coil Rotating in a Magnetic Field",
-     "AC Circuit Containing: R only, Inductance only, Capacitance only",
-     "Use of j Operator in Study of A.C. Circuits (Relevant concepts)",
-     "AC Circuit Containing: L and R, C and R, Parallel L and C",
-     "Series LCR Circuit",
-     "Power in AC"
+     "15. Growth of Current in Series L-R, C-R, and L-C Circuits (Relevant portions)",
+     "16. Decay of Current in L-R, C-R and L-C Circuits (Relevant portions)",
+     "17. Alternating Current: EMF in a Coil Rotating in a Magnetic Field",
+     "18. AC Circuit Containing: R only, Inductance only, Capacitance only",
+     "19. Use of j Operator in Study of A.C. Circuits (Relevant concepts)",
+     "20. AC Circuit Containing: L and R, C and R, Parallel L and C",
+     "21. Series LCR Circuit",
+     "22. Power in AC"
     ]
    }
   ]
@@ -394,42 +414,43 @@
    {
     "module": "Fermat’s Principle",
     "units": [
-     "Laws of reflection and refraction from Fermat’s Principle",
-     "Refraction and reflection at a single Spherical surface",
-     "The thin lens , Principal foci and focal length",
-     "The Newton formula, lateral magnification"
+     "1. Laws of reflection and refraction from Fermat’s Principle",
+     "2. Refraction and reflection at a single Spherical surface",
+     "3. The thin lens , Principal foci and focal length",
+     "4. The Newton formula, lateral magnification"
     ]
    },
    {
     "module": "Interference",
     "units": [
-     "Superpositions of two sinusoidal waves",
-     "Interference division of wavefront introduction",
-     "Interference of light waves",
-     "Fresnel’s two mirror and Fresnel’s Biprism",
-     "Interference by division of amplitude -Non reflecting films",
-     "Colours of thin films, Newton’s rings, Michelson interferometer"
+     "5. Superpositions of two sinusoidal waves",
+     "6. Interference division of wavefront introduction",
+     "7. Interference of light waves",
+     "8. Fresnel’s two mirror and Fresnel’s Biprism",
+     "9. Interference with white light , Lloyd’s mirror , Phase change on reflection",
+     "10. Interference by division of amplitude -Non reflecting films",
+     "11. Colours of thin films, Newton’s rings, Michelson interferometer"
     ]
    },
    {
     "module": "Diffraction",
     "units": [
-     "Single- Slit Fraunhofer diffraction pattern",
-     "Two Slit Fraunhofer diffraction pattern",
-     "N Slit Fraunhofer diffraction pattern and Grating",
-     "Fresnel diffraction – Zone plate",
-     "Diffraction by straight edge"
+     "12. Single- Slit Fraunhofer diffraction pattern",
+     "13. Two Slit Fraunhofer diffraction pattern",
+     "14. N Slit Fraunhofer diffraction pattern and Grating",
+     "15. Fresnel diffraction – Zone plate",
+     "16. Diffraction by straight edge"
     ]
    },
    {
     "module": "Polarisation",
     "units": [
-     "Polarisation Introduction",
-     "Production of linearly polarised light",
-     "Effects of polariser and analyser",
-     "Double refraction -Huygens’ explanation",
-     "Wave plates",
-     "Production and analysis of different polarised light"
+     "17. Polarisation Introduction",
+     "18. Production of linearly polarised light",
+     "19. Effects of polariser and analyser",
+     "20. Double refraction -Huygens’ explanation",
+     "21. Wave plates",
+     "22. Production and analysis of different polarised light"
     ]
    }
   ]
@@ -442,34 +463,47 @@
    {
     "module": "The Wave Function",
     "units": [
-     "The Schrödinger Equation, The Statistical Interpretation.",
-     "Probability: Discrete Variables, Continuous Variables.",
-     "Normalization",
-     "Momentum",
-     "The Uncertainty Principle.",
-     "The Infinite Square Well",
-     "The Free Particle – Wave packet, Phase and Group velocities",
-     "The Potential Step : Case E > V0, Case E < V0.",
-     "The Potential Barrier : Case E > V0, Case E < V0 – Tunneling."
+     "1. The Schrödinger Equation, The Statistical Interpretation.",
+     "2. Probability: Discrete Variables, Continuous Variables.",
+     "3. Normalization",
+     "4. Momentum",
+     "5. The Uncertainty Principle."
     ]
    },
    {
     "module": "Time-Independent Schrödinger Equation",
-    "units": []
+    "units": [
+     "6. Stationary States – Time-independent Schrodinger Equation, Time-independence of expectation values, A definite value of the total energy, General solution as a linear combination of separable solutions, Probability amplitudes.",
+     "7. The Infinite Square Well",
+     "8. The Free Particle – Wave packet, Phase and Group velocities",
+     "9. The Conservation of Probability: Probability Density, Probability Current Density, Interpretation of Equation of Continuity.",
+     "10. The Potential Step : Case E > V0, Case E < V0.",
+     "11. The Potential Barrier : Case E > V0, Case E < V0 – Tunneling."
+    ]
    },
    {
     "module": "Mathematical Tools of Quantum Mechanics",
     "units": [
-     "Dirac Notation: Kets, Bras, Bra-Kets and their Properties",
-     "Commutator Algebra",
-     "Functions of Operators"
+     "12. The Hilbert Space and Wave Functions: The Linear Vector Space, The Hilbert Space, Dimension and Basis of a Vector Space, Square-Integrable Functions – Wave Functions",
+     "13. Dirac Notation: Kets, Bras, Bra-Kets and their Properties",
+     "14. Operators: General Definitions, Hermitian Adjoint and Its Properties, Hermitian Operators.",
+     "15. Commutator Algebra",
+     "16. Uncertainty Relation between Two Operators – General Relation and Heisenberg Uncertainty Relations",
+     "17. Functions of Operators",
+     "18. Eigenvalues and Eigenvectors of an Operator, Theorems 2.1 – 2.5.",
+     "19. Representation of Discrete Bases: Matrix Representation of Kets and Bras, Matrix Representation of Operators, Change of Bases and Unitary Transformations, Matrix Representation of the Eigenvalue Problem.",
+     "20. Representation of Continuous Basis: General Treatment, Position Representation, Momentum Representation, Connecting Position and Momentum Representations.",
+     "21. Matrix and Wave Mechanics: Matrix Mechanics, Wave Mechanics"
     ]
    },
    {
     "module": "The Quantum Harmonic Oscillator",
     "units": [
-     "3D Problems in Cartesian Coordinates – General Treatment:",
-     "of Book"
+     "22. The Harmonic Oscillator: Energy Eigenvalues, Energy Eigenstates, Energy Eigenstates in Position Space (up to the first excited state only), The Matrix Representation of Various Operators, Expectation Values of Various Operators.",
+     "23. 3D Problems in Cartesian Coordinates – General Treatment: Separation of Variables",
+     "24. The Box Potential – Rectangular and Cubic Box Potentials, Degeneracy",
+     "25. The 3D Harmonic Oscillator: Anisotropic and Isotropic Oscillators, Degeneracy",
+     "6. of Book Solved and unsolved problems of the relevant sections from the prescribed texts shall be discussed or given as assignment."
     ]
    },
    {
@@ -489,48 +523,52 @@
    {
     "module": "Zeroth Law and First Law of Thermodynamics",
     "units": [
-     "Thermal Equilibrium and Zeroth Law of Thermodynamics",
-     "A System in Thermal Equilibrium, Functions of State",
-     "The First Law of Thermodynamics",
-     "Heat Capacity",
-     "Reversibility",
-     "Isothermal and Adiabatic Expansion of Ideal Gas"
+     "1. Thermodynamic Limit, Extensive and Intensive Variables, The Ideal Gas",
+     "2. A Definition of Heat, Heat Capacity, Specific Heat Capacity, Molar Heat Capacity, Cp and Cv",
+     "3. Thermal Equilibrium and Zeroth Law of Thermodynamics",
+     "4. A System in Thermal Equilibrium, Functions of State",
+     "5. The First Law of Thermodynamics",
+     "6. Heat Capacity",
+     "7. Reversibility",
+     "8. Isothermal and Adiabatic Expansion of Ideal Gas"
     ]
    },
    {
     "module": "Heat Engines and the Second Law",
     "units": [
-     "The Second Law of Thermodynamics",
-     "The Carnot Engine",
-     "Carnot’s Theorem",
-     "Equivalence of Clausius and Kelvin Statements",
-     "Examples of Heat Engines",
-     "Heat Engines Running Backwards: Refrigerator and Heat Pump",
-     "Clausius’ Theorem"
+     "9. The Second Law of Thermodynamics",
+     "10. The Carnot Engine",
+     "11. Carnot’s Theorem",
+     "12. Equivalence of Clausius and Kelvin Statements",
+     "13. Examples of Heat Engines",
+     "14. Heat Engines Running Backwards: Refrigerator and Heat Pump",
+     "15. Clausius’ Theorem"
     ]
    },
    {
     "module": "Entropy",
     "units": [
-     "Definition of Entropy",
-     "Irreversible Change",
-     "The First Law Revisited",
-     "The Joule Expansion of Ideal Gas",
-     "The Statistical Basis for Entropy",
-     "Entropy of Mixing",
-     "Maxwell’s Demon",
-     "Entropy and Probability"
+     "16. Definition of Entropy",
+     "13. Irreversible Change",
+     "14. The First Law Revisited",
+     "15. The Joule Expansion of Ideal Gas",
+     "16. The Statistical Basis for Entropy",
+     "17. Entropy of Mixing",
+     "18. Maxwell’s Demon",
+     "19. Entropy and Probability"
     ]
    },
    {
     "module": "Thermodynamic Potentials, Third Law and Phase Transitions",
     "units": [
-     "Availability and Constraints",
-     "Maxwell’s Relations",
-     "Latent Heat, Clausius – Clapeyron Equation and Phase Diagrams",
-     "Stability and Metastabilty",
-     "Gibbs Phase Rule",
-     "Classification of Phase Transitions"
+     "20. Thermodynamic potentials – Internal Energy (U), Enthalpy (H), Helmholtz Function (F) and Gibbs Function (G)",
+     "21. Availability and Constraints",
+     "22. Maxwell’s Relations",
+     "23. Different Statements of the Third law and the Consequences of the Third Law",
+     "24. Latent Heat, Clausius – Clapeyron Equation and Phase Diagrams",
+     "25. Stability and Metastabilty",
+     "26. Gibbs Phase Rule",
+     "27. Classification of Phase Transitions"
     ]
    }
   ]
@@ -543,43 +581,43 @@
    {
     "module": "Transistor Amplifiers and Oscillators",
     "units": [
-     "Single Stage Transistor Amplifier",
-     "Multi stage amplifier",
-     "Feed Back",
-     "Advantages of negative feedback",
-     "Transistor Oscillators – Colpitt’s, Hartley, Phase shift"
+     "1. Single Stage Transistor Amplifier",
+     "2. Multi stage amplifier",
+     "3. Feed Back",
+     "4. Advantages of negative feedback",
+     "5. Transistor Oscillators – Colpitt’s, Hartley, Phase shift"
     ]
    },
    {
     "module": "Field Effect Transistors",
     "units": [
-     "Types of FET",
-     "Principle and working of JFET",
-     "Difference Between JFET and BJT",
-     "JFET amplifier",
-     "Output Characteristics of JFET",
-     "MOSFET"
+     "6. Types of FET",
+     "7. Principle and working of JFET",
+     "8. Difference Between JFET and BJT",
+     "9. JFET amplifier",
+     "10. Output Characteristics of JFET",
+     "11. MOSFET"
     ]
    },
    {
     "module": "Operational Amplifiers",
     "units": [
-     "Differential Amplifier",
-     "OP-Amp",
-     "OP-Amp with Negative Feedback",
-     "Summing Amplifiers",
-     "Integrator and Differentiator"
+     "12. Differential Amplifier",
+     "13. OP-Amp",
+     "14. OP-Amp with Negative Feedback",
+     "15. Summing Amplifiers",
+     "16. Integrator and Differentiator"
     ]
    },
    {
     "module": "Digital Electronics",
     "units": [
-     "Basic Logic Gates (26.11-26.14)",
-     "Combination of Logic Gates (26.15-26.17, 26.19)",
-     "Boolean Algebra and logic circuits(26.20-26.23)",
-     "Combinational logic circuits(26.24-26.30)",
-     "Electronic Adders (26.32 )",
-     "Flip – Flops (26.33)"
+     "17. Basic Logic Gates (26.11-26.14)",
+     "18. Combination of Logic Gates (26.15-26.17, 26.19)",
+     "19. Boolean Algebra and logic circuits(26.20-26.23)",
+     "20. Combinational logic circuits(26.24-26.30)",
+     "21. Electronic Adders (26.32 )",
+     "22. Flip – Flops (26.33)"
     ]
    }
   ]
@@ -592,43 +630,44 @@
    {
     "module": "Nuclear Properties and Nuclear Models",
     "units": [
-     "Introduction",
-     "Quantitative Facts About Nucleus",
-     "Binding Energy",
-     "Nuclear Angular Momentum; Nuclear Moments; Parity",
-     "Nuclear Force",
-     "Liquid Drop model",
-     "Shell Model"
+     "1. Introduction",
+     "2. Quantitative Facts About Nucleus",
+     "3. Binding Energy",
+     "4. Nuclear Angular Momentum; Nuclear Moments; Parity",
+     "5. Nuclear Force",
+     "6. Liquid Drop model",
+     "7. Shell Model"
     ]
    },
    {
     "module": "Radioactivity",
     "units": [
-     "Introduction",
-     "Laws of Disintegration; Radioactive Series",
-     "Alpha Emission",
-     "Beta Decay",
-     "Gamma Decay",
-     "Artificial or Induced Radioactivity; Applications of Radioactivity"
+     "8. Introduction",
+     "9. Laws of Disintegration; Radioactive Series",
+     "10. Alpha Emission",
+     "11. Beta Decay",
+     "12. Gamma Decay",
+     "13. Artificial or Induced Radioactivity; Applications of Radioactivity"
     ]
    },
    {
     "module": "Nuclear Reactions",
     "units": [
-     "Nuclear Reaction Cross-section",
-     "Nuclear Fission",
-     "Nuclear Fusion",
-     "Interaction of Gamma Rays with Matter"
+     "14. Nuclear Reaction Cross-section",
+     "15. Conservation Laws in Nuclear Reactions; Kinematics of Nuclear Reactions; Compound Nucleus",
+     "16. Nuclear Fission",
+     "17. Nuclear Fusion",
+     "18. Interaction of Gamma Rays with Matter"
     ]
    },
    {
     "module": "Particle Physics",
     "units": [
-     "Types of Interactions",
-     "Classification of Elementary Particles",
-     "Quantum Numbers",
-     "Conservation Laws; Weak Decays of Strange Particles",
-     "Quarks; Qualitative Description of Quark Model"
+     "19. Types of Interactions",
+     "20. Classification of Elementary Particles",
+     "21. Quantum Numbers",
+     "22. Conservation Laws; Weak Decays of Strange Particles",
+     "23. Quarks; Qualitative Description of Quark Model"
     ]
    },
    {
@@ -645,36 +684,45 @@
    {
     "module": "Matrices and Tensors",
     "units": [
-     "Special Matrices and Formulas",
-     "Eigenvalues and Eigenvectors; Diagonalizing Matrices",
-     "Non-cartesian Tensors"
+     "1. Linear Combinations, Linear Functions, Linear Operators; Linear Dependence and Independence",
+     "2. Special Matrices and Formulas",
+     "3. Eigenvalues and Eigenvectors; Diagonalizing Matrices",
+     "4. Tensors: Introduction, Cartesian Tensors, Tensor Notation and Operations; Kronecker Delta and Levi-Civita Symbol, Pseudovectors and Pseudotensors",
+     "5. Curvilinear Coordinates and Metric Tensor; Vector operators in Orthogonal Curvilinear Coordinates",
+     "6. Non-cartesian Tensors"
     ]
    },
    {
     "module": "Fourier Transforms and Special Functions",
     "units": [
-     "Fourier Series of Even and Odd Functions; Parseval’s Theorem",
-     "Fourier Transforms, Parseval’s Theorem for Fourier Integrals",
-     "Dirac Delta Function",
-     "Factorial Function; Gamma Function; Recursion Relation"
+     "7. Fourier Coefficients; Dirichlet Conditions; Complex Form of Fourier Series; Other Intervals",
+     "8. Fourier Series of Even and Odd Functions; Parseval’s Theorem",
+     "9. Fourier Transforms, Parseval’s Theorem for Fourier Integrals",
+     "10. Dirac Delta Function",
+     "11. Factorial Function; Gamma Function; Recursion Relation",
+     "12. Gamma Function of Negative Numbers; Some Important Formulas Involving Gamma Functions; Stirling’s Formula"
     ]
    },
    {
     "module": "Series Solutions of Differential Equations",
     "units": [
-     "Generating Function for Legendre Polynomials; Recursion Relations",
-     "Associated Legendre Functions",
-     "Generalized Power Series (Method of Frobenius)",
-     "Orthogonality of Bessel Functions"
+     "13. Introduction; Legendre’s Equation; Legendre Polynomials; Rodrigues’ Formula",
+     "14. Generating Function for Legendre Polynomials; Recursion Relations",
+     "15. Orthogonality and Normalization of Legendre Polynomials; Legendre Series",
+     "16. Associated Legendre Functions",
+     "17. Generalized Power Series (Method of Frobenius)",
+     "18. Bessel’s Equation and Its Second Solution; Graphs and Zeros of Bessel Functions; Recursion Relations",
+     "19. Orthogonality of Bessel Functions"
     ]
    },
    {
     "module": "Complex Functions",
     "units": [
-     "Introduction; Analytic Functions",
-     "Contour Integrals",
-     "Laurent Series",
-     "Residue Theorem; Methods of Finding Residues"
+     "20. Introduction; Analytic Functions",
+     "21. Contour Integrals",
+     "22. Laurent Series",
+     "23. Residue Theorem; Methods of Finding Residues",
+     "24. Evaluation of Definite Integrals by the Use of Residue Theorem; Residues at Infinity"
     ]
    }
   ]
@@ -687,44 +735,45 @@
    {
     "module": "Calculus of Variations",
     "units": [
-     "Introduction; Statement of the Problem",
-     "Euler Equations",
-     "The ‘Second Form’ of the Euler Equation",
-     "The Delta Notation"
+     "1. Introduction; Statement of the Problem",
+     "2. Euler Equations",
+     "3. The ‘Second Form’ of the Euler Equation",
+     "4. Functions with Several Dependent Variables; Euler Equations when Auxiliary Conditions are Imposed",
+     "5. The Delta Notation"
     ]
    },
    {
     "module": "Lagrangian Dynamics",
     "units": [
-     "Introduction; Hamilton’s Principle",
-     "Generalized Coordinates",
-     "Lagrange’s Equations of Motion in Generalized Coordinates",
-     "Lagrange’s Equations with Undetermined Multipliers",
-     "Equivalence of Lagrange’s and Newton’s Equations",
-     "Essence of Lagrangian Dynamics",
-     "Conservation Theorems"
+     "6. Introduction; Hamilton’s Principle",
+     "7. Generalized Coordinates",
+     "8. Lagrange’s Equations of Motion in Generalized Coordinates",
+     "9. Lagrange’s Equations with Undetermined Multipliers",
+     "10. Equivalence of Lagrange’s and Newton’s Equations",
+     "11. Essence of Lagrangian Dynamics",
+     "12. Conservation Theorems"
     ]
    },
    {
     "module": "Hamiltonian Dynamics",
     "units": [
-     "Canonical Equations of Motion in Hamiltonian Dynamics",
-     "Dynamical Variables and Variational Calculus",
-     "Phase space and Liouville’s Theorem",
-     "Virial Theorem",
-     "Canonical Transformations",
-     "Discovering Three New Forms of the Generating Function",
-     "Poisson Brackets",
-     "Hamilton – Jacobi Equation"
+     "13. Canonical Equations of Motion in Hamiltonian Dynamics",
+     "14. Dynamical Variables and Variational Calculus",
+     "15. Phase space and Liouville’s Theorem",
+     "16. Virial Theorem",
+     "17. Canonical Transformations",
+     "18. Discovering Three New Forms of the Generating Function",
+     "19. Poisson Brackets",
+     "20. Hamilton – Jacobi Equation"
     ]
    },
    {
     "module": "Coupled Oscillations",
     "units": [
-     "Introduction; Two Coupled Harmonic Oscillators; Weak Coupling",
-     "General Problem of Coupled Oscillations",
-     "Normal Coordinates",
-     "Molecular Vibrations"
+     "21. Introduction; Two Coupled Harmonic Oscillators; Weak Coupling",
+     "22. General Problem of Coupled Oscillations",
+     "23. Normal Coordinates",
+     "24. Molecular Vibrations"
     ]
    }
   ]
@@ -737,31 +786,43 @@
    {
     "module": "The Central Potential",
     "units": [
-     "The Radial Equation,",
-     "Infinite Spherical Well,"
+     "1. Schrodinger Equation in Spherical Polar Coordinates : Separation of variables, The angular equation and spherical harmonics.",
+     "2. The Radial Equation,",
+     "3. Infinite Spherical Well,",
+     "4. The Hydrogen Atom : Radial Wave Function, Spectrum of Hydrogen"
     ]
    },
    {
     "module": "Angular Momentum",
     "units": [
-     "Eigenfunctions of Angola Momentum - Lz only."
+     "5. Angular Momentum : Orbital angular momentum, General formalism of angular momentum",
+     "6. Matrix representation of angular momentum, Geometrical representation of angular momentum.",
+     "7. Eigenfunctions of Angola Momentum - Lz only.",
+     "8. Spin : Experimental evidence of spin, General theory of spin, spin ½ and Pauli matrices.",
+     "9. Addition of Angular Momenta : Addition of Two Angular Momenta General Formalism, Calculation of the Clebsch–Gordan Coefficients."
     ]
    },
    {
     "module": "Approximation Methods",
     "units": [
-     "Intermediate field Zeeman effect",
-     "Stark Effect",
-     "The Variational Method: Theory",
-     "Example: 1D Harmonic Oscillator"
+     "10. Non-degenerate Perturbation Theory: First-order and Second-order theory",
+     "11. Degenerate Perturbation Theory : Two-fold degeneracy, Higher-order degeneracy.",
+     "12. Zeeman effect: Weak-field Zeeman effect, Strong-field Zeeman effect",
+     "13. Intermediate field Zeeman effect",
+     "14. Stark Effect",
+     "15. The Variational Method: Theory",
+     "16. Example: 1D Harmonic Oscillator",
+     "17. WKB Approximation: WKB wavefunction in classical and non-classical (tunneling) region, Connection Formula.",
+     "18. Examples: Potential well with one vertical wall, Potential well with no vertical walls"
     ]
    },
    {
     "module": "Scattering",
     "units": [
-     "Classical Scattering Theory",
-     "Quantum Scattering Theory",
-     "Partial Wave Analysis: Formalism, Strategy, Phase Shifts"
+     "19. Classical Scattering Theory",
+     "20. Quantum Scattering Theory",
+     "21. Partial Wave Analysis: Formalism, Strategy, Phase Shifts",
+     "22. Born Approximation: Integral Form of Schrödinger Equation, First Born Approximation, Born Series."
     ]
    }
   ]
@@ -774,39 +835,46 @@
    {
     "module": "Multiplicity, Entropy and the Second Law",
     "units": [
-     "Two-State Systems, the Two-State Paramagnet",
-     "The Einstein Model of a Solid",
-     "Interacting Systems, Large Systems, Stirling’s Approximation",
-     "Multiplicity Function of a Large Einstein Solid and Its Sharpness"
+     "1. Two-State Systems, the Two-State Paramagnet",
+     "2. The Einstein Model of a Solid",
+     "3. Interacting Systems, Large Systems, Stirling’s Approximation",
+     "4. Multiplicity Function of a Large Einstein Solid and Its Sharpness",
+     "5. Multiplicity Function of a Monatomic Ideal Gas and Interacting Ideal Gases",
+     "6. Multiplicity and Entropy, Entropy of an Ideal Gas, Entropy of Mixing, Reversible and Irreversible Processes"
     ]
    },
    {
     "module": "Interactions, Change in Entropy and Thermodynamic Variables",
     "units": [
-     "Thermal Equilibrium and Temperature",
-     "Mechanical Equilibrium and Pressure, Entropy and Heat Revisited",
-     "Diffusive Equilibrium and Chemical Potential"
+     "7. Thermal Equilibrium and Temperature",
+     "8. Change in Entropy and Heat Capacity, Measuring Entropy, Macroscopic View of Entropy",
+     "9. Paramagnetism: Analytic Solution only (The numerical solution of this problem is included as one of the experiments)",
+     "10. Mechanical Equilibrium and Pressure, Entropy and Heat Revisited",
+     "11. Diffusive Equilibrium and Chemical Potential"
     ]
    },
    {
     "module": "Boltzmann Statistics",
     "units": [
-     "The Boltzmann Factor, the Partition Function and Average Values",
-     "Paramagnetism Revisited Using the Partition Function",
-     "Equipartition Theorem",
-     "The Maxwell Speed Distribution",
-     "Partition Functions and Free Energy",
-     "Partition Functions for Composite Systems",
-     "Ideal Gas Revisited Using the Partition Function, Predictions"
+     "12. The Boltzmann Factor, the Partition Function and Average Values",
+     "13. Paramagnetism Revisited Using the Partition Function",
+     "14. Equipartition Theorem",
+     "15. The Maxwell Speed Distribution",
+     "16. Partition Functions and Free Energy",
+     "17. Partition Functions for Composite Systems",
+     "18. Ideal Gas Revisited Using the Partition Function, Predictions"
     ]
    },
    {
     "module": "Quantum Statistics",
     "units": [
-     "The Gibbs Factor",
-     "Bosons and Fermions, The Distribution Functions",
-     "Debye Theory of Solids",
-     "of Book"
+     "19. The Gibbs Factor",
+     "20. Bosons and Fermions, The Distribution Functions",
+     "21. Degenerate Fermi Gases: Zero Temperature, Small Nonzero Temperatures, The Density of States, Sommerfeld Expansion",
+     "22. Blackbody Radiation: The Ultraviolet Catastrophe, The Planck Distribution, Photons, Summing over Modes, The Planck Spectrum, Total Energy, Entropy of a Photon Gas, Cosmic Background Radiation, Photons Escaping through a Hole, Radiation from Other Objects, The Sun and the Earth",
+     "23. Debye Theory of Solids",
+     "24. Bose-Einstein Condensation, Real-World Examples, Why Does It Happen?",
+     "30. of Book"
     ]
    }
   ]
@@ -819,30 +887,38 @@
    {
     "module": "BJT and FET Frequency Response",
     "units": [
-     "Decibels and general frequency considerations",
-     "Low frequency analysis: BJT and FET amplifiers - Bode plots",
-     "High frequency response – Miller effect capacitance",
-     "Multistage frequency effects and square wave testing"
+     "1. Decibels and general frequency considerations",
+     "2. Low frequency analysis: BJT and FET amplifiers - Bode plots",
+     "3. High frequency response – Miller effect capacitance",
+     "4. Multistage frequency effects and square wave testing"
     ]
    },
    {
     "module": "Applications of Operational Amplifiers",
     "units": [
-     "Operational amplifier frequency responses - bode plot analysis",
-     "OPAMP as inverter, scale changer, summer, V to I converter",
-     "Integrator and Differentiator"
+     "6. Operational amplifier frequency responses - bode plot analysis",
+     "7. Filters - active low pass, high pass and band pass Butterworth filters, band pass filter with multiple feedback, notch filter.",
+     "8. Oscillators - Wien bridge oscillator, Astable and monostable multivibrators, Schmitt triggers",
+     "9. OPAMP as inverter, scale changer, summer, V to I converter",
+     "10. Integrator and Differentiator"
     ]
    },
    {
     "module": "Digital Electronics",
     "units": [
-     "R-2R ladder D/A converter"
+     "12. Minimization of Boolean functions using Karnaugh map and representation using logic gates",
+     "13. Flip flops and registers: JK and MS JK and D flip-flops, shift registers using D and JK flip flops and their operations",
+     "14. Counters: shift registers as counters, ring counter, design of synchronous and asynchronous counters, state diagram, cascade counters",
+     "15. Memory: basic idea of static and dynamic RAM, basics of charge coupled devices",
+     "16. R-2R ladder D/A converter"
     ]
    },
    {
     "module": "Microprocessors and Microcontrollers",
     "units": [
-     "Microcontrollers and embedded systems"
+     "17. Introduction to 8 bit microprocessor, internal architecture of Intel 8085 register organisation",
+     "18. Microcontrollers and embedded systems",
+     "19. AVR architecture: General purpose registers and data memory (no coding required)"
     ]
    }
   ]
@@ -855,38 +931,43 @@
    {
     "module": "Crystal Structure and Binding",
     "units": [
-     "Periodic array of atoms, fundamental types of lattices",
-     "Index systems for crystal planes, simple crystal structures",
-     "Hydrogen bonds"
+     "1. Periodic array of atoms, fundamental types of lattices",
+     "2. Index systems for crystal planes, simple crystal structures",
+     "3. Diffraction of waves by crystals, scattered wave amplitude, Brillouin zones",
+     "4. Crystal binding: Crystals of inert gas, ionic crystals, covalent crystals, metals,",
+     "5. Hydrogen bonds Pages 3 – 18, 27 – 40, 51 – 72 of Book"
     ]
    },
    {
     "module": "Free Electron Theory and Band Theory",
     "units": [
-     "Free electron gas in 3D, heat capacity of electron gas",
-     "Electrical conductivity and Ohm's law, motion in magnetic field",
-     "Thermal conductivity of metals",
-     "Energy bands: nearly free electron model",
-     "Bloch equations, Kronig Penney model"
+     "6. Free electron Fermi gas: Energy levels in 1D, Effect of temperature on FD distribution",
+     "7. Free electron gas in 3D, heat capacity of electron gas",
+     "8. Electrical conductivity and Ohm's law, motion in magnetic field",
+     "9. Thermal conductivity of metals",
+     "10. Energy bands: nearly free electron model",
+     "11. Bloch equations, Kronig Penney model Pages 135-159, 165-171 of Book"
     ]
    },
    {
     "module": "Semiconductor and Superconductivity",
     "units": [
-     "Band gap, equations of motion",
-     "Intrinsic carrier concentration",
-     "Impurity conductivity",
-     "Origin of band gap, Isotope effect",
-     "Elements of BCS theory",
-     "Normal tunnelling and Josephson effect, High Tc superconductivity"
+     "12. Band gap, equations of motion",
+     "13. Intrinsic carrier concentration",
+     "14. Impurity conductivity",
+     "15. Introduction to superconductivity, Sources of superconductivity, Response of magnetic field, Meissner effect",
+     "16. Origin of band gap, Isotope effect",
+     "17. Elements of BCS theory",
+     "18. Normal tunnelling and Josephson effect, High Tc superconductivity Pages 189 – 216, Chapter 8 of Book"
     ]
    },
    {
     "module": "Crystal Vibrations and Thermal Properties",
     "units": [
-     "Vibrations of crystals with monatomic basis, First Brillouin zone",
-     "Group velocity, Long wavelength limit",
-     "Two atoms per primitive basis, quantisation of elastic waves"
+     "19. Vibrations of crystals with monatomic basis, First Brillouin zone",
+     "20. Group velocity, Long wavelength limit",
+     "21. Two atoms per primitive basis, quantisation of elastic waves",
+     "22. Phonon heat capacity (qualitative idea only) mention Debye and Einstein model Respective Sections of chapter 4 and 5 of Book"
     ]
    }
   ]
@@ -899,33 +980,43 @@
    {
     "module": "Microwave and Infrared Spectroscopy",
     "units": [
-     "IR Spectroscopy: Born-Oppenheimer approximation",
-     "Effect of Breakdown of Born-Oppenheimer approximation",
-     "Normal modes and vibration of H2O and CO2"
+     "1. The spectrum of non rigid rotator, e.g. of HF, spectrum of symmetric top molecule e.g. of CH3Cl",
+     "2. Instrumentation for Microwave Spectroscopy Stark Modulator, Information derived from Rotational Spectrum",
+     "3. IR Spectroscopy: Born-Oppenheimer approximation",
+     "4. Effect of Breakdown of Born-Oppenheimer approximation",
+     "5. Normal modes and vibration of H2O and CO2",
+     "6. Instrumentation for I R Spectroscopy - Fourier transformation I R Spectroscopy"
     ]
    },
    {
     "module": "Raman Spectroscopy",
     "units": [
-     "Instrumentation for Raman Spectroscopy",
-     "Non-linear Raman effects, Hyper Raman effect",
-     "Stimulated Raman effect and Inverse Raman Effect"
+     "7. Rotational Raman Spectrum of Symmetric top molecules, e.g. of CHCl3",
+     "8. Combined use of Raman & IR Spectroscopy in structure determination e.g. of CO2 and NO3",
+     "9. Instrumentation for Raman Spectroscopy",
+     "10. Non-linear Raman effects, Hyper Raman effect",
+     "11. Stimulated Raman effect and Inverse Raman Effect"
     ]
    },
    {
     "module": "Electronic Spectroscopy of Molecules",
     "units": [
-     "Vibrational Analysis of band systems",
-     "Deslander’s table, Progressions & sequences",
-     "Information Derived from vibrational analysis",
-     "Fortrat Diagram, Dissociation Energy, Example of Iodine molecule"
+     "12. Vibrational Analysis of band systems",
+     "13. Deslander’s table, Progressions & sequences",
+     "14. Information Derived from vibrational analysis",
+     "15. Franck Condon Principle, Rotational fine structure and P Q and R Branches",
+     "16. Fortrat Diagram, Dissociation Energy, Example of Iodine molecule"
     ]
    },
    {
     "module": "Spin Resonance Spectroscopy",
     "units": [
-     "The chemical shift, Instrumentation for NMR spectroscopy",
-     "Chemical shift, effect of magnetic field. Eg. of Fe57"
+     "17. Interaction of nuclear spin and magnetic field, level population Larmour precession, Resonance Conditions",
+     "18. Bloch equations, Relaxation times, Spin-spin and spin lattice relaxation",
+     "19. The chemical shift, Instrumentation for NMR spectroscopy",
+     "20. Electron Spin Spectroscopy of the unpaired e, Total Hamiltonian, Fine structure, Electron Nucleus coupling and hyperfine spectrum.",
+     "21. Mossbauer Spectroscopy, Resonance fluorescence of γ-rays, Recoilless emission of γ-rays and Mossbauer effect",
+     "22. Chemical shift, effect of magnetic field. Eg. of Fe57"
     ]
    },
    {

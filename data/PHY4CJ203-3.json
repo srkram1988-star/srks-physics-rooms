@@ -1,0 +1,242 @@
+{
+ "courseCode": "PHY4CJ203",
+ "moduleIndex": 3,
+ "title": "Electrical Measurements",
+ "summary": "Kirchhoff's laws and bridges, the potentiometer, network theorems (superposition, Thévenin, Norton, loop currents), and the moving-coil ballistic galvanometer.",
+ "lessons": [
+  {
+   "unit": "Units 14 to 15",
+   "title": "Kirchhoff's laws, Wheatstone and Carey Foster bridges",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "Junction rule:  Σ I = 0",
+     "note": "Charge is conserved"
+    },
+    {
+     "kind": "formula",
+     "text": "Loop rule:  Σ ΔV = 0",
+     "note": "Energy is conserved"
+    },
+    {
+     "kind": "text",
+     "text": "A Wheatstone bridge has four resistors P, Q, R, S in a diamond with a galvanometer across the middle. When the galvanometer reads zero, both sides divide the voltage in the same ratio:"
+    },
+    {
+     "kind": "formula",
+     "text": "P / Q = R / S",
+     "note": "Balance condition"
+    },
+    {
+     "kind": "text",
+     "text": "The Carey Foster bridge is a metre-bridge version for comparing two nearly equal resistances. Swapping them and measuring the shift of the balance point removes end corrections: P − Q = ρ(l₂ − l₁), where ρ is the wire's resistance per unit length."
+    },
+    {
+     "kind": "sim",
+     "type": "bridge",
+     "preset": {
+      "R": 20,
+      "X": 47
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 16",
+   "title": "The potentiometer",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A long uniform wire carries a steady current, so the voltage along it is proportional to length. Balance an unknown emf against a length of wire: at balance no current flows through the cell, so you measure its true emf, not its terminal voltage."
+    },
+    {
+     "kind": "formula",
+     "text": "E₁ / E₂ = l₁ / l₂"
+    },
+    {
+     "kind": "tip",
+     "text": "That 'no current at balance' is the potentiometer's big advantage over an ordinary voltmeter, which always draws some current."
+    }
+   ]
+  },
+  {
+   "unit": "Units 17 to 20",
+   "title": "Network theorems",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "Superposition",
+     "note": "In a linear circuit, the response to several sources is the sum of the responses to each alone (others replaced by their internal resistance)"
+    },
+    {
+     "kind": "formula",
+     "text": "Thévenin:  any two-terminal linear network = V_th in series with R_th",
+     "note": "V_th = open-circuit voltage; R_th = resistance seen with sources turned off"
+    },
+    {
+     "kind": "formula",
+     "text": "Norton:  = I_N in parallel with R_th,   I_N = V_th / R_th"
+    },
+    {
+     "kind": "formula",
+     "text": "Maximum power transfer:  R_load = R_th,   P_max = V_th² / (4 R_th)",
+     "note": "Half the power is then lost inside the source"
+    },
+    {
+     "kind": "text",
+     "text": "Maxwell's loop-current method assigns a current to each independent loop and writes one loop equation per loop. It usually needs fewer unknowns than writing every branch current."
+    }
+   ]
+  },
+  {
+   "unit": "Units 21 to 22",
+   "title": "Torque on a coil and the ballistic galvanometer",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "τ = N I A B sin θ",
+     "note": "θ between the coil's normal and B"
+    },
+    {
+     "kind": "text",
+     "text": "A moving-coil galvanometer uses a radial field so that τ = NIAB at every angle, balanced by a torsion spring. Steady current gives a steady deflection proportional to I."
+    },
+    {
+     "kind": "text",
+     "text": "In a ballistic galvanometer the coil has a large moment of inertia and little damping. A short pulse of charge q gives the coil a kick, and the first maximum swing θ₀ is proportional to the charge:"
+    },
+    {
+     "kind": "formula",
+     "text": "q = (C T / 2π N A B) θ₀",
+     "note": "C = torsion constant, T = period of free swings"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "em1",
+   "unit": "Units 14 to 15",
+   "question": "A Wheatstone bridge balances with P = 10 Ω, Q = 100 Ω and R = 47 Ω. What is S?",
+   "options": [
+    "4.7 Ω",
+    "47 Ω",
+    "470 Ω",
+    "4700 Ω"
+   ],
+   "answer": 2,
+   "solution": [
+    "P/Q = R/S, so S = RQ/P = 47 × 100/10 = 470 Ω"
+   ]
+  },
+  {
+   "id": "em2",
+   "unit": "Unit 16",
+   "question": "A 1.5 V standard cell balances at 300 cm on a potentiometer. An unknown cell balances at 240 cm. What is its emf?",
+   "options": [
+    "1.0 V",
+    "1.2 V",
+    "1.875 V",
+    "0.8 V"
+   ],
+   "answer": 1,
+   "solution": [
+    "E₁/E₂ = l₁/l₂",
+    "E = 1.5 × 240/300 = 1.2 V"
+   ]
+  },
+  {
+   "id": "em3",
+   "unit": "Units 17 to 20",
+   "question": "A 12 V battery feeds two 4 Ω resistors in series. What is the Thévenin equivalent across the lower resistor?",
+   "options": [
+    "12 V, 8 Ω",
+    "6 V, 2 Ω",
+    "6 V, 4 Ω",
+    "12 V, 2 Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "V_th = open-circuit voltage = 12 × 4/8 = 6 V",
+    "R_th: battery shorted, the two 4 Ω are in parallel = 2 Ω"
+   ]
+  },
+  {
+   "id": "em4",
+   "unit": "Units 17 to 20",
+   "question": "What is the Norton current for that same network?",
+   "options": [
+    "1.5 A",
+    "3 A",
+    "6 A",
+    "12 A"
+   ],
+   "answer": 1,
+   "solution": [
+    "I_N = V_th/R_th = 6/2 = 3 A"
+   ]
+  },
+  {
+   "id": "em5",
+   "unit": "Units 14 to 15",
+   "question": "Kirchhoff's junction rule is a statement of…",
+   "options": [
+    "energy conservation",
+    "charge conservation",
+    "Ohm's law",
+    "momentum conservation"
+   ],
+   "answer": 1,
+   "solution": [
+    "Charge cannot pile up at a junction in a steady state, so current in = current out"
+   ]
+  },
+  {
+   "id": "em6",
+   "unit": "Units 21 to 22",
+   "question": "A 100-turn coil of area 10 cm² carries 10 mA in a 0.5 T field, with its plane parallel to B. What torque acts?",
+   "options": [
+    "5 × 10⁻⁴ N m",
+    "5 × 10⁻³ N m",
+    "5 × 10⁻⁵ N m",
+    "Zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "Plane parallel to B means the normal is perpendicular: sin θ = 1",
+    "τ = NIAB = 100 × 0.01 × 10⁻³ × 0.5 = 5 × 10⁻⁴ N m"
+   ]
+  },
+  {
+   "id": "em7",
+   "unit": "Unit 16",
+   "question": "Why does a potentiometer measure the true emf of a cell?",
+   "options": [
+    "Its wire has zero resistance",
+    "No current flows through the cell at balance",
+    "It uses AC",
+    "It has a high-resistance galvanometer"
+   ],
+   "answer": 1,
+   "solution": [
+    "At balance the galvanometer reads zero, so no current is drawn and there is no drop across the internal resistance"
+   ]
+  },
+  {
+   "id": "em8",
+   "unit": "Units 21 to 22",
+   "question": "A ballistic galvanometer's first throw is proportional to…",
+   "options": [
+    "the current",
+    "the charge that passed",
+    "the voltage",
+    "the power"
+   ],
+   "answer": 1,
+   "solution": [
+    "A short pulse delivers angular impulse ∝ ∫NIAB dt = NAB q",
+    "So the first swing θ₀ ∝ q"
+   ]
+  }
+ ]
+}

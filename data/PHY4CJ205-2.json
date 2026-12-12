@@ -1,0 +1,220 @@
+{
+ "courseCode": "PHY4CJ205",
+ "moduleIndex": 2,
+ "title": "The Wave-Like Properties of Particles",
+ "summary": "De Broglie waves and their experimental evidence, uncertainty relations for classical waves and Heisenberg's principle, wave packets, and the probability amplitude.",
+ "lessons": [
+  {
+   "unit": "Units 16 to 17",
+   "title": "De Broglie's hypothesis and the evidence",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "If light waves behave like particles, perhaps particles behave like waves. De Broglie proposed that any particle with momentum p has a wavelength"
+    },
+    {
+     "kind": "formula",
+     "text": "λ = h / p"
+    },
+    {
+     "kind": "formula",
+     "text": "Electron through V volts:  λ ≈ 1.226 / √V nm",
+     "note": "Non-relativistic"
+    },
+    {
+     "kind": "text",
+     "text": "Davisson and Germer (1927) fired electrons at a nickel crystal and saw a diffraction peak exactly where de Broglie predicted. Electron, neutron and even molecule diffraction have since been seen. Everyday objects have far too small a wavelength to notice."
+    }
+   ]
+  },
+  {
+   "unit": "Units 18 to 19",
+   "title": "Uncertainty relations",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Even classical waves obey uncertainty rules: a short pulse needs a wide spread of wavenumbers and frequencies."
+    },
+    {
+     "kind": "formula",
+     "text": "Δx Δk ~ 1,    Δω Δt ~ 1",
+     "note": "Classical waves"
+    },
+    {
+     "kind": "text",
+     "text": "Combine with p = ħk and E = ħω and you get Heisenberg's relations. They are not about clumsy measurement: a particle simply does not have a sharp position and momentum at the same time."
+    },
+    {
+     "kind": "formula",
+     "text": "Δx Δp ≥ ħ/2,    ΔE Δt ≳ ħ/2",
+     "note": "ħ = h/2π = 1.055 × 10⁻³⁴ J s"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 20",
+   "title": "Wave packets",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A localized particle is a wave packet: many waves with nearby wavenumbers adding up in one region and cancelling elsewhere. The packet moves at the group velocity, which equals the particle's velocity:"
+    },
+    {
+     "kind": "formula",
+     "text": "v_group = dω/dk = v,    v_phase = ω/k = v/2",
+     "note": "For a free non-relativistic particle"
+    },
+    {
+     "kind": "text",
+     "text": "The individual crests move at the phase velocity, but nothing physical travels with them."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 21",
+   "title": "Probability and the probability amplitude",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Each electron in a two-slit experiment lands at one spot, yet many electrons build up an interference pattern. The wave tells us the probability of where each one lands."
+    },
+    {
+     "kind": "formula",
+     "text": "P(x) dx = |ψ(x)|² dx",
+     "note": "ψ is the probability amplitude; |ψ|² is the probability density"
+    },
+    {
+     "kind": "text",
+     "text": "Amplitudes add, then you square: that is what makes interference possible."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "wp1",
+   "unit": "Units 16 to 17",
+   "question": "What is the de Broglie wavelength of an electron accelerated through 100 V?",
+   "options": [
+    "0.0123 nm",
+    "0.123 nm",
+    "1.23 nm",
+    "12.3 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ ≈ 1.226/√100 nm = 0.1226 nm",
+    "That is about atomic spacing, which is why crystals diffract electrons"
+   ]
+  },
+  {
+   "id": "wp2",
+   "unit": "Units 16 to 17",
+   "question": "Estimate the de Broglie wavelength of a 1000 kg car at 30 m/s.",
+   "options": [
+    "2 × 10⁻³⁸ m",
+    "2 × 10⁻²⁰ m",
+    "2 × 10⁻¹⁰ m",
+    "30 m"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = h/(mv) = 6.63 × 10⁻³⁴ / (3 × 10⁴) ≈ 2.2 × 10⁻³⁸ m",
+    "Far too small to ever observe"
+   ]
+  },
+  {
+   "id": "wp3",
+   "unit": "Units 16 to 17",
+   "question": "If a particle's momentum doubles, its de Broglie wavelength…",
+   "options": [
+    "doubles",
+    "halves",
+    "stays the same",
+    "quadruples"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ = h/p, so λ ∝ 1/p"
+   ]
+  },
+  {
+   "id": "wp4",
+   "unit": "Units 18 to 19",
+   "question": "An electron is confined to Δx = 0.1 nm. What is the minimum uncertainty in its momentum?",
+   "options": [
+    "5.3 × 10⁻²⁵ kg m/s",
+    "5.3 × 10⁻³⁴ kg m/s",
+    "1.1 × 10⁻²⁴ kg m/s",
+    "6.6 × 10⁻²⁴ kg m/s"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δp ≥ ħ/(2Δx) = 1.055 × 10⁻³⁴ / (2 × 10⁻¹⁰)",
+    "≈ 5.3 × 10⁻²⁵ kg m/s"
+   ]
+  },
+  {
+   "id": "wp5",
+   "unit": "Units 18 to 19",
+   "question": "An excited atomic state lives about 10⁻⁸ s. Estimate the spread in its energy.",
+   "options": [
+    "3 × 10⁻⁸ eV",
+    "3 × 10⁻³ eV",
+    "1 eV",
+    "Zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "ΔE ≈ ħ/(2Δt) = 1.055 × 10⁻³⁴/(2 × 10⁻⁸) ≈ 5.3 × 10⁻²⁷ J",
+    "÷ 1.6 × 10⁻¹⁹ ≈ 3.3 × 10⁻⁸ eV: the natural line width"
+   ]
+  },
+  {
+   "id": "wp6",
+   "unit": "Unit 20",
+   "question": "For a free non-relativistic particle, how do the group and phase velocities compare with the particle speed v?",
+   "options": [
+    "Both equal v",
+    "Group = v, phase = v/2",
+    "Group = v/2, phase = v",
+    "Group = c, phase = c²/v"
+   ],
+   "answer": 1,
+   "solution": [
+    "ω = ħk²/2m, so dω/dk = ħk/m = v",
+    "ω/k = ħk/2m = v/2"
+   ]
+  },
+  {
+   "id": "wp7",
+   "unit": "Units 16 to 17",
+   "question": "What did the Davisson–Germer experiment show?",
+   "options": [
+    "Photons have momentum",
+    "Electrons diffract like waves",
+    "The atom has a nucleus",
+    "Energy levels are discrete"
+   ],
+   "answer": 1,
+   "solution": [
+    "Electrons scattered from a nickel crystal showed a diffraction maximum at the angle λ = h/p predicts"
+   ]
+  },
+  {
+   "id": "wp8",
+   "unit": "Unit 21",
+   "question": "What does |ψ(x)|² represent?",
+   "options": [
+    "The particle's energy",
+    "The probability density of finding the particle at x",
+    "The particle's charge density",
+    "The wave's speed"
+   ],
+   "answer": 1,
+   "solution": [
+    "Born's rule: |ψ|² dx is the probability of finding the particle between x and x + dx"
+   ]
+  }
+ ]
+}

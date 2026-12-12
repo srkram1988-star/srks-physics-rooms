@@ -1,0 +1,263 @@
+{
+ "courseCode": "PHY4CJ203",
+ "moduleIndex": 1,
+ "title": "Electrostatics",
+ "summary": "Coulomb's law and the electric field, Gauss's law, the potential, boundary conditions, electrostatic energy and conductors.",
+ "lessons": [
+  {
+   "unit": "Unit 5",
+   "title": "The electric field",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Coulomb's law gives the force between two point charges. Dividing out the test charge Q leaves the field E, which belongs to the source charges alone:"
+    },
+    {
+     "kind": "formula",
+     "text": "F = (1/4πε₀) qQ/r² r̂,    E = F/Q"
+    },
+    {
+     "kind": "formula",
+     "text": "E(r) = (1/4πε₀) ∫ ρ(r′) (r − r′)/|r − r′|³ dτ′",
+     "note": "Superposition: add up the fields of all bits of charge"
+    },
+    {
+     "kind": "text",
+     "text": "1/4πε₀ = k ≈ 8.99 × 10⁹ N m²/C²."
+    },
+    {
+     "kind": "sim",
+     "type": "field",
+     "preset": {
+      "q1": 2,
+      "q2": -2
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 6",
+   "title": "Divergence and curl of E: Gauss's law",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "∇ · E = ρ/ε₀    ⇔    ∮ E · da = Q_enc/ε₀",
+     "note": "Gauss's law, differential and integral forms"
+    },
+    {
+     "kind": "formula",
+     "text": "∇ × E = 0",
+     "note": "Electrostatic fields have no swirl"
+    },
+    {
+     "kind": "text",
+     "text": "With symmetry, Gauss's law gives fields in one line. A sphere of charge Q looks like a point charge from outside. An infinite plane with surface charge σ gives a uniform field σ/(2ε₀) on each side."
+    },
+    {
+     "kind": "tip",
+     "text": "Set q₁ = +2 and q₂ = +2 in the simulator. No line connects them, and there is a point of zero field halfway between."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 7",
+   "title": "Electric potential and boundary conditions",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Because ∇ × E = 0, E can be written as the gradient of a scalar potential:"
+    },
+    {
+     "kind": "formula",
+     "text": "E = −∇V,    V(b) − V(a) = −∫ₐᵇ E · dl"
+    },
+    {
+     "kind": "formula",
+     "text": "∇²V = −ρ/ε₀",
+     "note": "Poisson's equation (Laplace's equation where ρ = 0)"
+    },
+    {
+     "kind": "text",
+     "text": "Across a surface charge σ, the normal component of E jumps by σ/ε₀, while the tangential component and V itself are continuous."
+    },
+    {
+     "kind": "formula",
+     "text": "E_above⊥ − E_below⊥ = σ/ε₀"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 8",
+   "title": "Work and energy in electrostatics",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The work needed to assemble a charge distribution is stored in the field:"
+    },
+    {
+     "kind": "formula",
+     "text": "W = ½ ∫ ρ V dτ = (ε₀/2) ∫ E² dτ",
+     "note": "Energy density ε₀E²/2"
+    },
+    {
+     "kind": "formula",
+     "text": "Capacitor:  W = ½ C V² = Q²/(2C)"
+    },
+    {
+     "kind": "text",
+     "text": "Energy does not obey superposition: doubling the field quadruples the energy."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 9",
+   "title": "Conductors",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "In a conductor at equilibrium, charges have moved until they feel no force. So:"
+    },
+    {
+     "kind": "formula",
+     "text": "E = 0 inside;   ρ = 0 inside;   V is constant throughout",
+     "note": "Any net charge sits on the surface"
+    },
+    {
+     "kind": "formula",
+     "text": "E just outside = (σ/ε₀) n̂",
+     "note": "Perpendicular to the surface"
+    },
+    {
+     "kind": "text",
+     "text": "This is why a car protects you from lightning (a Faraday cage), and why charge piles up at sharp points."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "es1",
+   "unit": "Unit 5",
+   "question": "What is the field 0.3 m from a 1 μC point charge?",
+   "options": [
+    "3 × 10⁴ N/C",
+    "1 × 10⁵ N/C",
+    "3 × 10⁵ N/C",
+    "9 × 10³ N/C"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = kq/r² = (9 × 10⁹)(10⁻⁶)/(0.3)²",
+    "= 9 × 10³/0.09 = 1 × 10⁵ N/C"
+   ]
+  },
+  {
+   "id": "es2",
+   "unit": "Unit 6",
+   "question": "What is the field near an infinite plane with uniform surface charge σ?",
+   "options": [
+    "σ/ε₀",
+    "σ/(2ε₀)",
+    "σ/(4πε₀)",
+    "Zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Gauss pillbox through the plane: 2EA = σA/ε₀",
+    "E = σ/(2ε₀), the same at any distance"
+   ]
+  },
+  {
+   "id": "es3",
+   "unit": "Unit 6",
+   "question": "A uniformly charged solid sphere has field E₀ at its surface. What is the field at half the radius?",
+   "options": [
+    "E₀/4",
+    "E₀/2",
+    "E₀",
+    "2E₀"
+   ],
+   "answer": 1,
+   "solution": [
+    "Inside: Q_enc ∝ r³, so E = kQr/R³, linear in r",
+    "At r = R/2: E = E₀/2"
+   ]
+  },
+  {
+   "id": "es4",
+   "unit": "Unit 7",
+   "question": "If V = 3x² volts (x in metres), what is E?",
+   "options": [
+    "6x x̂",
+    "−6x x̂",
+    "−3x² x̂",
+    "3x x̂"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = −∇V = −dV/dx x̂ = −6x x̂ V/m"
+   ]
+  },
+  {
+   "id": "es5",
+   "unit": "Unit 7",
+   "question": "What is the potential 0.1 m from a 1 nC point charge (V = 0 at infinity)?",
+   "options": [
+    "9 V",
+    "90 V",
+    "900 V",
+    "0.9 V"
+   ],
+   "answer": 1,
+   "solution": [
+    "V = kq/r = (9 × 10⁹)(10⁻⁹)/0.1 = 90 V"
+   ]
+  },
+  {
+   "id": "es6",
+   "unit": "Unit 8",
+   "question": "How much energy is stored in a 10 μF capacitor charged to 100 V?",
+   "options": [
+    "0.005 J",
+    "0.05 J",
+    "0.5 J",
+    "1 mJ"
+   ],
+   "answer": 1,
+   "solution": [
+    "W = ½CV² = 0.5 × 10⁻⁵ × 10⁴ = 0.05 J"
+   ]
+  },
+  {
+   "id": "es7",
+   "unit": "Unit 9",
+   "question": "What is the electric field inside a charged, isolated conductor at equilibrium?",
+   "options": [
+    "σ/ε₀",
+    "σ/(2ε₀)",
+    "Zero",
+    "Depends on the shape"
+   ],
+   "answer": 2,
+   "solution": [
+    "Free charges move until the force on them vanishes, so E = 0 everywhere inside"
+   ]
+  },
+  {
+   "id": "es8",
+   "unit": "Unit 7",
+   "question": "Across a sheet of surface charge σ, which quantity is discontinuous?",
+   "options": [
+    "V",
+    "Tangential E",
+    "Normal E",
+    "None"
+   ],
+   "answer": 2,
+   "solution": [
+    "E⊥ jumps by σ/ε₀",
+    "E∥ and V are continuous"
+   ]
+  }
+ ]
+}

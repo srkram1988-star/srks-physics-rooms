@@ -1,0 +1,242 @@
+{
+ "courseCode": "PHY4CJ205",
+ "moduleIndex": 3,
+ "title": "The Rutherford–Bohr Model of the Atom",
+ "summary": "Line spectra, the Bohr model of hydrogen, the Franck–Hertz experiment, the correspondence principle, and where the Bohr model fails.",
+ "lessons": [
+  {
+   "unit": "Unit 22",
+   "title": "Rutherford's nuclear atom",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Thomson pictured the atom as a sphere of positive charge with electrons embedded in it. Geiger and Marsden fired alpha particles at thin gold foil and found a few bounced back at large angles, impossible for a spread-out charge."
+    },
+    {
+     "kind": "text",
+     "text": "Rutherford explained this with a tiny, massive, positive nucleus. Coulomb scattering from a point charge predicts the number scattered at angle θ falls as 1/sin⁴(θ/2), exactly what was measured."
+    },
+    {
+     "kind": "formula",
+     "text": "d_min = (1/4πε₀) z Z e² / K",
+     "note": "Distance of closest approach for a head-on collision of a projectile with kinetic energy K"
+    },
+    {
+     "kind": "text",
+     "text": "For 5 MeV alphas on gold (Z = 79), d_min ≈ 45 fm, so the nucleus must be smaller than that."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 23",
+   "title": "Line spectra",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Hot hydrogen gas emits light only at sharp wavelengths. Balmer found a formula for the visible lines in 1885, and Rydberg generalized it:"
+    },
+    {
+     "kind": "formula",
+     "text": "1/λ = R (1/n_l² − 1/n_u²),   R = 1.097 × 10⁷ m⁻¹"
+    },
+    {
+     "kind": "text",
+     "text": "n_l = 1 gives the Lyman series (ultraviolet), n_l = 2 Balmer (visible), n_l = 3 Paschen (infrared), and so on."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 24",
+   "title": "The Bohr model",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Rutherford showed the atom has a tiny nucleus, but a classical orbiting electron should radiate and spiral in. Bohr postulated stationary orbits with quantized angular momentum, and light emitted only in jumps between them:"
+    },
+    {
+     "kind": "formula",
+     "text": "L = m v r = n ħ"
+    },
+    {
+     "kind": "formula",
+     "text": "r_n = n² a₀,   a₀ = 0.0529 nm",
+     "note": "Bohr radius"
+    },
+    {
+     "kind": "formula",
+     "text": "E_n = −13.6 eV / n²",
+     "note": "For hydrogen; for a one-electron ion of charge Z, multiply by Z²"
+    },
+    {
+     "kind": "formula",
+     "text": "h f = E_u − E_l"
+    },
+    {
+     "kind": "sim",
+     "type": "bohr",
+     "preset": {
+      "u": 3,
+      "l": 2
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 25",
+   "title": "The Franck–Hertz experiment",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Electrons are accelerated through mercury vapour. The collected current rises with voltage, then drops sharply every 4.9 V. Electrons with at least 4.9 eV can give exactly that energy to a mercury atom, which then emits ultraviolet light at 1240/4.9 ≈ 253 nm."
+    },
+    {
+     "kind": "text",
+     "text": "This was direct proof that atomic energy levels are discrete, using collisions rather than light."
+    }
+   ]
+  },
+  {
+   "unit": "Units 26 to 27",
+   "title": "Correspondence principle and the failure of the Bohr model",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "For large n, the frequency of light emitted in a jump n → n − 1 approaches the classical orbital frequency. Quantum results must reduce to classical ones in the limit where classical physics works: this is the correspondence principle."
+    },
+    {
+     "kind": "text",
+     "text": "The Bohr model fails for atoms with more than one electron, cannot explain the relative brightness of lines or the fine structure, and gives the ground state angular momentum ħ where quantum mechanics gives zero. It also assigns electrons definite orbits, which the uncertainty principle forbids."
+    },
+    {
+     "kind": "tip",
+     "text": "Choose n = 7 → 2 in the simulator, then 7 → 1. The same upper level gives a violet visible line in one case and far-ultraviolet light in the other."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "bh1",
+   "unit": "Unit 24",
+   "question": "What wavelength does hydrogen emit in the n = 3 → 2 transition?",
+   "options": [
+    "486 nm",
+    "656 nm",
+    "122 nm",
+    "1875 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "ΔE = 13.6(1/4 − 1/9) = 13.6 × 0.1389 = 1.89 eV",
+    "λ = 1240/1.89 ≈ 656 nm (the red H-alpha line)"
+   ]
+  },
+  {
+   "id": "bh2",
+   "unit": "Unit 24",
+   "question": "How much energy is needed to ionize hydrogen from the n = 2 level?",
+   "options": [
+    "13.6 eV",
+    "10.2 eV",
+    "3.4 eV",
+    "1.51 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "E₂ = −13.6/4 = −3.4 eV, so 3.4 eV brings it to zero"
+   ]
+  },
+  {
+   "id": "bh3",
+   "unit": "Unit 24",
+   "question": "What is the radius of the n = 3 Bohr orbit?",
+   "options": [
+    "0.159 nm",
+    "0.476 nm",
+    "0.0529 nm",
+    "0.212 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "r₃ = 9a₀ = 9 × 0.0529 ≈ 0.476 nm"
+   ]
+  },
+  {
+   "id": "bh4",
+   "unit": "Unit 25",
+   "question": "In the Franck–Hertz experiment with mercury, what wavelength of light is emitted?",
+   "options": [
+    "4.9 nm",
+    "253 nm",
+    "490 nm",
+    "656 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "Mercury's first excitation is 4.9 eV",
+    "λ = 1240/4.9 ≈ 253 nm, in the ultraviolet"
+   ]
+  },
+  {
+   "id": "bh5",
+   "unit": "Unit 23",
+   "question": "In which part of the spectrum is the Lyman series?",
+   "options": [
+    "Infrared",
+    "Visible",
+    "Ultraviolet",
+    "Radio"
+   ],
+   "answer": 2,
+   "solution": [
+    "Lyman lines end on n = 1: energies 10.2 to 13.6 eV, wavelengths 91 to 122 nm"
+   ]
+  },
+  {
+   "id": "bh6",
+   "unit": "Unit 24",
+   "question": "What is the ground-state energy of He⁺ (Z = 2)?",
+   "options": [
+    "−13.6 eV",
+    "−27.2 eV",
+    "−54.4 eV",
+    "−6.8 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "E₁ = −13.6 Z² = −13.6 × 4 = −54.4 eV"
+   ]
+  },
+  {
+   "id": "bh7",
+   "unit": "Unit 23",
+   "question": "What is the shortest wavelength in the Balmer series?",
+   "options": [
+    "365 nm",
+    "410 nm",
+    "656 nm",
+    "122 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "The series limit is n = ∞ → 2: ΔE = 3.4 eV",
+    "λ = 1240/3.4 ≈ 365 nm"
+   ]
+  },
+  {
+   "id": "bh8",
+   "unit": "Units 26 to 27",
+   "question": "Which of these could the Bohr model NOT explain?",
+   "options": [
+    "The hydrogen Balmer lines",
+    "The Rydberg constant",
+    "The spectrum of helium",
+    "Hydrogen's ionization energy"
+   ],
+   "answer": 2,
+   "solution": [
+    "The model works only for one-electron systems; electron–electron interactions in helium are beyond it"
+   ]
+  }
+ ]
+}

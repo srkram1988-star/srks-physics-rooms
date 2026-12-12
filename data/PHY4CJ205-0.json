@@ -1,0 +1,256 @@
+{
+ "courseCode": "PHY4CJ205",
+ "moduleIndex": 0,
+ "title": "The Special Theory of Relativity",
+ "summary": "Classical relativity, the Michelson–Morley experiment, time dilation and length contraction, the twin paradox, relativistic momentum and energy, and the experiments that confirm them.",
+ "lessons": [
+  {
+   "unit": "Units 1 to 2",
+   "title": "Classical relativity and Michelson–Morley",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Galilean relativity says the laws of mechanics are the same in all inertial frames, with velocities simply adding: u′ = u − v. But Maxwell's equations predict light travels at c, so in which frame?"
+    },
+    {
+     "kind": "text",
+     "text": "Michelson and Morley (1887) split light into two perpendicular arms and looked for a shift in interference fringes as Earth moved through the supposed ether. They found none."
+    },
+    {
+     "kind": "formula",
+     "text": "Postulate 1: the laws of physics are the same in all inertial frames."
+    },
+    {
+     "kind": "formula",
+     "text": "Postulate 2: the speed of light in vacuum is c in all inertial frames."
+    }
+   ]
+  },
+  {
+   "unit": "Units 3 to 5",
+   "title": "Time dilation, length contraction and the twin paradox",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "γ = 1 / √(1 − v²/c²)"
+    },
+    {
+     "kind": "formula",
+     "text": "Δt = γ Δt₀",
+     "note": "A moving clock runs slow; Δt₀ is the proper time, measured by a clock at rest with the events"
+    },
+    {
+     "kind": "formula",
+     "text": "L = L₀ / γ",
+     "note": "A moving object is shorter along its motion; L₀ is its rest length"
+    },
+    {
+     "kind": "text",
+     "text": "All of these follow from the Lorentz transformation between frames moving at relative speed v along x:"
+    },
+    {
+     "kind": "formula",
+     "text": "x′ = γ (x − v t),    t′ = γ (t − v x / c²)"
+    },
+    {
+     "kind": "formula",
+     "text": "u′ = (u − v) / (1 − u v / c²)",
+     "note": "Velocity addition: never gives more than c"
+    },
+    {
+     "kind": "formula",
+     "text": "f_observed = f_source √((1 + β)/(1 − β))",
+     "note": "Relativistic Doppler effect, source approaching, β = v/c"
+    },
+    {
+     "kind": "text",
+     "text": "Events that are simultaneous in one frame are generally not simultaneous in another: that is the t′ = γ(t − vx/c²) term at work."
+    },
+    {
+     "kind": "text",
+     "text": "Twin paradox: one twin flies to a star and back and returns younger. It is not symmetric: the travelling twin changes inertial frames when turning round, and that breaks the symmetry."
+    },
+    {
+     "kind": "sim",
+     "type": "dilation",
+     "preset": {
+      "b": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Units 6 to 7",
+   "title": "Relativistic momentum and energy",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "p = γ m v"
+    },
+    {
+     "kind": "formula",
+     "text": "E = γ m c²,    K = (γ − 1) m c²,    E₀ = m c²"
+    },
+    {
+     "kind": "formula",
+     "text": "E² = (p c)² + (m c²)²",
+     "note": "Holds for every particle; for a photon m = 0 and E = pc"
+    },
+    {
+     "kind": "text",
+     "text": "As v → c, γ → ∞, so it would take infinite energy to accelerate a massive particle to c."
+    },
+    {
+     "kind": "tip",
+     "text": "Slide the speed to 0.99c: γ ≈ 7.1, so the kinetic energy is already six times the rest energy."
+    }
+   ]
+  },
+  {
+   "unit": "Units 8 to 9",
+   "title": "Conservation laws and experimental tests",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "In decays and collisions, total relativistic energy and total momentum are conserved. Rest energy is not: kinetic energy can turn into mass and back."
+    },
+    {
+     "kind": "formula",
+     "text": "Particle of mass M at rest → two photons:  each has E = Mc²/2, in opposite directions"
+    },
+    {
+     "kind": "text",
+     "text": "Tests include: muons made high in the atmosphere reaching the ground (time dilation), atomic clocks flown round the world, and particle accelerators where the energy–momentum relation is used every day."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "sr1",
+   "unit": "Units 3 to 5",
+   "question": "What is γ for v = 0.8c?",
+   "options": [
+    "1.25",
+    "1.67",
+    "2.0",
+    "0.6"
+   ],
+   "answer": 1,
+   "solution": [
+    "γ = 1/√(1 − 0.64) = 1/√0.36 = 1/0.6 ≈ 1.67"
+   ]
+  },
+  {
+   "id": "sr2",
+   "unit": "Units 3 to 5",
+   "question": "Muons have a rest-frame lifetime of 2.2 μs. What lifetime do we measure for muons moving at 0.995c?",
+   "options": [
+    "2.2 μs",
+    "4.4 μs",
+    "22 μs",
+    "220 μs"
+   ],
+   "answer": 2,
+   "solution": [
+    "γ = 1/√(1 − 0.995²) = 1/√0.0100 ≈ 10",
+    "Δt = γΔt₀ ≈ 22 μs"
+   ]
+  },
+  {
+   "id": "sr3",
+   "unit": "Units 3 to 5",
+   "question": "A spaceship is 100 m long at rest. How long is it measured to be when it passes at 0.6c?",
+   "options": [
+    "60 m",
+    "80 m",
+    "100 m",
+    "125 m"
+   ],
+   "answer": 1,
+   "solution": [
+    "γ = 1/√(1 − 0.36) = 1.25",
+    "L = L₀/γ = 100/1.25 = 80 m"
+   ]
+  },
+  {
+   "id": "sr4",
+   "unit": "Units 6 to 7",
+   "question": "An electron (rest energy 0.511 MeV) has γ = 2. What is its kinetic energy?",
+   "options": [
+    "0.256 MeV",
+    "0.511 MeV",
+    "1.022 MeV",
+    "2.044 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "K = (γ − 1)mc² = 1 × 0.511 MeV"
+   ]
+  },
+  {
+   "id": "sr5",
+   "unit": "Units 6 to 7",
+   "question": "An electron has total energy 1.00 MeV. What is pc?",
+   "options": [
+    "0.49 MeV",
+    "0.74 MeV",
+    "0.86 MeV",
+    "1.00 MeV"
+   ],
+   "answer": 2,
+   "solution": [
+    "(pc)² = E² − (mc²)² = 1.00 − 0.261 = 0.739 MeV²",
+    "pc ≈ 0.86 MeV"
+   ]
+  },
+  {
+   "id": "sr6",
+   "unit": "Units 1 to 2",
+   "question": "What did the Michelson–Morley experiment find?",
+   "options": [
+    "A fringe shift matching Earth's orbital speed",
+    "No fringe shift: no ether wind",
+    "Light slows in moving frames",
+    "c depends on the source"
+   ],
+   "answer": 1,
+   "solution": [
+    "The expected shift of about 0.4 fringe was not seen",
+    "This null result is consistent with the constancy of c"
+   ]
+  },
+  {
+   "id": "sr7",
+   "unit": "Units 3 to 5",
+   "question": "Why is the twin paradox not really a paradox?",
+   "options": [
+    "Both twins age equally",
+    "The travelling twin is not in one inertial frame throughout",
+    "Light delays fool the twins",
+    "Gravity cancels the effect"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the stay-at-home twin remains in a single inertial frame",
+    "The traveller turns round, so the two situations are not symmetric"
+   ]
+  },
+  {
+   "id": "sr8",
+   "unit": "Units 8 to 9",
+   "question": "A particle of mass M at rest decays into two photons. What is the energy of each photon?",
+   "options": [
+    "Mc²",
+    "Mc²/2",
+    "2Mc²",
+    "Mc²/4"
+   ],
+   "answer": 1,
+   "solution": [
+    "Momentum conservation: equal and opposite photon momenta, so equal energies",
+    "Energy conservation: 2E = Mc², so E = Mc²/2"
+   ]
+  }
+ ]
+}
