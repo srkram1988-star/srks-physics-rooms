@@ -1,0 +1,441 @@
+{
+ "courseCode": "PHY4CJ204",
+ "moduleIndex": 1,
+ "title": "Harmonic Motion",
+ "summary": "Springs and pendulums, the undamped oscillator, damping (under, critical, over), forced oscillations, the Q factor and resonance in LCR circuits.",
+ "lessons": [
+  {
+   "unit": "Unit 9",
+   "title": "Springs and pendulums",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Any system pulled back toward equilibrium by a force proportional to the displacement oscillates. A mass on a spring is the cleanest example: stretch it by x and the spring pulls back with F = −kx (Hooke's law)."
+    },
+    {
+     "kind": "formula",
+     "text": "m ẍ + k x = 0",
+     "note": "Newton's second law for a mass on a spring"
+    },
+    {
+     "kind": "text",
+     "text": "A simple pendulum is the same equation in disguise. For a bob on a string of length L, the restoring torque is −mgL sin θ. For small swings sin θ ≈ θ, which gives:"
+    },
+    {
+     "kind": "formula",
+     "text": "θ̈ + (g/L) θ = 0"
+    },
+    {
+     "kind": "tip",
+     "text": "Compare the two equations: k/m for the spring plays the same role as g/L for the pendulum. Both set ω₀², the square of the natural angular frequency."
+    },
+    {
+     "kind": "sim",
+     "preset": {
+      "m": 1,
+      "k": 20,
+      "b": 0,
+      "locked": [
+       "b",
+       "drive"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 10",
+   "title": "Solving the undamped oscillator",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Divide m ẍ + k x = 0 by m and write ω₀² = k/m. The general solution is a sinusoid:"
+    },
+    {
+     "kind": "formula",
+     "text": "x(t) = A cos(ω₀t + φ)",
+     "note": "A = amplitude, φ = phase, both set by the starting conditions"
+    },
+    {
+     "kind": "formula",
+     "text": "ω₀ = √(k/m)      T = 2π/ω₀ = 2π√(m/k)"
+    },
+    {
+     "kind": "text",
+     "text": "The period does not depend on the amplitude. A stiffer spring (bigger k) oscillates faster; a heavier mass (bigger m) oscillates slower. Try both on the slider below and watch the period readout."
+    },
+    {
+     "kind": "formula",
+     "text": "E = ½ m ẋ² + ½ k x² = ½ k A²",
+     "note": "Energy swaps between kinetic and potential but the total stays fixed"
+    },
+    {
+     "kind": "sim",
+     "preset": {
+      "m": 1,
+      "k": 20,
+      "b": 0,
+      "locked": [
+       "b",
+       "drive"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 11",
+   "title": "Damped oscillator",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Add a drag force proportional to velocity, −b ẋ. Writing γ = b/m, the equation becomes:"
+    },
+    {
+     "kind": "formula",
+     "text": "ẍ + γ ẋ + ω₀² x = 0"
+    },
+    {
+     "kind": "text",
+     "text": "What happens depends on how γ compares with 2ω₀. There are three regimes:"
+    },
+    {
+     "kind": "formula",
+     "text": "Underdamped (γ < 2ω₀):  x = A e^(−γt/2) cos(ω₁t + φ),   ω₁ = √(ω₀² − γ²/4)",
+     "note": "Oscillates, but the swings shrink inside an exponential envelope"
+    },
+    {
+     "kind": "formula",
+     "text": "Critically damped (γ = 2ω₀):  x = (A + Bt) e^(−γt/2)",
+     "note": "Returns to zero as fast as possible without overshooting"
+    },
+    {
+     "kind": "formula",
+     "text": "Overdamped (γ > 2ω₀):  x = A e^(−α₊t) + B e^(−α₋t)",
+     "note": "Creeps back slowly with no oscillation"
+    },
+    {
+     "kind": "tip",
+     "text": "Slide the damping b up from zero. The label switches from under to critical to over damped. Car shock absorbers are designed to sit near critical damping."
+    },
+    {
+     "kind": "sim",
+     "preset": {
+      "m": 1,
+      "k": 20,
+      "b": 1,
+      "locked": [
+       "drive"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 12",
+   "title": "Forced oscillator",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Now push the oscillator with a periodic force F₀ cos ωt:"
+    },
+    {
+     "kind": "formula",
+     "text": "ẍ + γ ẋ + ω₀² x = (F₀/m) cos ωt"
+    },
+    {
+     "kind": "text",
+     "text": "After the starting transient dies away, the mass moves at the driving frequency ω, not its own natural frequency, with a steady amplitude and a phase lag:"
+    },
+    {
+     "kind": "formula",
+     "text": "A(ω) = (F₀/m) / √[(ω₀² − ω²)² + (γω)²]"
+    },
+    {
+     "kind": "formula",
+     "text": "tan φ = γω / (ω₀² − ω²)",
+     "note": "The lag goes from 0 (slow drive) through 90° (at ω₀) to 180° (fast drive)"
+    },
+    {
+     "kind": "text",
+     "text": "Forced undamped case (γ = 0): the amplitude blows up as ω → ω₀. With damping the peak stays finite."
+    },
+    {
+     "kind": "tip",
+     "text": "Turn the drive on, then move the drive frequency slowly through ω₀. The amplitude peaks near resonance. Lower the damping to make the peak taller and sharper."
+    },
+    {
+     "kind": "sim",
+     "preset": {
+      "m": 1,
+      "k": 20,
+      "b": 0.5,
+      "drive": true,
+      "F0": 2,
+      "wd": 3
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 13",
+   "title": "The Q factor",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The quality factor measures how lightly damped an oscillator is:"
+    },
+    {
+     "kind": "formula",
+     "text": "Q = ω₀ / γ"
+    },
+    {
+     "kind": "text",
+     "text": "Three ways to read the same number. Energy decays as E = E₀ e^(−γt), so a high-Q oscillator rings for a long time. Q ≈ 2π × (energy stored) / (energy lost per cycle). And for a lightly damped forced oscillator the resonance peak has full width Δω ≈ γ, so Q ≈ ω₀ / Δω."
+    },
+    {
+     "kind": "formula",
+     "text": "At resonance:  A_max ≈ Q · F₀ / k",
+     "note": "A high Q means a big response to a small push"
+    },
+    {
+     "kind": "tip",
+     "text": "A tuning fork has Q in the thousands; a car suspension has Q of about 1. The simulator shows Q live as you change b."
+    },
+    {
+     "kind": "sim",
+     "preset": {
+      "m": 1,
+      "k": 20,
+      "b": 0.3,
+      "locked": [
+       "drive"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 14",
+   "title": "Resonance in electrical circuits",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A series LCR circuit obeys the same equation, with charge q in place of x:"
+    },
+    {
+     "kind": "formula",
+     "text": "L q̈ + R q̇ + q/C = V₀ cos ωt"
+    },
+    {
+     "kind": "text",
+     "text": "Match the terms: inductance L acts like mass, resistance R like the damping b, and 1/C like the spring constant k."
+    },
+    {
+     "kind": "formula",
+     "text": "ω₀ = 1/√(LC)      γ = R/L      Q = ω₀L/R = (1/R)√(L/C)"
+    },
+    {
+     "kind": "tip",
+     "text": "This is how a radio tunes in a station: changing C moves ω₀ onto the station's frequency, and a high Q rejects nearby stations."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "hm1",
+   "unit": "Unit 10",
+   "question": "A 0.5 kg mass hangs on a spring with k = 200 N/m. What is the period of oscillation?",
+   "options": [
+    "0.10 s",
+    "0.31 s",
+    "0.63 s",
+    "3.14 s"
+   ],
+   "answer": 1,
+   "solution": [
+    "ω₀ = √(k/m) = √(200/0.5) = √400 = 20 rad/s",
+    "T = 2π/ω₀ = 2π/20 ≈ 0.314 s"
+   ]
+  },
+  {
+   "id": "hm2",
+   "unit": "Unit 9",
+   "question": "What is the period of a simple pendulum 1.0 m long (g = 9.8 m/s²), for small swings?",
+   "options": [
+    "1.00 s",
+    "1.57 s",
+    "2.01 s",
+    "6.28 s"
+   ],
+   "answer": 2,
+   "solution": [
+    "T = 2π√(L/g) = 2π√(1.0/9.8)",
+    "√(0.102) ≈ 0.319, so T ≈ 2π × 0.319 ≈ 2.01 s"
+   ]
+  },
+  {
+   "id": "hm3",
+   "unit": "Unit 10",
+   "question": "A 1 kg mass on a spring (k = 100 N/m) is pulled 5 cm from equilibrium and released. What is its maximum speed?",
+   "options": [
+    "0.05 m/s",
+    "0.25 m/s",
+    "0.50 m/s",
+    "5.0 m/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "ω₀ = √(100/1) = 10 rad/s, amplitude A = 0.05 m",
+    "v_max = ω₀ A = 10 × 0.05 = 0.50 m/s",
+    "Check with energy: ½kA² = ½mv² gives v = A√(k/m), the same."
+   ]
+  },
+  {
+   "id": "hm4",
+   "unit": "Unit 9",
+   "question": "You take a mass-spring system and a pendulum to the Moon (g is about 1/6 of Earth's). What happens to their periods?",
+   "options": [
+    "Both get longer",
+    "Spring unchanged, pendulum longer",
+    "Spring longer, pendulum unchanged",
+    "Both unchanged"
+   ],
+   "answer": 1,
+   "solution": [
+    "Spring: T = 2π√(m/k) has no g in it, so it does not change.",
+    "Pendulum: T = 2π√(L/g). Smaller g means a longer period (about √6 ≈ 2.4 times longer)."
+   ]
+  },
+  {
+   "id": "hm5",
+   "unit": "Unit 11",
+   "question": "m = 1 kg, k = 100 N/m, b = 4 kg/s. Which regime is this, and what is the oscillation frequency ω₁?",
+   "options": [
+    "Overdamped, no oscillation",
+    "Underdamped, ω₁ ≈ 9.80 rad/s",
+    "Critically damped, ω₁ = 0",
+    "Underdamped, ω₁ = 10 rad/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "γ = b/m = 4 s⁻¹, ω₀ = √(k/m) = 10 rad/s",
+    "γ = 4 < 2ω₀ = 20, so it is underdamped",
+    "ω₁ = √(ω₀² − γ²/4) = √(100 − 4) = √96 ≈ 9.80 rad/s"
+   ]
+  },
+  {
+   "id": "hm6",
+   "unit": "Unit 11",
+   "question": "A 2 kg mass is on a spring with k = 50 N/m. What damping constant b makes it critically damped?",
+   "options": [
+    "5 kg/s",
+    "10 kg/s",
+    "20 kg/s",
+    "100 kg/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "Critical damping: γ = 2ω₀, i.e. b/m = 2√(k/m)",
+    "So b = 2√(km) = 2√(50 × 2) = 2 × 10 = 20 kg/s"
+   ]
+  },
+  {
+   "id": "hm7",
+   "unit": "Unit 11",
+   "question": "An overdamped oscillator is displaced and released. What does it do?",
+   "options": [
+    "Oscillates with shrinking amplitude",
+    "Returns to equilibrium without oscillating, more slowly than critical damping",
+    "Returns to equilibrium faster than critical damping",
+    "Oscillates forever at ω₀"
+   ],
+   "answer": 1,
+   "solution": [
+    "With γ > 2ω₀ both roots of the characteristic equation are real and negative, so x(t) is a sum of decaying exponentials: no oscillation.",
+    "The slower exponential dominates at long times, so it returns more slowly than the critically damped case."
+   ]
+  },
+  {
+   "id": "hm8",
+   "unit": "Unit 13",
+   "question": "For m = 1 kg, k = 100 N/m, b = 4 kg/s, what is the Q factor?",
+   "options": [
+    "0.4",
+    "2.5",
+    "25",
+    "40"
+   ],
+   "answer": 1,
+   "solution": [
+    "ω₀ = 10 rad/s, γ = b/m = 4 s⁻¹",
+    "Q = ω₀/γ = 10/4 = 2.5"
+   ]
+  },
+  {
+   "id": "hm9",
+   "unit": "Unit 13",
+   "question": "Same oscillator (γ = 4 s⁻¹). How long until its energy falls to 1/e of its starting value?",
+   "options": [
+    "0.125 s",
+    "0.25 s",
+    "0.5 s",
+    "4 s"
+   ],
+   "answer": 1,
+   "solution": [
+    "E(t) = E₀ e^(−γt), so E = E₀/e when γt = 1",
+    "t = 1/γ = 1/4 = 0.25 s"
+   ]
+  },
+  {
+   "id": "hm10",
+   "unit": "Unit 12",
+   "question": "m = 1 kg, k = 100 N/m, b = 0.5 kg/s is driven by F₀ = 1 N at ω = ω₀. What is the steady-state amplitude?",
+   "options": [
+    "0.01 m",
+    "0.02 m",
+    "0.2 m",
+    "2 m"
+   ],
+   "answer": 2,
+   "solution": [
+    "ω₀ = 10 rad/s, γ = 0.5 s⁻¹",
+    "At ω = ω₀ the (ω₀² − ω²) term vanishes, so A = (F₀/m)/(γω₀) = 1/(0.5 × 10) = 0.2 m",
+    "Equivalently A = Q F₀/k with Q = 20: 20 × 1/100 = 0.2 m"
+   ]
+  },
+  {
+   "id": "hm11",
+   "unit": "Unit 14",
+   "question": "A series LCR circuit has L = 10 mH and C = 1 μF. What is its resonant frequency f₀?",
+   "options": [
+    "159 Hz",
+    "1.59 kHz",
+    "10 kHz",
+    "15.9 kHz"
+   ],
+   "answer": 1,
+   "solution": [
+    "ω₀ = 1/√(LC) = 1/√(10⁻² × 10⁻⁶) = 1/10⁻⁴ = 10⁴ rad/s",
+    "f₀ = ω₀/2π ≈ 1592 Hz ≈ 1.59 kHz"
+   ]
+  },
+  {
+   "id": "hm12",
+   "unit": "Unit 14",
+   "question": "The same circuit (L = 10 mH, C = 1 μF) has R = 10 Ω. What is its Q?",
+   "options": [
+    "1",
+    "10",
+    "100",
+    "1000"
+   ],
+   "answer": 1,
+   "solution": [
+    "Q = ω₀L/R = (10⁴ × 10⁻²)/10 = 100/10 = 10"
+   ]
+  }
+ ]
+}

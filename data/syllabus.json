@@ -1,0 +1,988 @@
+[
+ {
+  "code": "PHY1CJ101",
+  "title": "Fundamentals of Physics",
+  "semester": "I",
+  "modules": [
+   {
+    "module": "Newton’s Laws of Motion",
+    "units": [
+     "Review of units, physical quantities and vectors",
+     "Force and Interactions",
+     "Newton’s First Law",
+     "Newton’s Second Law",
+     "Mass and Weight",
+     "Newton’s Third Law",
+     "Free-Body Diagrams"
+    ]
+   },
+   {
+    "module": "Applying Newton’s Laws",
+    "units": [
+     "Using Newton’s First Law: Particles in Equilibrium",
+     "Using Newton’s Second Law: Dynamics of Particles",
+     "Apparent Weight and Apparent Weightlessness",
+     "Friction Forces",
+     "Fluid Resistance and Terminal Speed",
+     "Dynamics of Circular Motion",
+     "The Fundamental Forces of Nature"
+    ]
+   },
+   {
+    "module": "Work and Kinetic Energy",
+    "units": [
+     "Work",
+     "Kinetic Energy and the Work – Energy Theorem",
+     "Work and Energy with Varying Forces",
+     "Power"
+    ]
+   },
+   {
+    "module": "Potential Energy and Energy Conservation",
+    "units": [
+     "Gravitational Potential Energy",
+     "Elastic Potential Energy",
+     "Conservative and Nonconservative Forces",
+     "Force and Potential Energy",
+     "Energy Diagrams"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY2CJ101",
+  "title": "Electronics I",
+  "semester": "II",
+  "modules": [
+   {
+    "module": "Semiconductor Physics",
+    "units": [
+     "Semiconductor",
+     "P N Junction",
+     "Break down and Knee Voltage",
+     "Special Purpose diodes: LED and Photodiode"
+    ]
+   },
+   {
+    "module": "Semiconductor Diode Applications",
+    "units": [
+     "Rectifier",
+     "Half Wave and Full Wave Rectifiers",
+     "Filter Circuits",
+     "Voltage Multipliers",
+     "Zener Diode as Voltage Stabiliser"
+    ]
+   },
+   {
+    "module": "Transistors",
+    "units": [
+     "Transistor",
+     "Transistor Connections",
+     "Transistor as an amplifier",
+     "Faithful Amplification and transistor biasing"
+    ]
+   },
+   {
+    "module": "Digital Fundamentals",
+    "units": [
+     "Analog and Digital Signals 2",
+     "Binary Number System",
+     "Decimal to Binary Conversion",
+     "Hexadecimal Number System",
+     "Binary-Coded Decimal Code",
+     "0 0 1",
+     "0 0 1",
+     "0 1 1",
+     "0 0 1",
+     "0 2 2",
+     "0 0 1"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY3CJ201",
+  "title": "Mechanics I",
+  "semester": "III",
+  "modules": [
+   {
+    "module": "Momentum, Impulse and Collisions",
+    "units": [
+     "Momentum and Impulse",
+     "Conservation of Momentum",
+     "Momentum Conservation and Collisions",
+     "Elastic Collisions",
+     "Centre of Mass",
+     "Rocket Propulsion"
+    ]
+   },
+   {
+    "module": "Rotation of Rigid Bodies",
+    "units": [
+     "Angular Velocity and Acceleration",
+     "Rotation with Constant Angular Acceleration",
+     "Relating Linear and Angular Kinematics",
+     "Energy in Rotational Motion",
+     "Parallel-Axis Theorem",
+     "Moment of Inertia Calculations"
+    ]
+   },
+   {
+    "module": "Dynamics of Rotational Motion",
+    "units": [
+     "Torque",
+     "Torque and Angular Acceleration for a Rigid Body",
+     "Rigid Body Rotation about a Moving Axis",
+     "Work and Power in Rotational Motion",
+     "Angular Momentum",
+     "Conservation of Angular Momentum",
+     "Gyroscopes and Precession"
+    ]
+   },
+   {
+    "module": "The Gravitational Field",
+    "units": [
+     "Newton’s Law of Universal Gravitation",
+     "The Gravitational Field and Field of an Extended Body",
+     "The Gravitational Potential",
+     "Field Lines and Equipotential Surfaces",
+     "The Newtonian Gravitational Field Equations",
+     "The Equations of Poisson and Laplace"
+    ]
+   },
+   {
+    "module": "Open-Ended Module: Computational Projects",
+    "units": [
+     "of Book"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY3CJ202",
+  "title": "Computational Physics",
+  "semester": "III",
+  "modules": [
+   {
+    "module": "The Computational Thinking",
+    "units": [
+     "Approach, Logical thinking, Algorithmic thinking"
+    ]
+   },
+   {
+    "module": "The Programming Language : Python",
+    "units": [
+     "List, Set, Tuple, Dictionary",
+     "Flow of Control : Sequential, Selective (simple if, if-else, nested"
+    ]
+   },
+   {
+    "module": "Computational Techniques for Experimental Physics",
+    "units": [
+     "Programs : Interpolation using experimental data*",
+     "Programs : Curve fitting using experimental data*",
+     "Root Finding Methods - Bisection, Newton-Raphson."
+    ]
+   },
+   {
+    "module": "Computational Techniques for Theoretical Physics",
+    "units": [
+     "Programs : Radioactive Decay*, Newton's Law of Cooling*",
+     "Solving 2nd Order ODE - Euler Method, Numerov's method",
+     "Programs : Value of Pi*, Radioactive Decay*"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY4CJ203",
+  "title": "Electrodynamics I",
+  "semester": "IV",
+  "modules": [
+   {
+    "module": "Vector Analysis",
+    "units": [
+     "Vector Algebra",
+     "Differential Calculus",
+     "Integral Calculus",
+     "Curvilinear Coordinates"
+    ]
+   },
+   {
+    "module": "Electrostatics",
+    "units": [
+     "The Electric Field",
+     "Divergence and Curl of Electrostatic Field",
+     "Electric Potential; Electrostatic Boundary Conditions",
+     "Work and Energy in Electrostatics",
+     "Conductors"
+    ]
+   },
+   {
+    "module": "Magnetostatics",
+    "units": [
+     "The Lorentz Force Law",
+     "The Biot – Savart Law",
+     "Magnetic Vector Potential; Magnetostatic Boundary Conditions"
+    ]
+   },
+   {
+    "module": "Electrical Measurements",
+    "units": [
+     "Kirchoff’s laws and Wheatstone’s Bridge",
+     "Carey Foster Bridge",
+     "Potentiometer",
+     "Network Analysis: Superposition Theorem",
+     "Thevenin’s Theorem, Norton’s theorem",
+     "Maxwell’s Loop Current Method",
+     "Torque on a Current loop in a Unifor, Magnetic field",
+     "Moving Coil Ballistic Galvanometer"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY4CJ204",
+  "title": "Mechanics II",
+  "semester": "IV",
+  "modules": [
+   {
+    "module": "Central Force Motion: the Kepler Problem",
+    "units": [
+     "Kepler’s Laws",
+     "Central Forces",
+     "The Equation of Motion",
+     "Energy and the Effective Potential Energy",
+     "Solving the Radial Equation of Motion",
+     "The Equation of the Obit",
+     "The Equation of an Ellipse",
+     "Kepler’s Laws Revisited"
+    ]
+   },
+   {
+    "module": "Harmonic Motion",
+    "units": [
+     "Springs and Pendulums",
+     "Solving the Differential Equation – Undamped Harmonic Oscillator",
+     "The Q Factor",
+     "Resonance in Electrical Circuits"
+    ]
+   },
+   {
+    "module": "Waves",
+    "units": [
+     "A Wave in a Stretched String",
+     "Direct Solution of the Wave Equation",
+     "Fourier Series",
+     "Standing Waves and Traveling Waves",
+     "Standing Waves as a Special Case of Traveling Waves",
+     "Energy and Energy Flow"
+    ]
+   },
+   {
+    "module": "Accelerated Reference Frames",
+    "units": [
+     "A Linearly Accelerating Reference Frame",
+     "A Rotating Coordinate Frame",
+     "Fictitious Forces",
+     "Centrifugal Force and the Plumb Bob",
+     "The Coriolis Force – A Falling Body and A Projectile",
+     "The Foucault Pendulum"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY4CJ205",
+  "title": "Modern Physics",
+  "semester": "IV",
+  "modules": [
+   {
+    "module": "The Special Theory of Relativity",
+    "units": [
+     "Classical Relativity",
+     "The Michelson – Morley Experiment",
+     "The Twin Paradox",
+     "Relativistic Dynamics – Relativistic Momentum",
+     "Relativistic Kinetic Energy, Total Energy and Rest Energy",
+     "Conservation Laws in Relativistic Decays and Collisions",
+     "Experimental Tests of Special Relativity"
+    ]
+   },
+   {
+    "module": "The Particle-Like Properties of Electromagnetic Radiation",
+    "units": [
+     "The Photoelectric Effect",
+     "Thermal Radiation",
+     "The Compton Effect",
+     "Other Photon processes",
+     "Particles or Waves"
+    ]
+   },
+   {
+    "module": "The Wave – Like Properties of Particles",
+    "units": [
+     "De Broglie’s Hypothesis",
+     "Experimental Evidences for De Broglie waves",
+     "Uncertainty Relationships for Classical waves",
+     "Heisenberg Uncertainty Relationships",
+     "Wave Packets and the Motion of a Wave Packet",
+     "Probability and Randomness, and the Probability Amplitude"
+    ]
+   },
+   {
+    "module": "The Rutherford – Bohr Model of the Atom",
+    "units": [
+     "Line Spectra",
+     "The Bohr Model",
+     "The Franck – Hertz Experiment",
+     "The Correspondence Principle",
+     "The Failure of the Bohr Model"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY5CJ301",
+  "title": "Electrodynamics II",
+  "semester": "V",
+  "modules": [
+   {
+    "module": "Electric and Magnetic Fields in Matter",
+    "units": [
+     "Polarization",
+     "The Field of a Polarised Object",
+     "Magnetisation"
+    ]
+   },
+   {
+    "module": "Electrodynamics",
+    "units": [
+     "Ohm’s Law; Electromotive Force; Motional emf"
+    ]
+   },
+   {
+    "module": "Electromagnetic Waves",
+    "units": [
+     "Waves in One Dimension, Sinusoidal waves, Polarization of Waves",
+     "The Wave Equations for E and B",
+     "Monochromatic Plane Waves",
+     "Poynting’s Theorem",
+     "Energy and Momentum in Electromagnetic Waves",
+     "Propagation of Waves in Linear Media"
+    ]
+   },
+   {
+    "module": "Transient Circuits and Alternating Currents",
+    "units": [
+     "Decay of Current in L-R, C-R and L-C Circuits (Relevant portions)",
+     "Alternating Current: EMF in a Coil Rotating in a Magnetic Field",
+     "AC Circuit Containing: R only, Inductance only, Capacitance only",
+     "Use of j Operator in Study of A.C. Circuits (Relevant concepts)",
+     "AC Circuit Containing: L and R, C and R, Parallel L and C",
+     "Series LCR Circuit",
+     "Power in AC"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY5CJ302",
+  "title": "Optics",
+  "semester": "V",
+  "modules": [
+   {
+    "module": "Fermat’s Principle",
+    "units": [
+     "Laws of reflection and refraction from Fermat’s Principle",
+     "Refraction and reflection at a single Spherical surface",
+     "The thin lens , Principal foci and focal length",
+     "The Newton formula, lateral magnification"
+    ]
+   },
+   {
+    "module": "Interference",
+    "units": [
+     "Superpositions of two sinusoidal waves",
+     "Interference division of wavefront introduction",
+     "Interference of light waves",
+     "Fresnel’s two mirror and Fresnel’s Biprism",
+     "Interference by division of amplitude -Non reflecting films",
+     "Colours of thin films, Newton’s rings, Michelson interferometer"
+    ]
+   },
+   {
+    "module": "Diffraction",
+    "units": [
+     "Single- Slit Fraunhofer diffraction pattern",
+     "Two Slit Fraunhofer diffraction pattern",
+     "N Slit Fraunhofer diffraction pattern and Grating",
+     "Fresnel diffraction – Zone plate",
+     "Diffraction by straight edge"
+    ]
+   },
+   {
+    "module": "Polarisation",
+    "units": [
+     "Polarisation Introduction",
+     "Production of linearly polarised light",
+     "Effects of polariser and analyser",
+     "Double refraction -Huygens’ explanation",
+     "Wave plates",
+     "Production and analysis of different polarised light"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY5CJ303",
+  "title": "Quantum Mechanics I",
+  "semester": "V",
+  "modules": [
+   {
+    "module": "The Wave Function",
+    "units": [
+     "The Schrödinger Equation, The Statistical Interpretation.",
+     "Probability: Discrete Variables, Continuous Variables.",
+     "Normalization",
+     "Momentum",
+     "The Uncertainty Principle.",
+     "The Infinite Square Well",
+     "The Free Particle – Wave packet, Phase and Group velocities",
+     "The Potential Step : Case E > V0, Case E < V0.",
+     "The Potential Barrier : Case E > V0, Case E < V0 – Tunneling."
+    ]
+   },
+   {
+    "module": "Time-Independent Schrödinger Equation",
+    "units": []
+   },
+   {
+    "module": "Mathematical Tools of Quantum Mechanics",
+    "units": [
+     "Dirac Notation: Kets, Bras, Bra-Kets and their Properties",
+     "Commutator Algebra",
+     "Functions of Operators"
+    ]
+   },
+   {
+    "module": "The Quantum Harmonic Oscillator",
+    "units": [
+     "3D Problems in Cartesian Coordinates – General Treatment:",
+     "of Book"
+    ]
+   },
+   {
+    "module": "Open-Ended Module",
+    "units": [
+     "0 0 0 2 0 3 1 0 0 1 1",
+     "0 3 0 3 0 3 1 0 0 1 1"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY6CJ304",
+  "title": "Thermodynamics",
+  "semester": "VI",
+  "modules": [
+   {
+    "module": "Zeroth Law and First Law of Thermodynamics",
+    "units": [
+     "Thermal Equilibrium and Zeroth Law of Thermodynamics",
+     "A System in Thermal Equilibrium, Functions of State",
+     "The First Law of Thermodynamics",
+     "Heat Capacity",
+     "Reversibility",
+     "Isothermal and Adiabatic Expansion of Ideal Gas"
+    ]
+   },
+   {
+    "module": "Heat Engines and the Second Law",
+    "units": [
+     "The Second Law of Thermodynamics",
+     "The Carnot Engine",
+     "Carnot’s Theorem",
+     "Equivalence of Clausius and Kelvin Statements",
+     "Examples of Heat Engines",
+     "Heat Engines Running Backwards: Refrigerator and Heat Pump",
+     "Clausius’ Theorem"
+    ]
+   },
+   {
+    "module": "Entropy",
+    "units": [
+     "Definition of Entropy",
+     "Irreversible Change",
+     "The First Law Revisited",
+     "The Joule Expansion of Ideal Gas",
+     "The Statistical Basis for Entropy",
+     "Entropy of Mixing",
+     "Maxwell’s Demon",
+     "Entropy and Probability"
+    ]
+   },
+   {
+    "module": "Thermodynamic Potentials, Third Law and Phase Transitions",
+    "units": [
+     "Availability and Constraints",
+     "Maxwell’s Relations",
+     "Latent Heat, Clausius – Clapeyron Equation and Phase Diagrams",
+     "Stability and Metastabilty",
+     "Gibbs Phase Rule",
+     "Classification of Phase Transitions"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY6CJ305",
+  "title": "Electronics II",
+  "semester": "VI",
+  "modules": [
+   {
+    "module": "Transistor Amplifiers and Oscillators",
+    "units": [
+     "Single Stage Transistor Amplifier",
+     "Multi stage amplifier",
+     "Feed Back",
+     "Advantages of negative feedback",
+     "Transistor Oscillators – Colpitt’s, Hartley, Phase shift"
+    ]
+   },
+   {
+    "module": "Field Effect Transistors",
+    "units": [
+     "Types of FET",
+     "Principle and working of JFET",
+     "Difference Between JFET and BJT",
+     "JFET amplifier",
+     "Output Characteristics of JFET",
+     "MOSFET"
+    ]
+   },
+   {
+    "module": "Operational Amplifiers",
+    "units": [
+     "Differential Amplifier",
+     "OP-Amp",
+     "OP-Amp with Negative Feedback",
+     "Summing Amplifiers",
+     "Integrator and Differentiator"
+    ]
+   },
+   {
+    "module": "Digital Electronics",
+    "units": [
+     "Basic Logic Gates (26.11-26.14)",
+     "Combination of Logic Gates (26.15-26.17, 26.19)",
+     "Boolean Algebra and logic circuits(26.20-26.23)",
+     "Combinational logic circuits(26.24-26.30)",
+     "Electronic Adders (26.32 )",
+     "Flip – Flops (26.33)"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY6CJ306",
+  "title": "Nuclear and Particle Physics",
+  "semester": "VI",
+  "modules": [
+   {
+    "module": "Nuclear Properties and Nuclear Models",
+    "units": [
+     "Introduction",
+     "Quantitative Facts About Nucleus",
+     "Binding Energy",
+     "Nuclear Angular Momentum; Nuclear Moments; Parity",
+     "Nuclear Force",
+     "Liquid Drop model",
+     "Shell Model"
+    ]
+   },
+   {
+    "module": "Radioactivity",
+    "units": [
+     "Introduction",
+     "Laws of Disintegration; Radioactive Series",
+     "Alpha Emission",
+     "Beta Decay",
+     "Gamma Decay",
+     "Artificial or Induced Radioactivity; Applications of Radioactivity"
+    ]
+   },
+   {
+    "module": "Nuclear Reactions",
+    "units": [
+     "Nuclear Reaction Cross-section",
+     "Nuclear Fission",
+     "Nuclear Fusion",
+     "Interaction of Gamma Rays with Matter"
+    ]
+   },
+   {
+    "module": "Particle Physics",
+    "units": [
+     "Types of Interactions",
+     "Classification of Elementary Particles",
+     "Quantum Numbers",
+     "Conservation Laws; Weak Decays of Strange Particles",
+     "Quarks; Qualitative Description of Quark Model"
+    ]
+   },
+   {
+    "module": "Open-Ended Module: Particle Accelerators",
+    "units": []
+   }
+  ]
+ },
+ {
+  "code": "PHY7CJ401",
+  "title": "Mathematical Physics",
+  "semester": "VII",
+  "modules": [
+   {
+    "module": "Matrices and Tensors",
+    "units": [
+     "Special Matrices and Formulas",
+     "Eigenvalues and Eigenvectors; Diagonalizing Matrices",
+     "Non-cartesian Tensors"
+    ]
+   },
+   {
+    "module": "Fourier Transforms and Special Functions",
+    "units": [
+     "Fourier Series of Even and Odd Functions; Parseval’s Theorem",
+     "Fourier Transforms, Parseval’s Theorem for Fourier Integrals",
+     "Dirac Delta Function",
+     "Factorial Function; Gamma Function; Recursion Relation"
+    ]
+   },
+   {
+    "module": "Series Solutions of Differential Equations",
+    "units": [
+     "Generating Function for Legendre Polynomials; Recursion Relations",
+     "Associated Legendre Functions",
+     "Generalized Power Series (Method of Frobenius)",
+     "Orthogonality of Bessel Functions"
+    ]
+   },
+   {
+    "module": "Complex Functions",
+    "units": [
+     "Introduction; Analytic Functions",
+     "Contour Integrals",
+     "Laurent Series",
+     "Residue Theorem; Methods of Finding Residues"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY7CJ402",
+  "title": "Classical Mechanics",
+  "semester": "VII",
+  "modules": [
+   {
+    "module": "Calculus of Variations",
+    "units": [
+     "Introduction; Statement of the Problem",
+     "Euler Equations",
+     "The ‘Second Form’ of the Euler Equation",
+     "The Delta Notation"
+    ]
+   },
+   {
+    "module": "Lagrangian Dynamics",
+    "units": [
+     "Introduction; Hamilton’s Principle",
+     "Generalized Coordinates",
+     "Lagrange’s Equations of Motion in Generalized Coordinates",
+     "Lagrange’s Equations with Undetermined Multipliers",
+     "Equivalence of Lagrange’s and Newton’s Equations",
+     "Essence of Lagrangian Dynamics",
+     "Conservation Theorems"
+    ]
+   },
+   {
+    "module": "Hamiltonian Dynamics",
+    "units": [
+     "Canonical Equations of Motion in Hamiltonian Dynamics",
+     "Dynamical Variables and Variational Calculus",
+     "Phase space and Liouville’s Theorem",
+     "Virial Theorem",
+     "Canonical Transformations",
+     "Discovering Three New Forms of the Generating Function",
+     "Poisson Brackets",
+     "Hamilton – Jacobi Equation"
+    ]
+   },
+   {
+    "module": "Coupled Oscillations",
+    "units": [
+     "Introduction; Two Coupled Harmonic Oscillators; Weak Coupling",
+     "General Problem of Coupled Oscillations",
+     "Normal Coordinates",
+     "Molecular Vibrations"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY7CJ403",
+  "title": "Quantum Mechanics II",
+  "semester": "VII",
+  "modules": [
+   {
+    "module": "The Central Potential",
+    "units": [
+     "The Radial Equation,",
+     "Infinite Spherical Well,"
+    ]
+   },
+   {
+    "module": "Angular Momentum",
+    "units": [
+     "Eigenfunctions of Angola Momentum - Lz only."
+    ]
+   },
+   {
+    "module": "Approximation Methods",
+    "units": [
+     "Intermediate field Zeeman effect",
+     "Stark Effect",
+     "The Variational Method: Theory",
+     "Example: 1D Harmonic Oscillator"
+    ]
+   },
+   {
+    "module": "Scattering",
+    "units": [
+     "Classical Scattering Theory",
+     "Quantum Scattering Theory",
+     "Partial Wave Analysis: Formalism, Strategy, Phase Shifts"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY7CJ404",
+  "title": "Statistical Mechanics",
+  "semester": "VII",
+  "modules": [
+   {
+    "module": "Multiplicity, Entropy and the Second Law",
+    "units": [
+     "Two-State Systems, the Two-State Paramagnet",
+     "The Einstein Model of a Solid",
+     "Interacting Systems, Large Systems, Stirling’s Approximation",
+     "Multiplicity Function of a Large Einstein Solid and Its Sharpness"
+    ]
+   },
+   {
+    "module": "Interactions, Change in Entropy and Thermodynamic Variables",
+    "units": [
+     "Thermal Equilibrium and Temperature",
+     "Mechanical Equilibrium and Pressure, Entropy and Heat Revisited",
+     "Diffusive Equilibrium and Chemical Potential"
+    ]
+   },
+   {
+    "module": "Boltzmann Statistics",
+    "units": [
+     "The Boltzmann Factor, the Partition Function and Average Values",
+     "Paramagnetism Revisited Using the Partition Function",
+     "Equipartition Theorem",
+     "The Maxwell Speed Distribution",
+     "Partition Functions and Free Energy",
+     "Partition Functions for Composite Systems",
+     "Ideal Gas Revisited Using the Partition Function, Predictions"
+    ]
+   },
+   {
+    "module": "Quantum Statistics",
+    "units": [
+     "The Gibbs Factor",
+     "Bosons and Fermions, The Distribution Functions",
+     "Debye Theory of Solids",
+     "of Book"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY7CJ405",
+  "title": "Electronics III",
+  "semester": "VII",
+  "modules": [
+   {
+    "module": "BJT and FET Frequency Response",
+    "units": [
+     "Decibels and general frequency considerations",
+     "Low frequency analysis: BJT and FET amplifiers - Bode plots",
+     "High frequency response – Miller effect capacitance",
+     "Multistage frequency effects and square wave testing"
+    ]
+   },
+   {
+    "module": "Applications of Operational Amplifiers",
+    "units": [
+     "Operational amplifier frequency responses - bode plot analysis",
+     "OPAMP as inverter, scale changer, summer, V to I converter",
+     "Integrator and Differentiator"
+    ]
+   },
+   {
+    "module": "Digital Electronics",
+    "units": [
+     "R-2R ladder D/A converter"
+    ]
+   },
+   {
+    "module": "Microprocessors and Microcontrollers",
+    "units": [
+     "Microcontrollers and embedded systems"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY8CJ406",
+  "title": "Solid State Physics",
+  "semester": "VIII",
+  "modules": [
+   {
+    "module": "Crystal Structure and Binding",
+    "units": [
+     "Periodic array of atoms, fundamental types of lattices",
+     "Index systems for crystal planes, simple crystal structures",
+     "Hydrogen bonds"
+    ]
+   },
+   {
+    "module": "Free Electron Theory and Band Theory",
+    "units": [
+     "Free electron gas in 3D, heat capacity of electron gas",
+     "Electrical conductivity and Ohm's law, motion in magnetic field",
+     "Thermal conductivity of metals",
+     "Energy bands: nearly free electron model",
+     "Bloch equations, Kronig Penney model"
+    ]
+   },
+   {
+    "module": "Semiconductor and Superconductivity",
+    "units": [
+     "Band gap, equations of motion",
+     "Intrinsic carrier concentration",
+     "Impurity conductivity",
+     "Origin of band gap, Isotope effect",
+     "Elements of BCS theory",
+     "Normal tunnelling and Josephson effect, High Tc superconductivity"
+    ]
+   },
+   {
+    "module": "Crystal Vibrations and Thermal Properties",
+    "units": [
+     "Vibrations of crystals with monatomic basis, First Brillouin zone",
+     "Group velocity, Long wavelength limit",
+     "Two atoms per primitive basis, quantisation of elastic waves"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY8CJ407",
+  "title": "Spectroscopy",
+  "semester": "VIII",
+  "modules": [
+   {
+    "module": "Microwave and Infrared Spectroscopy",
+    "units": [
+     "IR Spectroscopy: Born-Oppenheimer approximation",
+     "Effect of Breakdown of Born-Oppenheimer approximation",
+     "Normal modes and vibration of H2O and CO2"
+    ]
+   },
+   {
+    "module": "Raman Spectroscopy",
+    "units": [
+     "Instrumentation for Raman Spectroscopy",
+     "Non-linear Raman effects, Hyper Raman effect",
+     "Stimulated Raman effect and Inverse Raman Effect"
+    ]
+   },
+   {
+    "module": "Electronic Spectroscopy of Molecules",
+    "units": [
+     "Vibrational Analysis of band systems",
+     "Deslander’s table, Progressions & sequences",
+     "Information Derived from vibrational analysis",
+     "Fortrat Diagram, Dissociation Energy, Example of Iodine molecule"
+    ]
+   },
+   {
+    "module": "Spin Resonance Spectroscopy",
+    "units": [
+     "The chemical shift, Instrumentation for NMR spectroscopy",
+     "Chemical shift, effect of magnetic field. Eg. of Fe57"
+    ]
+   },
+   {
+    "module": "Open Ended Module: Atomic Spectroscopy",
+    "units": []
+   }
+  ]
+ },
+ {
+  "code": "PHY8CJ408",
+  "title": "Electrodynamics III",
+  "semester": "VIII",
+  "modules": [
+   {
+    "module": "Conservation Laws and Electromagnetic Waves",
+    "units": [
+     "The Continuity Equation",
+     "Poynting’s Theorem",
+     "Newton’s Third Law in Electrodynamics",
+     "Conservation of Momentum, Angular Momentum",
+     "Magnetic Forces Do No Work",
+     "The Frequency Dependence of Permittivity"
+    ]
+   },
+   {
+    "module": "Potentials and Fields",
+    "units": [
+     "Scalar and Vector Potentials; Gauge Transformations",
+     "Coulomb and Lorenz Gauge; Lorentz Force Law in Potential Form",
+     "Retarded Potentials, Jefimenko’s Equations",
+     "The Lienard – Wiechert Potentials; Fields of a Moving Point Charge",
+     "Multipole Expansion of the Scalar and Vector Potentials"
+    ]
+   },
+   {
+    "module": "Radiation",
+    "units": [
+     "What is Radiation; Electric Dipole Radiation",
+     "Magnetic Dipole Radiation; Radiation from an Arbitrary Source",
+     "Power Radiated by a Point Charge – Larmor and Lienard Formulae"
+    ]
+   },
+   {
+    "module": "Electrodynamics and Relativity",
+    "units": [
+     "Review of Special Theory of Relativity",
+     "Magnetism as a Relativistic Phenomenon",
+     "How the Fields Transform",
+     "The Field Tensor",
+     "Electrodynamics in Tensor Notation",
+     "Relativistic Potentials"
+    ]
+   },
+   {
+    "module": "Open-Ended Module: Waveguides and Transmission Lines",
+    "units": []
+   }
+  ]
+ }
+]
