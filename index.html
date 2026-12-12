@@ -3,24 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BSc Physics study</title>
-<meta name="claude:search" content="A study website for BSc Physics Honours core courses, organised by semester. Students tick off syllabus modules, read short visual lessons, play with interactive simulations and try practice problems with worked solutions. Bold ultraviolet, lime and pink bento layout with an animated spring on the front page and a scrolling ticker of topics.">
+<title>Physics Rooms</title>
+<meta name="claude:search" content="Physics Rooms is a study website for BSc Physics Honours core courses, in a dark space theme. Students browse courses by year and semester, track the modules they have studied, read visual lessons, use live simulations and try practice problems. Deep night-sky background with soft blue and violet glows, glass cards and an animated atom on the front page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <a href="#" class="brand"><i></i>Physics Rooms</a>
-  <label class="sem-pick">Semester
-    <select id="sem"></select>
-  </label>
-</header>
+<header class="top"><div class="wrap">
+  <a href="#" class="brand">
+    <svg class="logo-atom" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#38bdf8" stroke-width="2"/><g class="e"><circle cx="15" cy="3" r="3" fill="#38bdf8"/></g><circle cx="15" cy="15" r="3.5" fill="#a78bfa"/></svg>
+    Physics Rooms
+  </a>
+  <nav class="mainnav">
+    <a href="#all">Courses</a>
+    <a class="opt-nav" href="#l-PHY4CJ204-1">Simulations</a>
+    <a class="opt-nav" href="#how">How it works</a>
+    <label class="sem-pick">Semester <select id="sem"></select></label>
+  </nav>
+</div></header>
 <main id="view"><p class="loading">Loading the syllabus…</p></main>
-<footer class="foot">
-  <p>Built from the University of Calicut BSc Physics Honours syllabus (CUFYUGP 2024), major core courses. Your ticks are saved in this browser only.</p>
-</footer>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><h4>Physics Rooms</h4><p>An independent study companion for students following the University of Calicut BSc Physics Honours syllabus (CUFYUGP 2024). Your progress is saved in this browser only.</p></div>
+    <div><h4>Study</h4><a href="#all">Course catalogue</a><a href="#c-PHY4CJ204">Mechanics II</a><a href="#l-PHY4CJ204-1">Harmonic Motion lesson</a></div>
+    <div><h4>Years</h4><a href="#all">Year 1 · Semesters I–II</a><a href="#all">Year 2 · Semesters III–IV</a><a href="#all">Year 3 · Semesters V–VI</a><a href="#all">Year 4 · Semesters VII–VIII</a></div>
+    <div><h4>About</h4><a href="#how">How it works</a><a href="https://github.com/srkram1988-star/srks-physics-rooms">Source on GitHub</a></div>
+  </div>
+  <div class="legal">Not an official university website. Course codes and titles follow the published syllabus.</div>
+</div></footer>
 <script src="sim.js"></script>
 <script src="app.js"></script>
 </body>

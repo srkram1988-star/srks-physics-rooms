@@ -14,7 +14,7 @@
     },
     {
      "kind": "formula",
-     "text": "m ẍ + k x = 0",
+     "text": "m d²x/dt² + k x = 0",
      "note": "Newton's second law for a mass on a spring"
     },
     {
@@ -23,7 +23,7 @@
     },
     {
      "kind": "formula",
-     "text": "θ̈ + (g/L) θ = 0"
+     "text": "d²θ/dt² + (g/L) θ = 0"
     },
     {
      "kind": "tip",
@@ -49,7 +49,7 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Divide m ẍ + k x = 0 by m and write ω₀² = k/m. The general solution is a sinusoid:"
+     "text": "Divide m d²x/dt² + k x = 0 by m and write ω₀² = k/m. The general solution is a sinusoid:"
     },
     {
      "kind": "formula",
@@ -66,7 +66,7 @@
     },
     {
      "kind": "formula",
-     "text": "E = ½ m ẋ² + ½ k x² = ½ k A²",
+     "text": "E = ½ m dx/dt² + ½ k x² = ½ k A²",
      "note": "Energy swaps between kinetic and potential but the total stays fixed"
     },
     {
@@ -89,11 +89,11 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Add a drag force proportional to velocity, −b ẋ. Writing γ = b/m, the equation becomes:"
+     "text": "Add a drag force proportional to velocity, −b dx/dt. Writing γ = b/m, the equation becomes:"
     },
     {
      "kind": "formula",
-     "text": "ẍ + γ ẋ + ω₀² x = 0"
+     "text": "d²x/dt² + γ dx/dt + ω₀² x = 0"
     },
     {
      "kind": "text",
@@ -141,7 +141,7 @@
     },
     {
      "kind": "formula",
-     "text": "ẍ + γ ẋ + ω₀² x = (F₀/m) cos ωt"
+     "text": "d²x/dt² + γ dx/dt + ω₀² x = (F₀/m) cos ωt"
     },
     {
      "kind": "text",
@@ -225,7 +225,7 @@
     },
     {
      "kind": "formula",
-     "text": "L q̈ + R q̇ + q/C = V₀ cos ωt"
+     "text": "L d²q/dt² + R dq/dt + q/C = V₀ cos ωt"
     },
     {
      "kind": "text",
