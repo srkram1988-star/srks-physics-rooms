@@ -44,9 +44,9 @@ Try it below. The window is in 3D: drag it to turn and tilt, and use the sliders
 
 - **Water from a tap or a pipe outlet:** near the opening, water flows outward in all directions; the outlet is a source (∇ · v > 0). A drain is a sink (∇ · v < 0).
 - **Incompressible flow:** water hardly changes its density, so in any region without sources or sinks, as much water enters as leaves: **∇ · v = 0** everywhere. This is the continuity condition of fluid mechanics. When a river narrows, the water speeds up instead of piling up.
-- **Gas being heated:** air in a balloon that is warming expands. Every small piece of air moves away from its neighbours, so the velocity field of the air has positive divergence.
-- **Traffic:** if cars move faster and faster down a road (v = k x x̂), the gaps between them grow. The "car-velocity" field has positive divergence and the density of cars falls.
-- **Coming up in this course:** Gauss's law in differential form, **∇ · E = ρ/ε₀**. Electric field lines spread out from positive charge (a source) and converge on negative charge (a sink). In empty space, ∇ · E = 0.
+- **Air escaping from a burst balloon:** the squeezed air rushes outward in all directions. Every small piece of air moves away from its neighbours, so the velocity field of the air has positive divergence, and the air becomes less dense.
+- **Drops from a dripping tap:** each drop falls faster than the one released after it, so the gaps between drops grow as they fall. The velocity field of the drops points down and gets stronger further down, so it has positive divergence, and the drops get sparser.
+- **Gravity of a point mass:** Newton's gravitational field g = −GM r̂ / r² has exactly the shape of Example C below: zero divergence everywhere except at the mass itself.
 
 ## 4. Worked examples
 
@@ -88,6 +88,6 @@ At (1, 0, 0) this is 3 s⁻¹ (a source region). At (0, 4, 0) it is −2 s⁻¹ 
 
 ### Example C: a point source (the shape of Coulomb's field)
 
-In three dimensions, take v = r̂ / r², which falls off with distance exactly like the field of a point charge. For r ≠ 0, a direct calculation gives ∇ · v = 0. The arrows do spread apart, but they also get **shorter** at exactly the right rate, so the outflow through any box not containing the origin is zero. All the "source" sits at the origin itself. (Choose **Point source** in the window and move the sphere on and off the origin: the outflow is 4π whenever the origin is inside, and 0 otherwise.) We will meet this famous case again in section 1.5 with the Dirac delta function.
+In three dimensions, take v = r̂ / r², which falls off with distance exactly like the gravitational field of a point mass (Newton's inverse-square law). For r ≠ 0, a direct calculation gives ∇ · v = 0. The arrows do spread apart, but they also get **shorter** at exactly the right rate, so the outflow through any box not containing the origin is zero. All the "source" sits at the origin itself. (Choose **Point source** in the window and move the sphere on and off the origin: the outflow is 4π whenever the origin is inside, and 0 otherwise.) We will meet this famous case again in section 1.5 with the Dirac delta function.
 
 > **Summary:** ∇ · v = ∂v_x/∂x + ∂v_y/∂y + ∂v_z/∂z is a scalar. It measures the net outflow per unit volume: positive at sources, negative at sinks, zero where inflow equals outflow (incompressible fluids, E in empty space).

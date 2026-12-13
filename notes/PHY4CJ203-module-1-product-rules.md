@@ -36,7 +36,7 @@ $$
 ## 3. Physical examples
 
 - **A rocket:** momentum p = m v, where the mass m decreases (fuel is burnt) and the speed v increases. Then dp/dt = m dv/dt + v dm/dt. The first term is the effect of speeding up, the second (negative) term is the effect of losing mass.
-- **Electrical power:** P = V I. If the voltage and the current both change, dP/dt = V dI/dt + I dV/dt.
+- **Power of a force:** for motion along a line, P = F v. If both the force and the speed change (a car whose engine force changes while it speeds up), dP/dt = F dv/dt + v dF/dt.
 - **Kinetic energy:** K = ½ m v · v. Using the product rule for a dot product, dK/dt = ½ m (v · dv/dt + dv/dt · v) = m v · a = F · v. The rate of change of kinetic energy is the power delivered by the force.
 
 ## 4. The six vector product rules
@@ -117,13 +117,13 @@ Let f = x² and A = x x̂ + y ŷ.
 
 ### Example B: a physical use of rule (i)
 
-The pressure of an ideal gas is p = n k_B T, where n (molecules per unit volume) and T (temperature) can both vary from place to place. By rule (i),
+A mass is held by springs to the origin, but the springs are stiffer in some places than others, so the spring constant k(x, y, z) varies with position. The potential energy is U = ½ k r², a product of the scalar ½k and the scalar r² = x² + y² + z². By rule (i),
 
 $$
-∇p = k_B (n ∇T + T ∇n)
+∇U = ½ k ∇(r²) + ½ r² ∇k = k r + ½ r² ∇k
 $$
 
-The pressure can rise in a direction because the gas gets hotter (first term) or because it gets denser (second term). The net force per unit volume on the gas is −∇p, which pushes air from high to low pressure: this is what drives winds.
+so the force is F = −∇U = −k r − ½ r² ∇k. The first term is the usual pull back towards the origin (Hooke's law). The second term is new: it pushes the mass towards the region where the springs are softer. If k is the same everywhere, ∇k = 0 and only Hooke's law is left.
 
 ### Example C: checking rule (iv) for a simple pair
 

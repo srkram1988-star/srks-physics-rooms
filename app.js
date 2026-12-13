@@ -170,7 +170,7 @@
     { id: 'prodrule', title: 'Product rule as a growing rectangle', type: 'prodrule', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
       blurb: 'd(fg) = f dg + g df: two strips, plus a corner that vanishes.', tries: ['Make dt small: the gold corner disappears.', 'Rocket: the mass strip is negative, yet momentum still grows.'] },
     { id: 'laplacian', title: 'Laplacian: compare with the neighbours', type: 'laplacian', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
-      blurb: 'The Laplacian measures how a point differs from the average around it, which is what drives heat flow.', tries: ['On the hot spot the centre is hotter than its ring: ∇²T < 0.', 'For V = x² − y² the ring average always equals the centre.'] },
+      blurb: 'The Laplacian measures how a point differs from the average around it, which is what the tension in a stretched sheet responds to.', tries: ['On the bump the centre is higher than its ring: ∇²u < 0.', 'For the unloaded sheet u = x² − y² the ring average always equals the centre.'] },
     { id: 'divcurl', title: 'Divergence and curl', type: 'vecfield', preset: { f: 'radial', px: 1.2, py: 0.6 }, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
       blurb: 'Drop a probe box and a paddle wheel into a vector field to see divergence and curl as flow out and spin.', tries: ['In the swirling field the box shows no net outflow, but the wheel spins: zero divergence, non-zero curl.', 'In the line-charge field, move the probe around: away from the wire both are zero.'] },
     { id: 'gauss', title: "Gauss's law", type: 'gauss', preset: { R: 1.2, x1: 0.4, q1: 2, q2: 0 }, k: 'PHY4CJ203-1', lesson: 1, pic: T.gauss,

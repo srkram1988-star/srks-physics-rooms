@@ -36,22 +36,21 @@ $$
 (average of T on the circle) − T(centre) ≈ (ρ²/4) ∇²T   (in 2D; ρ²/6 in 3D)
 $$
 
-- **∇²T > 0:** the point is colder than its surroundings (a cold spot, a valley).
-- **∇²T < 0:** the point is hotter than its surroundings (a hot spot, a peak).
+- **∇²T > 0:** the point is lower than its surroundings (a dip, like the bottom of a bowl).
+- **∇²T < 0:** the point is higher than its surroundings (a bump, like the top of a hill).
 - **∇²T = 0:** the point is exactly the average of its neighbours. Such a function has **no local maxima or minima** inside a region; its extremes are on the boundary.
 
-> **SRK's tip:** Think of the Laplacian as "neighbours minus me". If your neighbours are warmer than you, ∇²T is positive and you will warm up.
+> **SRK's tip:** Think of the Laplacian as "neighbours minus me". Picture a stretched rubber sheet: if the sheet around you is higher than you, ∇²T is positive and the tension pulls you up.
 
-Try it below. Move the probe and change the radius ρ. The panel compares the average on the circle with the value at the centre, and uses the formula above to estimate ∇²T. For a small circle, the estimate matches the exact value. Choose **No charge, no source** to see a function whose every point equals the average of its neighbours.
+Try it below. Move the probe and change the radius ρ. The panel compares the average on the circle with the value at the centre, and uses the formula above to estimate ∇²T. For a small circle, the estimate matches the exact value. Choose **Unloaded rubber sheet** to see a function whose every point equals the average of its neighbours.
 
 [[sim:laplacian]]
 
 ### Physical examples of the Laplacian
 
-- **Heat flow (the heat equation):** ∂T/∂t = D ∇²T. A point colder than its neighbours (∇²T > 0) warms up; a hot spot cools down. This is why a cup of tea and a hot iron gradually even out with the room.
-- **Steady temperature:** when nothing changes any more, ∇²T = 0 (Laplace's equation): each point sits at the average temperature of its surroundings.
+- **A stretched sheet at rest:** a rubber sheet or soap film stretched on a bent wire frame, with nothing pressing on it, settles where the net tension force on every piece is zero. Its height u then obeys ∇²u = 0 (Laplace's equation): every point is at the average height of its neighbours, so the sheet has no bumps or dips except at the frame.
+- **Gravity:** the gravitational potential Φ (potential energy per unit mass) obeys ∇²Φ = 4πGρ, where ρ is the mass density (Poisson's equation). Inside a planet ∇²Φ > 0; in empty space ∇²Φ = 0.
 - **Waves on a stretched membrane (a drum):** ∂²u/∂t² = c² ∇²u. A piece of the membrane that is lower than its neighbours (∇²u > 0) is pulled up by the tension, just as a stretched string is pulled towards the average of its neighbours.
-- **Coming up in this course:** in a region with no charge, the electric potential obeys **Laplace's equation ∇²V = 0**; with charge, **Poisson's equation ∇²V = −ρ/ε₀**.
 
 ## 3. The curl of a gradient is always zero
 
@@ -63,7 +62,7 @@ Proof for the z component: (∇ × ∇T)_z = ∂/∂x (∂T/∂y) − ∂/∂y (
 
 **Geometrical meaning:** a gradient field points uphill everywhere. You cannot walk uphill all the way round a closed loop and come back to the same height, so a gradient field can never swirl.
 
-**Physical meaning:** a force that comes from a potential energy, F = −∇U (gravity, a spring, the electrostatic force), automatically has ∇ × F = 0. Such forces are **conservative**: the work they do between two points does not depend on the path, and the work around any closed path is zero. Lifting a book up the stairs and down again leaves no net work by gravity. (Friction is not conservative and cannot be written as −∇U.)
+**Physical meaning:** a force that comes from a potential energy, F = −∇U (gravity, a spring), automatically has ∇ × F = 0. Such forces are **conservative**: the work they do between two points does not depend on the path, and the work around any closed path is zero. Lifting a book up the stairs and down again leaves no net work by gravity. (Friction is not conservative and cannot be written as −∇U.)
 
 ## 4. The divergence of a curl is always zero
 
@@ -75,7 +74,7 @@ Proof: write it out, and the six terms cancel in pairs, again because ∂²/∂x
 
 **Geometrical meaning:** a field that is purely the "swirl" of another field has no sources or sinks; its lines close on themselves.
 
-**Physical meaning (coming up in this course):** the magnetic field can be written as a curl, B = ∇ × A. So ∇ · B = 0: magnetic field lines never start or end, and there are **no magnetic monopoles** (no isolated north or south poles).
+**Physical meaning:** the vorticity of a fluid is a curl, ω = ∇ × v. So ∇ · ω = 0: vortex lines never start or end inside the fluid. They form closed loops (like a smoke ring) or run to the edge of the fluid (like a tornado touching the ground). Also, the velocity of water, which cannot be squeezed, can be written as a curl, v = ∇ × A; then ∇ · v = 0 automatically.
 
 ## 5. The curl of a curl
 
@@ -83,13 +82,13 @@ $$
 ∇ × (∇ × v) = ∇(∇ · v) − ∇²v
 $$
 
-This is the operator version of the BAC-CAB rule for triple products. It is the key step in deriving the **wave equation for light** from Maxwell's equations, later in the course.
+This is the operator version of the BAC-CAB rule for triple products. In the mechanics of elastic solids it separates the two kinds of earthquake waves: compression waves (P waves, from the ∇(∇ · u) part) and shear waves (S waves, from the ∇ × (∇ × u) part), where u is how far each bit of rock is displaced.
 
 ## 6. Worked examples
 
 ### Example A: the Laplacian of r²
 
-T = x² + y² + z² (the square of the distance from the origin). Then ∂²T/∂x² = 2, and the same for y and z, so ∇²T = 6. Positive everywhere: every point is below the average of its neighbours, like the bottom of a bowl. (In the window, **Cold spot** shows the 2D version 0.3(x² + y²), whose Laplacian is 0.3 × 4 = 1.2.)
+T = x² + y² + z² (the square of the distance from the origin). Then ∂²T/∂x² = 2, and the same for y and z, so ∇²T = 6. Positive everywhere: every point is below the average of its neighbours, like the bottom of a bowl. (In the window, **Bowl** shows the 2D version 0.3(x² + y²), whose Laplacian is 0.3 × 4 = 1.2.)
 
 ### Example B (Griffiths Problem 1.26)
 
@@ -105,4 +104,4 @@ T = x y z gives ∇T = yz x̂ + xz ŷ + xy ẑ. The x component of its curl is �
 
 For a mass on a 2D spring, F = −k x x̂ − k y ŷ = −∇(½ k (x² + y²)). Its curl is (∂(−k y)/∂x − ∂(−k x)/∂y) ẑ = 0, as it must be. The work done by the spring between two points depends only on their distances from the centre, not on the path taken.
 
-> **Summary:** The Laplacian ∇²T = ∇ · ∇T compares a point with the average of its neighbours (heat equation, Laplace's equation). Two second derivatives always vanish: ∇ × (∇T) = 0 (conservative forces) and ∇ · (∇ × v) = 0 (no magnetic monopoles). And ∇ × (∇ × v) = ∇(∇ · v) − ∇²v.
+> **Summary:** The Laplacian ∇²T = ∇ · ∇T compares a point with the average of its neighbours (a stretched sheet, gravity). Two second derivatives always vanish: ∇ × (∇T) = 0 (conservative forces) and ∇ · (∇ × v) = 0 (vortex lines never end). And ∇ × (∇ × v) = ∇(∇ · v) − ∇²v.

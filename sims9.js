@@ -100,7 +100,7 @@
   const LAND = {
     hill: { label: 'A hill: height h(x, y)', f: (x, y) => 5 - 0.55 * (x - 0.6) ** 2 - 1.3 * (y - 0.2) ** 2 + 0.35 * (x - 0.6) * (y - 0.2), lo: -6, hi: 5.2, name: 'h', unit: 'm' },
     pass: { label: 'A mountain pass (saddle)', f: (x, y) => 0.35 * x * x - 1.1 * y * y + 2, lo: -2.5, hi: 7.6, name: 'h', unit: 'm' },
-    heater: { label: 'Temperature near a heater (height shows T)', f: (x, y) => 20 + 30 / Math.sqrt(x * x + y * y + 0.4), lo: 25, hi: 65, cap: 60, name: 'T', unit: '°C' },
+    well: { label: 'Gravity well: U = −GMm / r near a planet', f: (x, y) => -30 / Math.sqrt(x * x + y * y + 1.2), lo: -28, hi: -6, name: 'U', unit: 'J' },
   };
   window.mountGradHill = function (el, preset = {}) {
     const ui = shell(el, 'Try it: the gradient points uphill (3D hill)',
@@ -121,13 +121,13 @@
       const f = Lf.f, xs = [], v = [];
       for (let j = 0; j <= NY; j++) { v.push([]); for (let i = 0; i <= NX; i++) v[j].push(f(-XL + 2 * XL * i / NX, -YL + 2 * YL * j / NY)); }
       let lo = Infinity, hi = -Infinity; v.forEach(r => r.forEach(z => { lo = Math.min(lo, z); hi = Math.max(hi, z); }));
-      if (Lf.cap) hi = Math.min(hi, Lf.cap);
+      if (Lf.cap) hi = Math.min(hi, Lf.cap); if (Lf.capLo) lo = Math.max(lo, Lf.capLo);
       return { v, lo, hi, k: ZH / (hi - lo), levels: Array.from({ length: 10 }, (_, i) => lo + (hi - lo) * (i + 0.5) / 10) };
     };
     const draw = () => {
       const Lf = LAND[ui.p.ls], f = Lf.f, { px, py, th } = ui.p;
       if (gKey !== ui.p.ls) { grid = build(Lf); gKey = ui.p.ls; }
-      const { v, lo, hi, k } = grid, zd = h => Math.min(ZH * 1.04, (h - lo) * k);
+      const { v, lo, hi, k } = grid, zd = h => Math.max(-0.1, Math.min(ZH * 1.04, (h - lo) * k));
       const ph = yaw * Math.PI / 180, e = elev * Math.PI / 180, cp = Math.cos(ph), sp = Math.sin(ph), ce = Math.cos(e), se = Math.sin(e);
       const P = (x, y, z) => { const xr = x * cp - y * sp, yr = x * sp + y * cp; return [VW / 2 + SC * xr, VH * 0.5 - SC * (yr * se + (z - ZH * 0.45) * ce), yr * ce - z * se]; };
       const L = (() => { const l = [-0.45, -0.55, 0.75], m = Math.hypot(...l); return l.map(c => c / m); })();
@@ -176,7 +176,8 @@
         const G1 = P(px + hx * len, py + hy * len, z0);
         g += arrow(B0[0], B0[1], G1[0], G1[1], force ? C.pos : C.gold, 1, 3.4) + txt(G1[0] + 8, G1[1] - 6, force ? 'F = −∇U' : '∇' + Lf.name, force ? C.pos : C.gold, 14, 'start');
         // the path along the surface in that direction
-        let path = []; for (let s = 0; s <= 1.0001; s += 0.1) { const x = px + hx * len * s, y = py + hy * len * s; path.push(P(x, y, zd(f(x, y)) + 0.02)); }
+        let path = [], prev = hl; for (let s = 0; s <= 1.0001; s += 0.05) { const x = px + hx * len * s, y = py + hy * len * s, fv = f(x, y); if (s > 0 && dir * (fv - prev) < 0) break; prev = fv; path.push(P(x, y, zd(fv) + 0.02)); }
+        if (path.length < 2) path.push(path[0]);
         g += `<polyline points="${path.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${C.sky}" stroke-width="3" stroke-linecap="round"/>`;
         const pe = path[path.length - 1], pq = path[path.length - 2]; g += arrow(pq[0], pq[1], pe[0], pe[1], C.sky, 1, 3);
       }
@@ -283,7 +284,7 @@
     sink: { label: 'Sink: v = −r (a drain)', F: (x, y, z) => [-x, -y, -z], k: 0.3, sphere: true, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()], life: true },
     uniform: { label: 'Uniform flow: v = ẑ (Griffiths v_b)', F: () => [0, 0, 1], k: 0.5, spawn: () => [-2 + 4 * Math.random(), -2 + 4 * Math.random(), -2.3 + 0.05 * Math.random()] },
     stretch: { label: 'Growing flow: v = z ẑ (Griffiths v_c)', F: (x, y, z) => [0, 0, z], k: 0.3, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()] },
-    point: { label: 'Point source: v = r̂ / r² (shape of a point charge field)', F: (x, y, z) => { const r2 = x * x + y * y + z * z, r = Math.sqrt(r2); return r2 < 0.03 ? [NaN, NaN, NaN] : [x / (r2 * r), y / (r2 * r), z / (r2 * r)]; }, k: 0.25, sphere: true, spawn: () => rs().map(c => c * 0.3) },
+    point: { label: 'Point source: v = r̂ / r² (shape of the gravity of a point mass)', F: (x, y, z) => { const r2 = x * x + y * y + z * z, r = Math.sqrt(r2); return r2 < 0.03 ? [NaN, NaN, NaN] : [x / (r2 * r), y / (r2 * r), z / (r2 * r)]; }, k: 0.25, sphere: true, spawn: () => rs().map(c => c * 0.3) },
   };
   window.mountDivFlow = function (el, preset = {}) {
     const ui = shell(el, 'Try it: divergence as flow through a closed surface (3D)',
@@ -427,7 +428,7 @@
   const PROD = {
     rect: { label: 'Area of a growing rectangle: A = f g', f: t => 1.2 + 0.35 * t, g: t => 0.8 + 0.05 * t * t, df: () => 0.35, dg: t => 0.1 * t, fn: 'f', gn: 'g', pn: 'A = fg', fu: 'm', gu: 'm', pu: 'm²', tn: 't' },
     rocket: { label: 'Rocket: momentum p = m v, mass falls, speed rises', f: t => 4 - 0.3 * t, g: t => 0.6 + 0.35 * t, df: () => -0.3, dg: () => 0.35, fn: 'm', gn: 'v', pn: 'p = mv', fu: 'kg', gu: 'm/s', pu: 'kg m/s', tn: 't' },
-    power: { label: 'Power on a resistor: P = V I, both rising', f: t => 1 + 0.25 * t, g: t => 0.5 + 0.125 * t, df: () => 0.25, dg: () => 0.125, fn: 'V', gn: 'I', pn: 'P = VI', fu: 'V', gu: 'A', pu: 'W', tn: 't' },
+    power: { label: 'Power of a force: P = F v, both rising', f: t => 1 + 0.25 * t, g: t => 0.5 + 0.125 * t, df: () => 0.25, dg: () => 0.125, fn: 'F', gn: 'v', pn: 'P = Fv', fu: 'N', gu: 'm/s', pu: 'W', tn: 't' },
   };
   window.mountProdRule = function (el, preset = {}) {
     const ui = shell(el, 'Try it: the product rule as a growing rectangle',
@@ -455,15 +456,15 @@
 
   /* 1.2.7 Laplacian: how a point compares with the average around it */
   const LAPF = {
-    bump: { label: 'Hot spot: T = 3 e^(−r²)', f: (x, y) => 3 * Math.exp(-(x * x + y * y)), lo: 0, hi: 3 },
-    bowl: { label: 'Cold spot: T = 0.3(x² + y²)', f: (x, y) => 0.3 * (x * x + y * y), lo: 0, hi: 6 },
+    bump: { label: 'Bump in a rubber sheet: u = 3 e^(−r²)', f: (x, y) => 3 * Math.exp(-(x * x + y * y)), lo: 0, hi: 3 },
+    bowl: { label: 'Bowl: u = 0.3(x² + y²)', f: (x, y) => 0.3 * (x * x + y * y), lo: 0, hi: 6 },
     p126a: { label: 'Problem 1.26(a): T = x² + 2xy + 3z + 4 (z = 0)', f: (x, y) => x * x + 2 * x * y + 4, lo: -8, hi: 34 },
     p126b: { label: 'Problem 1.26(b): T = sin x sin y sin z (z = π/2)', f: (x, y) => Math.sin(x) * Math.sin(y), lo: -1, hi: 1 },
-    harm: { label: 'No charge, no source: V = x² − y² (∇²V = 0)', f: (x, y) => x * x - y * y, lo: -4, hi: 16 },
+    harm: { label: 'Unloaded rubber sheet: u = x² − y² (∇²u = 0)', f: (x, y) => x * x - y * y, lo: -4, hi: 16 },
   };
   window.mountLaplacian = function (el, preset = {}) {
     const ui = shell(el, 'Try it: the Laplacian compares a point with its neighbours',
-      'The circle samples T all around the probe. If the average on the circle is higher than the centre, ∇²T > 0 and heat flows in: the point warms up. If it is lower, ∇²T < 0 and the point cools. For small circles, average − centre ≈ (ρ²/4) ∇²T. Drag on the map to move the probe.',
+      'The circle samples T all around the probe. If the average on the circle is higher than the centre (a dip), ∇²T > 0: on a stretched rubber sheet the tension pulls this point up. If it is lower (a bump), ∇²T < 0 and the tension pulls it down. For small circles, average − centre ≈ (ρ²/4) ∇²T. Drag on the map to move the probe.',
       [{ type: 'select', key: 'f', label: 'Function', value: preset.f || 'bump', options: Object.entries(LAPF).map(([k, v]) => [k, v.label]) },
        { key: 'px', label: 'Probe x', min: -3.4, max: 3.4, step: 0.1, value: preset.px ?? 0.4 },
        { key: 'py', label: 'Probe y', min: -1.5, max: 1.5, step: 0.1, value: preset.py ?? 0.2 },

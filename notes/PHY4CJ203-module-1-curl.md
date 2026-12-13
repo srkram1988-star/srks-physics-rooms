@@ -66,9 +66,8 @@ So **the curl of the velocity field of a rigid rotation is twice the angular vel
 
 More physical examples:
 
-- **Wind and weather:** air swirling around a low-pressure region (a cyclone) has a large vertical curl. Meteorologists call the curl of the wind velocity the **vorticity**.
+- **Stirring a bucket of water:** after a good stir, the water turns almost like a rigid body, so its velocity field has curl close to 2ω, pointing along the axis of the bucket. (In fluid mechanics the curl of the velocity is called the **vorticity**.)
 - **Conservative forces:** a force like gravity or a spring force, F = −∇U, has **zero curl** (proved in the note on second derivatives). A force field with curl, like a whirlpool pushing a boat round and round, can do net work around a closed loop.
-- **Coming up in this course:** Ampère's law, **∇ × B = μ₀ J**. The magnetic field swirls around an electric current, and the curl of B points along the current.
 
 ## 4. Worked examples
 

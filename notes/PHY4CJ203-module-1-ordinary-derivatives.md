@@ -72,6 +72,6 @@ A stone dropped from rest falls a distance y(t) = ½ g t². Its speed is v = dy/
 
 ## 6. Why this matters for the next sections
 
-In three dimensions, a quantity like the temperature T(x, y, z) depends on **three** variables, so "how fast does T change?" depends on which way you move. The next note shows how the single idea df = (df/dx) dx grows into the **gradient**, dT = ∇T · dl.
+In three dimensions, a quantity like the potential energy U(x, y, z) of a particle depends on **three** variables, so "how fast does U change?" depends on which way you move. The next note shows how the single idea df = (df/dx) dx grows into the **gradient**, dT = ∇T · dl.
 
 > **Summary:** df = (df/dx) dx. The derivative is the rate of change, and geometrically it is the slope of the graph. In mechanics, velocity is the slope of position, acceleration is the slope of velocity, and force is minus the slope of potential energy.
