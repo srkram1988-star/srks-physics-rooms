@@ -185,6 +185,10 @@
       { const pe = sp2[sp2.length - 1], pq = sp2[sp2.length - 2]; g += arrow(pq[0], pq[1], pe[0], pe[1], C.ink, 1, 2.2) + txt(pe[0] + 6, pe[1] + 14, 'dl', C.ink, 13, 'start'); }
       g += `<circle cx="${B0[0].toFixed(1)}" cy="${B0[1].toFixed(1)}" r="6.5" fill="#f8fafc" stroke="#070b1a" stroke-width="1.5"/>`;
       g += txt(VW - 12, 20, 'Drag to turn and tilt', '#9aa4c7', 12, 'end');
+      // legend: every colour on the picture
+      const LG = [[force ? C.pos : C.gold, 'arrow', force ? 'F = −∇U: force, steepest way down' : '∇' + Lf.name + ': gradient (flat arrow)'], [C.sky, 'arrow', force ? 'Path a ball rolls, on the ground' : 'Steepest way up, on the ground'], [C.ink, 'arrow', 'dl: your chosen step'], ['#f8fafc', 'line', 'Contour through the ball'], ['rgba(7,11,26,.7)', 'line', 'Other contours (constant ' + Lf.name + ')']];
+      g += `<rect x="8" y="8" width="232" height="${LG.length * 19 + 10}" rx="8" fill="rgba(7,11,26,.72)" stroke="rgba(232,236,255,.15)"/>`;
+      LG.forEach(([c, kind, t2], i) => { const yy = 24 + i * 19; g += (kind === 'arrow' ? arrow(16, yy, 42, yy, c, 1, 2.6) : ln(16, yy, 42, yy, c === 'rgba(7,11,26,.7)' ? '#64748b' : c, 2)) + txt(50, yy + 4, t2, '#e2e8f0', 11.5, 'start'); });
       ui.svg.innerHTML = g;
       const cosT = gm > 1e-9 ? (gx * ux + gy * uy) / gm : 0, ang = Math.acos(Math.max(-1, Math.min(1, cosT))) * 180 / Math.PI;
       readouts(ui.ro, [[`${Lf.name} at the ball`, f2(hl) + ' ' + Lf.unit], [`∂${Lf.name}/∂x`, f2(gx)], [`∂${Lf.name}/∂y`, f2(gy)], [`|∇${Lf.name}| (steepest slope)`, f2(gm)], ['Angle θ between ∇ and dl', gm > 1e-9 ? f2(ang, 0) + '°' : '—'], [`Slope along dl = |∇${Lf.name}| cos θ`, f2(gm * cosT)]]);
@@ -192,7 +196,8 @@
     // drag: sideways turns, up/down tilts
     let drag = null;
     ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab';
-    ui.svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, elev }; ui.svg.setPointerCapture(e.pointerId); ui.svg.style.cursor = 'grabbing'; });
+    ui.svg.style.userSelect = 'none'; ui.svg.style.webkitUserSelect = 'none';
+    ui.svg.addEventListener('pointerdown', e => { e.preventDefault(); drag = { x: e.clientX, y: e.clientY, yaw, elev }; ui.svg.setPointerCapture(e.pointerId); ui.svg.style.cursor = 'grabbing'; });
     ui.svg.addEventListener('pointermove', e => { if (!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * 0.5; elev = Math.max(12, Math.min(80, drag.elev + (e.clientY - drag.y) * 0.3)); draw(); });
     const up = () => { drag = null; ui.svg.style.cursor = 'grab'; };
     ui.svg.addEventListener('pointerup', up); ui.svg.addEventListener('pointercancel', up);

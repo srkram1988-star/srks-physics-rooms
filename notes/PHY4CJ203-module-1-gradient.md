@@ -55,7 +55,7 @@ Some useful consequences:
 
 **Standing on a hillside:** let h(x, y) be the height of the ground. Look around for the steepest way up: that is the direction of ∇h. The steepness in that direction (rise over run) is |∇h|. Walking along a contour line keeps you at the same height.
 
-Try it below. The hill is shown in 3D: drag the picture to turn it and tilt it, and use the sliders to move the white ball and turn the step dl. The gold arrow ∇h lies flat (it is a vector in the xy plane) and points the steepest way up; the sky-blue line shows that steepest path on the ground itself. Notice that ∇h always crosses the white contour line through the ball at a right angle. The slope along dl is largest when dl lines up with the gold arrow, zero when dl runs along the contour (θ = 90°), and most negative when dl points straight back.
+Try it below. The hill is shown in 3D: drag the picture to turn it and tilt it, and use the sliders to move the white ball and turn the step dl. The gold arrow ∇h lies flat (it is a vector in the xy plane) and points the steepest way up; the sky-blue arrow is that same steepest way up drawn on the ground itself, so you can see the climb it leads to. A legend in the corner of the panel names every colour. Notice that ∇h always crosses the white contour line through the ball at a right angle. The slope along dl is largest when dl lines up with the gold arrow, zero when dl runs along the contour (θ = 90°), and most negative when dl points straight back.
 
 [[sim:gradhill]]
 
