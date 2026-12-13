@@ -370,3 +370,7 @@ pre code{background:none;padding:0}
 .formula.tex .katex{font-size:1.15em}
 .katex .scr{font-size:1.2em}
 p .katex,li .katex,td .katex{font-size:1.05em}
+.unithead{display:flex;align-items:center;gap:12px;margin:34px 2px 12px;padding-bottom:8px;border-bottom:1px solid rgba(232,236,255,.12)}
+.unithead:first-child{margin-top:4px}
+.unithead span{font-size:.78rem;font-weight:600;color:var(--sky);white-space:nowrap;padding:3px 10px;border:1px solid rgba(56,189,248,.4);border-radius:999px}
+.unithead h3{margin:0;font-size:1.4rem}

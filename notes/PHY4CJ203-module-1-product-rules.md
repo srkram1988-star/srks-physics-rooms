@@ -2,6 +2,7 @@
 title: "Product Rules"
 date: 2026-12-13
 order: 13
+unit: 2
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.6 (Eqs. 1.42 to 1.44 and the inside front cover). This note explains the ideas in my own words.

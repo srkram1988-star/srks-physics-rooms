@@ -2,6 +2,7 @@
 title: "Multiplication with a Scalar"
 date: 2026-12-12
 order: 3
+unit: 1
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.1.1 (vector operations, part ii) and section 1.1.2 (rule ii). This note explains the ideas in my own words.

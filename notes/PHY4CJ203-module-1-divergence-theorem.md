@@ -2,6 +2,7 @@
 title: "The Fundamental Theorem for Divergences"
 date: 2026-12-13
 order: 18
+unit: 3
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.4 (Eq. 1.56, Example 1.10). This note explains the ideas in my own words.

@@ -2,6 +2,7 @@
 title: "Triple Products"
 date: 2026-12-12
 order: 6
+unit: 1
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.1.3 (Eqs. 1.15 to 1.18). This note explains the ideas in my own words.

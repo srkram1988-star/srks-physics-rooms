@@ -2,6 +2,7 @@
 title: "Ordinary Derivatives"
 date: 2026-12-13
 order: 8
+unit: 2
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.1 (Eq. 1.33). This note explains the ideas in my own words.

@@ -2,6 +2,7 @@
 title: "Vectors: The Concept and Why We Need Them"
 date: 2026-12-12
 order: 1
+unit: 1
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, sections 1.1.1, 1.1.2 and 1.1.5. This note explains the ideas in my own words. Read the textbook alongside it.

@@ -2,6 +2,7 @@
 title: "Cylindrical Coordinates"
 date: 2026-12-13
 order: 22
+unit: 4
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.4.2 (Eqs. 1.74 – 1.82). This note explains the ideas in my own words.

@@ -2,6 +2,7 @@
 title: "The Divergence"
 date: 2026-12-13
 order: 11
+unit: 2
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.4 (Eq. 1.40, Example 1.4). This note explains the ideas in my own words.

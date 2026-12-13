@@ -2,6 +2,7 @@
 title: "Integration by Parts"
 date: 2026-12-13
 order: 20
+unit: 3
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.6 (Eqs. 1.58 to 1.61, Example 1.12). This note explains the ideas in my own words.

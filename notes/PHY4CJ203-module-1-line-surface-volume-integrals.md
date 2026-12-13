@@ -2,6 +2,7 @@
 title: "Line, Surface, and Volume Integrals"
 date: 2026-12-13
 order: 15
+unit: 3
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.1 (Eqs. 1.48 to 1.53, Examples 1.6 to 1.8). This note explains the ideas in my own words.

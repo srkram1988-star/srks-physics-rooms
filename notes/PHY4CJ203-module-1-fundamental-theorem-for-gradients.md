@@ -2,6 +2,7 @@
 title: "The Fundamental Theorem for Gradients"
 date: 2026-12-13
 order: 17
+unit: 3
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.3 (Eq. 1.55, Example 1.9). This note explains the ideas in my own words.

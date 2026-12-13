@@ -2,6 +2,7 @@
 title: "Vector Addition"
 date: 2026-12-12
 order: 2
+unit: 1
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, sections 1.1.1 (vector operations, part i) and 1.1.2 (rule i). This note explains the ideas in my own words.

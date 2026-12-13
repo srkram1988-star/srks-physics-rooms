@@ -2,6 +2,7 @@
 title: "Gradient"
 date: 2026-12-13
 order: 9
+unit: 2
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.2 (Eqs. 1.34 to 1.37, Example 1.3). This note explains the ideas in my own words.

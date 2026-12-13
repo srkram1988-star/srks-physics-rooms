@@ -2,6 +2,7 @@
 title: "The Del Operator"
 date: 2026-12-13
 order: 10
+unit: 2
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.3 (Eqs. 1.38 and 1.39). This note explains the ideas in my own words.

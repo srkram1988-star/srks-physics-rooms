@@ -2,6 +2,7 @@
 title: "Second Derivatives"
 date: 2026-12-13
 order: 14
+unit: 2
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.7 (Eqs. 1.45 to 1.50, Problem 1.26). This note explains the ideas in my own words.

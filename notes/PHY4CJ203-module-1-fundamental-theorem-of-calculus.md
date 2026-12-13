@@ -2,6 +2,7 @@
 title: "The Fundamental Theorem of Calculus"
 date: 2026-12-13
 order: 16
+unit: 3
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.2 (Eq. 1.54). This note explains the ideas in my own words.

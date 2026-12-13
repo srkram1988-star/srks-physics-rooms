@@ -2,6 +2,7 @@
 title: "The Curl"
 date: 2026-12-13
 order: 12
+unit: 2
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.5 (Eq. 1.41, Example 1.5). This note explains the ideas in my own words.

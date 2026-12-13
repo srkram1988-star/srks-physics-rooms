@@ -2,6 +2,7 @@
 title: "The Fundamental Theorem for Curls"
 date: 2026-12-13
 order: 19
+unit: 3
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.5 (Eq. 1.57, Example 1.11). This note explains the ideas in my own words.

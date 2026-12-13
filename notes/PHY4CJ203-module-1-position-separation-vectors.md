@@ -2,6 +2,7 @@
 title: "Position, Displacement, and Separation Vectors"
 date: 2026-12-12
 order: 7
+unit: 1
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.1.4 (Eqs. 1.19 to 1.28) and Problem 1.7. This note explains the ideas in my own words.

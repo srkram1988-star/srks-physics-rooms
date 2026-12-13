@@ -2,6 +2,7 @@
 title: "Cross Product of Vectors"
 date: 2026-12-12
 order: 5
+unit: 1
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.1.1 (vector operations, part iv) and section 1.1.2 (Eqs. 1.12 to 1.14). This note explains the ideas in my own words.

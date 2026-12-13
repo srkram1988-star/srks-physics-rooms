@@ -2,6 +2,7 @@
 title: "Spherical Coordinates"
 date: 2026-12-13
 order: 21
+unit: 4
 ---
 
 Reference: Griffiths, *Introduction to Electrodynamics*, section 1.4.1 (Eqs. 1.62 – 1.73, Example 1.13). This note explains the ideas in my own words.

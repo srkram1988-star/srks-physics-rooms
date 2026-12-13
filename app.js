@@ -324,7 +324,7 @@
           const fm = /^---\s*\n([\s\S]*?)\n---\s*\n?/.exec(text);
           if (fm) {
             text = text.slice(fm[0].length);
-            fm[1].split('\n').forEach(line => { const p = /^(\w+):\s*(.*)$/.exec(line.trim()); if (p) n[p[1].toLowerCase() === 'title' ? 'title' : p[1].toLowerCase() === 'date' ? 'date' : p[1].toLowerCase() === 'order' ? 'order' : '_'] = p[2].replace(/^["']|["']$/g, ''); });
+            fm[1].split('\n').forEach(line => { const p = /^(\w+):\s*(.*)$/.exec(line.trim()); if (p) n[p[1].toLowerCase() === 'title' ? 'title' : p[1].toLowerCase() === 'date' ? 'date' : p[1].toLowerCase() === 'order' ? 'order' : p[1].toLowerCase() === 'unit' ? 'unit' : '_'] = p[2].replace(/^["']|["']$/g, ''); });
           }
           if (!n.title) { const h = /^#\s+(.+)$/m.exec(text); n.title = h ? h[1] : pretty(m ? m[3] : file.replace(/\.md$/i, '')) || `Module ${n.module} notes`; }
           n.body = text;
@@ -649,9 +649,13 @@
     let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
     let score = { right: 0, tried: 0 }, chat = null;
 
+    const NOTEFOLD = n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`;
     const panel = () => {
       if (tab === 'notes') return notes.length
-        ? notes.map(n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`).join('')
+        ? (notes.some(n => n.unit) ? [...new Set(notes.map(n => +n.unit || 99))].sort((a, b) => a - b).map(u => {
+            const name = u === 99 ? 'Other notes' : String(m.units[u - 1] || '').replace(/^\s*\d+\.\s*/, '');
+            return `<div class="unithead"><span>${u === 99 ? '' : 'Unit ' + u}</span><h3>${esc(name)}</h3></div>` + notes.filter(n => (+n.unit || 99) === u).map(NOTEFOLD).join('');
+          }).join('') : notes.map(NOTEFOLD).join(''))
         : `<div class="glass pad empty"><h3>No SRK's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
            </div>`;
       if (tab === 'concepts') {
