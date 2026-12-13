@@ -16,7 +16,7 @@ $$
 dT = (∂T/∂x) dx + (∂T/∂y) dy + (∂T/∂z) dz
 $$
 
-Here ∂T/∂x means: differentiate T with respect to x, keeping y and z fixed.
+Here ∂T/∂x means: differentiate T with respect to x, keeping y and z fixed and is called the partial derivative of T with respect to x.
 
 ## 2. The gradient as a vector
 
