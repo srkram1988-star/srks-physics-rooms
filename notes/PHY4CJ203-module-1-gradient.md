@@ -8,50 +8,50 @@ Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.2 (Eqs. 1.3
 
 ## 1. From one variable to three
 
-Think of the potential energy of a particle, U(x, y, z): a number at every point of space. (For a ball on a hillside, U = m g h, so U simply follows the height of the ground.) How fast does U change as we move? The answer now depends on **which direction** we move. Walking straight up the slope, U rises quickly. Walking along the side of the hill, it may hardly change at all. So there seem to be infinitely many "derivatives", one for each direction.
+Think of the temperature in a room, T(x, y, z): a number at every point. How fast does T change as we move? The answer now depends on **which direction** we move. Going up towards the ceiling, the temperature may rise quickly. Moving sideways, it may hardly change at all. So there seem to be infinitely many "derivatives", one for each direction.
 
 Fortunately, three numbers are enough. A theorem on partial derivatives says that for a small step (dx, dy, dz):
 
 $$
-dT = (∂U/∂x) dx + (∂U/∂y) dy + (∂U/∂z) dz
+dT = (∂T/∂x) dx + (∂T/∂y) dy + (∂T/∂z) dz
 $$
 
-Here ∂U/∂x means: differentiate U with respect to x, keeping y and z fixed and is called the partial derivative of U with respect to x.
+Here ∂T/∂x means: differentiate T with respect to x, keeping y and z fixed and is called the partial derivative of T with respect to x.
 
 ## 2. The gradient as a vector
 
 The right-hand side looks just like a dot product of two vectors:
 
 $$
-dT = [ (∂U/∂x) x̂ + (∂U/∂y) ŷ + (∂U/∂z) ẑ ] · (dx x̂ + dy ŷ + dz ẑ) = ∇U · dl
+dT = [ (∂T/∂x) x̂ + (∂T/∂y) ŷ + (∂T/∂z) ẑ ] · (dx x̂ + dy ŷ + dz ẑ) = ∇T · dl
 $$
 
-The first bracket is called the **gradient** of U:
+The first bracket is called the **gradient** of T:
 
 $$
-∇U = (∂U/∂x) x̂ + (∂U/∂y) ŷ + (∂U/∂z) ẑ
+∇T = (∂T/∂x) x̂ + (∂T/∂y) ŷ + (∂T/∂z) ẑ
 $$
 
-The gradient is a **vector** made from a scalar function. dT = ∇U · dl is the 3D version of df = (df/dx) dx.
+The gradient is a **vector** made from a scalar function. dT = ∇T · dl is the 3D version of df = (df/dx) dx.
 
 ## 3. Geometrical interpretation
 
-Write the dot product in its geometric form, with θ the angle between ∇U and the step dl:
+Write the dot product in its geometric form, with θ the angle between ∇T and the step dl:
 
 $$
-dT = |∇U| |dl| cos θ
+dT = |∇T| |dl| cos θ
 $$
 
-Keep the step length |dl| fixed and turn it around. dT is largest when cos θ = 1, that is, when you step along ∇U. So:
+Keep the step length |dl| fixed and turn it around. dT is largest when cos θ = 1, that is, when you step along ∇T. So:
 
-> **Direction:** ∇U points in the direction in which U increases fastest.
-> **Magnitude:** |∇U| is the rate of increase (the slope) in that steepest direction.
+> **Direction:** ∇T points in the direction in which T increases fastest.
+> **Magnitude:** |∇T| is the rate of increase (the slope) in that steepest direction.
 
 Some useful consequences:
 
-- **Steepest descent** is in the opposite direction, along −∇U (θ = 180°).
-- **Contour lines** (lines of constant U) are where dT = 0, so cos θ = 0: the gradient is always **perpendicular to the contours**.
-- **∇U = 0** at a point means U does not change for any small step. This is a **stationary point**: a summit, a valley floor, a saddle (mountain pass) or a flat shoulder. To find the maxima and minima of a function of three variables, set its gradient to zero.
+- **Steepest descent** is in the opposite direction, along −∇T (θ = 180°).
+- **Contour lines** (lines of constant T) are where dT = 0, so cos θ = 0: the gradient is always **perpendicular to the contours**.
+- **∇T = 0** at a point means T does not change for any small step. This is a **stationary point**: a summit, a valley floor, a saddle (mountain pass) or a flat shoulder. To find the maxima and minima of a function of three variables, set its gradient to zero.
 
 **Standing on a hillside:** let h(x, y) be the height of the ground. Look around for the steepest way up: that is the direction of ∇h. The steepness in that direction (rise over run) is |∇h|. Walking along a contour line keeps you at the same height.
 
@@ -100,4 +100,4 @@ At the point (1, 2, 0): ∇U = 4x̂ + ŷ + 3ẑ and |∇U| = √(16 + 1 + 9) = �
 
 Let h = 10 − x² − 2y² + 4y. Setting ∇h = −2x x̂ + (−4y + 4) ŷ = 0 gives x = 0 and y = 1. The top is at (0, 1), where h = 12.
 
-> **Summary:** ∇U = (∂U/∂x) x̂ + (∂U/∂y) ŷ + (∂U/∂z) ẑ, and dT = ∇U · dl. The gradient points the steepest way uphill and is perpendicular to the contours, and its length is the steepest slope. In mechanics, F = −∇U: forces push things downhill in potential energy.
+> **Summary:** ∇T = (∂T/∂x) x̂ + (∂T/∂y) ŷ + (∂T/∂z) ẑ, and dT = ∇T · dl. The gradient points the steepest way uphill and is perpendicular to the contours, and its length is the steepest slope. In mechanics, F = −∇U: forces push things downhill in potential energy.
