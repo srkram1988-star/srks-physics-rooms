@@ -13,7 +13,7 @@ Before we build the vector derivatives of electrodynamics (gradient, divergence 
 Take a function of one variable, f(x). Change x by a very small amount dx. The function then changes by a small amount df, and the derivative is the factor that connects the two:
 
 $$
-df = (df/dx) dx
+df=\left(\frac{df}{dx}\right)dx
 $$
 
 In words: **the derivative tells you how fast f changes when you push x slightly**. If df/dx is small, f hardly responds to a change in x. If df/dx is large, a tiny change in x makes a big change in f. The sign tells you whether f goes up (positive) or down (negative) as x increases.
@@ -37,8 +37,7 @@ Try it below. The gold line is the tangent, and the violet dashed line is the se
 The most familiar derivative in physics is **velocity**. If x(t) is the position of a car at time t, then
 
 $$
-v = dx/dt
-a = dv/dt = d²x/dt²
+v=\frac{dx}{dt}\qquad a=\frac{dv}{dt}=\frac{d^2x}{dt^2}
 $$
 
 The velocity is the slope of the position-time graph, and the acceleration is the slope of the velocity-time graph.
@@ -53,7 +52,7 @@ Choose these two examples in the window above and move the point along the graph
 For a particle moving along a line, the force is minus the slope of the potential-energy graph:
 
 $$
-F = −dU/dx
+F=-\frac{dU}{dx}
 $$
 
 For a spring, U = ½ k x², so F = −k x: Hooke's law. The force always points "downhill" on the energy graph, towards lower U. Where the graph is flat (dU/dx = 0), there is no force: these are the **equilibrium points**. A minimum of U is a stable equilibrium, and a maximum is an unstable one.

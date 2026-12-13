@@ -9,7 +9,7 @@ Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.5 (Eq. 1.57
 ## 1. The theorem
 
 $$
-∫_S (∇ × v) · da = ∮_P v · dl
+\int_{\mathcal S}(\nabla\times\mathbf{v})\cdot d\mathbf{a}=\oint_{\mathcal P}\mathbf{v}\cdot d\mathbf{l}
 $$
 
 This is called **Stokes' theorem**. Once again: the integral of a derivative (the curl) over a region (a patch of surface S) equals the function on the boundary of that region (the closed line P around the edge of the patch). The boundary term is a closed line integral.
@@ -55,7 +55,7 @@ Let v = (2xz + 3y²) ŷ + (4yz²) ẑ, and take the unit square in the yz plane 
 **Surface side.** ∇ × v = (4z² − 2x) x̂ + 2z ẑ. On the square x = 0 and da = dy dz x̂, so
 
 $$
-∫ (∇ × v) · da = ∫₀¹∫₀¹ 4z² dy dz = 4/3
+\int(\nabla\times\mathbf{v})\cdot d\mathbf{a}=\int_0^1\!\!\int_0^1 4z^2\,dy\,dz=\frac43
 $$
 
 **Line side.** Four edges, always with dl = dx x̂ + dy ŷ + dz ẑ and the limits giving the direction:
@@ -71,7 +71,7 @@ Total: 1 + 4/3 − 1 + 0 = **4/3**. ✓
 A boat in a whirlpool is pushed by a force F = k(−y x̂ + x ŷ). Then ∇ × F = 2k ẑ. Taking the boat once around a circle of radius R, Stokes' theorem gives the work at once:
 
 $$
-∮ F · dl = ∫ (∇ × F) · da = 2k × πR² = 2πkR²
+\oint\mathbf{F}\cdot d\mathbf{l}=\int(\nabla\times\mathbf{F})\cdot d\mathbf{a}=2k\cdot\pi R^2=2\pi kR^2
 $$
 
 The force does positive work on every lap, so it is not conservative.

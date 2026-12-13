@@ -11,7 +11,7 @@ Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.4 (Eq. 1.40
 Apply the del operator to a vector function v(x, y, z) with a **dot product**:
 
 $$
-∇ · v = ∂v_x/∂x + ∂v_y/∂y + ∂v_z/∂z
+\nabla\cdot\mathbf{v}=\frac{\partial v_x}{\partial x}+\frac{\partial v_y}{\partial y}+\frac{\partial v_z}{\partial z}
 $$
 
 The result is a **scalar**: one number at each point. So divergence turns a vector field into a scalar field. (Note that "∇ · v" only makes sense for a vector v; the divergence of a scalar is meaningless.)
@@ -29,7 +29,7 @@ Griffiths' picture: think of v as the velocity of water on the surface of a pond
 A good way to check the sign at a point is to draw a **small imaginary box** around it and compare the flow coming out with the flow going in:
 
 $$
-∇ · v ≈ (net outward flow through the small box) / (volume of the box)
+\nabla\cdot\mathbf{v}\approx\frac{\text{net outward flow through the small box}}{\text{volume of the box}}
 $$
 
 This "outflow per unit volume" idea will become the **divergence theorem** in section 1.3.4.
@@ -55,7 +55,7 @@ Try it below. The window is in 3D: drag it to turn and tilt, and use the sliders
 **(a) v_a = r = x x̂ + y ŷ + z ẑ.** Every arrow points away from the origin and gets longer further out.
 
 $$
-∇ · v_a = ∂x/∂x + ∂y/∂y + ∂z/∂z = 1 + 1 + 1 = 3
+\nabla\cdot\mathbf{v}_a=\frac{\partial x}{\partial x}+\frac{\partial y}{\partial y}+\frac{\partial z}{\partial z}=1+1+1=3
 $$
 
 Positive everywhere, as expected: the field is spreading out at every point, not only at the origin. (Choose **Source** in the window: the whole sphere is red, and the outflow divided by the volume is 3 for any size or position.)
@@ -63,7 +63,7 @@ Positive everywhere, as expected: the field is spreading out at every point, not
 **(b) v_b = ẑ.** All arrows are equal and parallel.
 
 $$
-∇ · v_b = 0 + 0 + ∂(1)/∂z = 0
+\nabla\cdot\mathbf{v}_b=0+0+\frac{\partial(1)}{\partial z}=0
 $$
 
 Whatever flows into a box flows straight out. (Choose **Uniform flow** in the window: the bottom face is blue, the top face is equally red, and the four side faces are clear, because the flow runs along them.)
@@ -71,7 +71,7 @@ Whatever flows into a box flows straight out. (Choose **Uniform flow** in the wi
 **(c) v_c = z ẑ.** Arrows point up and grow with height.
 
 $$
-∇ · v_c = ∂z/∂z = 1
+\nabla\cdot\mathbf{v}_c=\frac{\partial z}{\partial z}=1
 $$
 
 Positive: more leaves through the top of a box than enters through the bottom. (Choose **Growing flow** in the window, with the box above z = 0: the top face is a deeper red than the bottom face is blue.)
@@ -81,7 +81,7 @@ Positive: more leaves through the top of a box than enters through the bottom. (
 Let v = x² x̂ + 3xy ŷ − 2z ẑ (in m/s, positions in metres). Then
 
 $$
-∇ · v = 2x + 3x − 2 = 5x − 2
+\nabla\cdot\mathbf{v}=2x+3x-2=5x-2
 $$
 
 At (1, 0, 0) this is 3 s⁻¹ (a source region). At (0, 4, 0) it is −2 s⁻¹ (a sink region). The divergence is zero on the plane x = 0.4 m.

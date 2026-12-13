@@ -30,7 +30,7 @@ Things to notice in the window:
 ## 3. Order does not matter (commutative law)
 
 $$
-A + B = B + A
+\mathbf{A}+\mathbf{B}=\mathbf{B}+\mathbf{A}
 $$
 
 Going 6 km east and then 8 km north takes you to the same place as going 8 km north and then 6 km east. In the window, choose **"A + B and B + A"**. The two routes form the two halves of a **parallelogram**, and they end at the same corner. That is why this is also called the **parallelogram law**: the sum is the diagonal of the parallelogram whose sides are **A** and **B**.
@@ -38,7 +38,7 @@ Going 6 km east and then 8 km north takes you to the same place as going 8 km no
 ## 4. Grouping does not matter (associative law)
 
 $$
-(A + B) + C = A + (B + C)
+(\mathbf{A}+\mathbf{B})+\mathbf{C}=\mathbf{A}+(\mathbf{B}+\mathbf{C})
 $$
 
 When adding three or more vectors, you can add any two first. Placing all of them head to tail in a chain gives the same final arrow whichever pair you combine first. The sum runs from the tail of the first vector to the head of the last.
@@ -48,7 +48,7 @@ When adding three or more vectors, you can add any two first. Placing all of the
 **−B** has the same length as **B** but points the opposite way. Subtracting **B** means adding **−B**:
 
 $$
-A − B = A + (−B)
+\mathbf{A}-\mathbf{B}=\mathbf{A}+(-\mathbf{B})
 $$
 
 Choose **"A − B"** in the window. **−B** (red) is attached to the head of **A**, and the result runs from the tail of **A** to its head. A useful check: **A** − **B** is the arrow that goes from the head of **B** to the head of **A** when both start at the same point.
@@ -58,13 +58,13 @@ Choose **"A − B"** in the window. **−B** (red) is attached to the head of **
 The arrow picture is the meaning of addition. For calculation, components are much easier. If
 
 $$
-A = A_x x̂ + A_y ŷ + A_z ẑ   and   B = B_x x̂ + B_y ŷ + B_z ẑ
+\mathbf{A}=A_x\,\xh+A_y\,\yh+A_z\,\zh\qquad\text{and}\qquad\mathbf{B}=B_x\,\xh+B_y\,\yh+B_z\,\zh
 $$
 
 then
 
 $$
-A + B = (A_x + B_x) x̂ + (A_y + B_y) ŷ + (A_z + B_z) ẑ
+\mathbf{A}+\mathbf{B}=(A_x+B_x)\,\xh+(A_y+B_y)\,\yh+(A_z+B_z)\,\zh
 $$
 
 **Rule: to add vectors, add the matching components.** Choose **"Adding components"** in the window. The x-steps of **A** and **B** add up to the x-step of the sum, and the same happens along y.

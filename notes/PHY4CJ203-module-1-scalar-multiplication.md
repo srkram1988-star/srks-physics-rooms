@@ -18,7 +18,7 @@ Multiplying a vector **A** by an ordinary number (a **scalar**) a gives a new ve
 In every case the length of the new vector is
 
 $$
-|aA| = |a| |A|
+|a\mathbf{A}|=|a|\,|\mathbf{A}|
 $$
 
 ### The physical idea: a scalar changes the size, not the line
@@ -50,10 +50,7 @@ Move the scalar a in the window below and watch a**A** (gold when a is positive,
 Multiplication by a scalar works well with vector addition:
 
 $$
-a(A + B) = aA + aB        (distributive over vector addition)
-(a + b)A = aA + bA        (distributive over scalar addition)
-a(bA) = (ab)A             (associative)
-1A = A
+\begin{aligned}a(\mathbf{A}+\mathbf{B})&=a\mathbf{A}+a\mathbf{B}&&\text{(distributive over vector addition)}\\(a+b)\mathbf{A}&=a\mathbf{A}+b\mathbf{A}&&\text{(distributive over scalar addition)}\\a(b\mathbf{A})&=(ab)\mathbf{A}&&\text{(associative)}\\1\,\mathbf{A}&=\mathbf{A}\end{aligned}
 $$
 
 Choose **"a(A + B) = aA + aB"** in the window. Scaling the sum gives exactly the same arrow as scaling **A** and **B** first and then adding them. Geometrically, the whole triangle **A**, **B**, **A** + **B** is simply enlarged (or reversed) by the factor a.
@@ -63,7 +60,7 @@ Choose **"a(A + B) = aA + aB"** in the window. Scaling the sum gives exactly the
 If **A** = A_x x̂ + A_y ŷ + A_z ẑ, then
 
 $$
-aA = (aA_x) x̂ + (aA_y) ŷ + (aA_z) ẑ
+a\mathbf{A}=(aA_x)\,\xh+(aA_y)\,\yh+(aA_z)\,\zh
 $$
 
 **Rule: to multiply a vector by a scalar, multiply every component by it.** Choose **"aA in components"** in the window to see each component grow or shrink by the same factor a.

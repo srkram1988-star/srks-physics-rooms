@@ -13,7 +13,7 @@ The **cross product** (also called the **vector product**) combines two vectors 
 For two vectors **A** and **B** with an angle θ between them (0° ≤ θ ≤ 180°), placed tail to tail:
 
 $$
-A × B = |A| |B| sin θ n̂
+\mathbf{A}\times\mathbf{B}=|\mathbf{A}|\,|\mathbf{B}|\sin\theta\;\hat{\mathbf n}
 $$
 
 - **Magnitude:** |**A** × **B**| = AB sin θ.
@@ -26,7 +26,7 @@ There are two directions perpendicular to a plane, one on each side. The **right
 **A** and **B** are two sides of a parallelogram. Its base is |**A**| and its height is |**B**| sin θ, so
 
 $$
-|A × B| = |A| (|B| sin θ) = area of the parallelogram formed by A and B
+|\mathbf{A}\times\mathbf{B}|=|\mathbf{A}|\,(|\mathbf{B}|\sin\theta)=\text{area of the parallelogram formed by }\mathbf{A}\text{ and }\mathbf{B}
 $$
 
 The cross product is therefore an **area with a direction**. Its length is the area, and it points straight out of the surface.
@@ -78,9 +78,7 @@ This gives a quick test for parallel vectors: one vector is a multiple of the ot
 For the unit vectors of a right-handed coordinate system:
 
 $$
-x̂ × x̂ = ŷ × ŷ = ẑ × ẑ = 0
-x̂ × ŷ = ẑ,   ŷ × ẑ = x̂,   ẑ × x̂ = ŷ
-ŷ × x̂ = −ẑ,   ẑ × ŷ = −x̂,   x̂ × ẑ = −ŷ
+\begin{gathered}\xh\times\xh=\yh\times\yh=\zh\times\zh=\mathbf{0}\\ \xh\times\yh=\zh,\quad \yh\times\zh=\xh,\quad \zh\times\xh=\yh\\ \yh\times\xh=-\zh,\quad \zh\times\yh=-\xh,\quad \xh\times\zh=-\yh\end{gathered}
 $$
 
 An easy way to remember this: go round the cycle **x → y → z → x**. Going forwards gives a plus sign, and going backwards gives a minus sign.
@@ -90,7 +88,7 @@ An easy way to remember this: go round the cycle **x → y → z → x**. Going 
 Write **A** = A_x x̂ + A_y ŷ + A_z ẑ and **B** = B_x x̂ + B_y ŷ + B_z ẑ. Multiply out using the unit-vector table above:
 
 $$
-A × B = (A_yB_z − A_zB_y) x̂ + (A_zB_x − A_xB_z) ŷ + (A_xB_y − A_yB_x) ẑ
+\mathbf{A}\times\mathbf{B}=(A_yB_z-A_zB_y)\,\xh+(A_zB_x-A_xB_z)\,\yh+(A_xB_y-A_yB_x)\,\zh
 $$
 
 These nine products are easy to mix up. Section 7 gives a neat way to set out the same calculation.
@@ -102,25 +100,25 @@ These nine products are easy to mix up. Section 7 gives a neat way to set out th
 Write the unit vectors in the top row, the components of **A** in the middle row and the components of **B** in the bottom row:
 
 $$
-A × B = [[det x̂, ŷ, ẑ; A_x, A_y, A_z; B_x, B_y, B_z]]
+\mathbf{A}\times\mathbf{B}=\begin{vmatrix}\xh&\yh&\zh\\A_x&A_y&A_z\\B_x&B_y&B_z\end{vmatrix}
 $$
 
 **Step 1: expand along the top row.** Each unit vector multiplies the small 2 × 2 determinant left over when you cover up its row and its column. The signs go **+ − +** across the top row.
 
 $$
-A × B = x̂ [[det A_y, A_z; B_y, B_z]] − ŷ [[det A_x, A_z; B_x, B_z]] + ẑ [[det A_x, A_y; B_x, B_y]]
+\mathbf{A}\times\mathbf{B}=\xh\begin{vmatrix}A_y&A_z\\B_y&B_z\end{vmatrix}-\yh\begin{vmatrix}A_x&A_z\\B_x&B_z\end{vmatrix}+\zh\begin{vmatrix}A_x&A_y\\B_x&B_y\end{vmatrix}
 $$
 
 **Step 2: work out each 2 × 2 determinant.** Multiply down the main diagonal and subtract the product of the other diagonal:
 
 $$
-[[det a, b; c, d]] = ad − bc
+\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc
 $$
 
 **Step 3: collect the terms.**
 
 $$
-A × B = x̂ (A_yB_z − A_zB_y) − ŷ (A_xB_z − A_zB_x) + ẑ (A_xB_y − A_yB_x)
+\mathbf{A}\times\mathbf{B}=\xh\,(A_yB_z-A_zB_y)-\yh\,(A_xB_z-A_zB_x)+\zh\,(A_xB_y-A_yB_x)
 $$
 
 This is exactly the component form of section 6. The minus sign in front of ŷ simply turns (A_xB_z − A_zB_x) into (A_zB_x − A_xB_z).
@@ -128,10 +126,7 @@ This is exactly the component form of section 6. The minus sign in front of ŷ s
 **Worked example.** For **A** = x̂ + 2ŷ + 3ẑ and **B** = 4x̂ + 5ŷ + 6ẑ:
 
 $$
-A × B = [[det x̂, ŷ, ẑ; 1, 2, 3; 4, 5, 6]]
-= x̂ [[det 2, 3; 5, 6]] − ŷ [[det 1, 3; 4, 6]] + ẑ [[det 1, 2; 4, 5]]
-= x̂ (12 − 15) − ŷ (6 − 12) + ẑ (5 − 8)
-= −3x̂ + 6ŷ − 3ẑ
+\begin{aligned}\mathbf{A}\times\mathbf{B}&=\begin{vmatrix}\xh&\yh&\zh\\1&2&3\\4&5&6\end{vmatrix}\\&=\xh\begin{vmatrix}2&3\\5&6\end{vmatrix}-\yh\begin{vmatrix}1&3\\4&6\end{vmatrix}+\zh\begin{vmatrix}1&2\\4&5\end{vmatrix}\\&=\xh\,(12-15)-\yh\,(6-12)+\zh\,(5-8)\\&=-3\,\xh+6\,\yh-3\,\zh\end{aligned}
 $$
 
 ### (b) As a matrix times a column
@@ -139,13 +134,13 @@ $$
 The same result can be written as a matrix acting on **B**. Build a 3 × 3 matrix from the components of **A** (zeros on the diagonal, and each entry the negative of its mirror image), then multiply it by **B** written as a column:
 
 $$
-A × B = [[mat 0, −A_z, A_y; A_z, 0, −A_x; −A_y, A_x, 0]] [[mat B_x; B_y; B_z]] = [[mat A_yB_z − A_zB_y; A_zB_x − A_xB_z; A_xB_y − A_yB_x]]
+\mathbf{A}\times\mathbf{B}=\begin{bmatrix}0&-A_z&A_y\\A_z&0&-A_x\\-A_y&A_x&0\end{bmatrix}\begin{bmatrix}B_x\\B_y\\B_z\end{bmatrix}=\begin{bmatrix}A_yB_z-A_zB_y\\A_zB_x-A_xB_z\\A_xB_y-A_yB_x\end{bmatrix}
 $$
 
 Each row of the matrix times the column gives one component of **A** × **B**. For the same **A** = (1, 2, 3) and **B** = (4, 5, 6):
 
 $$
-A × B = [[mat 0, −3, 2; 3, 0, −1; −2, 1, 0]] [[mat 4; 5; 6]] = [[mat 0 − 15 + 12; 12 + 0 − 6; −8 + 5 + 0]] = [[mat −3; 6; −3]]
+\mathbf{A}\times\mathbf{B}=\begin{bmatrix}0&-3&2\\3&0&-1\\-2&1&0\end{bmatrix}\begin{bmatrix}4\\5\\6\end{bmatrix}=\begin{bmatrix}0-15+12\\12+0-6\\-8+5+0\end{bmatrix}=\begin{bmatrix}-3\\6\\-3\end{bmatrix}
 $$
 
 Both methods give **A** × **B** = −3x̂ + 6ŷ − 3ẑ.

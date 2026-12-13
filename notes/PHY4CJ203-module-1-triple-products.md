@@ -16,7 +16,7 @@ The cross product of two vectors is itself a vector. So we can take it one step 
 First form **B** × **C**, then dot the result with **A**:
 
 $$
-A · (B × C) = |A| |B × C| cos θ
+\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})=|\mathbf{A}|\,|\mathbf{B}\times\mathbf{C}|\cos\theta
 $$
 
 Here θ is the angle between **A** and the vector **B** × **C**.
@@ -31,7 +31,7 @@ Place **A**, **B** and **C** tail to tail. Together they build a slanted box cal
 Volume = base area × height, so
 
 $$
-|A · (B × C)| = |B × C| × |A| cos θ = volume of the parallelepiped formed by A, B and C
+|\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})|=|\mathbf{B}\times\mathbf{C}|\times|\mathbf{A}|\cos\theta=\text{volume of the parallelepiped formed by }\mathbf{A},\ \mathbf{B}\text{ and }\mathbf{C}
 $$
 
 The sign tells you which side of the base **A** lies on. It is positive when **A** is on the same side as **B** × **C** (θ < 90°), and negative when **A** is on the other side (θ > 90°).
@@ -45,13 +45,13 @@ Try it below. Choose **Base area and height** to see the base (gold) and the hei
 The box is the same box whichever face you call the base. That is why the three products below are all equal:
 
 $$
-A · (B × C) = B · (C × A) = C · (A × B)
+\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})=\mathbf{B}\cdot(\mathbf{C}\times\mathbf{A})=\mathbf{C}\cdot(\mathbf{A}\times\mathbf{B})
 $$
 
 Notice the pattern: the letters keep the same **cyclic order** A → B → C → A. Swapping any two letters reverses the direction of the cross product (since **B** × **C** = −**C** × **B**), so the "non-cyclic" products have the opposite sign:
 
 $$
-A · (C × B) = B · (A × C) = C · (B × A) = −A · (B × C)
+\mathbf{A}\cdot(\mathbf{C}\times\mathbf{B})=\mathbf{B}\cdot(\mathbf{A}\times\mathbf{C})=\mathbf{C}\cdot(\mathbf{B}\times\mathbf{A})=-\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})
 $$
 
 | Product | Order of letters | Value |
@@ -70,13 +70,13 @@ In the window, compare the readouts **A · (B × C)** and **B · (C × A)** (alw
 Write the three vectors as the rows of a 3 × 3 determinant, in order:
 
 $$
-A · (B × C) = [[det A_x, A_y, A_z; B_x, B_y, B_z; C_x, C_y, C_z]]
+\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})=\begin{vmatrix}A_x & A_y & A_z\\ B_x & B_y & B_z\\ C_x & C_y & C_z\end{vmatrix}
 $$
 
 This is the cross-product determinant with the top row x̂, ŷ, ẑ replaced by the components of **A**. Dotting with **A** simply puts A_x, A_y and A_z in place of the unit vectors. Expand along the top row as before:
 
 $$
-A · (B × C) = A_x [[det B_y, B_z; C_y, C_z]] − A_y [[det B_x, B_z; C_x, C_z]] + A_z [[det B_x, B_y; C_x, C_y]]
+\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})=A_x\begin{vmatrix}B_y & B_z\\ C_y & C_z\end{vmatrix}-A_y\begin{vmatrix}B_x & B_z\\ C_x & C_z\end{vmatrix}+A_z\begin{vmatrix}B_x & B_y\\ C_x & C_y\end{vmatrix}
 $$
 
 Swapping two rows of a determinant changes its sign, which is the same sign rule as in section 2.
@@ -92,7 +92,7 @@ This is the standard test for whether three vectors are coplanar. Set θ = 90° 
 First form **B** × **C**, then cross the result with **A**. It does not need any new calculation, because it always reduces to dot products by the **BAC-CAB rule**:
 
 $$
-A × (B × C) = B(A · C) − C(A · B)
+\mathbf{A}\times(\mathbf{B}\times\mathbf{C})=\mathbf{B}(\mathbf{A}\cdot\mathbf{C})-\mathbf{C}(\mathbf{A}\cdot\mathbf{B})
 $$
 
 The name helps you remember it: read the right-hand side as "**B**AC minus **C**AB".
@@ -110,7 +110,7 @@ In the window below, B and C lie in the shaded floor. However you point **A**, t
 The cross product is **not associative**. Moving the brackets gives a completely different vector:
 
 $$
-(A × B) × C = −C × (A × B) = B(A · C) − A(B · C)
+(\mathbf{A}\times\mathbf{B})\times\mathbf{C}=-\mathbf{C}\times(\mathbf{A}\times\mathbf{B})=\mathbf{B}(\mathbf{A}\cdot\mathbf{C})-\mathbf{A}(\mathbf{B}\cdot\mathbf{C})
 $$
 
 This one lies in the plane of **A** and **B** instead. Choose **Compare with (A × B) × C** in the window to see the two results point in different directions.
@@ -120,8 +120,7 @@ This one lies in the plane of **A** and **B** instead. Choose **Compare with (A 
 Any product with more cross products can be broken down by using the BAC-CAB rule again and again. You never need more than one cross product in each term. Two useful results (Griffiths Eq. 1.18):
 
 $$
-(A × B) · (C × D) = (A · C)(B · D) − (A · D)(B · C)
-A × [B × (C × D)] = B[A · (C × D)] − (A · B)(C × D)
+\begin{gathered}(\mathbf{A}\times\mathbf{B})\cdot(\mathbf{C}\times\mathbf{D})=(\mathbf{A}\cdot\mathbf{C})(\mathbf{B}\cdot\mathbf{D})-(\mathbf{A}\cdot\mathbf{D})(\mathbf{B}\cdot\mathbf{C})\\ \mathbf{A}\times[\mathbf{B}\times(\mathbf{C}\times\mathbf{D})]=\mathbf{B}[\mathbf{A}\cdot(\mathbf{C}\times\mathbf{D})]-(\mathbf{A}\cdot\mathbf{B})(\mathbf{C}\times\mathbf{D})\end{gathered}
 $$
 
 A special case of the first one, with **C** = **A** and **D** = **B**, gives |**A** × **B**|² = A²B² − (**A** · **B**)², which is the same as sin²θ = 1 − cos²θ.
@@ -148,10 +147,7 @@ A special case of the first one, with **C** = **A** and **D** = **B**, gives |**
 Let **A** = x̂ + 2ŷ, **B** = ŷ + 3ẑ and **C** = 2x̂ + ẑ.
 
 $$
-A · (B × C) = [[det 1, 2, 0; 0, 1, 3; 2, 0, 1]]
-= 1 [[det 1, 3; 0, 1]] − 2 [[det 0, 3; 2, 1]] + 0 [[det 0, 1; 2, 0]]
-= 1(1 − 0) − 2(0 − 6) + 0
-= 13
+\begin{aligned}\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})&=\begin{vmatrix}1&2&0\\0&1&3\\2&0&1\end{vmatrix}\\&=1\begin{vmatrix}1&3\\0&1\end{vmatrix}-2\begin{vmatrix}0&3\\2&1\end{vmatrix}+0\begin{vmatrix}0&1\\2&0\end{vmatrix}\\&=1(1-0)-2(0-6)+0\\&=13\end{aligned}
 $$
 
 So the box built on these three vectors has volume 13 cubic units. Check the cyclic rule: **B** · (**C** × **A**) is also 13, while **A** · (**C** × **B**) = −13.
@@ -161,7 +157,7 @@ So the box built on these three vectors has volume 13 cubic units. Check the cyc
 Let **A** = x̂ + 2ŷ + 3ẑ, **B** = 4x̂ + 5ŷ + 6ẑ and **C** = 7x̂ + 8ŷ + 9ẑ.
 
 $$
-A · (B × C) = [[det 1, 2, 3; 4, 5, 6; 7, 8, 9]] = 1(45 − 48) − 2(36 − 42) + 3(32 − 35) = −3 + 12 − 9 = 0
+\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C})=\begin{vmatrix}1&2&3\\4&5&6\\7&8&9\end{vmatrix}=1(45-48)-2(36-42)+3(32-35)=-3+12-9=0
 $$
 
 The volume is zero, so the three vectors lie in one plane. Indeed, **C** = 2**B** − **A**.
@@ -181,7 +177,7 @@ The rule needed only two dot products, instead of two full cross products.
 A body turns about the z-axis with angular velocity **ω** = ω ẑ. A point on it is at **r** = x x̂ + y ŷ + z ẑ. Its acceleration is
 
 $$
-a = ω × (ω × r) = ω(ω · r) − r(ω · ω) = ω² z ẑ − ω²(x x̂ + y ŷ + z ẑ) = −ω²(x x̂ + y ŷ)
+\mathbf{a}=\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r})=\boldsymbol{\omega}(\boldsymbol{\omega}\cdot\mathbf{r})-\mathbf{r}(\boldsymbol{\omega}\cdot\boldsymbol{\omega})=\omega^2z\,\zh-\omega^2(x\,\xh+y\,\yh+z\,\zh)=-\omega^2(x\,\xh+y\,\yh)
 $$
 
 The z parts cancel. What is left points straight towards the axis, with size ω² s, where s = √(x² + y²) is the distance from the axis. This is the familiar centripetal acceleration v²/s, since v = ωs.

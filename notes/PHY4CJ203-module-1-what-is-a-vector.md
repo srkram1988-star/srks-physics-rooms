@@ -55,7 +55,7 @@ An arrow drawn on paper is fine for a picture, but to calculate we need numbers.
 Any vector **A** can then be reached in three steps along these directions. Go A_x units along x̂, then A_y units along ŷ, then A_z units along ẑ:
 
 $$
-A = A_x x̂ + A_y ŷ + A_z ẑ
+\mathbf{A}=A_x\,\xh+A_y\,\yh+A_z\,\zh
 $$
 
 This is the **component form** of **A**. The numbers A_x, A_y and A_z are its **components**. Build a vector below and watch the three steps join up to make **A**.
@@ -74,13 +74,13 @@ What the window shows:
 Applying Pythagoras twice to the box gives the length of **A**:
 
 $$
-|A| = √(A_x² + A_y² + A_z²)
+|\mathbf{A}|=\sqrt{A_x^2+A_y^2+A_z^2}
 $$
 
 Dividing **A** by its length leaves only its direction. This is the **unit vector** along **A**:
 
 $$
-Â = A / |A| = (A_x x̂ + A_y ŷ + A_z ẑ) / |A|
+\hat{\mathbf A}=\frac{\mathbf A}{|\mathbf A|}=\frac{A_x\,\xh+A_y\,\yh+A_z\,\zh}{|\mathbf A|}
 $$
 
 The unit vector keeps only the direction of **A**, so its tip always lies on a sphere of radius 1. Its components Â_x = A_x/|A|, Â_y = A_y/|A| and Â_z = A_z/|A| are the cosines of the angles **A** makes with the three axes, and they always satisfy Â_x² + Â_y² + Â_z² = 1. Use the scale slider below: making **A** longer or shorter does not change Â at all. Note that the zero vector has no unit vector, because it has no direction.

@@ -13,7 +13,7 @@ Think of the temperature in a room, T(x, y, z): a number at every point. How fas
 Fortunately, three numbers are enough. A theorem on partial derivatives says that for a small step (dx, dy, dz):
 
 $$
-dT = (∂T/∂x) dx + (∂T/∂y) dy + (∂T/∂z) dz
+dT=\left(\frac{\partial T}{\partial x}\right)dx+\left(\frac{\partial T}{\partial y}\right)dy+\left(\frac{\partial T}{\partial z}\right)dz
 $$
 
 Here ∂T/∂x means: differentiate T with respect to x, keeping y and z fixed and is called the partial derivative of T with respect to x.
@@ -23,13 +23,13 @@ Here ∂T/∂x means: differentiate T with respect to x, keeping y and z fixed a
 The right-hand side looks just like a dot product of two vectors:
 
 $$
-dT = [ (∂T/∂x) x̂ + (∂T/∂y) ŷ + (∂T/∂z) ẑ ] · (dx x̂ + dy ŷ + dz ẑ) = ∇T · dl
+dT=\left(\frac{\partial T}{\partial x}\,\xh+\frac{\partial T}{\partial y}\,\yh+\frac{\partial T}{\partial z}\,\zh\right)\cdot\left(dx\,\xh+dy\,\yh+dz\,\zh\right)=(\nabla T)\cdot d\mathbf{l}
 $$
 
 The first bracket is called the **gradient** of T:
 
 $$
-∇T = (∂T/∂x) x̂ + (∂T/∂y) ŷ + (∂T/∂z) ẑ
+\nabla T=\frac{\partial T}{\partial x}\,\xh+\frac{\partial T}{\partial y}\,\yh+\frac{\partial T}{\partial z}\,\zh
 $$
 
 The gradient is a **vector** made from a scalar function. dT = ∇T · dl is the 3D version of df = (df/dx) dx.
@@ -39,7 +39,7 @@ The gradient is a **vector** made from a scalar function. dT = ∇T · dl is the
 Write the dot product in its geometric form, with θ the angle between ∇T and the step dl:
 
 $$
-dT = |∇T| |dl| cos θ
+dT=|\nabla T|\,|d\mathbf{l}|\cos\theta
 $$
 
 Keep the step length |dl| fixed and turn it around. dT is largest when cos θ = 1, that is, when you step along ∇T. So:
@@ -64,7 +64,7 @@ Try it below. The hill is shown in 3D: drag the picture to turn it and tilt it, 
 In one dimension, F = −dU/dx. In three dimensions, this becomes
 
 $$
-F = −∇U
+\mathbf{F}=-\nabla U
 $$
 
 The force on a particle points **downhill on the potential-energy landscape**, in the direction in which U decreases fastest. Its size is the steepness of that slope. Choose **Force −∇U** in the window: the red arrow shows which way a ball placed on the surface would start to roll.
@@ -81,7 +81,7 @@ The force on a particle points **downhill on the potential-energy landscape**, i
 Let r = √(x² + y² + z²), the distance from the origin. Then ∂r/∂x = x/√(x² + y² + z²) = x/r, and similarly for y and z. So
 
 $$
-∇r = (x x̂ + y ŷ + z ẑ) / r = r̂
+\nabla r=\frac{x\,\xh+y\,\yh+z\,\zh}{r}=\hat{\mathbf r}
 $$
 
 This makes sense: the distance from the origin increases fastest if you move straight outward (radially), and it increases at a rate of exactly 1 (one metre further out for each metre moved).
@@ -91,7 +91,7 @@ This makes sense: the distance from the origin increases fastest if you move str
 Let U = x² y + 3z (in joules, with distances in metres). Then ∂U/∂x = 2xy, ∂U/∂y = x² and ∂U/∂z = 3, so
 
 $$
-∇U = 2xy x̂ + x² ŷ + 3 ẑ
+\nabla U=2xy\,\xh+x^2\,\yh+3\,\zh
 $$
 
 At the point (1, 2, 0): ∇U = 4x̂ + ŷ + 3ẑ and |∇U| = √(16 + 1 + 9) = √26 ≈ 5.1 J per metre. The force on the particle there is F = −∇U = −4x̂ − ŷ − 3ẑ newtons, of size about 5.1 N, pointing the way U falls fastest. Moving 1 cm in the ŷ direction instead changes U by only about ∇U · (0.01 ŷ) = 0.01 J.

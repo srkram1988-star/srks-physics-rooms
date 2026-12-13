@@ -22,13 +22,13 @@ The vector derivatives also obey sum rules and constant rules, for example ∇ �
 Think of a rectangle with sides f and g, so its area is A = f g. Let both sides grow a little: f becomes f + df and g becomes g + dg. The new area is
 
 $$
-(f + df)(g + dg) = f g + f dg + g df + df dg
+(f+df)(g+dg)=fg+f\,dg+g\,df+df\,dg
 $$
 
 So the area grows by two thin strips, **f dg** (along the side f) and **g df** (along the side g), plus a tiny corner **df dg**. When df and dg are small, the corner is "small times small" and can be dropped. That is the product rule:
 
 $$
-d(f g) = f dg + g df
+d(fg)=f\,dg+g\,df
 $$
 
 > **SRK's tip:** The product rule simply says: change one factor at a time, keep the other fixed, and add up the two effects. Every vector product rule below is built the same way, one term for each factor being differentiated.
@@ -46,31 +46,31 @@ From two functions we can build two kinds of products of the scalar type (f g an
 **Two rules for gradients:**
 
 $$
-(i)  ∇(f g) = f ∇g + g ∇f
+\text{(i)}\quad\nabla(fg)=f\,\nabla g+g\,\nabla f
 $$
 
 $$
-(ii)  ∇(A · B) = A × (∇ × B) + B × (∇ × A) + (A · ∇)B + (B · ∇)A
+\text{(ii)}\quad\nabla(\mathbf{A}\cdot\mathbf{B})=\mathbf{A}\times(\nabla\times\mathbf{B})+\mathbf{B}\times(\nabla\times\mathbf{A})+(\mathbf{A}\cdot\nabla)\mathbf{B}+(\mathbf{B}\cdot\nabla)\mathbf{A}
 $$
 
 **Two rules for divergences:**
 
 $$
-(iii)  ∇ · (f A) = f (∇ · A) + A · (∇f)
+\text{(iii)}\quad\nabla\cdot(f\mathbf{A})=f(\nabla\cdot\mathbf{A})+\mathbf{A}\cdot(\nabla f)
 $$
 
 $$
-(iv)  ∇ · (A × B) = B · (∇ × A) − A · (∇ × B)
+\text{(iv)}\quad\nabla\cdot(\mathbf{A}\times\mathbf{B})=\mathbf{B}\cdot(\nabla\times\mathbf{A})-\mathbf{A}\cdot(\nabla\times\mathbf{B})
 $$
 
 **Two rules for curls:**
 
 $$
-(v)  ∇ × (f A) = f (∇ × A) − A × (∇f)
+\text{(v)}\quad\nabla\times(f\mathbf{A})=f(\nabla\times\mathbf{A})-\mathbf{A}\times(\nabla f)
 $$
 
 $$
-(vi)  ∇ × (A × B) = (B · ∇)A − (A · ∇)B + A (∇ · B) − B (∇ · A)
+\text{(vi)}\quad\nabla\times(\mathbf{A}\times\mathbf{B})=(\mathbf{B}\cdot\nabla)\mathbf{A}-(\mathbf{A}\cdot\nabla)\mathbf{B}+\mathbf{A}(\nabla\cdot\mathbf{B})-\mathbf{B}(\nabla\cdot\mathbf{A})
 $$
 
 Here (A · ∇) is the operator A_x ∂/∂x + A_y ∂/∂y + A_z ∂/∂z, which acts on whatever follows it.
@@ -84,7 +84,7 @@ Notice that each rule has one group of terms for "differentiate the first factor
 Write out the x part of ∇ · (f A) using the ordinary product rule:
 
 $$
-∂(f A_x)/∂x = f ∂A_x/∂x + A_x ∂f/∂x
+\frac{\partial(fA_x)}{\partial x}=f\frac{\partial A_x}{\partial x}+A_x\frac{\partial f}{\partial x}
 $$
 
 Add the similar y and z parts. The first terms give f (∂A_x/∂x + ∂A_y/∂y + ∂A_z/∂z) = f (∇ · A). The second terms give A_x ∂f/∂x + A_y ∂f/∂y + A_z ∂f/∂z = A · ∇f. That is rule (iii).
@@ -94,15 +94,15 @@ Add the similar y and z parts. The first terms give f (∂A_x/∂x + ∂A_y/∂y
 Three quotient rules follow from the product rules:
 
 $$
-∇(f/g) = (g ∇f − f ∇g) / g²
+\nabla\!\left(\frac{f}{g}\right)=\frac{g\nabla f-f\nabla g}{g^2}
 $$
 
 $$
-∇ · (A/g) = (g (∇ · A) − A · ∇g) / g²
+\nabla\cdot\!\left(\frac{\mathbf A}{g}\right)=\frac{g(\nabla\cdot\mathbf{A})-\mathbf{A}\cdot(\nabla g)}{g^2}
 $$
 
 $$
-∇ × (A/g) = (g (∇ × A) + A × ∇g) / g²
+\nabla\times\!\left(\frac{\mathbf A}{g}\right)=\frac{g(\nabla\times\mathbf{A})+\mathbf{A}\times(\nabla g)}{g^2}
 $$
 
 ## 6. Worked examples
@@ -120,7 +120,7 @@ Let f = x² and A = x x̂ + y ŷ.
 A mass is held by springs to the origin, but the springs are stiffer in some places than others, so the spring constant k(x, y, z) varies with position. The potential energy is U = ½ k r², a product of the scalar ½k and the scalar r² = x² + y² + z². By rule (i),
 
 $$
-∇U = ½ k ∇(r²) + ½ r² ∇k = k r + ½ r² ∇k
+\nabla U=\tfrac12 k\,\nabla(r^2)+\tfrac12 r^2\,\nabla k=k\,\mathbf{r}+\tfrac12 r^2\,\nabla k
 $$
 
 so the force is F = −∇U = −k r − ½ r² ∇k. The first term is the usual pull back towards the origin (Hooke's law). The second term is new: it pushes the mass towards the region where the springs are softer. If k is the same everywhere, ∇k = 0 and only Hooke's law is left.

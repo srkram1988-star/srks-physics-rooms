@@ -11,7 +11,7 @@ Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.3 (Eq. 1.55
 Let T(x, y, z) be a scalar function. Start at a point a and take a small step dl₁. From the note on the gradient, T changes by dT = ∇T · dl₁. Take another small step dl₂, and T changes by ∇T · dl₂. Keep going, step by step, until you reach b. Adding up all the small changes gives the total change in T:
 
 $$
-∫ₐᵇ (∇T) · dl = T(b) − T(a)
+\int_{\mathbf a}^{\mathbf b}(\nabla T)\cdot d\mathbf{l}=T(\mathbf b)-T(\mathbf a)
 $$
 
 This is the **fundamental theorem for gradients**. Like the ordinary fundamental theorem, it says: the integral (here a line integral) of a derivative (here the gradient) equals the values of the function at the boundary (here the two end points a and b).
@@ -36,7 +36,7 @@ Try it below. Choose a route over the hill and move the waypoint w. The route is
 A force that can be written as minus a gradient, F = −∇U, is called **conservative**. By the theorem, the work it does from a to b is
 
 $$
-W = ∫ₐᵇ F · dl = −∫ₐᵇ (∇U) · dl = −[U(b) − U(a)] = U(a) − U(b)
+W=\int_{\mathbf a}^{\mathbf b}\mathbf{F}\cdot d\mathbf{l}=-\int_{\mathbf a}^{\mathbf b}(\nabla U)\cdot d\mathbf{l}=-\big[U(\mathbf b)-U(\mathbf a)\big]=U(\mathbf a)-U(\mathbf b)
 $$
 
 - The work depends only on the **end points**, not on the path. Gravity does the same work on a ball that rolls down a long winding ramp as on one that falls straight down the same height: m g h.
@@ -65,7 +65,7 @@ Let T = x y², from a = (0, 0, 0) to b = (2, 1, 0). Here ∇T = y² x̂ + 2xy ŷ
 For a mass on a 2D spring, U = ½ k (x² + y²) and F = −∇U. Moving from a = (1, 0) to b = (0, 2) metres with k = 10 N/m, along any path, the spring does work
 
 $$
-W = U(a) − U(b) = ½ (10)(1) − ½ (10)(4) = 5 − 20 = −15 J
+W=U(\mathbf a)-U(\mathbf b)=\tfrac12(10)(1)-\tfrac12(10)(4)=5-20=-15\ \text{J}
 $$
 
 The spring is stretched further, so it does negative work, whatever route the mass takes.

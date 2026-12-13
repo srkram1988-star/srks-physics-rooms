@@ -11,13 +11,13 @@ Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.3 (Eqs. 1.3
 Look again at the gradient. It can be written as if a "vector" ∇ were multiplying the scalar T:
 
 $$
-∇T = ( x̂ ∂/∂x + ŷ ∂/∂y + ẑ ∂/∂z ) T
+\nabla T=\left(\xh\frac{\partial}{\partial x}+\yh\frac{\partial}{\partial y}+\zh\frac{\partial}{\partial z}\right)T
 $$
 
 The bracket on its own is called **del** (or nabla):
 
 $$
-∇ = x̂ ∂/∂x + ŷ ∂/∂y + ẑ ∂/∂z
+\nabla=\xh\frac{\partial}{\partial x}+\yh\frac{\partial}{\partial y}+\zh\frac{\partial}{\partial z}
 $$
 
 The unit vectors are written on the left on purpose. It shows that the derivatives act on whatever comes after ∇, not on x̂, ŷ and ẑ. Those are constant, so differentiating them would just give zero.

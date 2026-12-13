@@ -11,7 +11,7 @@ Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.2 (Eq. 1.54
 For a function f(x) of one variable,
 
 $$
-∫ₐᵇ (df/dx) dx = f(b) − f(a)
+\int_a^b\frac{df}{dx}\,dx=f(b)-f(a)
 $$
 
 Written another way: if F(x) = df/dx, then ∫ₐᵇ F(x) dx = f(b) − f(a). To integrate F, think of a function f whose derivative is F, and subtract its values at the two ends.
@@ -34,7 +34,7 @@ Both give the same answer.
 The velocity of a car is v = dx/dt. In a short time dt, the car moves dx = v dt. Adding up all these small moves from time a to time b gives the total displacement:
 
 $$
-∫ₐᵇ v dt = x(b) − x(a)
+\int_a^b v\,dt=x(b)-x(a)
 $$
 
 This is exactly how a car's trip meter works: it keeps adding small bits of distance, and the total equals the difference between where you ended and where you started. Geometrically, the displacement is the **area under the velocity–time graph**.
@@ -56,7 +56,7 @@ The same idea appears everywhere in mechanics:
 A car moves with v = 0.6 t m/s. Here x = 0.3 t² is a function whose derivative is v. From t = 1 s to t = 6 s:
 
 $$
-∫₁⁶ 0.6 t dt = 0.3 (6²) − 0.3 (1²) = 10.8 − 0.3 = 10.5 m
+\int_1^6 0.6\,t\,dt=0.3\,(6^2)-0.3\,(1^2)=10.8-0.3=10.5\ \text{m}
 $$
 
 ### Example B: a mass on a spring

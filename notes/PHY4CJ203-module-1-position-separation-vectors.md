@@ -13,7 +13,7 @@ Electrodynamics is always asking questions like "what is the field **here**, due
 Any point P in space can be located by its Cartesian coordinates (x, y, z). The arrow drawn from the origin O to P is called the **position vector** of P:
 
 $$
-r = x x̂ + y ŷ + z ẑ
+\mathbf{r}=x\,\xh+y\,\yh+z\,\zh
 $$
 
 Griffiths keeps the letter **r** for this one purpose throughout the book, so it is worth getting used to it now.
@@ -21,13 +21,13 @@ Griffiths keeps the letter **r** for this one purpose throughout the book, so it
 - **Its length** is the distance of P from the origin (Pythagoras in 3D):
 
 $$
-r = |r| = √(x² + y² + z²)
+r=|\mathbf{r}|=\sqrt{x^2+y^2+z^2}
 $$
 
 - **Its direction** is given by the unit vector r̂, which points straight outward from the origin towards P. It is called the **radial unit vector**:
 
 $$
-r̂ = r / r = (x x̂ + y ŷ + z ẑ) / √(x² + y² + z²)
+\hat{\mathbf r}=\frac{\mathbf r}{r}=\frac{x\,\xh+y\,\yh+z\,\zh}{\sqrt{x^2+y^2+z^2}}
 $$
 
 Notice that r̂ is different at different points. At a point on the x-axis it equals x̂; at a point on the z-axis it equals ẑ. It always points "away from the origin", whatever that direction happens to be.
@@ -41,7 +41,7 @@ Try it below. Move P with the sliders. The dashed path shows how the components 
 Now move from the point (x, y, z) to a very close point (x + dx, y + dy, z + dz). The small arrow joining them is the **infinitesimal displacement vector**:
 
 $$
-dl = dx x̂ + dy ŷ + dz ẑ
+d\mathbf{l}=dx\,\xh+dy\,\yh+dz\,\zh
 $$
 
 It is really just the small change dr in the position vector, since the new position is r + dl. Griffiths gives it its own name, dl, because it appears constantly in line integrals, such as the work done W = ∫ F · dl and the potential difference between two points. Choose **A small step dl** in the window above to see it as the short gold arrow joining the tips of r and r + dl.
@@ -56,21 +56,19 @@ In electrodynamics, most problems involve **two** points:
 What matters physically is not where each point is on its own, but where the field point is **relative to** the source. The vector that runs **from the source point to the field point** is called the **separation vector**. Griffiths writes it with a script letter, 𝓇:
 
 $$
-𝓇 = r − r′
+\vscr=\mathbf{r}-\mathbf{r}^{\prime}
 $$
 
 Its length is the distance between the two points, and its unit vector points from the source towards the field point:
 
 $$
-𝓇 = |r − r′|
-𝓇̂ = 𝓇 / 𝓇 = (r − r′) / |r − r′|
+\sscr=|\mathbf{r}-\mathbf{r}^{\prime}|\qquad \hat{\vscr}=\frac{\vscr}{\sscr}=\frac{\mathbf{r}-\mathbf{r}^{\prime}}{|\mathbf{r}-\mathbf{r}^{\prime}|}
 $$
 
 In Cartesian coordinates, just subtract the coordinates of the source from those of the field point:
 
 $$
-𝓇 = (x − x′) x̂ + (y − y′) ŷ + (z − z′) ẑ
-𝓇 = √[(x − x′)² + (y − y′)² + (z − z′)²]
+\begin{gathered}\vscr=(x-x^{\prime})\,\xh+(y-y^{\prime})\,\yh+(z-z^{\prime})\,\zh\\ \sscr=\sqrt{(x-x^{\prime})^2+(y-y^{\prime})^2+(z-z^{\prime})^2}\end{gathered}
 $$
 
 Writing out 𝓇̂ in full means dividing the first line by the second. That is a long expression, which is exactly why the short script-r notation is so useful.

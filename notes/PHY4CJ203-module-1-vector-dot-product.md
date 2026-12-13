@@ -11,13 +11,13 @@ The **vector dot product** (also called the scalar product or inner product) tak
 For two vectors **A** and **B** with an angle θ between them (0° ≤ θ ≤ 180°), the dot product is the product of their magnitudes and the cosine of the angle between them:
 
 $$
-A · B = |A| |B| cos θ
+\mathbf{A}\cdot\mathbf{B}=|\mathbf{A}|\,|\mathbf{B}|\cos\theta
 $$
 
 Grouping the terms shows what the dot product means geometrically: an orthogonal projection. Imagine shining a light perpendicular to **B**. The shadow that **A** casts on the line of **B** has a signed length of |A| cos θ:
 
 $$
-A · B = (|A| cos θ) |B| = (|B| cos θ) |A|
+\mathbf{A}\cdot\mathbf{B}=(|\mathbf{A}|\cos\theta)\,|\mathbf{B}|=(|\mathbf{B}|\cos\theta)\,|\mathbf{A}|
 $$
 
 - **Scalar projection (comp_B A):** the signed length of the shadow of A on B is comp_B A = |A| cos θ = (A · B) / |B|.
@@ -33,7 +33,7 @@ Choose **Projection of A onto B** in the simulator and turn θ. Watch the shadow
 In Cartesian coordinates, write the two vectors in terms of the unit vectors î, ĵ and k̂: A = A_x î + A_y ĵ + A_z k̂ and B = B_x î + B_y ĵ + B_z k̂. The dot product is then the sum of the products of matching components:
 
 $$
-A · B = A_xB_x + A_yB_y + A_zB_z
+\mathbf{A}\cdot\mathbf{B}=A_xB_x+A_yB_y+A_zB_z
 $$
 
 This follows from multiplying out the dot product term by term over the basis vectors. Parallel unit vectors give 1 (î · î = ĵ · ĵ = k̂ · k̂ = 1) and perpendicular unit vectors give 0 (î · ĵ = ĵ · k̂ = k̂ · î = 0).
@@ -103,8 +103,7 @@ The cosines of the three angles (θ_x, θ_y, θ_z) that v makes with the coordin
 | z-axis | v_z = v · k̂ | \|v\| cos θ_z | (v · k̂) k̂ |
 
 $$
-v = (v · î) î + (v · ĵ) ĵ + (v · k̂) k̂
-cos²θ_x + cos²θ_y + cos²θ_z = 1
+\begin{gathered}\mathbf{v}=(\mathbf{v}\cdot\hat{\boldsymbol\imath})\,\hat{\boldsymbol\imath}+(\mathbf{v}\cdot\hat{\boldsymbol\jmath})\,\hat{\boldsymbol\jmath}+(\mathbf{v}\cdot\hat{\mathbf k})\,\hat{\mathbf k}\\ \cos^2\theta_x+\cos^2\theta_y+\cos^2\theta_z=1\end{gathered}
 $$
 
 Choose **All three axes** in the figure. The last readout stays at 1.000 whatever vector you pick.

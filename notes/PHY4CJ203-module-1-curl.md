@@ -11,13 +11,13 @@ Reference: Griffiths, *Introduction to Electrodynamics*, section 1.2.5 (Eq. 1.41
 Apply the del operator to a vector function v with a **cross product**. Using the determinant form of the cross product (see the note on cross products):
 
 $$
-∇ × v = [[det x̂, ŷ, ẑ; ∂/∂x, ∂/∂y, ∂/∂z; v_x, v_y, v_z]]
+\def\arraystretch{1.4}\nabla\times\mathbf{v}=\begin{vmatrix}\xh & \yh & \zh\\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z}\\ v_x & v_y & v_z\end{vmatrix}
 $$
 
 Expanding along the first row:
 
 $$
-∇ × v = (∂v_z/∂y − ∂v_y/∂z) x̂ + (∂v_x/∂z − ∂v_z/∂x) ŷ + (∂v_y/∂x − ∂v_x/∂y) ẑ
+\nabla\times\mathbf{v}=\left(\frac{\partial v_z}{\partial y}-\frac{\partial v_y}{\partial z}\right)\xh+\left(\frac{\partial v_x}{\partial z}-\frac{\partial v_z}{\partial x}\right)\yh+\left(\frac{\partial v_y}{\partial x}-\frac{\partial v_x}{\partial y}\right)\zh
 $$
 
 The curl of a vector field is another **vector field**. Like divergence, it is only defined for a vector v.
@@ -34,7 +34,7 @@ The curl measures how much the vector field **swirls (circulates) around a point
 Griffiths' picture: put a **small paddle wheel** in the flowing water. If the wheel starts to spin, the curl at that point is not zero. The spin axis is the direction of the curl, and a faster spin means a bigger curl. In fact the wheel spins with angular velocity
 
 $$
-ω = ½ (∇ × v)
+\boldsymbol{\omega}=\tfrac12\,(\nabla\times\mathbf{v})
 $$
 
 (counter-clockwise when the z component of the curl is positive).
@@ -53,13 +53,13 @@ Try it below. Choose a flow and move the paddle wheel. The readout shows the cur
 A rigid body (a disc, a merry-go-round, a turntable) rotates about the z axis with angular velocity ω = ω ẑ. The velocity of the point at position r is
 
 $$
-v = ω × r = [[det x̂, ŷ, ẑ; 0, 0, ω; x, y, z]] = −ω y x̂ + ω x ŷ
+\mathbf{v}=\boldsymbol{\omega}\times\mathbf{r}=\begin{vmatrix}\xh & \yh & \zh\\ 0 & 0 & \omega\\ x & y & z\end{vmatrix}=-\omega y\,\xh+\omega x\,\yh
 $$
 
 Its curl is
 
 $$
-∇ × v = (∂(ω x)/∂x − ∂(−ω y)/∂y) ẑ = (ω + ω) ẑ = 2ω
+\nabla\times\mathbf{v}=\left(\frac{\partial(\omega x)}{\partial x}-\frac{\partial(-\omega y)}{\partial y}\right)\zh=(\omega+\omega)\,\zh=2\boldsymbol{\omega}
 $$
 
 So **the curl of the velocity field of a rigid rotation is twice the angular velocity**, the same at every point of the disc. This is where the factor ½ in the paddle-wheel rule comes from: a small paddle wheel placed anywhere on the turntable simply turns with it, at the rate ω. (Choose **Turntable** in the window.)
@@ -76,7 +76,7 @@ More physical examples:
 **(a) v_a = −y x̂ + x ŷ.** This is the turntable with ω = 1.
 
 $$
-∇ × v_a = (∂x/∂x − ∂(−y)/∂y) ẑ = (1 + 1) ẑ = 2 ẑ
+\nabla\times\mathbf{v}_a=\left(\frac{\partial x}{\partial x}-\frac{\partial(-y)}{\partial y}\right)\zh=(1+1)\,\zh=2\,\zh
 $$
 
 Pointing in +z: the field swirls counter-clockwise when seen from above.
@@ -84,7 +84,7 @@ Pointing in +z: the field swirls counter-clockwise when seen from above.
 **(b) v_b = x ŷ.** All arrows point along y, and get longer to the right.
 
 $$
-∇ × v_b = (∂x/∂x − 0) ẑ = ẑ
+\nabla\times\mathbf{v}_b=\left(\frac{\partial x}{\partial x}-0\right)\zh=\zh
 $$
 
 A paddle wheel feels a bigger push on its right-hand side, so it spins counter-clockwise. This is the **shear** case: parallel arrows, non-zero curl. (Choose **Shear**.)
@@ -94,7 +94,7 @@ A paddle wheel feels a bigger push on its right-hand side, so it spins counter-c
 Water in a straight channel of width 2a flows along x with speed v = v₀ (1 − y²/a²) x̂, fastest at the middle (y = 0) and zero at the banks.
 
 $$
-∇ × v = −∂v_x/∂y ẑ = (2 v₀ y / a²) ẑ
+\nabla\times\mathbf{v}=-\frac{\partial v_x}{\partial y}\,\zh=\frac{2v_0\,y}{a^2}\,\zh
 $$
 
 The curl is zero in the middle, positive on one side and negative on the other: paddle wheels on opposite sides of the river spin in opposite directions. (Choose **River**.)

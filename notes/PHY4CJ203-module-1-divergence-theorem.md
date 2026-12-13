@@ -9,7 +9,7 @@ Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.4 (Eq. 1.56
 ## 1. The theorem
 
 $$
-∫_V (∇ · v) dτ = ∮_S v · da
+\int_{\mathcal V}(\nabla\cdot\mathbf{v})\,d\tau=\oint_{\mathcal S}\mathbf{v}\cdot d\mathbf{a}
 $$
 
 It has several names: **Gauss's theorem**, **Green's theorem**, or simply the **divergence theorem**. It follows the same pattern as the other fundamental theorems: the integral of a derivative (the divergence) over a region (a volume V) equals the function on the boundary of that region (the closed surface S that encloses V).
@@ -28,7 +28,7 @@ Suppose a region filled with water contains some taps. Because water cannot be s
 You get the same answer either way:
 
 $$
-(taps inside the volume) = (flow out through the surface)
+\text{(taps inside the volume)}=\text{(flow out through the surface)}
 $$
 
 > **SRK's tip:** The surface integral on the right only needs v **on the surface**. So you can find the total strength of all the sources inside just by standing on the boundary and measuring the outflow, without looking inside.
@@ -52,7 +52,7 @@ Check the theorem for v = y² x̂ + (2xy + z²) ŷ + (2yz) ẑ over the unit cub
 **Volume side.** ∇ · v = 0 + 2x + 2y = 2(x + y). Then
 
 $$
-∫ 2(x + y) dτ = 2 ∫₀¹∫₀¹∫₀¹ (x + y) dx dy dz = 2 × (½ + ½) = 2
+\int 2(x+y)\,d\tau=2\int_0^1\!\!\int_0^1\!\!\int_0^1(x+y)\,dx\,dy\,dz=2\left(\tfrac12+\tfrac12\right)=2
 $$
 
 **Surface side.** Take the six faces one at a time, outward normals:

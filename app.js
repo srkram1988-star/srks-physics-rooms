@@ -215,7 +215,18 @@
   const simCard = s => `<a class="glass labcard" href="#sim-${s.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${s.pic || T.wave}</svg><h4>${esc(s.title)}</h4><small>${esc(courseTitle(s.k))}</small></a>`;
 
   /* ---------- markdown (SRK's notes, tutor replies) ---------- */
+  const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const TEX_MACROS = { '\\xh': '\\hat{\\mathbf{x}}', '\\yh': '\\hat{\\mathbf{y}}', '\\zh': '\\hat{\\mathbf{z}}', '\\vscr': '\\htmlClass{scr}{\\mathbf{r}}', '\\sscr': '\\htmlClass{scr}{r}' };
+  const tex = (src, display) => {
+    if (!window.katex) return null;
+    try { return window.katex.renderToString(unesc(src), { displayMode: display, throwOnError: true, trust: true, strict: 'ignore', macros: Object.assign({}, TEX_MACROS) }); } catch (e) { return null; }
+  };
   function inline(s, base) {
+    const keep = [];
+    s = s.replace(/(^|[^\\$])\$([^$\n]+?)\$(?!\$)/g, (m, pre, body) => { const h = tex(body, false); if (!h) return m; keep.push(h); return pre + '\u0000' + (keep.length - 1) + '\u0000'; });
+    return inline0(s, base).replace(/\u0000(\d+)\u0000/g, (_, i) => keep[+i]);
+  }
+  function inline0(s, base) {
     return s
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img alt="${a}" src="${safeUrl(u, base)}" loading="lazy">`)
@@ -242,6 +253,8 @@
         flush();
         const end = t, body = [];
         while (++i < lines.length && lines[i].trim() !== end) body.push(lines[i]);
+        const th = end === '$$' && /\\/.test(body.join(' ')) ? tex(body.join('\n'), true) : null;
+        if (th) { out += `<div class="formula tex">${th}</div>`; continue; }
         out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/\[\[(det|mat)\s+([^\]]+)\]\]/g, (_, k, b) => { const rows = b.split(';').map(r => r.split(',').map(c => c.trim())); return `<span class="mx ${k}" style="--c:${rows[0].length}">${rows.map(r => r.map(c => `<span>${c}</span>`).join('')).join('')}</span>`; }).replace(/([A-Za-zθφψ)∫∮])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
         continue;
       }

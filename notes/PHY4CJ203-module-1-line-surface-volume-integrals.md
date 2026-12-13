@@ -21,7 +21,7 @@ In vector calculus we add up small pieces along a **line**, over a **surface**, 
 A line integral has the form
 
 $$
-∫ₐᵇ v · dl
+\int_{\mathbf a}^{\mathbf b}\mathbf{v}\cdot d\mathbf{l}
 $$
 
 where v is a vector function and dl is a small step along a chosen path P from point a to point b. At every point of the path, take the dot product of v (at that point) with the step dl, and add up all the results. If the path is a closed loop (it ends where it started), we write ∮ v · dl.
@@ -35,7 +35,7 @@ Only the part of v **along the path** counts, because v · dl = |v| |dl| cos θ.
 The most familiar line integral in physics is the **work done by a force** as a body moves from a to b:
 
 $$
-W = ∫ₐᵇ F · dl
+W=\int_{\mathbf a}^{\mathbf b}\mathbf{F}\cdot d\mathbf{l}
 $$
 
 - Carrying a bag **horizontally** across a room: gravity is at right angles to every step, so gravity does no work.
@@ -66,7 +66,7 @@ The two paths give different answers, so this v is not conservative. Going out a
 A surface integral has the form
 
 $$
-∫_S v · da
+\int_{\mathcal S}\mathbf{v}\cdot d\mathbf{a}
 $$
 
 where da is a small patch of the surface S. The vector da has **size** equal to the area of the patch, and **direction perpendicular** to the surface. Every surface has two perpendicular directions, so we must choose one. For a closed surface (like a balloon), we always take **outward** as positive and write ∮ v · da.
@@ -104,7 +104,7 @@ Total flux through the five faces: 16 + 0 + 12 − 12 + 4 = **20**.
 A volume integral has the form
 
 $$
-∫_V T dτ
+\int_{\mathcal V}T\,d\tau
 $$
 
 where T is a scalar function and dτ is a small piece of volume. In Cartesian coordinates, dτ = dx dy dz.
@@ -114,7 +114,7 @@ where T is a scalar function and dτ is a small piece of volume. In Cartesian co
 If ρ(x, y, z) is the density of a body (which may change from place to place), then each small piece has mass ρ dτ, and the total mass is
 
 $$
-M = ∫_V ρ dτ
+M=\int_{\mathcal V}\rho\,d\tau
 $$
 
 The same idea gives the **centre of mass**, R = (1/M) ∫ r ρ dτ. This is a volume integral of a **vector** function. Because x̂, ŷ and ẑ are constants, they come outside: ∫ v dτ = x̂ ∫ v_x dτ + ŷ ∫ v_y dτ + ẑ ∫ v_z dτ.
@@ -124,7 +124,7 @@ The same idea gives the **centre of mass**, R = (1/M) ∫ r ρ dτ. This is a vo
 Find the integral of T = x y z² over the prism with 0 ≤ z ≤ 3 whose base is the triangle 0 ≤ x ≤ 1 − y, 0 ≤ y ≤ 1. Do x first, then y, then z:
 
 $$
-∫ T dτ = ∫₀³ z² dz ∫₀¹ y [ ∫₀^(1−y) x dx ] dy = 9 × ½ ∫₀¹ y (1 − y)² dy = 9 × ½ × 1/12 = 3/8
+\int T\,d\tau=\int_0^3 z^2\,dz\int_0^1 y\left[\int_0^{1-y}x\,dx\right]dy=9\cdot\tfrac12\int_0^1 y(1-y)^2\,dy=9\cdot\tfrac12\cdot\tfrac1{12}=\tfrac38
 $$
 
 ### Worked example (own): mass of a rod whose density increases

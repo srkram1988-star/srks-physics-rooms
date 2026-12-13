@@ -21,7 +21,7 @@ The gradient, divergence and curl are the only first derivatives we can make wit
 ## 2. The Laplacian
 
 $$
-∇²T = ∇ · (∇T) = ∂²T/∂x² + ∂²T/∂y² + ∂²T/∂z²
+\nabla^2T=\nabla\cdot(\nabla T)=\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}+\frac{\partial^2T}{\partial z^2}
 $$
 
 The Laplacian of a scalar is a scalar. For a vector, ∇²v means the Laplacian of each component: ∇²v = (∇²v_x) x̂ + (∇²v_y) ŷ + (∇²v_z) ẑ.
@@ -33,7 +33,7 @@ In one dimension, d²T/dx² measures how much the graph bends (its curvature). A
 The Laplacian is the 3D version of the same idea. Draw a small circle (or sphere) of radius ρ around a point. Then, approximately,
 
 $$
-(average of T on the circle) − T(centre) ≈ (ρ²/4) ∇²T   (in 2D; ρ²/6 in 3D)
+\big(\text{average of }T\text{ on the circle}\big)-T(\text{centre})\approx\frac{\rho^2}{4}\,\nabla^2T\qquad\left(\text{in 2D; }\tfrac{\rho^2}{6}\text{ in 3D}\right)
 $$
 
 - **∇²T > 0:** the point is lower than its surroundings (a dip, like the bottom of a bowl).
@@ -55,7 +55,7 @@ Try it below. Move the probe and change the radius ρ. The panel compares the av
 ## 3. The curl of a gradient is always zero
 
 $$
-∇ × (∇T) = 0
+\nabla\times(\nabla T)=0
 $$
 
 Proof for the z component: (∇ × ∇T)_z = ∂/∂x (∂T/∂y) − ∂/∂y (∂T/∂x) = 0, because the order of partial differentiation does not matter (for well-behaved functions). The x and y components are similar.
@@ -67,7 +67,7 @@ Proof for the z component: (∇ × ∇T)_z = ∂/∂x (∂T/∂y) − ∂/∂y (
 ## 4. The divergence of a curl is always zero
 
 $$
-∇ · (∇ × v) = 0
+\nabla\cdot(\nabla\times\mathbf{v})=0
 $$
 
 Proof: write it out, and the six terms cancel in pairs, again because ∂²/∂x∂y = ∂²/∂y∂x, and so on.
@@ -79,7 +79,7 @@ Proof: write it out, and the six terms cancel in pairs, again because ∂²/∂x
 ## 5. The curl of a curl
 
 $$
-∇ × (∇ × v) = ∇(∇ · v) − ∇²v
+\nabla\times(\nabla\times\mathbf{v})=\nabla(\nabla\cdot\mathbf{v})-\nabla^2\mathbf{v}
 $$
 
 This is the operator version of the BAC-CAB rule for triple products. In the mechanics of elastic solids it separates the two kinds of earthquake waves: compression waves (P waves, from the ∇(∇ · u) part) and shear waves (S waves, from the ∇ × (∇ × u) part), where u is how far each bit of rock is displaced.
