@@ -247,11 +247,11 @@
 
   /* particles that drift with a 2D field */
   const particles = (n) => Array.from({ length: n }, () => ({ x: -4 + 8 * Math.random(), y: -2 + 4 * Math.random(), age: Math.random() * 4 }));
-  const stepParticles = (P, F, dt, spawn) => {
+  const stepParticles = (P, F, dt, spawn, maxAge = 5) => {
     for (const p of P) {
       const [vx, vy] = F(p.x, p.y);
       p.x += (isFinite(vx) ? vx : 0) * dt * 0.6; p.y += (isFinite(vy) ? vy : 0) * dt * 0.6; p.age += dt;
-      if (p.x < -4.2 || p.x > 4.2 || p.y < -2.2 || p.y > 2.2 || p.age > 5 || !isFinite(vx)) Object.assign(p, spawn());
+      if (p.x < -4.2 || p.x > 4.2 || p.y < -2.2 || p.y > 2.2 || p.age > maxAge || !isFinite(vx)) Object.assign(p, spawn());
     }
   };
   const dots = (P, c) => P.map(p => `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="2.2" fill="${c}" fill-opacity="${Math.min(1, 0.25 + p.age * 0.5).toFixed(2)}"/>`).join('');
@@ -264,13 +264,25 @@
     return { div: flux / (4 * h * h), curl: circ / (4 * h * h), flux, circ };
   };
 
+  // arrows whose length grows in proportion to the speed (so speeding up or slowing down is visible)
+  const linGrid = (F, color, step = 0.5) => {
+    const pts = []; let g = '';
+    for (let x = -4 + step / 2; x < 4; x += step) for (let y = -2 + step / 2; y < 2; y += step) { const [fx, fy] = F(x, y), m = Math.hypot(fx, fy); if (isFinite(m)) pts.push([x, y, fx, fy, m]); }
+    const ref = pts.map(p => p[4]).sort((a, b) => a - b)[Math.floor(pts.length * 0.9)] || 1;
+    for (const [x, y, fx, fy, m] of pts) {
+      if (m < 1e-9) continue;
+      const len = step * S * 0.85 * Math.max(0.12, Math.min(1, m / ref)), ux = fx / m, uy = fy / m, cx = X(x), cy = Y(y);
+      g += arrow(cx - ux * len / 2, cy + uy * len / 2, cx + ux * len / 2, cy - uy * len / 2, color, 1);
+    }
+    return g;
+  };
   /* 1.2.4 Divergence: sawdust on a pond */
   const DIVF = {
     source: { label: 'Tap / source: v = x x̂ + y ŷ (Griffiths vₐ = r)', F: (x, y) => [0.5 * x, 0.5 * y], spawn: () => { const a = Math.random() * 2 * Math.PI, r = 0.15 + 1.6 * Math.random(); return { x: r * Math.cos(a), y: r * Math.sin(a), age: 0 }; } },
     sink: { label: 'Drain / sink: v = −(x x̂ + y ŷ)', F: (x, y) => [-0.5 * x, -0.5 * y], spawn: () => { const a = Math.random() * 2 * Math.PI; return { x: 4 * Math.cos(a), y: 2 * Math.sin(a), age: 0 }; } },
-    uniform: { label: 'Steady current: v = x̂ (Griffiths v_b)', F: () => [1, 0], spawn: () => ({ x: -4.1, y: -2 + 4 * Math.random(), age: 0 }) },
-    stretch: { label: 'Speeding up: v = x x̂ for x > 0 (Griffiths v_c)', F: (x) => [Math.max(0.15, 0.5 * x + 0.3), 0], spawn: () => ({ x: -4 + 1.5 * Math.random(), y: -2 + 4 * Math.random(), age: 0 }) },
-    point: { label: 'Point source in 2D: v = r̂ / r', F: (x, y) => { const r2 = x * x + y * y; return r2 < 0.02 ? [NaN, NaN] : [0.6 * x / r2, 0.6 * y / r2]; }, spawn: () => { const a = Math.random() * 2 * Math.PI; return { x: 0.2 * Math.cos(a), y: 0.2 * Math.sin(a), age: 0 }; } },
+    uniform: { label: 'Steady current: v = x̂ (Griffiths v_b)', F: () => [1, 0], spawn: () => ({ x: -4.2 + 0.02 * Math.random(), y: -2.2 + 4.4 * Math.random(), age: 0 }), keep: true },
+    stretch: { label: 'Speeding up: v = (0.6 + 0.25(x + 4)) x̂, faster to the right (like Griffiths v_c)', F: (x) => [0.6 + 0.25 * (x + 4), 0], spawn: () => ({ x: -4.2 + 0.02 * Math.random(), y: -2.2 + 4.4 * Math.random(), age: 0 }), keep: true },
+    point: { label: 'Point source in 2D: v = r̂ / r', F: (x, y) => { const r2 = x * x + y * y; return r2 < 0.02 ? [NaN, NaN] : [0.6 * x / r2, 0.6 * y / r2]; }, spawn: () => { const a = Math.random() * 2 * Math.PI; return { x: 0.2 * Math.cos(a), y: 0.2 * Math.sin(a), age: 0 }; }, keep: true },
   };
   window.mountDivFlow = function (el, preset = {}) {
     const ui = shell(el, 'Try it: divergence as spreading out',
@@ -285,7 +297,7 @@
       const D = DIVF[ui.p.f], F = D.F, { px, py, h } = ui.p, m = boxFlux(F, px, py, h);
       if (key !== ui.p.f) { P = particles(160); key = ui.p.f; }
       const tint = !isFinite(m.div) ? 'rgba(232,236,255,.06)' : Math.abs(m.div) < 0.03 ? 'rgba(232,236,255,.08)' : m.div > 0 ? 'rgba(248,113,113,.28)' : 'rgba(56,189,248,.28)';
-      base = arrowGrid(F, 'rgba(167,139,250,.8)', 0.5) + axes2() + `<rect x="${(X(px) - h * S).toFixed(1)}" y="${(Y(py) - h * S).toFixed(1)}" width="${(2 * h * S).toFixed(1)}" height="${(2 * h * S).toFixed(1)}" fill="${tint}" stroke="${C.ink}" stroke-width="1.5" rx="3"/>`;
+      base = linGrid(F, 'rgba(167,139,250,.85)') + axes2() + `<rect x="${(X(px) - h * S).toFixed(1)}" y="${(Y(py) - h * S).toFixed(1)}" width="${(2 * h * S).toFixed(1)}" height="${(2 * h * S).toFixed(1)}" fill="${tint}" stroke="${C.ink}" stroke-width="1.5" rx="3"/>`;
       const exact = dX((x, y) => F(x, y)[0], px, py) + dY((x, y) => F(x, y)[1], px, py);
       readouts(ui.ro, [['∇ · v at the box', isFinite(exact) ? f2(exact) : 'infinite (on the source)'], ['Net outflow ∮ v · da', isFinite(m.flux) ? f2(m.flux) : '—'], ['Outflow ÷ area', isFinite(m.div) ? f2(m.div) : '—'], ['The box is', !isFinite(m.div) ? 'on the point source' : Math.abs(m.div) < 0.03 ? 'neither: in = out' : m.div > 0 ? 'a source' : 'a sink']]);
       paint();
@@ -293,7 +305,7 @@
     const paint = () => { ui.svg.innerHTML = base + dots(P, C.gold); };
     dragProbe(el, ui, draw);
     ui.onChange(draw); draw();
-    if (!still) loop(el, dt => { stepParticles(P, DIVF[ui.p.f].F, dt, DIVF[ui.p.f].spawn); paint(); });
+    if (!still) loop(el, dt => { const D = DIVF[ui.p.f]; stepParticles(P, D.F, dt, D.spawn, D.keep ? Infinity : 5); paint(); });
   };
 
   /* 1.2.5 Curl: a paddle wheel in the flow */
