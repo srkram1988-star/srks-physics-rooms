@@ -70,6 +70,10 @@
     layout(el, ui, 2);
     const draw = () => {
       const F = DFUN[ui.p.fn], { a, b } = F, x0 = a + (b - a) * ui.p.u / 100, dx = ui.p.dx;
+      const DX = 'd' + F.xv, DY = 'd' + F.yv, GX = 'Δ' + F.xv, GY = 'Δ' + F.yv;
+      const cap = `The gold line is the tangent at the chosen point: its slope is the derivative. The violet line joins two points a step ${DX} apart: as ${DX} shrinks, its slope ${GY}/${GX} closes in on the derivative, and the true change ${GY} closes in on ${DY} = (${DY}/${DX}) ${DX}.`;
+      el.querySelectorAll('*').forEach(n => { if (n.children.length === 0 && /^The gold line is the tangent/.test(n.textContent)) n.textContent = cap; });
+      const sl = el.querySelector('input[data-k="dx"]'); if (sl && sl.parentNode.firstChild.nodeType === 3) sl.parentNode.firstChild.textContent = 'Step ' + DX + ' ';
       const xs = Array.from({ length: 161 }, (_, i) => a + (b - a) * i / 160), ys = xs.map(F.f);
       const lo = Math.min(...ys), hi = Math.max(...ys), pad = (hi - lo) * 0.12 || 1;
       const L = 56, R = W - 20, T = 18, B = H - 34, px = x => L + (x - a) / (b - a) * (R - L), py = y => B - (y - lo + pad) / (hi - lo + 2 * pad) * (B - T);
@@ -82,12 +86,12 @@
       g += `<line x1="${tx[0][0].toFixed(1)}" y1="${tx[0][1].toFixed(1)}" x2="${tx[1][0].toFixed(1)}" y2="${tx[1][1].toFixed(1)}" stroke="${C.gold}" stroke-width="2"/>`;
       g += ln(px(x0), py(y0), px(x1), py(y1), C.violet, 2, DASH);
       // dx and df legs
-      g += ln(px(x0), py(y0), px(x1), py(y0), C.ink, 1.4) + txt((px(x0) + px(x1)) / 2, py(y0) + (m >= 0 ? 16 : -8), 'dx', C.ink, 13);
-      g += ln(px(x1), py(y0), px(x1), py(y0 + m * dx), C.gold, 3) + txt(px(x1) + 8, (py(y0) + py(y0 + m * dx)) / 2 + 4, 'df', C.gold, 13, 'start');
+      g += ln(px(x0), py(y0), px(x1), py(y0), C.ink, 1.4) + txt((px(x0) + px(x1)) / 2, py(y0) + (m >= 0 ? 16 : -8), DX, C.ink, 13);
+      g += ln(px(x1), py(y0), px(x1), py(y0 + m * dx), C.gold, 3) + txt(px(x1) + 8, (py(y0) + py(y0 + m * dx)) / 2 + 4, DY, C.gold, 13, 'start');
       g += ln(px(x1) + 0.5, py(y0 + m * dx), px(x1) + 0.5, py(y1), C.pos, 3) ;
       g += `<circle cx="${px(x0).toFixed(1)}" cy="${py(y0).toFixed(1)}" r="5" fill="${C.gold}"/><circle cx="${px(x1).toFixed(1)}" cy="${py(y1).toFixed(1)}" r="4" fill="${C.violet}"/>`;
       ui.svg.innerHTML = `<svg x="0" y="0" width="${W}" height="${H}">${g}</svg>`;
-      readouts(ui.ro, [[`Point: ${F.xv} = ${f2(x0)}`, `${F.yv} = ${f2(y0)}`], [`Slope = ${F.slope}`, `${f2(m)} ${F.su}`], ['Secant slope Δf/Δx', f2(sec)], ['df = (df/dx) dx', f2(m * dx)], ['True change Δf', f2(y1 - y0)]]);
+      readouts(ui.ro, [[`Point: ${F.xv} = ${f2(x0)}`, `${F.yv} = ${f2(y0)}`], [`Slope = ${F.slope}`, `${f2(m)} ${F.su}`], [`Secant slope ${GY}/${GX}`, f2(sec)], [`${DY} = (${DY}/${DX}) ${DX}`, f2(m * dx)], [`True change ${GY}`, f2(y1 - y0)]]);
     };
     ui.onChange(draw); draw();
   };

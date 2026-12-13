@@ -158,7 +158,7 @@
     { id: 'correspondence', title: 'Correspondence principle', type: 'correspondence', preset: {}, k: 'PHY4CJ205-3', lesson: 4, pic: T.bohr,
       blurb: 'At large n, quantum jumps match classical orbit frequencies.', tries: ['Slide n from 2 to 60 and watch the ratio approach 1.'] },
     { id: 'deriv', title: 'Derivative as a slope', type: 'deriv', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
-      blurb: 'The derivative is the slope of the graph; for position against time, that slope is the velocity.', tries: ['Shrink dx: the secant slope closes in on the tangent slope.', 'Mass on a spring: find where the slope, the velocity, is zero.'] },
+      blurb: 'The derivative is the slope of the graph; for position against time, that slope is the velocity.', tries: ['Shrink the step (dt or dx): the secant slope closes in on the tangent slope.', 'Mass on a spring: find where the slope, the velocity, is zero.'] },
     { id: 'gradhill', title: 'Gradient on a hill', type: 'gradhill', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
       blurb: 'The gradient points straight uphill, at right angles to the contours; its length is the steepest slope.', tries: ['Turn the step direction until the slope along dl is largest: it lines up with the gradient.', 'Switch to force −∇U to see which way a ball would roll.'] },
     { id: 'delop', title: 'Del: one operator, three jobs', type: 'delop', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,

@@ -28,7 +28,7 @@ You can see why by taking two points on the graph a distance Δx apart. The line
 - A steep graph has a large slope: f varies rapidly.
 - At the top of a hump or the bottom of a dip, the tangent is flat and df/dx = 0. These are the **stationary points** (maximum, minimum or inflection).
 
-Try it below. The gold line is the tangent, and the violet dashed line is the secant over a step dx. Make dx smaller and watch the secant slope approach the tangent slope, and the true change Δf approach df = (df/dx) dx.
+Try it below. The gold line is the tangent, and the violet dashed line is the secant over a small step along the horizontal axis. The labels follow the graph: for x(t) graphs (the car and the spring) the step is dt and the change is dx; for U(x) the step is dx and the change is dU. Make the step smaller and watch the secant slope approach the tangent slope, and the true change approach the estimate from the derivative.
 
 [[sim:deriv]]
 
