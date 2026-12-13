@@ -287,7 +287,7 @@
     point: { label: 'Point source: v = r̂ / r² (shape of the gravity of a point mass)', F: (x, y, z) => { const r2 = x * x + y * y + z * z, r = Math.sqrt(r2); return r2 < 0.03 ? [NaN, NaN, NaN] : [x / (r2 * r), y / (r2 * r), z / (r2 * r)]; }, k: 0.25, sphere: true, spawn: () => rs().map(c => c * 0.3) },
   };
   window.mountDivFlow = function (el, preset = {}) {
-    const ui = shell(el, 'Try it: divergence as flow through a closed surface (3D)',
+    const ui = shell(el, preset.thm ? 'Try it: the divergence theorem, sources inside = flow out (3D)' : 'Try it: divergence as flow through a closed surface (3D)',
       'The dots are tiny particles carried by the flow; the arrows show the velocity v. The closed surface is a small box for the straight flows, and a sphere for the flows with spherical symmetry (source, sink, point source). Each part of the surface is coloured by the flow through it: red where the flow comes out, blue where it goes in, and clear where the flow runs along the surface (no flow crosses it). Only the part of v perpendicular to the surface carries flow through it: flux = v · da. Add up the flux over the whole surface and divide by the volume inside: that is the divergence. Drag the picture to turn and tilt it.',
       [{ type: 'select', key: 'f', label: 'Flow', value: preset.f || 'source', options: Object.entries(DIVF).map(([k, v]) => [k, v.label]) },
        { key: 'px', label: 'Box x', min: -1.4, max: 1.4, step: 0.1, value: preset.px ?? 0 },
@@ -305,6 +305,9 @@
     });
     const proj = () => { const ph = yaw * Math.PI / 180, e = elev * Math.PI / 180, cp = Math.cos(ph), sp = Math.sin(ph), ce = Math.cos(e), se = Math.sin(e); return (x, y, z) => { const xr = x * cp - y * sp, yr = x * sp + y * cp; return [VW / 2 + SC * xr, VH / 2 + 4 - SC * (yr * se + z * ce), yr * ce - z * se]; }; };
     const FACES = [[0, 1, 'x'], [0, -1, 'x'], [1, 1, 'y'], [1, -1, 'y'], [2, 1, 'z'], [2, -1, 'z']];
+    const divAt = (F, x, y, z) => { const e = 1e-3; return (F(x + e, y, z)[0] - F(x - e, y, z)[0] + F(x, y + e, z)[1] - F(x, y - e, z)[1] + F(x, y, z + e)[2] - F(x, y, z - e)[2]) / (2 * e); };
+    const volInt = (F, c, h, sph) => { const n = 14, d = 2 * h / n; let s2 = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) { const x = -h + (i + 0.5) * d, y = -h + (j + 0.5) * d, z = -h + (k + 0.5) * d; if (sph && x * x + y * y + z * z > h * h) continue; const dv = divAt(F, c[0] + x, c[1] + y, c[2] + z); if (isFinite(dv)) s2 += dv * d * d * d; } return sph ? s2 * (4 / 3 * Math.PI * h ** 3) / (Math.max(1, countIn(n)) * d * d * d) : s2; };
+    const countIn = n => { let m = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) { const x = -1 + (i + 0.5) * 2 / n, y = -1 + (j + 0.5) * 2 / n, z = -1 + (k + 0.5) * 2 / n; if (x * x + y * y + z * z <= 1) m++; } return m; };
     const compute = () => {
       const D = DIVF[ui.p.f], F = D.F, c = [ui.p.px, ui.p.py, ui.p.pz], h = ui.p.h, n = 10, ds = 2 * h / n;
       if (D.sphere) {
@@ -320,7 +323,7 @@
         const inside = D === DIVF.point && Math.hypot(...c) < Rr;
         const fmt = v => (Math.abs(v) < 0.005 ? '0.00' : f2(v));
         info = { tot, div: tot / vol };
-        readouts(ui.ro, [['∇ · v at the centre', inside && Math.hypot(...c) < 0.2 ? 'infinite (on the point source)' : isFinite(dv) ? fmt(dv) : '—'], ['Net outflow ∮ v · da', isFinite(tot) ? fmt(tot) + (inside ? '  (= 4π)' : '') : '—'], ['Outflow ÷ volume', isFinite(tot) ? fmt(info.div) : '—'], ['Closed surface', `sphere, radius ${f2(Rr)}, area ${f2(4 * Math.PI * Rr * Rr)}`], ['The sphere is', !isFinite(tot) ? '—' : inside ? 'around the point source: all of it comes out' : Math.abs(info.div) < 0.03 ? 'neither: in = out' : info.div > 0 ? 'a source (more out)' : 'a sink (more in)']]);
+        readouts(ui.ro, [['∇ · v at the centre', inside && Math.hypot(...c) < 0.2 ? 'infinite (on the point source)' : isFinite(dv) ? fmt(dv) : '—'], ['Net outflow ∮ v · da', isFinite(tot) ? fmt(tot) + (inside ? '  (= 4π)' : '') : '—'], preset.thm ? ['Sources inside ∫ (∇ · v) dτ', inside ? '4π (all at the point source)' : fmt(volInt(F, c, Rr, true))] : ['Outflow ÷ volume', isFinite(tot) ? fmt(info.div) : '—'], ['Closed surface', `sphere, radius ${f2(Rr)}, area ${f2(4 * Math.PI * Rr * Rr)}`], ['The sphere is', !isFinite(tot) ? '—' : inside ? 'around the point source: all of it comes out' : Math.abs(info.div) < 0.03 ? 'neither: in = out' : info.div > 0 ? 'a source (more out)' : 'a sink (more in)']]);
         return;
       }
       faces = FACES.map(([ax, sg]) => {
@@ -333,7 +336,7 @@
       const inside = D === DIVF.point && Math.max(...c.map(Math.abs)) < h;
       info = { tot, div: tot / vol, dv, inside, pair: [0, 1, 2].map(k => faces.filter(f => f.ax === k).reduce((s2, f) => s2 + f.fl, 0)) };
       const fmt = v => (Math.abs(v) < 0.005 ? '0.00' : f2(v));
-      readouts(ui.ro, [['∇ · v at the box centre', isFinite(dv) ? fmt(dv) : '—'], ['Net outflow ∮ v · da', isFinite(tot) ? fmt(tot) : '—'], ['Outflow ÷ volume', isFinite(tot) ? fmt(info.div) : '—'], ['Through x, y, z faces', info.pair.map(fmt).join(',  ')], ['The box is', !isFinite(tot) ? '—' : inside ? 'around the point source: all of it comes out' : Math.abs(info.div) < 0.03 ? 'neither: in = out' : info.div > 0 ? 'a source (more out)' : 'a sink (more in)']]);
+      readouts(ui.ro, [['∇ · v at the box centre', isFinite(dv) ? fmt(dv) : '—'], ['Net outflow ∮ v · da', isFinite(tot) ? fmt(tot) : '—'], preset.thm ? ['Sources inside ∫ (∇ · v) dτ', fmt(volInt(F, c, h, false))] : ['Outflow ÷ volume', isFinite(tot) ? fmt(info.div) : '—'], ['Through x, y, z faces', info.pair.map(fmt).join(',  ')], ['The box is', !isFinite(tot) ? '—' : inside ? 'around the point source: all of it comes out' : Math.abs(info.div) < 0.03 ? 'neither: in = out' : info.div > 0 ? 'a source (more out)' : 'a sink (more in)']]);
     };
     const paint = () => {
       const D = DIVF[ui.p.f], F = D.F, Pj = proj(), c = [ui.p.px, ui.p.py, ui.p.pz], h = ui.p.h, items = [];
@@ -464,7 +467,7 @@
   };
   window.mountLaplacian = function (el, preset = {}) {
     const ui = shell(el, 'Try it: the Laplacian compares a point with its neighbours',
-      'The circle samples T all around the probe. If the average on the circle is higher than the centre (a dip), ∇²T > 0: on a stretched rubber sheet the tension pulls this point up. If it is lower (a bump), ∇²T < 0 and the tension pulls it down. For small circles, average − centre ≈ (ρ²/4) ∇²T. Drag on the map to move the probe.',
+      'The circle samples the height u all around the probe. If the average on the circle is higher than the centre (a dip), ∇²u > 0: on a stretched rubber sheet the tension pulls this point up. If it is lower (a bump), ∇²u < 0 and the tension pulls it down. For small circles, average − centre ≈ (ρ²/4) ∇²u. Drag on the map to move the probe.',
       [{ type: 'select', key: 'f', label: 'Function', value: preset.f || 'bump', options: Object.entries(LAPF).map(([k, v]) => [k, v.label]) },
        { key: 'px', label: 'Probe x', min: -3.4, max: 3.4, step: 0.1, value: preset.px ?? 0.4 },
        { key: 'py', label: 'Probe y', min: -1.5, max: 1.5, step: 0.1, value: preset.py ?? 0.2 },
@@ -480,11 +483,12 @@
       for (let k = 0; k < 12; k++) { const a = 2 * Math.PI * k / 12; g += `<circle cx="${X(px + rho * Math.cos(a)).toFixed(1)}" cy="${Y(py + rho * Math.sin(a)).toFixed(1)}" r="2.5" fill="${C.ink}"/>`; }
       g += probe(px, py, Math.abs(ex) < 0.05 ? C.ink : ex > 0 ? C.pos : C.sky);
       ui.svg.innerHTML = g;
-      readouts(ui.ro, [['T at the centre', f2(c)], ['Average on the circle', f2(avg)], ['∇²T ≈ 4(average − centre)/ρ²', f2(est)], ['∇²T (exact)', f2(ex)], ['Heat flow says', Math.abs(ex) < 0.05 ? 'no change: equals its neighbours' : ex > 0 ? 'warms up (neighbours hotter)' : 'cools down (neighbours colder)']]);
+      readouts(ui.ro, [['u at the centre', f2(c)], ['Average on the circle', f2(avg)], ['∇²u ≈ 4(average − centre)/ρ²', f2(est)], ['∇²u (exact)', f2(ex)], ['A stretched sheet here is', Math.abs(ex) < 0.05 ? 'in balance: equals its neighbours' : ex > 0 ? 'pulled up (neighbours higher)' : 'pulled down (neighbours lower)']]);
     };
     dragProbe(el, ui, draw);
     ui.onChange(draw); draw();
   };
 
+  window.Sims9Kit = { txt, ln, DASH, layout, setSlider, dX, dY, heat, axes2, ramp, mix, still };
   window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { deriv: window.mountDeriv, gradhill: window.mountGradHill, delop: window.mountDelOp, divflow: window.mountDivFlow, curlwheel: window.mountCurlWheel, prodrule: window.mountProdRule, laplacian: window.mountLaplacian });
 }

@@ -169,6 +169,18 @@
       blurb: 'A paddle wheel turns where the flow has curl, at half the curl.', tries: ['In the river, the wheel turns near the banks but not in the middle.', 'In the bathtub vortex, the water circles but the wheel does not turn.'] },
     { id: 'prodrule', title: 'Product rule as a growing rectangle', type: 'prodrule', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
       blurb: 'd(fg) = f dg + g df: two strips, plus a corner that vanishes.', tries: ['Make dt small: the gold corner disappears.', 'Rocket: the mass strip is negative, yet momentum still grows.'] },
+    { id: 'workpath', title: 'Work along a path: the line integral', type: 'workpath', preset: {}, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
+      blurb: 'W = ∫ F · dl: add up F · dl along the path. For conservative forces every path gives the same work.', tries: ['Gravity: compare the straight path with the L-shaped one. Same work.', 'Whirlpool: the round trip gives non-zero work.'] },
+    { id: 'fluxframe', title: 'Flux of water through a tilted frame', type: 'fluxframe', preset: {}, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
+      blurb: 'The surface integral ∫ v · da counts the water crossing a surface each second.', tries: ['Tilt the frame to 90°: the water slides past and the flux is zero.', 'Turn it past 90°: the flux becomes negative.'] },
+    { id: 'ftc', title: 'Fundamental theorem: adding up small steps', type: 'ftc', preset: {}, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
+      blurb: 'Add up the small changes v dt and you get the total change x(b) − x(a).', tries: ['Increase the number of steps: the difference goes to zero.', 'Braking car: past t = 8 s the velocity is negative and the steps go down.'] },
+    { id: 'gradpath', title: 'Climbing a hill: the gradient theorem', type: 'gradpath', preset: {}, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
+      blurb: 'The line integral of ∇h depends only on the end points: the total climb minus descent is h(b) − h(a).', tries: ['Try the zig-zag route: more climbing and more descending, same difference.', 'Closed loop: the answer is zero.'] },
+    { id: 'divthm', title: 'Divergence theorem: sources inside = flow out', type: 'divthm', preset: {}, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
+      blurb: 'The volume integral of ∇ · v equals the flux out through the closed surface.', tries: ['Change the size of the sphere: both numbers change together.', 'Uniform flow: both are zero.'] },
+    { id: 'stokes', title: "Stokes' theorem: circulation = spin inside", type: 'stokes', preset: {}, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
+      blurb: 'The circulation around a loop equals the surface integral of the curl inside it.', tries: ['Vortex: put the loop round the core, then move it away.', 'Uniform stream: no wheel spins and the circulation is zero.'] },
     { id: 'laplacian', title: 'Laplacian: compare with the neighbours', type: 'laplacian', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
       blurb: 'The Laplacian measures how a point differs from the average around it, which is what the tension in a stretched sheet responds to.', tries: ['On the bump the centre is higher than its ring: ∇²u < 0.', 'For the unloaded sheet u = x² − y² the ring average always equals the centre.'] },
     { id: 'divcurl', title: 'Divergence and curl', type: 'vecfield', preset: { f: 'radial', px: 1.2, py: 0.6 }, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
@@ -208,7 +220,7 @@
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img alt="${a}" src="${safeUrl(u, base)}" loading="lazy">`)
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${safeUrl(u, base)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
-      .replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')
+      .replace(/([A-Za-zθφψ)∫∮])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
       .replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
   }
@@ -230,7 +242,7 @@
         flush();
         const end = t, body = [];
         while (++i < lines.length && lines[i].trim() !== end) body.push(lines[i]);
-        out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/\[\[(det|mat)\s+([^\]]+)\]\]/g, (_, k, b) => { const rows = b.split(';').map(r => r.split(',').map(c => c.trim())); return `<span class="mx ${k}" style="--c:${rows[0].length}">${rows.map(r => r.map(c => `<span>${c}</span>`).join('')).join('')}</span>`; }).replace(/([A-Za-zθφψ)])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
+        out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/\[\[(det|mat)\s+([^\]]+)\]\]/g, (_, k, b) => { const rows = b.split(';').map(r => r.split(',').map(c => c.trim())); return `<span class="mx ${k}" style="--c:${rows[0].length}">${rows.map(r => r.map(c => `<span>${c}</span>`).join('')).join('')}</span>`; }).replace(/([A-Za-zθφψ)∫∮])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
         continue;
       }
       if (!t) { flush(); continue; }

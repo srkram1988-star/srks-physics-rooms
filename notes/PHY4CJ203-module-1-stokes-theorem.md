@@ -1,0 +1,79 @@
+---
+title: "The Fundamental Theorem for Curls"
+date: 2026-12-13
+order: 19
+---
+
+Reference: Griffiths, *Introduction to Electrodynamics*, section 1.3.5 (Eq. 1.57, Example 1.11). This note explains the ideas in my own words.
+
+## 1. The theorem
+
+$$
+∫_S (∇ × v) · da = ∮_P v · dl
+$$
+
+This is called **Stokes' theorem**. Once again: the integral of a derivative (the curl) over a region (a patch of surface S) equals the function on the boundary of that region (the closed line P around the edge of the patch). The boundary term is a closed line integral.
+
+The closed line integral ∮ v · dl is called the **circulation** of v around the loop.
+
+## 2. Geometrical interpretation: total spin = flow around the edge
+
+The curl measures how much a field swirls. A tiny paddle wheel placed in the flow spins at ½(∇ × v). The surface integral of the curl adds up all this spin over the whole surface: it is the **total amount of swirl**. Stokes' theorem says we can find the same number just by going round the **edge** and measuring how much the flow follows the boundary.
+
+Why? Imagine the surface divided into many tiny squares, each with its own small circulation. Along every inside edge, two neighbouring squares are travelled in **opposite** directions, so their contributions cancel. Only the outer edge is left uncancelled. So the sum of all the tiny circulations (the total curl) equals the circulation around the outer boundary.
+
+### Which way round?
+
+Use the **right-hand rule**: curl the fingers of your right hand in the direction you go round the loop, and your thumb gives the direction of da. Going the other way round flips both sides, so the theorem still holds.
+
+### The surface does not matter
+
+Many surfaces share the same edge. Bend a wire into a loop and dip it in soapy water: the soap film is one surface with that edge. Blow on it and the film bulges out into a different surface with the same edge. Stokes' theorem says the flux of the curl is the same through both, because the right side only uses the edge.
+
+- **Corollary 1:** ∫ (∇ × v) · da depends only on the boundary line, not on the particular surface.
+- **Corollary 2:** ∮ (∇ × v) · da = 0 for any **closed** surface, because a closed surface (like a balloon with its mouth shrunk to a point) has no boundary line at all.
+
+> **SRK's tip:** A loop around a whirlpool has a large circulation. A loop in a flow without curl has zero circulation, even if the water is moving fast and the loop is large.
+
+Try it below. Choose a flow and place the loop. The loop is coloured green where the flow goes with you (counter-clockwise) and red where it goes against you. The paddle wheels inside spin at ½(∇ × v). The circulation and the total spin inside always agree. In the bathtub vortex, put the loop around the core: you get the full circulation. Move the loop off the core: green and red parts cancel and the circulation drops to zero, and no wheel inside spins.
+
+[[sim:stokes]]
+
+## 3. Physical examples
+
+- **A rotating turntable:** v = ω × r, so ∇ × v = 2ω everywhere. For a circle of radius R about the centre, the circulation is v × (length) = (ωR)(2πR) = 2πωR², and the total spin is 2ω × πR² = 2πωR². ✓
+- **A bathtub vortex:** outside its core the curl is zero, but any loop around the core has the same circulation. All the curl is packed into the core, so every loop that encloses the core "sees" the same amount of spin.
+- **Stirring a cup of tea:** the circulation of the tea around the rim of the cup measures how hard it was stirred. Friction with the walls slowly reduces it.
+- **Conservative forces:** if ∇ × F = 0 everywhere, Stokes' theorem gives ∮ F · dl = 0 for every loop: the force does no net work around any closed path. This is another way to recognise a conservative force (gravity, springs).
+
+## 4. Worked examples
+
+### Example A (Griffiths Example 1.11)
+
+Let v = (2xz + 3y²) ŷ + (4yz²) ẑ, and take the unit square in the yz plane (x = 0, 0 ≤ y, z ≤ 1), with da pointing along x̂ (so the loop goes counter-clockwise when seen from +x).
+
+**Surface side.** ∇ × v = (4z² − 2x) x̂ + 2z ẑ. On the square x = 0 and da = dy dz x̂, so
+
+$$
+∫ (∇ × v) · da = ∫₀¹∫₀¹ 4z² dy dz = 4/3
+$$
+
+**Line side.** Four edges, always with dl = dx x̂ + dy ŷ + dz ẑ and the limits giving the direction:
+- (i) z = 0, y from 0 to 1: v · dl = 3y² dy, giving 1.
+- (ii) y = 1, z from 0 to 1: v · dl = 4z² dz, giving 4/3.
+- (iii) z = 1, y from 1 to 0: v · dl = 3y² dy, giving −1.
+- (iv) y = 0, z from 1 to 0: v · dl = 0, giving 0.
+
+Total: 1 + 4/3 − 1 + 0 = **4/3**. ✓
+
+### Example B: a whirlpool force does work around a loop
+
+A boat in a whirlpool is pushed by a force F = k(−y x̂ + x ŷ). Then ∇ × F = 2k ẑ. Taking the boat once around a circle of radius R, Stokes' theorem gives the work at once:
+
+$$
+∮ F · dl = ∫ (∇ × F) · da = 2k × πR² = 2πkR²
+$$
+
+The force does positive work on every lap, so it is not conservative.
+
+> **Summary:** ∫_S (∇ × v) · da = ∮_P v · dl. The total swirl through a surface equals the circulation around its edge. The surface can be any surface with that edge. If the curl is zero everywhere, every circulation is zero (conservative forces).
