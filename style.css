@@ -385,3 +385,4 @@ p .katex,li .katex,td .katex{font-size:1.05em}
 .unitfold.is-open>summary .fold-btn::before{border-color:#070b1a}
 .unitfold>.foldbody{padding:4px 14px 2px;transform-origin:top center}
 @media(max-width:600px){.unitfold>summary{padding:14px 14px}.unitfold>.foldbody{padding:2px 6px 0}.unithead h3{font-size:1.15rem}}
+.problem .pyq{display:inline-block;margin-left:.4rem;padding:.1rem .55rem;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.02em;background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(167,139,250,.22));color:#fcd34d;border:1px solid rgba(251,191,36,.45);vertical-align:middle}

@@ -3767,6 +3767,162 @@
    "solution": [
     "v = s ω φ̂."
    ]
+  },
+  {
+   "pyq": "CSIR-NET June 2011",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "The component of vector b perpendicular to vector a is",
+   "options": [
+    "(a × b) × a / a²",
+    "(a · b) a / a²",
+    "a × (a × b) / a²",
+    "(a × b) / a"
+   ],
+   "answer": 0,
+   "solution": [
+    "BAC-CAB: (a × b) × a = −a × (a × b) = b(a·a) − a(a·b).",
+    "Dividing by a²: b − (a·b)a/a². That is b minus its part along a, so it is the part of b perpendicular to a.",
+    "Option 3 gives the same vector with the opposite sign.",
+    "Source: NET/JRF previous-year compilation (Payyanur College). Wording may differ slightly from the original paper; the answer was re-worked here."
+   ],
+   "id": "m1pyq1"
+  },
+  {
+   "pyq": "CSIR-NET June 2013",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "n is a unit vector making an angle of 120° with the unit vector i. For u = a i + b n and v = a n + b i (a, b > 0), the angle between u and v is 60° when",
+   "options": [
+    "b = a",
+    "b = a/2",
+    "b = a/3",
+    "b = 3a"
+   ],
+   "answer": 1,
+   "solution": [
+    "i·n = cos120° = −1/2.",
+    "u·v = −a²/2 + 2ab − b²/2, and |u|² = |v|² = a² + b² − ab.",
+    "Set u·v = ½|u||v|: −a² + 4ab − b² = a² + b² − ab, so 2a² − 5ab + 2b² = 0, i.e. (2a − b)(a − 2b) = 0.",
+    "So b = a/2 (or b = 2a). Of the options, b = a/2.",
+    "Source: NET/JRF previous-year compilation (Payyanur College). Wording may differ slightly from the original paper; the answer was re-worked here."
+   ],
+   "id": "m1pyq2"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2011",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "The equation of the plane tangent to the surface xyz = 8 at the point (1, 2, 4) is",
+   "options": [
+    "x + 2y + 4z = 21",
+    "4x + 2y + z = 12",
+    "4x + 2y + z = 14",
+    "x + y + z = 7"
+   ],
+   "answer": 1,
+   "solution": [
+    "The normal to a level surface f = const is ∇f. For f = xyz, ∇f = (yz, xz, xy) = (8, 4, 2) at (1, 2, 4).",
+    "Tangent plane: 8(x − 1) + 4(y − 2) + 2(z − 4) = 0, i.e. 4x + 2y + z = 12.",
+    "Source: NET/JRF previous-year compilation (Payyanur College). Wording may differ slightly from the original paper; the answer was re-worked here."
+   ],
+   "id": "m1pyq3"
+  },
+  {
+   "pyq": "CSIR-NET June 2012",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "A vector perpendicular to the plane x + y + z = 5 is",
+   "options": [
+    "i + j",
+    "j + k",
+    "i + j + k",
+    "2i + 3j + 5k"
+   ],
+   "answer": 2,
+   "solution": [
+    "The plane is a level surface of f = x + y + z, and ∇f is normal to every level surface.",
+    "∇f = i + j + k.",
+    "Source: NET/JRF previous-year compilation (Payyanur College). Wording may differ slightly from the original paper; the answer was re-worked here."
+   ],
+   "id": "m1pyq4"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2014",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "For the position vector r = x i + y j + z k, the divergence and curl are",
+   "options": [
+    "∇·r = 0, ∇×r = r",
+    "∇·r = 3, ∇×r = r",
+    "∇·r = 1, ∇×r = 0",
+    "∇·r = 3, ∇×r = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "∇·r = ∂x/∂x + ∂y/∂y + ∂z/∂z = 3: r spreads out from every point, like a uniform expansion.",
+    "∇×r = 0, since each component depends only on its own coordinate: no swirl.",
+    "Source: CSIR-NET question list at S N Bose Physics Learning Centre. Wording and option order are reconstructed; the answer was re-worked here."
+   ],
+   "id": "m1pyq5"
+  },
+  {
+   "pyq": "CSIR-NET June 2024",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "For the vector field B = k xyz r̂ (k a constant, r̂ the radial unit vector), the vorticity ∇ × B is",
+   "options": [
+    "zero everywhere",
+    "parallel to B everywhere",
+    "along the z axis everywhere",
+    "perpendicular to B everywhere"
+   ],
+   "answer": 3,
+   "solution": [
+    "Write B = g(r) r with g = kxyz/r.",
+    "Product rule: ∇×(g r) = g(∇×r) + (∇g)×r = (∇g)×r, since ∇×r = 0.",
+    "A cross product with r is perpendicular to r, hence to B (which points along r̂). It is not zero in general, because ∇g is not radial.",
+    "Source: CSIR-NET question list at S N Bose Physics Learning Centre. Wording and option order are reconstructed; the answer was re-worked here."
+   ],
+   "id": "m1pyq6"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2013",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "For A = yz i + xz j + xy k, the line integral ∮ A·dl around the rectangle with corners (0,0,0), (a,0,0), (a,b,0), (0,b,0) is",
+   "options": [
+    "ab",
+    "0",
+    "a²b²",
+    "2ab"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇×A = (x − x) i + (y − y) j + (z − z) k = 0.",
+    "By Stokes, ∮A·dl = ∫(∇×A)·da = 0. (Indeed A = ∇(xyz), so the gradient theorem gives zero round any closed loop.)",
+    "Source: NET/JRF previous-year compilation (Payyanur College). Wording may differ slightly from the original paper; the answer was re-worked here."
+   ],
+   "id": "m1pyq7"
+  },
+  {
+   "pyq": "CSIR-NET June 2026",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "In spherical polar coordinates, ∂θ̂/∂φ equals",
+   "options": [
+    "cos θ φ̂",
+    "sin θ φ̂",
+    "−cos θ φ̂",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "θ̂ = cos θ cos φ x̂ + cos θ sin φ ŷ − sin θ ẑ.",
+    "∂θ̂/∂φ = cos θ (−sin φ x̂ + cos φ ŷ) = cos θ φ̂.",
+    "Source: CSIR-NET question list at S N Bose Physics Learning Centre. Wording and option order are reconstructed; the answer was re-worked here."
+   ],
+   "id": "m1pyq8"
   }
  ]
 }
