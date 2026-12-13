@@ -309,6 +309,7 @@
     try { sessionStorage.setItem('pr-notes', JSON.stringify({ t: Date.now(), files })); } catch {}
     return files;
   }
+  const NOTE_V = ((document.currentScript && /[?&]v=(\d+)/.exec(document.currentScript.src)) || [, Date.now()])[1];
   function loadNotes() {
     return notesP || (notesP = (async () => {
       let files;
@@ -320,7 +321,7 @@
         n.k = n.code ? key(n.code, n.module - 1) : null;
         if (n.pdf) { n.title = pretty(m ? m[3] : file.replace(/\.pdf$/i, '')) || `Module ${n.module} notes`; return n; }
         try {
-          let text = await fetch(`notes/${encodeURIComponent(file)}`).then(r => r.ok ? r.text() : '');
+          let text = await fetch(`notes/${encodeURIComponent(file)}?v=${NOTE_V}`, { cache: 'no-cache' }).then(r => r.ok ? r.text() : '');
           const fm = /^---\s*\n([\s\S]*?)\n---\s*\n?/.exec(text);
           if (fm) {
             text = text.slice(fm[0].length);
