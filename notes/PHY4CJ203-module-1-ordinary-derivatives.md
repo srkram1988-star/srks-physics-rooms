@@ -16,7 +16,7 @@ $$
 df = (df/dx) dx
 $$
 
-In words: **the derivative tells you how fast f changes when you nudge x**. If df/dx is small, f hardly responds to a change in x. If df/dx is large, a tiny change in x makes a big change in f. The sign tells you whether f goes up (positive) or down (negative) as x increases.
+In words: **the derivative tells you how fast f changes when you push x slightly**. If df/dx is small, f hardly responds to a change in x. If df/dx is large, a tiny change in x makes a big change in f. The sign tells you whether f goes up (positive) or down (negative) as x increases.
 
 ## 2. Geometrical interpretation: the slope
 
