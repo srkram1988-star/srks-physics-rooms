@@ -212,8 +212,9 @@
   // Step-by-step problem solvers (solvers.js), per module.
   const SOLVER_SETS = { 'PHY4CJ203-0': ['scaleadd', 'distrib', 'assoc', 'cubediag', 'planenormal', 'triple', 'separation', 'vectorops', 'gradient', 'divcurl', 'coords'], 'PHY4CJ203-1': ['superpos', 'gausssym', 'capacitor'], 'PHY4CJ203-2': ['lorentzsolve', 'bsource', 'vecpot'] };
   const solverBox = id => `<div class="solverbox" data-solver="${esc(id)}"></div>`;
-  const mountSolvers = root => root.querySelectorAll('[data-solver]').forEach(el => window.mountSolver && window.mountSolver(el, el.dataset.solver));
-  const mountSims = root => root.querySelectorAll('.sim').forEach(el => (MOUNT()[el.dataset.type] || window.mountOscillator)(el, JSON.parse(el.dataset.preset)));
+  const lazySkip = el => { if (el.dataset.m || el.closest('details:not([open])')) return true; el.dataset.m = 1; return false; };
+  const mountSolvers = root => root.querySelectorAll('[data-solver]').forEach(el => !lazySkip(el) && window.mountSolver && window.mountSolver(el, el.dataset.solver));
+  const mountSims = root => root.querySelectorAll('.sim').forEach(el => !lazySkip(el) && (MOUNT()[el.dataset.type] || window.mountOscillator)(el, JSON.parse(el.dataset.preset)));
   const simBox = (type, preset) => `<div class="sim" data-type="${esc(type)}" data-preset='${esc(JSON.stringify(preset || {}))}'></div>`;
   const courseTitle = k => (modOf(k) || {}).c?.title || '';
   const simCard = s => `<a class="glass labcard" href="#sim-${s.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${s.pic || T.wave}</svg><h4>${esc(s.title)}</h4><small>${esc(courseTitle(s.k))}</small></a>`;
@@ -650,14 +651,18 @@
     let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
     let score = { right: 0, tried: 0 }, chat = null;
 
+    const unitNo = u => { const x = /(\d+)/.exec(String(u || '')); return x ? +x[1] : 99; };
+    const unitName = u => { if (u === 99) return 'Other'; const f = m.units.find(x => new RegExp('^\\s*' + u + '\\.').test(x)) || m.units[u - 1] || ''; return String(f).replace(/^\s*\d+\.\s*/, ''); };
+    const TOPIC = (meta, title, body) => `<details class="lesson notefold"><summary><div><div class="unit">${esc(meta)}</div><h2>${esc(title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${body}</div></details>`;
+    const byUnit = (items, uOf, render, noun) => [...new Set(items.map(uOf))].sort((a, b) => a - b).map(u => {
+      const list = items.filter(x => uOf(x) === u);
+      return `<details class="unitfold"><summary><div class="unithead">${u === 99 ? '' : `<span>Unit ${u}</span>`}<h3>${esc(unitName(u))}</h3><small>${list.length} ${noun}${list.length === 1 ? '' : 's'}</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${list.map(render).join('')}</div></details>`;
+    }).join('');
+    const simUnit = s => unitNo(ch && ch.lessons[s.lesson] ? ch.lessons[s.lesson].unit : (s.lesson != null ? 'Unit ' + (s.lesson + 1) : ''));
     const NOTEFOLD = n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`;
     const panel = () => {
       if (tab === 'notes') return notes.length
-        ? (notes.some(n => n.unit) ? [...new Set(notes.map(n => +n.unit || 99))].sort((a, b) => a - b).map(u => {
-            const name = u === 99 ? 'Other notes' : String(m.units[u - 1] || '').replace(/^\s*\d+\.\s*/, '');
-            const list = notes.filter(n => (+n.unit || 99) === u);
-            return `<details class="unitfold"><summary><div class="unithead">${u === 99 ? '' : `<span>Unit ${u}</span>`}<h3>${esc(name)}</h3><small>${list.length} topic${list.length === 1 ? '' : 's'}</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${list.map(NOTEFOLD).join('')}</div></details>`;
-          }).join('') : notes.map(NOTEFOLD).join(''))
+        ? (notes.some(n => n.unit) ? byUnit(notes, n => +n.unit || 99, NOTEFOLD, 'topic') : notes.map(NOTEFOLD).join(''))
         : `<div class="glass pad empty"><h3>No SRK's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
            </div>`;
       if (tab === 'concepts') {
@@ -667,12 +672,12 @@
           <nav class="toc">${ch.lessons.map((l, i) => `<a href="#" data-jump="u${i}"><small>${esc(l.unit)}</small>${esc(l.title)}</a>`).join('')}</nav>
           <div>${ch.lessons.map((l, i) => `<article class="lesson" id="u${i}"><div class="unit">${esc(l.unit)}</div><h2>${esc(l.title)}</h2>${l.blocks.map(block).join('')}</article>`).join('')}${units}</div></div>`;
       }
-      if (tab === 'sim') return sims.map(s => `<div class="simpage"><div><h2 class="simtitle">${esc(s.title)}</h2><p class="meta">${esc(s.blurb)}</p>${simBox(s.type, s.preset)}</div>
-          <aside><div class="glass pad"><h3>Things to try</h3><ol>${s.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></aside></div>`).join('');
-      if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the Practice questions.</p>${solvers.map(solverBox).join('')}`;
+      if (tab === 'sim') return byUnit(sims, simUnit, s => TOPIC('Simulator', s.title, `<div class="simpage"><div><p class="meta">${esc(s.blurb)}</p>${simBox(s.type, s.preset)}</div>
+          <aside><div class="glass pad"><h3>Things to try</h3><ol>${s.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></aside></div>`), 'simulator');
+      if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the Practice questions.</p>${byUnit(solvers, id => unitNo((window.SOLVERS && window.SOLVERS[id] || {}).unit), id => TOPIC('Problem solver', (window.SOLVERS && window.SOLVERS[id] || {}).title || id, solverBox(id)), 'solver')}`;
       if (tab === 'practice') return `<div class="score"><span id="score">Score: 0 / 0</span><button class="linkbtn" data-restart>Start over</button></div>
-        ${ch.problems.map((p, i) => `<div class="problem" data-p="${i}"><div class="unit">Q${i + 1} · ${esc(p.unit)}</div><p>${esc(p.question)}</p>
-          ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`).join('')}`;
+        ${byUnit(ch.problems.map((p, i) => ({ p, i })), x => unitNo(x.p.unit), ({ p, i }) => `<div class="problem" data-p="${i}"><div class="unit">Q${i + 1} · ${esc(p.unit)}</div><p>${esc(p.question)}</p>
+          ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`, 'question')}`;
       return '<div id="modchat" class="askwide"></div>';
     };
 
@@ -762,12 +767,12 @@
     e.preventDefault();
     const closing = d.classList.contains('is-open') || (d.open && !d._anim);
     d.classList.toggle('is-open', !closing);
-    if (!d.animate) { d.open = !closing; return; }
+    if (!d.animate) { d.open = !closing; if (!closing) { mountSims(d); mountSolvers(d); } return; }
     if (d._anim) d._anim.cancel();
     if (d._fade) d._fade.cancel();
     const start = d.offsetHeight, edge = d.offsetHeight - d.clientHeight;
     d.style.overflow = 'hidden'; d.style.height = start + 'px';
-    if (!closing) d.open = true;
+    if (!closing) { d.open = true; mountSims(d); mountSolvers(d); }
     const end = closing ? s.offsetHeight + edge : s.offsetHeight + body.offsetHeight + edge;
     const ms = Math.min(750, 320 + Math.abs(end - start) * 0.12);
     d._anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: ms, easing: closing ? 'cubic-bezier(.4,0,.2,1)' : 'cubic-bezier(.16,1,.3,1)' });
