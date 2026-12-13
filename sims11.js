@@ -9,16 +9,36 @@
     items.forEach(([c, t, kind], i) => { const yy = y + 16 + i * 19; g += (kind === 'dot' ? dot(x + 20, yy, c, 4.5) : kind === 'arrow' ? arrow(x + 8, yy, x + 32, yy, c, 1, 2.4) : ln(x + 8, yy, x + 32, yy, c, 3)) + txt(x + 40, yy + 4, t, '#e2e8f0', 11.5, 'start'); });
     return g;
   };
-  const projector = (yaw, elev, SC, zc = 0) => {
-    const ph = yaw * RAD, e = elev * RAD, cp = Math.cos(ph), sp = Math.sin(ph), ce = Math.cos(e), se = Math.sin(e);
-    return (x, y, z) => { const xr = x * cp - y * sp, yr = x * sp + y * cp; return [VW / 2 + SC * xr, VH / 2 + 10 - SC * (yr * se + (z - zc) * ce), yr * ce - z * se]; };
-  };
-  const drag3D = (ui, get, set, paint) => {
+  // Free 3D rotation: R holds the screen-right, screen-up and depth axes (rows) in world coordinates.
+  const viewFrom = (yaw, elev) => { const ph = yaw * RAD, e = elev * RAD, cp = Math.cos(ph), sp = Math.sin(ph), ce = Math.cos(e), se = Math.sin(e); return [[cp, -sp, 0], [sp * se, cp * se, ce], [sp * ce, cp * ce, -se]]; };
+  const makeProj = (R, SC, zc = 0) => (x, y, z) => { const v = [x, y, z - zc]; return [VW / 2 + SC * dotp(R[0], v), VH / 2 + 10 - SC * dotp(R[1], v), dotp(R[2], v)]; };
+  const turn = (R, i, j, a) => { const c = Math.cos(a), s = Math.sin(a), ri = R[i], rj = R[j]; R[i] = ri.map((v, k) => c * v + s * rj[k]); R[j] = rj.map((v, k) => -s * ri[k] + c * v); };
+  const unit = v => { const m = Math.hypot(...v) || 1; return v.map(c => c / m); };
+  const ortho = R => { R[0] = unit(R[0]); const d = dotp(R[1], R[0]); R[1] = unit(R[1].map((v, k) => v - d * R[0][k])); const a = R[0], b = R[1]; R[2] = [-(a[1] * b[2] - a[2] * b[1]), -(a[2] * b[0] - a[0] * b[2]), -(a[0] * b[1] - a[1] * b[0])]; };
+  const drag3D = (ui, R, home, paint) => {
     let d = null;
-    ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab'; ui.svg.style.userSelect = 'none';
-    ui.svg.addEventListener('pointerdown', e => { e.preventDefault(); d = { x: e.clientX, y: e.clientY, v: get() }; ui.svg.setPointerCapture(e.pointerId); });
-    ui.svg.addEventListener('pointermove', e => { if (!d) return; set(d.v[0] - (e.clientX - d.x) * 0.5, Math.max(-5, Math.min(80, d.v[1] + (e.clientY - d.y) * 0.3))); paint(); });
+    ui.svg.style.touchAction = 'none'; ui.svg.style.cursor = 'grab'; ui.svg.style.userSelect = 'none';
+    ui.svg.addEventListener('pointerdown', e => { e.preventDefault(); d = { x: e.clientX, y: e.clientY }; ui.svg.setPointerCapture(e.pointerId); });
+    ui.svg.addEventListener('pointermove', e => {
+      if (!d) return; const k = 0.011 * VW / (ui.svg.clientWidth || VW), dx = e.clientX - d.x, dy = e.clientY - d.y; d = { x: e.clientX, y: e.clientY };
+      turn(R, 0, 2, -dx * k); turn(R, 1, 2, dy * k); ortho(R); paint();
+    });
     const up = () => { d = null; }; ui.svg.addEventListener('pointerup', up); ui.svg.addEventListener('pointercancel', up);
+    ui.svg.addEventListener('dblclick', () => { R.splice(0, 3, ...home()); paint(); });
+  };
+  let gid = 0;
+  const hull = pts => { // convex hull (monotone chain) of 2D points
+    const P = pts.map(p => [p[0], p[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], hi = [];
+    for (const p of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of P.slice().reverse()) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  };
+  const poly = (pts, fill, stroke = 'none', w = 1.2) => `<polygon points="${pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const glassSphere = (Pj, r, SC, id) => { const o = Pj(0, 0, 0); return `<defs><radialGradient id="${id}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#bae6fd" stop-opacity=".30"/><stop offset=".55" stop-color="#38bdf8" stop-opacity=".12"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".28"/></radialGradient></defs><circle cx="${o[0].toFixed(1)}" cy="${o[1].toFixed(1)}" r="${(SC * r).toFixed(1)}" fill="url(#${id})" stroke="rgba(125,211,252,.55)" stroke-width="1.4"/>`; };
+  const glassCyl = (Pj, s, z0, z1, id) => {
+    const ring = h => Array.from({ length: 72 }, (_, i) => Pj(s * Math.cos(i * 5 * RAD), s * Math.sin(i * 5 * RAD), h)), b = ring(z0), t = ring(z1);
+    return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa" stop-opacity=".26"/><stop offset=".35" stop-color="#bae6fd" stop-opacity=".16"/><stop offset=".7" stop-color="#38bdf8" stop-opacity=".08"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".26"/></linearGradient></defs>`
+      + poly(hull(b.concat(t)), `url(#${id})`, 'rgba(125,211,252,.55)', 1.4) + poly(t, 'rgba(186,230,253,.10)', 'rgba(125,211,252,.45)', 1.2) + poly(b, 'rgba(186,230,253,.05)', 'rgba(125,211,252,.30)', 1);
   };
   const add = (a, b) => a.map((v, i) => v + b[i]), mul = (a, k) => a.map(v => v * k), dotp = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const sph = (r, t, p) => [r * Math.sin(t) * Math.cos(p), r * Math.sin(t) * Math.sin(p), r * Math.cos(t)];
@@ -49,16 +69,16 @@
   const SM = { unit: 'Unit vectors r̂, θ̂, φ̂ at P', vol: 'Volume element dτ', move: 'Moving bob: the unit vectors turn' };
   window.mountSphCoord = function (el, preset = {}) {
     const ui = shell(el, 'Try it: spherical coordinates (r, θ, φ) in 3D',
-      'P is a point at distance r from the origin. θ is measured down from the z axis, and φ is measured round from the x axis in the xy plane. The faint sphere has radius r: the gold circle through P is its meridian (φ fixed) and the green circle is its parallel (θ fixed). Choose what to show, change r, θ and φ, and drag the picture to turn it.',
+      'P is a point at distance r from the origin. θ is measured down from the z axis, and φ is measured round from the x axis in the xy plane. The see-through sphere has radius r: every point on it has the same r. the gold circle through P is its meridian (φ fixed) and the green circle is its parallel (θ fixed). Choose what to show, change r, θ and φ, and drag the picture to turn it any way you like (double-tap to reset the view).',
       [{ type: 'select', key: 'm', label: 'Show', value: preset.m || 'unit', options: Object.entries(SM) },
        { key: 'r', label: 'Distance r (m)', min: 0.5, max: 2.4, step: 0.1, value: 2 },
        { key: 'th', label: 'Polar angle θ (°)', min: 0, max: 180, step: 5, value: 60 },
        { key: 'ph', label: 'Azimuthal angle φ (°)', min: 0, max: 360, step: 5, value: 80 }]);
     layout(el, ui, 3);
     ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '600 / 400';
-    let yaw = -100, elev = 32, t = 0;
+    const home = () => viewFrom(-100, 32), V = home(), gs = 'gs' + (++gid); let t = 0;
     const paint = () => {
-      const m = ui.p.m, r = ui.p.r, Pj = projector(yaw, elev, 70);
+      const m = ui.p.m, r = ui.p.r, Pj = makeProj(V, 70);
       let th = ui.p.th * RAD, ph = (ui.p.ph + (m === 'move' ? W_OMEGA * t : 0)) * RAD;
       if (m === 'vol') th = Math.min(th, 155 * RAD);
       const P = sph(r, th, ph), rh = sph(1, th, ph), thh = [Math.cos(th) * Math.cos(ph), Math.cos(th) * Math.sin(ph), -Math.sin(th)], phh = [-Math.sin(ph), Math.cos(ph), 0];
@@ -66,6 +86,7 @@
       // faint sphere of radius r
       g += crv(Pj, u => sph(r, Math.PI / 2, u * 2 * Math.PI), 72, 'rgba(232,236,255,.16)', 1.2);
       [0, 60, 120].forEach(a => { g += crv(Pj, u => sph(r, u * 2 * Math.PI, a * RAD), 72, 'rgba(232,236,255,.10)', 1); });
+      g += glassSphere(Pj, r, 70, gs);
       g += crv(Pj, u => sph(r, u * Math.PI, ph), 60, 'rgba(253,230,138,.45)', 1.6);
       g += crv(Pj, u => sph(r, th, u * 2 * Math.PI), 72, 'rgba(52,211,153,.45)', 1.6);
       // construction: r, the drop to the xy plane, the angles
@@ -94,7 +115,7 @@
       g += m === 'vol'
         ? legend([[C.gold, 'Edge along r̂: dr', 'line'], [C.sky, 'Edge along θ̂: r dθ', 'line'], [GREEN, 'Edge along φ̂: r sinθ dφ', 'line']], 8, 8, 200)
         : legend([[C.gold, 'r̂: straight out from O', 'arrow'], [C.sky, 'θ̂: down the meridian', 'arrow'], [GREEN, 'φ̂: round the parallel', 'arrow'], [ROSE, 'Angle φ (in the xy plane)', 'line']], 8, 8, 200);
-      g += txt(VW - 12, 20, 'Drag to turn', '#9aa4c7', 12, 'end');
+      g += txt(VW - 12, 20, 'Drag to turn any way · double-tap to reset', '#9aa4c7', 12, 'end');
       ui.svg.innerHTML = g;
       // readouts
       const xyz = ['Cartesian point (x, y, z)', `(${f2(P[0])}, ${f2(P[1])}, ${f2(P[2])}) m`];
@@ -108,7 +129,7 @@
         readouts(ui.ro, [xyz, ['r̂', comp(rh)], ['θ̂', comp(thh)], ['φ̂', comp(phh)], ['r̂ · θ̂, θ̂ · φ̂, φ̂ · r̂', [dotp(rh, thh), dotp(thh, phh), dotp(phh, rh)].map(v => f2(Math.abs(v) < 5e-3 ? 0 : v)).join(', ')]]);
       }
     };
-    drag3D(ui, () => [yaw, elev], (a, b) => { yaw = a; elev = b; }, paint);
+    drag3D(ui, V, home, paint);
     ui.onChange(k => { if (k === 'm' || k === 'ph') t = 0; paint(); }); paint();
     if (!still) loop(el, dt => { if (ui.p.m === 'move') { t += dt; paint(); } });
   };
@@ -117,24 +138,25 @@
   const CM = { unit: 'Unit vectors ŝ, φ̂, ẑ at P', vol: 'Volume element dτ', move: 'Particle on a helix: ŝ and φ̂ turn' };
   window.mountCylCoord = function (el, preset = {}) {
     const ui = shell(el, 'Try it: cylindrical coordinates (s, φ, z) in 3D',
-      'P is a point at distance s from the z axis, at angle φ round from the x axis, and at height z. The faint cylinder has radius s: every point on it has the same s. Choose what to show, change s, φ and z, and drag the picture to turn it.',
+      'P is a point at distance s from the z axis, at angle φ round from the x axis, and at height z. The see-through cylinder has radius s: every point on it has the same s. Choose what to show, change s, φ and z, and drag the picture to turn it any way you like (double-tap to reset the view).',
       [{ type: 'select', key: 'm', label: 'Show', value: preset.m || 'unit', options: Object.entries(CM) },
        { key: 's', label: 'Distance from the z axis s (m)', min: 0.4, max: 2.2, step: 0.1, value: 1.6 },
        { key: 'ph', label: 'Angle φ (°)', min: 0, max: 360, step: 5, value: 50 },
        { key: 'z', label: 'Height z (m)', min: -1.2, max: 1.8, step: 0.1, value: 1.2 }]);
     layout(el, ui, 3);
     ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '600 / 400';
-    let yaw = -115, elev = 30, t = 0;
+    const home = () => viewFrom(-115, 30), V = home(), gs = 'gc' + (++gid); let t = 0;
     const VZ = 0.25; // rise speed (m/s) on the helix
     const zMove = () => { const span = 3.0, z0 = ui.p.z + VZ * t; return -1.2 + ((((z0 + 1.2) % span) + span) % span); };
     const paint = () => {
-      const m = ui.p.m, s = ui.p.s, Pj = projector(yaw, elev, 70, 0.25);
+      const m = ui.p.m, s = ui.p.s, Pj = makeProj(V, 70, 0.25);
       const ph = (ui.p.ph + (m === 'move' ? W_OMEGA * t : 0)) * RAD, z = m === 'move' ? zMove() : ui.p.z;
       const P = cyl(s, ph, z), sh = [Math.cos(ph), Math.sin(ph), 0], phh = [-Math.sin(ph), Math.cos(ph), 0], zh = [0, 0, 1];
       let g = axes(Pj, 2.6);
       // faint cylinder of radius s
       [-1.3, 0, 1.9].forEach(h => { g += crv(Pj, u => cyl(s, u * 2 * Math.PI, h), 72, h === 0 ? 'rgba(232,236,255,.2)' : 'rgba(232,236,255,.12)', 1.2); });
       [0, 90, 180, 270].forEach(a => { g += seg(Pj, cyl(s, a * RAD, -1.3), cyl(s, a * RAD, 1.9), 'rgba(232,236,255,.10)', 1); });
+      g += glassCyl(Pj, s, -1.3, 1.9, gs);
       g += crv(Pj, u => cyl(s, u * 2 * Math.PI, z), 72, 'rgba(52,211,153,.45)', 1.6);
       g += seg(Pj, cyl(s, ph, -1.3), cyl(s, ph, 1.9), 'rgba(253,230,138,.35)', 1.4);
       if (m === 'move') {
@@ -165,7 +187,7 @@
       g += m === 'vol'
         ? legend([[C.gold, 'Edge along ŝ: ds', 'line'], [GREEN, 'Edge along φ̂: s dφ', 'line'], [C.sky, 'Edge along ẑ: dz', 'line']], 8, 8, 190)
         : legend([[C.gold, 'ŝ: straight out from the z axis', 'arrow'], [GREEN, 'φ̂: round the circle', 'arrow'], [C.sky, 'ẑ: straight up', 'arrow'], [ROSE, m === 'move' ? 'Path of the particle (helix)' : 'Angle φ (in the xy plane)', 'line']], 8, 8, 225);
-      g += txt(VW - 12, 20, 'Drag to turn', '#9aa4c7', 12, 'end');
+      g += txt(VW - 12, 20, 'Drag to turn any way · double-tap to reset', '#9aa4c7', 12, 'end');
       ui.svg.innerHTML = g;
       const xyz = ['Cartesian point (x, y, z)', `(${f2(P[0])}, ${f2(P[1])}, ${f2(P[2])}) m`];
       if (m === 'vol') {
@@ -178,7 +200,7 @@
         readouts(ui.ro, [xyz, ['ŝ', comp(sh)], ['φ̂', comp(phh)], ['ẑ', comp(zh)], ['Distance from O: r = √(s² + z²)', f2(Math.hypot(s, z)) + ' m']]);
       }
     };
-    drag3D(ui, () => [yaw, elev], (a, b) => { yaw = a; elev = b; }, paint);
+    drag3D(ui, V, home, paint);
     ui.onChange(k => { if (k === 'm' || k === 'ph' || k === 'z') t = 0; paint(); }); paint();
     if (!still) loop(el, dt => { if (ui.p.m === 'move') { t += dt; paint(); } });
   };
