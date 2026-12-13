@@ -100,37 +100,102 @@
   const LAND = {
     hill: { label: 'A hill: height h(x, y)', f: (x, y) => 5 - 0.55 * (x - 0.6) ** 2 - 1.3 * (y - 0.2) ** 2 + 0.35 * (x - 0.6) * (y - 0.2), lo: -6, hi: 5.2, name: 'h', unit: 'm' },
     pass: { label: 'A mountain pass (saddle)', f: (x, y) => 0.35 * x * x - 1.1 * y * y + 2, lo: -2.5, hi: 7.6, name: 'h', unit: 'm' },
-    heater: { label: 'Temperature near a heater', f: (x, y) => 20 + 30 / Math.sqrt(x * x + y * y + 0.4), lo: 25, hi: 65, name: 'T', unit: '°C' },
+    heater: { label: 'Temperature near a heater (height shows T)', f: (x, y) => 20 + 30 / Math.sqrt(x * x + y * y + 0.4), lo: 25, hi: 65, cap: 60, name: 'T', unit: '°C' },
   };
   window.mountGradHill = function (el, preset = {}) {
-    const ui = shell(el, 'Try it: the gradient points uphill',
-      'Colours and contour lines show the landscape (bright = high). The gold arrow is ∇h at the probe: it points straight uphill, at right angles to the contour line, and its length is the steepest slope. The white arrow is a step dl in the direction you choose: the change is dh = ∇h · dl = |∇h| |dl| cos θ. Drag on the map to move the probe.',
+    const ui = shell(el, 'Try it: the gradient points uphill (3D hill)',
+      'The surface is the landscape: height above the ground is h(x, y), and the lines on it are contour lines (paths of constant height). At the white ball, the gold arrow is ∇h: a horizontal vector pointing in the steepest uphill direction, at right angles to the highlighted contour through the ball; its length is the steepest slope. The sky arrow shows the actual steepest path up the surface. The white arrow is a step dl in the direction you choose, following the ground: dh = ∇h · dl = |∇h| |dl| cos θ. Drag the picture to turn it (sideways) or tilt it (up and down).',
       [{ type: 'select', key: 'ls', label: 'Landscape', value: preset.ls || 'hill', options: Object.entries(LAND).map(([k, v]) => [k, v.label]) },
        { type: 'select', key: 'show', label: 'Arrow', value: 'grad', options: [['grad', '∇h: steepest uphill'], ['force', 'Force −∇U: where a ball rolls']] },
-       { key: 'px', label: 'Probe x', min: -3.6, max: 3.6, step: 0.1, value: preset.px ?? -1.6 },
-       { key: 'py', label: 'Probe y', min: -1.8, max: 1.8, step: 0.1, value: preset.py ?? -0.9 },
-       { key: 'th', label: 'Direction of step dl (°)', min: 0, max: 360, step: 5, value: preset.th ?? 60 }]);
+       { key: 'px', label: 'Ball x', min: -3.4, max: 3.4, step: 0.1, value: preset.px ?? -1.6 },
+       { key: 'py', label: 'Ball y', min: -2.2, max: 2.2, step: 0.1, value: preset.py ?? -0.9 },
+       { key: 'th', label: 'Direction of step dl (°)', min: 0, max: 360, step: 5, value: preset.th ?? 160 }]);
     layout(el, ui, 3, 2);
-    let bg = '', bgKey = '';
+    const VW = 600, VH = 400;
+    ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '3 / 2';
+    const XL = 3.6, YL = 2.4, NX = 36, NY = 24, ZH = 2.4, SC = 54;
+    let yaw = preset.yaw ?? 28, elev = 40, grid = null, gKey = '';
+    const STOPS = [[22, 60, 110], [30, 120, 170], [56, 189, 248], [167, 139, 250], [253, 230, 138]];
+    const rampA = t => { t = Math.max(0, Math.min(1, t)); const u = t * (STOPS.length - 1), i = Math.min(STOPS.length - 2, Math.floor(u)), f = u - i; return STOPS[i].map((v, k) => v + (STOPS[i + 1][k] - v) * f); };
+    const build = Lf => {
+      const f = Lf.f, xs = [], v = [];
+      for (let j = 0; j <= NY; j++) { v.push([]); for (let i = 0; i <= NX; i++) v[j].push(f(-XL + 2 * XL * i / NX, -YL + 2 * YL * j / NY)); }
+      let lo = Infinity, hi = -Infinity; v.forEach(r => r.forEach(z => { lo = Math.min(lo, z); hi = Math.max(hi, z); }));
+      if (Lf.cap) hi = Math.min(hi, Lf.cap);
+      return { v, lo, hi, k: ZH / (hi - lo), levels: Array.from({ length: 10 }, (_, i) => lo + (hi - lo) * (i + 0.5) / 10) };
+    };
     const draw = () => {
       const Lf = LAND[ui.p.ls], f = Lf.f, { px, py, th } = ui.p;
-      if (bgKey !== ui.p.ls) {
-        const lv = Array.from({ length: 11 }, (_, i) => Lf.lo + (Lf.hi - Lf.lo) * (i + 0.5) / 11), cs = contours(f, lv);
-        bg = heat(f, Lf.lo, Lf.hi) + Object.values(cs).map(d => `<path d="${d}" stroke="rgba(232,236,255,.35)" stroke-width="1" fill="none"/>`).join('');
-        bgKey = ui.p.ls;
+      if (gKey !== ui.p.ls) { grid = build(Lf); gKey = ui.p.ls; }
+      const { v, lo, hi, k } = grid, zd = h => Math.min(ZH * 1.04, (h - lo) * k);
+      const ph = yaw * Math.PI / 180, e = elev * Math.PI / 180, cp = Math.cos(ph), sp = Math.sin(ph), ce = Math.cos(e), se = Math.sin(e);
+      const P = (x, y, z) => { const xr = x * cp - y * sp, yr = x * sp + y * cp; return [VW / 2 + SC * xr, VH * 0.5 - SC * (yr * se + (z - ZH * 0.45) * ce), yr * ce - z * se]; };
+      const L = (() => { const l = [-0.45, -0.55, 0.75], m = Math.hypot(...l); return l.map(c => c / m); })();
+      const items = [], hl = f(px, py);
+      const gx0 = i => -XL + 2 * XL * i / NX, gy0 = j => -YL + 2 * YL * j / NY;
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+        const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hv = c.map(([a, b]) => v[b][a]);
+        const pts = c.map(([a, b], q) => P(gx0(a), gy0(b), zd(hv[q])));
+        const dzx = (zd(hv[1]) - zd(hv[0]) + zd(hv[2]) - zd(hv[3])) / 2 / (2 * XL / NX), dzy = (zd(hv[3]) - zd(hv[0]) + zd(hv[2]) - zd(hv[1])) / 2 / (2 * YL / NY);
+        const n = [-dzx, -dzy, 1], nm = Math.hypot(...n), sh = 0.38 + 0.62 * Math.max(0, (n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / nm);
+        const col = rampA((hv.reduce((s, z) => s + z, 0) / 4 - lo) / (hi - lo)).map(c => Math.round(c * sh));
+        let g = `<polygon points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="rgb(${col})" stroke="rgb(${col})" stroke-width="0.6"/>`;
+        // contour segments inside this cell (marching squares)
+        const seg = (lev, stroke, w) => {
+          const cr = [];
+          for (let q = 0; q < 4; q++) { const a = hv[q], b = hv[(q + 1) % 4]; if ((a - lev) * (b - lev) < 0) { const t = (lev - a) / (b - a), A = c[q], B = c[(q + 1) % 4]; cr.push(P(gx0(A[0] + (B[0] - A[0]) * t), gy0(A[1] + (B[1] - A[1]) * t), zd(lev) + 0.01)); } }
+          for (let q = 0; q + 1 < cr.length; q += 2) g += ln(cr[q][0], cr[q][1], cr[q + 1][0], cr[q + 1][1], stroke, w);
+        };
+        grid.levels.forEach(lev => seg(lev, 'rgba(7,11,26,.45)', 0.9));
+        seg(hl, '#f8fafc', 2);
+        items.push([pts.reduce((s, p) => s + p[2], 0) / 4, g]);
       }
+      // side walls, so the landscape looks like a solid block of ground
+      const edge = [];
+      for (let i = 0; i < NX; i++) { edge.push([[i, 0], [i + 1, 0]]); edge.push([[i, NY], [i + 1, NY]]); }
+      for (let j = 0; j < NY; j++) { edge.push([[0, j], [0, j + 1]]); edge.push([[NX, j], [NX, j + 1]]); }
+      edge.forEach(([A, B]) => {
+        const a = P(gx0(A[0]), gy0(A[1]), zd(v[A[1]][A[0]])), b = P(gx0(B[0]), gy0(B[1]), zd(v[B[1]][B[0]])), a0 = P(gx0(A[0]), gy0(A[1]), -0.25), b0 = P(gx0(B[0]), gy0(B[1]), -0.25);
+        const nx = A[1] === B[1] ? 0 : (A[0] === 0 ? -1 : 1), ny = A[1] === B[1] ? (A[1] === 0 ? -1 : 1) : 0, sh = 0.45 + 0.4 * Math.max(0, nx * L[0] + ny * L[1]);
+        const col = [70, 52, 120].map(c => Math.round(c * sh));
+        items.push([(a[2] + b[2] + a0[2] + b0[2]) / 4 + 0.05, `<polygon points="${[a, b, b0, a0].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="rgb(${col})" stroke="rgb(${col})" stroke-width="0.6"/>`]);
+      });
+      items.sort((a, b) => b[0] - a[0]);
+      // base outline and axis labels at ground level
+      const base = [[-XL, -YL], [XL, -YL], [XL, YL], [-XL, YL]].map(([x, y]) => P(x, y, -0.25));
+      let g = `<polygon points="${base.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="rgba(56,189,248,.05)" stroke="rgba(232,236,255,.25)" stroke-width="1" stroke-dasharray="4 4"/>`;
+      g += items.map(it => it[1]).join('');
+      // axis triad (bottom-left)
+      const O = [70, VH - 40], tri = [['x', [1, 0, 0]], ['y', [0, 1, 0]], [Lf.name, [0, 0, 1]]];
+      tri.forEach(([n, d]) => { const a = P(0, 0, ZH * 0.45), b = P(d[0] * 0.55, d[1] * 0.55, ZH * 0.45 + d[2] * 0.55); const dx = b[0] - a[0], dy = b[1] - a[1]; g += arrow(O[0], O[1], O[0] + dx, O[1] + dy, '#9aa4c7', 1, 1.6) + txt(O[0] + dx * 1.3, O[1] + dy * 1.3 + 4, n, '#cbd5f5', 12); });
+      // probe, gradient and step
       const gx = dX(f, px, py), gy = dY(f, px, py), gm = Math.hypot(gx, gy), t = th * Math.PI / 180, ux = Math.cos(t), uy = Math.sin(t);
-      const dir = ui.p.show === 'force' ? -1 : 1, sc = Math.min(1.6, 1.1 / Math.max(gm, 0.25)) * S;
-      let g = bg + axes2();
-      const cx = X(px), cy = Y(py);
-      if (gm > 1e-6) g += arrow(cx, cy, cx + dir * gx * sc, cy - dir * gy * sc, ui.p.show === 'force' ? C.pos : C.gold, 1, 3.4) + txt(cx + dir * gx * sc + 8, cy - dir * gy * sc - 6, ui.p.show === 'force' ? 'F = −∇U' : '∇' + Lf.name, ui.p.show === 'force' ? C.pos : C.gold, 14, 'start');
-      g += arrow(cx, cy, cx + ux * 0.9 * S, cy - uy * 0.9 * S, C.ink, 1, 2.2) + txt(cx + ux * 0.9 * S + 6, cy - uy * 0.9 * S + 14, 'dl', C.ink, 13, 'start');
-      g += probe(px, py, C.ink);
-      const cosT = gm > 1e-9 ? (gx * ux + gy * uy) / gm : 0, ang = Math.acos(Math.max(-1, Math.min(1, cosT))) * 180 / Math.PI;
+      const z0 = zd(hl), B0 = P(px, py, z0), force = ui.p.show === 'force', dir = force ? -1 : 1;
+            if (gm > 1e-6) {
+        const len = Math.min(2.2, 0.9 + 0.4 * gm), hx = dir * gx / gm, hy = dir * gy / gm;
+        const G1 = P(px + hx * len, py + hy * len, z0);
+        g += arrow(B0[0], B0[1], G1[0], G1[1], force ? C.pos : C.gold, 1, 3.4) + txt(G1[0] + 8, G1[1] - 6, force ? 'F = −∇U' : '∇' + Lf.name, force ? C.pos : C.gold, 14, 'start');
+        // the path along the surface in that direction
+        let path = []; for (let s = 0; s <= 1.0001; s += 0.1) { const x = px + hx * len * s, y = py + hy * len * s; path.push(P(x, y, zd(f(x, y)) + 0.02)); }
+        g += `<polyline points="${path.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${C.sky}" stroke-width="3" stroke-linecap="round"/>`;
+        const pe = path[path.length - 1], pq = path[path.length - 2]; g += arrow(pq[0], pq[1], pe[0], pe[1], C.sky, 1, 3);
+      }
+      let sp2 = []; for (let s = 0; s <= 1.0001; s += 0.1) { const x = px + ux * 1.3 * s, y = py + uy * 1.3 * s; sp2.push(P(x, y, zd(f(x, y)) + 0.02)); }
+      g += `<polyline points="${sp2.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${C.ink}" stroke-width="2.2" stroke-linecap="round"/>`;
+      { const pe = sp2[sp2.length - 1], pq = sp2[sp2.length - 2]; g += arrow(pq[0], pq[1], pe[0], pe[1], C.ink, 1, 2.2) + txt(pe[0] + 6, pe[1] + 14, 'dl', C.ink, 13, 'start'); }
+      g += `<circle cx="${B0[0].toFixed(1)}" cy="${B0[1].toFixed(1)}" r="6.5" fill="#f8fafc" stroke="#070b1a" stroke-width="1.5"/>`;
+      g += txt(VW - 12, 20, 'Drag to turn and tilt', '#9aa4c7', 12, 'end');
       ui.svg.innerHTML = g;
-      readouts(ui.ro, [[`∂${Lf.name}/∂x`, f2(gx)], [`∂${Lf.name}/∂y`, f2(gy)], [`|∇${Lf.name}| (steepest slope)`, f2(gm)], ['Angle θ between ∇ and dl', gm > 1e-9 ? f2(ang, 0) + '°' : '—'], [`Slope along dl = |∇${Lf.name}| cos θ`, f2(gm * cosT)]]);
+      const cosT = gm > 1e-9 ? (gx * ux + gy * uy) / gm : 0, ang = Math.acos(Math.max(-1, Math.min(1, cosT))) * 180 / Math.PI;
+      readouts(ui.ro, [[`${Lf.name} at the ball`, f2(hl) + ' ' + Lf.unit], [`∂${Lf.name}/∂x`, f2(gx)], [`∂${Lf.name}/∂y`, f2(gy)], [`|∇${Lf.name}| (steepest slope)`, f2(gm)], ['Angle θ between ∇ and dl', gm > 1e-9 ? f2(ang, 0) + '°' : '—'], [`Slope along dl = |∇${Lf.name}| cos θ`, f2(gm * cosT)]]);
     };
-    dragProbe(el, ui, draw);
+    // drag: sideways turns, up/down tilts
+    let drag = null;
+    ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab';
+    ui.svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, elev }; ui.svg.setPointerCapture(e.pointerId); ui.svg.style.cursor = 'grabbing'; });
+    ui.svg.addEventListener('pointermove', e => { if (!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * 0.5; elev = Math.max(12, Math.min(80, drag.elev + (e.clientY - drag.y) * 0.3)); draw(); });
+    const up = () => { drag = null; ui.svg.style.cursor = 'grab'; };
+    ui.svg.addEventListener('pointerup', up); ui.svg.addEventListener('pointercancel', up);
     ui.onChange(draw); draw();
   };
 
