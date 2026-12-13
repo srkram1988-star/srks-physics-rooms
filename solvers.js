@@ -234,6 +234,297 @@
       return { steps: st, results: [['Cartesian (x, y, z)', `(${n(x)}, ${n(y)}, ${n(z)})`], ['Spherical (r, θ, φ)', `(${n(r)}, ${n(th)}°, ${n(ph)}°)`], ['Cylindrical (s, φ, z)', `(${n(s)}, ${n(ph)}°, ${n(z)})`]] };
     } };
 
+
+  /* ================= Module 1: one or two solvers for every topic (Griffiths 1.1 – 1.4) ================= */
+  const pmul = (P, Q) => tidy(P.flatMap(a => Q.map(b => ({ c: a.c * b.c, p: { x: a.p.x + b.p.x, y: a.p.y + b.p.y, z: a.p.z + b.p.z } }))));
+  const intRect = (P, fixed, ranges) => P.reduce((s, t) => s + t.c * ['x', 'y', 'z'].reduce((m, v) => {
+    const k = t.p[v]; if (ranges[v]) { const [lo, hi] = ranges[v]; return m * (hi ** (k + 1) - lo ** (k + 1)) / (k + 1); }
+    return m * (fixed[v] || 0) ** k; }, 1), 0);
+  const field = v => [parsePoly(v.Fx), parsePoly(v.Fy), parsePoly(v.Fz)];
+  const at3 = (F, q) => F.map(P => evalP(P, ...q));
+  const gradP = T => [d(T, 'x'), d(T, 'y'), d(T, 'z')];
+  const divP = F => add(d(F[0], 'x'), d(F[1], 'y'), d(F[2], 'z'));
+  const curlP = F => [add(d(F[2], 'y'), neg(d(F[1], 'z'))), add(d(F[0], 'z'), neg(d(F[2], 'x'))), add(d(F[1], 'x'), neg(d(F[0], 'y')))];
+  const showV = F => F.map((c, i) => `(${show(c)}) ${['x̂', 'ŷ', 'ẑ'][i]}`).join(' + ');
+  const lineSeg = (F, A, B, N = 400) => { const D = B.map((b, i) => b - A[i]); let s = 0; for (let i = 0; i <= N; i++) { const t = i / N, w = i === 0 || i === N ? 1 : i % 2 ? 4 : 2, q = A.map((a, k) => a + D[k] * t); s += w * dt(at3(F, q), D); } return s / (3 * N); };
+  const stair = (F, A, B) => { const P1 = [B[0], A[1], A[2]], P2 = [B[0], B[1], A[2]]; return [lineSeg(F, A, P1), lineSeg(F, P1, P2), lineSeg(F, P2, B)]; };
+  const tP = s => parsePoly(String(s).replace(/t/g, 'x'));
+  const showT = P => show(P).replace(/x/g, 't');
+  const integ1 = P => tidy(P.map(t => ({ c: t.c / (t.p.x + 1), p: { ...t.p, x: t.p.x + 1 } })));
+  const pt = q => `(${q.map(x => n(x)).join(', ')})`;
+  const P3 = (k, name, def) => [[k + 'x', name + ' x', def[0]], [k + 'y', name + ' y', def[1]], [k + 'z', name + ' z', def[2]]];
+  const FIN = (def) => [['Fx', 'Fₓ =', def[0], 'text'], ['Fy', 'F_y =', def[1], 'text'], ['Fz', 'F_z =', def[2], 'text']];
+
+  // Topic 1: vectors
+  S.vcomp = { title: 'A force from its size and direction', unit: 'Unit 1 · Vectors', intro: 'A force of given magnitude points at polar angle θ (from the z axis) and azimuth φ (from the x axis). Find its components, direction cosines and unit vector.',
+    inputs: [['F', 'Magnitude |F| (N)', 10], ['th', 'θ (°)', 60], ['ph', 'φ (°)', 30]],
+    solve(v) {
+      const t = deg(v.th), f = deg(v.ph), F = [v.F * Math.sin(t) * Math.cos(f), v.F * Math.sin(t) * Math.sin(f), v.F * Math.cos(t)], m = Math.hypot(...F);
+      return { steps: [
+        `Fₓ = |F| sin θ cos φ = ${n(v.F)} × sin ${n(v.th)}° × cos ${n(v.ph)}° = ${n(F[0])} N`,
+        `F_y = |F| sin θ sin φ = ${n(F[1])} N,   F_z = |F| cos θ = ${n(F[2])} N`,
+        `So F = ${vec(F, 'N')}`,
+        `Check: √(Fₓ² + F_y² + F_z²) = ${n(m)} N, the magnitude we started with.`,
+        `Direction cosines: cos α = Fₓ/|F| = ${n(F[0] / m)}, cos β = ${n(F[1] / m)}, cos γ = ${n(F[2] / m)}; their squares add to ${n((F[0] ** 2 + F[1] ** 2 + F[2] ** 2) / m / m)}.`],
+        results: [['F (components)', vec(F, 'N')], ['Unit vector F̂', vec(F.map(x => x / m))], ['Angles with x, y, z', F.map(x => n(todeg(Math.acos(x / m))) + '°').join(', ')]] };
+    } };
+  // Topic 2: addition
+  S.resultant = { title: 'Resultant of three forces on a particle', unit: 'Unit 1 · Vector addition', intro: 'Three forces act on one particle. Add them head to tail (component by component) to get the resultant, and find the force that would hold the particle in equilibrium.',
+    inputs: [...V3('a', 'F₁', [3, 0, 0]), ...V3('b', 'F₂', [0, 4, 0]), ...V3('c', 'F₃', [-1, -1, 2])],
+    solve(v) {
+      const A = get(v, 'a'), B = get(v, 'b'), C = get(v, 'c'), R = A.map((x, i) => x + B[i] + C[i]), m = Math.hypot(...R);
+      return { steps: [
+        `Add x components: ${n(A[0])} + ${p(B[0])} + ${p(C[0])} = ${n(R[0])}`,
+        `Add y components: ${n(A[1])} + ${p(B[1])} + ${p(C[1])} = ${n(R[1])}`,
+        `Add z components: ${n(A[2])} + ${p(B[2])} + ${p(C[2])} = ${n(R[2])}`,
+        `Resultant R = F₁ + F₂ + F₃ = ${vec(R, 'N')}, magnitude √(${R.map(x => p(x) + '²').join(' + ')}) = ${n(m)} N`,
+        `For equilibrium the net force must be zero, so a fourth force −R = ${vec(R.map(x => -x), 'N')} is needed.`,
+        'The order of adding does not matter (addition is commutative and associative).'],
+        results: [['Resultant R', vec(R, 'N')], ['|R|', n(m) + ' N'], ['Equilibrant −R', vec(R.map(x => -x), 'N')]] };
+    } };
+  // Topic 3: scalar multiplication
+  S.newton = { title: 'Newton’s second law: dividing a vector by a scalar', unit: 'Unit 1 · Multiplication by a scalar', intro: 'A constant force acts on a mass m for a time Δt. The acceleration a = F/m is the force vector multiplied by the scalar 1/m, and the change of velocity is a multiplied by the scalar Δt.',
+    inputs: [...V3('f', 'F', [6, -3, 9]), ['m', 'Mass m (kg)', 3], ['t', 'Time Δt (s)', 2]],
+    solve(v) {
+      const F = get(v, 'f'); if (v.m <= 0) throw new Error('The mass must be positive.');
+      const A = F.map(x => x / v.m), DV = A.map(x => x * v.t), J = F.map(x => x * v.t);
+      return { steps: [
+        `a = (1/m) F = (1/${n(v.m)}) × ${pv(F)} = ${vec(A, 'm/s²')}`,
+        `Each component is divided by ${n(v.m)}, so a points the same way as F (m is positive); only the length changes: |a| = |F|/m = ${n(Math.hypot(...F))}/${n(v.m)} = ${n(Math.hypot(...A))} m/s²`,
+        `Δv = a Δt = ${n(v.t)} × ${pv(A)} = ${vec(DV, 'm/s')}`,
+        `Impulse J = F Δt = ${vec(J, 'N s')}, and J = m Δv = ${vec(DV.map(x => x * v.m), 'N s')} ✓`],
+        results: [['Acceleration a', vec(A, 'm/s²')], ['|a|', n(Math.hypot(...A)) + ' m/s²'], ['Change of velocity Δv', vec(DV, 'm/s')], ['Impulse J', vec(J, 'N s')]] };
+    } };
+  // Topic 4: dot product
+  S.work = { title: 'Work done by a constant force: W = F · d', unit: 'Unit 1 · Dot product', intro: 'A constant force F moves a body through a displacement d. Only the part of F along d does work.',
+    inputs: [...V3('f', 'F (N)', [4, 3, 0]), ...V3('d', 'd (m)', [5, 0, 0])],
+    solve(v) {
+      const F = get(v, 'f'), D = get(v, 'd'), W = dt(F, D), mF = Math.hypot(...F), mD = Math.hypot(...D);
+      if (!mD) throw new Error('The displacement must not be zero.');
+      const th = todeg(Math.acos(Math.max(-1, Math.min(1, W / (mF * mD || 1))))), Fpar = W / mD, Fperp = D.map((x, i) => F[i] - Fpar * x / mD);
+      return { steps: [
+        `${dotSteps(F, D, 'W = F', 'd')} = ${n(W)} J`,
+        `|F| = ${n(mF)} N, |d| = ${n(mD)} m, so cos θ = W/(|F||d|) = ${n(W / (mF * mD || 1))} ⇒ θ = ${n(th)}°`,
+        `Component of F along d: F cos θ = W/|d| = ${n(Fpar)} N. This part does all the work.`,
+        `Part of F perpendicular to d: ${vec(Fperp, 'N')}. It does no work (its dot product with d is ${n(dt(Fperp, D))}).`,
+        W > 0 ? 'W > 0: the force speeds the body up.' : W < 0 ? 'W < 0: the force slows the body down (like friction).' : 'W = 0: the force is perpendicular to the motion (like the normal force or a centripetal force).'],
+        results: [['Work W', n(W) + ' J'], ['Angle between F and d', n(th) + '°'], ['F along d', n(Fpar) + ' N']] };
+    } };
+  // Topic 5: cross product
+  S.torque = { title: 'Torque of a force: τ = r × F', unit: 'Unit 1 · Cross product', intro: 'A force F acts at position r from a pivot. The torque r × F is perpendicular to both, and its size is |F| times the lever arm.',
+    inputs: [...V3('r', 'r (m)', [0.5, 0, 0]), ...V3('f', 'F (N)', [0, 20, 0])],
+    solve(v) {
+      const R = get(v, 'r'), F = get(v, 'f'), T = cx(R, F), mT = Math.hypot(...T), mR = Math.hypot(...R), mF = Math.hypot(...F);
+      return { steps: [crossLine(R, F, 'τ = r', 'F') + ' N m',
+        `|τ| = ${n(mT)} N m. Also |τ| = |r||F| sin θ = ${n(mR)} × ${n(mF)} × ${n(mR && mF ? mT / (mR * mF) : 0)} ✓`,
+        `Lever arm (perpendicular distance from the pivot to the line of F) = |τ|/|F| = ${mF ? n(mT / mF) : '—'} m`,
+        `Check: τ · r = ${n(dt(T, R))} and τ · F = ${n(dt(T, F))}, so τ is perpendicular to both.`,
+        mT ? `The body tends to turn about the axis ${vec(T.map(x => x / mT))} (right-hand rule).` : 'Zero torque: F points along r (through the pivot).'],
+        results: [['Torque τ', vec(T, 'N m')], ['|τ|', n(mT) + ' N m'], ['Lever arm', mF ? n(mT / mF) + ' m' : '—']] };
+    } };
+  // Topic 7: position and separation
+  S.relpos = { title: 'Two particles: separation and relative velocity', unit: 'Unit 1 · Position and separation vectors', intro: 'Particle 1 and particle 2 have positions and velocities. Find the separation vector from 1 to 2, their distance, and how fast the distance is changing.',
+    inputs: [...V3('a', 'r₁ (m)', [0, 0, 0]), ...V3('b', 'r₂ (m)', [3, 4, 0]), ...V3('u', 'v₁ (m/s)', [1, 0, 0]), ...V3('w', 'v₂ (m/s)', [0, -2, 0])],
+    solve(v) {
+      const r1 = get(v, 'a'), r2 = get(v, 'b'), v1 = get(v, 'u'), v2 = get(v, 'w'), R = r2.map((x, i) => x - r1[i]), m = Math.hypot(...R), V = v2.map((x, i) => x - v1[i]);
+      const rate = m ? dt(R, V) / m : 0;
+      return { steps: [
+        `Separation vector (from 1 to 2): 𝓇 = r₂ − r₁ = ${vec(R, 'm')}`,
+        `Distance 𝓇 = |r₂ − r₁| = ${n(m)} m, unit vector 𝓇̂ = ${m ? vec(R.map(x => x / m)) : '—'}`,
+        `Relative velocity of 2 seen from 1: v₂ − v₁ = ${vec(V, 'm/s')}`,
+        `Rate of change of the distance = 𝓇̂ · (v₂ − v₁) = ${n(rate)} m/s`,
+        rate < 0 ? 'Negative: the particles are approaching each other.' : rate > 0 ? 'Positive: the particles are moving apart.' : 'Zero: at this instant the distance is not changing.'],
+        results: [['Separation 𝓇', vec(R, 'm')], ['Distance', n(m) + ' m'], ['Relative velocity', vec(V, 'm/s')], ['d𝓇/dt', n(rate) + ' m/s']] };
+    } };
+  // Topic 8: ordinary derivatives
+  S.motion1d = { title: 'Velocity and acceleration from x(t)', unit: 'Unit 2 · Ordinary derivatives', intro: 'Type the position as a polynomial in t (for example 2 + 3t − 0.5t^2). The derivative dx/dt is the velocity; a small time step dt changes x by about (dx/dt) dt.',
+    inputs: [['X', 'x(t) =', '2 + 3t - 0.5t^3', 'text'], ['t', 'At t =', 2], ['h', 'Small step dt =', 0.01]],
+    solve(v) {
+      const X = tP(v.X), V = d(X, 'x'), A = d(V, 'x'), x0 = evalP(X, v.t, 0, 0), v0 = evalP(V, v.t, 0, 0), a0 = evalP(A, v.t, 0, 0), x1 = evalP(X, v.t + v.h, 0, 0);
+      return { steps: [
+        `v(t) = dx/dt = ${showT(V)}`, `a(t) = dv/dt = d²x/dt² = ${showT(A)}`,
+        `At t = ${n(v.t)}: x = ${n(x0)}, v = ${n(v0)}, a = ${n(a0)}`,
+        `Actual change in x over dt = ${n(v.h)}: x(t + dt) − x(t) = ${n(x1 - x0)}`,
+        `Estimate (dx/dt) dt = ${n(v0)} × ${n(v.h)} = ${n(v0 * v.h)}. The smaller dt, the better they agree.`,
+        v0 === 0 ? 'v = 0: the particle is momentarily at rest (a turning point).' : v0 * a0 > 0 ? 'v and a have the same sign: speeding up.' : v0 * a0 < 0 ? 'v and a have opposite signs: slowing down.' : 'a = 0: moving at constant velocity this instant.'],
+        results: [['x', n(x0)], ['v = dx/dt', n(v0)], ['a = d²x/dt²', n(a0)]] };
+    } };
+  // Topic 9: gradient
+  S.hill = { title: 'Problem 1.12: the top of a hill', unit: 'Unit 2 · Gradient', intro: 'Griffiths: the height of a hill (in feet) is h(x, y) = 10(2xy − 3x² − 4y² − 18x + 28y + 12), with x east and y north in miles. Type any quadratic h in x and y. The top is where ∇h = 0; the slope at a point is |∇h|.',
+    inputs: [['H', 'h(x, y) =', '20xy - 30x^2 - 40y^2 - 180x + 280y + 120', 'text'], ['x', 'Point x =', 1], ['y', 'Point y =', 1]],
+    solve(v) {
+      const H = parsePoly(v.H); if (H.some(t => t.p.z || t.p.x + t.p.y > 2)) throw new Error('Use a quadratic in x and y only (no z, no powers above 2).');
+      const hx = d(H, 'x'), hy = d(H, 'y'), c1 = evalP(hx, 0, 0, 0), a1 = evalP(hx, 1, 0, 0) - c1, b1 = evalP(hx, 0, 1, 0) - c1, c2 = evalP(hy, 0, 0, 0), a2 = evalP(hy, 1, 0, 0) - c2, b2 = evalP(hy, 0, 1, 0) - c2;
+      const D = a1 * b2 - a2 * b1; if (!D) throw new Error('This surface has no single top (the equations ∇h = 0 have no unique solution).');
+      const X = (-c1 * b2 + c2 * b1) / D, Y = (-a1 * c2 + a2 * c1) / D, G = [evalP(hx, v.x, v.y, 0), evalP(hy, v.x, v.y, 0)], m = Math.hypot(...G), dir = (todeg(Math.atan2(G[1], G[0])) + 360) % 360;
+      return { steps: [`∂h/∂x = ${show(hx)},   ∂h/∂y = ${show(hy)}`,
+        `At the top both are zero: ${show(hx)} = 0 and ${show(hy)} = 0`,
+        `Solving: x = ${n(X)}, y = ${n(Y)}`, `Height there: h = ${n(evalP(H, X, Y, 0))}`,
+        `At (${n(v.x)}, ${n(v.y)}): ∇h = ${n(G[0])} x̂ + ${n(G[1])} ŷ, so the steepest slope is |∇h| = ${n(m)} (feet per mile)`,
+        `It points ${n(dir)}° anticlockwise from east (x̂). A ball released there rolls the opposite way, along −∇h.`],
+        results: [['Top of the hill', `(${n(X)}, ${n(Y)})`], ['Height of the top', n(evalP(H, X, Y, 0))], ['Steepest slope at the point', n(m)], ['Direction of steepest ascent', n(dir) + '° from east']] };
+    } };
+  // Topic 10: del operator
+  S.delthree = { title: 'One operator, three jobs: ∇T, ∇ · F, ∇ × F', unit: 'Unit 2 · The del operator', intro: '∇ = x̂ ∂/∂x + ŷ ∂/∂y + ẑ ∂/∂z acts like a vector. Applied to a scalar it gives the gradient, dotted into a vector the divergence, crossed with a vector the curl.',
+    inputs: [['T', 'Scalar T =', 'x^2y + z', 'text'], ...FIN(['y^2', '2xy + z^2', '2yz']), ['x', 'At x =', 1], ['y', 'y =', 1], ['z', 'z =', 1]],
+    solve(v) {
+      const T = parsePoly(v.T), F = field(v), q = [v.x, v.y, v.z], G = gradP(T), dv = divP(F), cu = curlP(F);
+      return { steps: [`∇T ("del times a scalar") = ${showV(G)}`, `∇ · F ("del dot F") = ${show(dv)}`, `∇ × F ("del cross F") = ${showV(cu)}`,
+        `At ${pt(q)}: ∇T = ${vec(at3(G, q))}, ∇ · F = ${n(evalP(dv, ...q))}, ∇ × F = ${vec(at3(cu, q))}`,
+        'Note: ∇ is an operator, not a number. ∇ · F and F · ∇ are different things: the first is a number, the second is a new operator.'],
+        results: [['∇T at the point', vec(at3(G, q))], ['∇ · F at the point', n(evalP(dv, ...q))], ['∇ × F at the point', vec(at3(cu, q))]] };
+    } };
+  // Topic 12: curl
+  S.curlrot = { title: 'Curl of a rigid rotation: ∇ × (ω × r) = 2ω', unit: 'Unit 2 · Curl', intro: 'A rigid body (a turntable, a spinning wheel) rotates with angular velocity ω. The velocity of the point at r is v = ω × r. Find v and its curl.',
+    inputs: [...V3('w', 'ω (rad/s)', [0, 0, 2]), ...P3('r', 'Point', [1, 2, 0])],
+    solve(v) {
+      const W = get(v, 'w'), R = get(v, 'r'), P = (c, k) => [{ c, p: { x: k === 'x' ? 1 : 0, y: k === 'y' ? 1 : 0, z: k === 'z' ? 1 : 0 } }];
+      const Vf = [add(P(W[1], 'z'), P(-W[2], 'y')), add(P(W[2], 'x'), P(-W[0], 'z')), add(P(W[0], 'y'), P(-W[1], 'x'))], cu = curlP(Vf);
+      return { steps: [`v = ω × r = ${showV(Vf)}`, `At the point ${pt(R)}: v = ${vec(at3(Vf, R), 'm/s')}, speed ${n(Math.hypot(...at3(Vf, R)))} m/s`,
+        `∇ × v: x component ∂v_z/∂y − ∂v_y/∂z = ${show(cu[0])}; y: ${show(cu[1])}; z: ${show(cu[2])}`,
+        `So ∇ × v = ${vec(at3(cu, R))} = 2ω, the same at every point. The curl measures twice the local rate of spin.`,
+        `Divergence: ∇ · v = ${show(divP(Vf))}. A rigid rotation does not compress or stretch anything.`],
+        results: [['v at the point', vec(at3(Vf, R), 'm/s')], ['∇ × v', vec(at3(cu, R), 's⁻¹')], ['∇ · v', show(divP(Vf))]] };
+    } };
+  // Topic 13: product rules
+  S.prodrule = { title: 'Check the product rules at a point', unit: 'Unit 2 · Product rules', intro: 'Type two scalar functions f, g and a vector A (polynomials). The solver computes each side of three product rules separately and compares.',
+    inputs: [['f', 'f =', 'xy', 'text'], ['g', 'g =', 'x + z^2', 'text'], ['Ax', 'Aₓ =', 'y', 'text'], ['Ay', 'A_y =', 'xz', 'text'], ['Az', 'A_z =', 'x^2', 'text'], ['x', 'At x =', 1], ['y', 'y =', 2], ['z', 'z =', 1]],
+    solve(v) {
+      const f = parsePoly(v.f), g = parsePoly(v.g), A = [parsePoly(v.Ax), parsePoly(v.Ay), parsePoly(v.Az)], q = [v.x, v.y, v.z], E = P => evalP(P, ...q);
+      const L1 = at3(gradP(pmul(f, g)), q), R1 = at3(gradP(g), q).map((x, i) => E(f) * x + E(g) * at3(gradP(f), q)[i]);
+      const fA = A.map(P => pmul(f, P)), L2 = E(divP(fA)), R2 = E(f) * E(divP(A)) + dt(at3(A, q), at3(gradP(f), q));
+      const L3 = at3(curlP(fA), q), R3 = at3(curlP(A), q).map((x, i) => E(f) * x - cx(at3(A, q), at3(gradP(f), q))[i]);
+      return { steps: [`fg = ${show(pmul(f, g))}`,
+        `Rule (i) ∇(fg) = f∇g + g∇f:  left ${vec(L1)},  right ${vec(R1)}`,
+        `Rule (v) ∇ · (fA) = f(∇ · A) + A · (∇f):  left ${n(L2)},  right ${n(R2)}`,
+        `Rule (vii) ∇ × (fA) = f(∇ × A) − A × (∇f):  left ${vec(L3)},  right ${vec(R3)}`,
+        'Each rule works like the ordinary product rule: differentiate one factor at a time and add.'],
+        results: [['∇(fg)', vec(L1)], ['∇ · (fA)', n(L2)], ['∇ × (fA)', vec(L3)], ['All three rules hold?', same(L1, R1) && Math.abs(L2 - R2) < 1e-9 * (1 + Math.abs(L2)) && same(L3, R3) ? 'Yes ✓' : 'No']] };
+    } };
+  // Topic 14: second derivatives
+  S.secondd = { title: 'Second derivatives: the two that are always zero', unit: 'Unit 2 · Second derivatives', intro: 'For a scalar T and a vector F, compute the Laplacian ∇²T, ∇(∇ · F), and check that ∇ × (∇T) = 0 and ∇ · (∇ × F) = 0.',
+    inputs: [['T', 'T =', 'x^2 + 3xy^2z', 'text'], ...FIN(['x^2y', 'yz^3', 'xz']), ['x', 'At x =', 1], ['y', 'y =', 1], ['z', 'z =', 2]],
+    solve(v) {
+      const T = parsePoly(v.T), F = field(v), q = [v.x, v.y, v.z], G = gradP(T), lap = divP(G), cg = curlP(G), dc = divP(curlP(F)), gd = gradP(divP(F)), lapF = F.map(P => divP(gradP(P)));
+      return { steps: [`∇T = ${showV(G)}`, `∇²T = ∇ · (∇T) = ${show(lap)} → ${n(evalP(lap, ...q))} at ${pt(q)}`,
+        `∇ × (∇T) = ${showV(cg)}: always zero, because mixed partial derivatives are equal.`,
+        `∇ × F = ${showV(curlP(F))}`, `∇ · (∇ × F) = ${show(dc)}: always zero.`,
+        `∇(∇ · F) = ${showV(gd)} → ${vec(at3(gd, q))}`, `∇²F (Laplacian of each component) = ${showV(lapF)}`],
+        results: [['∇²T at the point', n(evalP(lap, ...q))], ['∇ × (∇T)', cg.every(c => !c.length) ? '0 ✓' : showV(cg)], ['∇ · (∇ × F)', dc.length ? show(dc) : '0 ✓'], ['∇(∇ · F) at the point', vec(at3(gd, q))]] };
+    } };
+  // Topic 15: line, surface, volume integrals
+  S.lineint = { title: 'Work done by a force along two paths', unit: 'Unit 3 · Line integrals', intro: 'Type a force field F (polynomials). The work W = ∫ F · dl is worked out along the straight line from a to b, and along a staircase path (first along x, then y, then z).',
+    inputs: [...FIN(['y^2', '2xy + 2x', '0']), ...P3('a', 'Start a', [1, 1, 0]), ...P3('b', 'End b', [2, 2, 0])],
+    solve(v) {
+      const F = field(v), A = get(v, 'a'), B = get(v, 'b'), W1 = lineSeg(F, A, B), st = stair(F, A, B), W2 = st[0] + st[1] + st[2], cu = curlP(F);
+      return { steps: [`Straight line: l(t) = a + (b − a)t, dl = (b − a) dt, W = ∫₀¹ F(l(t)) · (b − a) dt = ${n(W1)}`,
+        `Staircase: along x: ${n(st[0])}, then along y: ${n(st[1])}, then along z: ${n(st[2])}; total ${n(W2)}`,
+        `∇ × F = ${showV(cu)}`,
+        cu.every(c => !c.length) ? 'The curl is zero everywhere: F is conservative, so every path gives the same work.' : 'The curl is not zero: the work depends on the path (like friction or a whirlpool force).'],
+        results: [['W along the straight line', n(W1)], ['W along the staircase', n(W2)], ['Path-independent?', cu.every(c => !c.length) ? 'Yes (∇ × F = 0)' : 'No']] };
+    } };
+  S.volint = { title: 'Mass and centre of mass of a block', unit: 'Unit 3 · Volume integrals', intro: 'A rectangular block 0 ≤ x ≤ a, 0 ≤ y ≤ b, 0 ≤ z ≤ c has density ρ(x, y, z) (a polynomial, kg/m³). Mass M = ∫ ρ dτ, and the centre of mass is (1/M) ∫ r ρ dτ.',
+    inputs: [['rho', 'ρ(x, y, z) =', '1 + x', 'text'], ['a', 'a (m)', 2], ['b', 'b (m)', 1], ['c', 'c (m)', 1]],
+    solve(v) {
+      const R = parsePoly(v.rho), box = { x: [0, v.a], y: [0, v.b], z: [0, v.c] }, M = intRect(R, {}, box);
+      if (!M) throw new Error('The mass is zero; check the density.');
+      const cm = ['x', 'y', 'z'].map(k => intRect(pmul(R, [{ c: 1, p: { x: +(k === 'x'), y: +(k === 'y'), z: +(k === 'z') } }]), {}, box) / M);
+      return { steps: [`dτ = dx dy dz, and M = ∫₀^${n(v.c)} ∫₀^${n(v.b)} ∫₀^${n(v.a)} (${show(R)}) dx dy dz = ${n(M)} kg`,
+        `x_cm = (1/M) ∫ x ρ dτ = ${n(cm[0])} m,  y_cm = ${n(cm[1])} m,  z_cm = ${n(cm[2])} m`,
+        `For a uniform block the centre would be at (${n(v.a / 2)}, ${n(v.b / 2)}, ${n(v.c / 2)}). It moves towards the denser side.`],
+        results: [['Mass M', n(M) + ' kg'], ['Centre of mass', `(${cm.map(x => n(x)).join(', ')}) m`]] };
+    } };
+  // Topic 16: fundamental theorem of calculus
+  S.ftc = { title: 'Displacement from velocity: ∫ v dt = x(b) − x(a)', unit: 'Unit 3 · Fundamental theorem of calculus', intro: 'Type v(t) as a polynomial in t. The displacement between t = a and t = b is the integral of v. Compare with adding up N small steps v Δt.',
+    inputs: [['V', 'v(t) =', '3 + 2t - t^2', 'text'], ['a', 'From t = a', 0], ['b', 'to t = b', 3], ['N', 'Number of steps N', 6]],
+    solve(v) {
+      const V = tP(v.V), X = integ1(V), exact = evalP(X, v.b, 0, 0) - evalP(X, v.a, 0, 0), N = Math.max(1, Math.round(v.N)), h = (v.b - v.a) / N;
+      let s = 0; for (let i = 0; i < N; i++) s += evalP(V, v.a + i * h, 0, 0) * h;
+      return { steps: [`An antiderivative is x(t) = ${showT(X)} (dx/dt = v)`,
+        `x(${n(v.b)}) − x(${n(v.a)}) = ${n(evalP(X, v.b, 0, 0))} − ${p(evalP(X, v.a, 0, 0))} = ${n(exact)}`,
+        `Adding N = ${N} steps v(tᵢ) Δt with Δt = ${n(h)}: ${n(s)}`,
+        `Difference: ${n(s - exact)}. Increase N and the sum approaches the exact value.`],
+        results: [['Displacement ∫ v dt', n(exact)], [`Sum of ${N} steps`, n(s)]] };
+    } };
+  // Topic 17: gradient theorem
+  S.gradthm = { title: 'Problem 1.32: the gradient theorem', unit: 'Unit 3 · Fundamental theorem for gradients', intro: 'Griffiths: T = x² + 4xy + 2yz³, from a = (0, 0, 0) to b = (1, 1, 1). Think of T as minus a potential energy: the work done by F = ∇T depends only on the end points.',
+    inputs: [['T', 'T =', 'x^2 + 4xy + 2yz^3', 'text'], ...P3('a', 'a', [0, 0, 0]), ...P3('b', 'b', [1, 1, 1])],
+    solve(v) {
+      const T = parsePoly(v.T), G = gradP(T), A = get(v, 'a'), B = get(v, 'b'), dT = evalP(T, ...B) - evalP(T, ...A), W1 = lineSeg(G, A, B), st = stair(G, A, B);
+      return { steps: [`∇T = ${showV(G)}`, `T(b) − T(a) = ${n(evalP(T, ...B))} − ${p(evalP(T, ...A))} = ${n(dT)}`,
+        `∫ ∇T · dl along the straight line = ${n(W1)}`, `Along x, then y, then z: ${n(st[0])} + ${n(st[1])} + ${n(st[2])} = ${n(st[0] + st[1] + st[2])}`,
+        'All three agree: the integral of a gradient depends only on the end points, and around any closed loop it is zero.'],
+        results: [['T(b) − T(a)', n(dT)], ['Line integral (straight)', n(W1)], ['Line integral (staircase)', n(st[0] + st[1] + st[2])]] };
+    } };
+  // Topic 18: divergence theorem
+  S.divthm = { title: 'Example 1.10: the divergence theorem on a box', unit: 'Unit 3 · Fundamental theorem for divergences', intro: 'Griffiths: v = y² x̂ + (2xy + z²) ŷ + 2yz ẑ on the unit cube. Change v or the box 0 ≤ x ≤ a, 0 ≤ y ≤ b, 0 ≤ z ≤ c. The total source inside equals the outflow through the six faces.',
+    inputs: [...FIN(['y^2', '2xy + z^2', '2yz']), ['a', 'a', 1], ['b', 'b', 1], ['c', 'c', 1]],
+    solve(v) {
+      const F = field(v), box = { x: [0, v.a], y: [0, v.b], z: [0, v.c] }, dv = divP(F), vol = intRect(dv, {}, box);
+      const face = (k, i, val) => { const r = { ...box }; delete r[k]; return intRect(F[i], { [k]: val }, r); };
+      const fl = [face('x', 0, v.a), -face('x', 0, 0), face('y', 1, v.b), -face('y', 1, 0), face('z', 2, v.c), -face('z', 2, 0)];
+      return { steps: [`∇ · v = ${show(dv)}`, `∫ (∇ · v) dτ over the box = ${n(vol)}`,
+        `Flux out of x = a: ${n(fl[0])},  x = 0: ${n(fl[1])}`, `y = b: ${n(fl[2])},  y = 0: ${n(fl[3])}`, `z = c: ${n(fl[4])},  z = 0: ${n(fl[5])}`,
+        `Total outward flux ∮ v · da = ${n(fl.reduce((s, x) => s + x, 0))}`],
+        results: [['∫ (∇ · v) dτ', n(vol)], ['∮ v · da', n(fl.reduce((s, x) => s + x, 0))]] };
+    } };
+  // Topic 19: Stokes
+  S.stokesrect = { title: 'Example 1.11: Stokes’ theorem on a rectangle', unit: 'Unit 3 · Fundamental theorem for curls', intro: 'Griffiths: v = (2xz + 3y²) ŷ + 4yz² ẑ on the unit square in the yz plane. Choose the plane and the rectangle; the loop goes anticlockwise seen from the tip of the normal.',
+    inputs: [...FIN(['0', '2xz + 3y^2', '4yz^2']), ['pl', 'Plane', 'yz', 'select', [['xy', 'xy plane (normal ẑ)'], ['yz', 'yz plane (normal x̂)'], ['zx', 'zx plane (normal ŷ)']]], ['a', 'Side along the 1st axis', 1], ['b', 'Side along the 2nd axis', 1], ['c0', 'Plane at (3rd coordinate) =', 0]],
+    solve(v) {
+      const F = field(v), ax = { xy: ['x', 'y', 'z'], yz: ['y', 'z', 'x'], zx: ['z', 'x', 'y'] }[v.pl], I = k => 'xyz'.indexOf(k), [u, w, nn] = ax;
+      const cu = curlP(F), flux = intRect(cu[I(nn)], { [nn]: v.c0 }, { [u]: [0, v.a], [w]: [0, v.b] });
+      const e1 = intRect(F[I(u)], { [nn]: v.c0, [w]: 0 }, { [u]: [0, v.a] }), e2 = intRect(F[I(w)], { [nn]: v.c0, [u]: v.a }, { [w]: [0, v.b] });
+      const e3 = -intRect(F[I(u)], { [nn]: v.c0, [w]: v.b }, { [u]: [0, v.a] }), e4 = -intRect(F[I(w)], { [nn]: v.c0, [u]: 0 }, { [w]: [0, v.b] });
+      return { steps: [`∇ × v = ${showV(cu)}`, `Normal is ${nn}̂: ∫ (∇ × v)_${nn} d${u} d${w} over the rectangle = ${n(flux)}`,
+        `Edge 1 (${w} = 0, ${u}: 0 → ${n(v.a)}): ${n(e1)}`, `Edge 2 (${u} = ${n(v.a)}, ${w}: 0 → ${n(v.b)}): ${n(e2)}`,
+        `Edge 3 (${w} = ${n(v.b)}, ${u}: ${n(v.a)} → 0): ${n(e3)}`, `Edge 4 (${u} = 0, ${w}: ${n(v.b)} → 0): ${n(e4)}`,
+        `Circulation ∮ v · dl = ${n(e1 + e2 + e3 + e4)}`],
+        results: [['∫ (∇ × v) · da', n(flux)], ['∮ v · dl', n(e1 + e2 + e3 + e4)]] };
+    } };
+  // Topic 20: integration by parts
+  S.ibp = { title: 'Integration by parts: move the derivative across', unit: 'Unit 3 · Integration by parts', intro: '∫ₐᵇ f (dg/dx) dx = [f g]ₐᵇ − ∫ₐᵇ g (df/dx) dx. Type f and g as polynomials in x. The boundary term [f g] is what is left over when the derivative moves from g to f.',
+    inputs: [['f', 'f(x) =', 'x', 'text'], ['g', 'g(x) =', 'x^3 - 2x', 'text'], ['a', 'From a =', 0], ['b', 'to b =', 2]],
+    solve(v) {
+      const f = parsePoly(v.f), g = parsePoly(v.g); if ([...f, ...g].some(t => t.p.y || t.p.z)) throw new Error('Use x only.');
+      const I = P => intRect(P, {}, { x: [v.a, v.b] }), lhs = I(pmul(f, d(g, 'x'))), bnd = evalP(pmul(f, g), v.b, 0, 0) - evalP(pmul(f, g), v.a, 0, 0), rhs2 = I(pmul(g, d(f, 'x')));
+      return { steps: [`dg/dx = ${show(d(g, 'x'))},   df/dx = ${show(d(f, 'x'))}`, `Left side: ∫ f (dg/dx) dx = ∫ (${show(pmul(f, d(g, 'x')))}) dx = ${n(lhs)}`,
+        `Boundary term [f g] = ${n(evalP(pmul(f, g), v.b, 0, 0))} − ${p(evalP(pmul(f, g), v.a, 0, 0))} = ${n(bnd)}`,
+        `∫ g (df/dx) dx = ∫ (${show(pmul(g, d(f, 'x')))}) dx = ${n(rhs2)}`, `Right side: ${n(bnd)} − ${p(rhs2)} = ${n(bnd - rhs2)}`],
+        results: [['∫ f g′ dx', n(lhs)], ['[f g] − ∫ g f′ dx', n(bnd - rhs2)]] };
+    } };
+  // Topic 21: spherical coordinates
+  S.sphball = { title: 'A planet with density ρ = ρ₀ (r/R)ⁿ', unit: 'Unit 4 · Spherical coordinates', intro: 'Use dτ = r² sin θ dr dθ dφ. Find the mass and the moment of inertia about an axis, and check the divergence theorem for v = rᵐ r̂ on the sphere (Problem 1.39).',
+    inputs: [['rho', 'ρ₀ (kg/m³)', 5000], ['nn', 'Power n', 0], ['R', 'Radius R (m)', 1], ['m', 'Power m in v = rᵐ r̂', 2]],
+    solve(v) {
+      if (v.nn <= -3) throw new Error('n must be greater than −3 for a finite mass.');
+      const R = v.R, M = 4 * Math.PI * v.rho * R ** 3 / (v.nn + 3), Iz = (8 * Math.PI / 3) * v.rho * R ** 5 / (v.nn + 5), mm = v.m;
+      const volDiv = mm === -2 ? 4 * Math.PI : 4 * Math.PI * R ** (mm + 2), flux = 4 * Math.PI * R ** (mm + 2);
+      return { steps: [`M = ∫ ρ dτ = ρ₀ R⁻ⁿ ∫₀^R rⁿ⁺² dr ∫₀^π sin θ dθ ∫₀^2π dφ = 4πρ₀R³/(n + 3) = ${n(M)} kg`,
+        `I = ∫ (r sin θ)² ρ dτ = ρ₀ R⁻ⁿ ∫ rⁿ⁺⁴ dr ∫ sin³θ dθ ∫ dφ = (8π/3) ρ₀ R⁵/(n + 5) = ${n(Iz)} kg m²`,
+        `I/(MR²) = (2/3)(n + 3)/(n + 5) = ${n(Iz / (M * R * R))}${v.nn === 0 ? ' = 2/5 for a uniform ball ✓' : ''}`,
+        `For v = r^${n(mm)} r̂: ∇ · v = (1/r²) d(r^${n(mm + 2)})/dr = ${n(mm + 2)} r^${n(mm - 1)}`,
+        mm === -2 ? 'For m = −2 the divergence is zero except at the origin, yet the flux is 4π: all the source sits at r = 0 (Problem 1.16).' : `∫ (∇ · v) dτ = 4π R^${n(mm + 2)} = ${n(volDiv)};  ∮ v · da = R^${n(mm)} × 4πR² = ${n(flux)} ✓`],
+        results: [['Mass M', n(M) + ' kg'], ['Moment of inertia I', n(Iz) + ' kg m²'], ['I/(MR²)', n(Iz / (M * R * R))], ['Flux of rᵐ r̂', n(flux)]] };
+    } };
+  // Topic 22: cylindrical coordinates
+  S.cylmotion = { title: 'Bead on a rotating rod: velocity and acceleration', unit: 'Unit 4 · Cylindrical coordinates', intro: 'v = (ds/dt) ŝ + s (dφ/dt) φ̂ + (dz/dt) ẑ and a = [d²s/dt² − s(dφ/dt)²] ŝ + [s d²φ/dt² + 2(ds/dt)(dφ/dt)] φ̂ + (d²z/dt²) ẑ. Enter the motion at one instant.',
+    inputs: [['s', 's (m)', 0.5], ['sd', 'ds/dt (m/s)', 0.2], ['sdd', 'd²s/dt² (m/s²)', 0], ['w', 'dφ/dt = ω (rad/s)', 3], ['al', 'd²φ/dt² (rad/s²)', 0], ['vz', 'dz/dt (m/s)', 0], ['az', 'd²z/dt² (m/s²)', 0], ['mass', 'Mass (kg)', 0.1]],
+    solve(v) {
+      const V = [v.sd, v.s * v.w, v.vz], A = [v.sdd - v.s * v.w ** 2, v.s * v.al + 2 * v.sd * v.w, v.az], cyl = (a, u) => `${n(a[0])} ŝ + ${n(a[1])} φ̂ + ${n(a[2])} ẑ ${u}`;
+      return { steps: [`v = ${n(v.sd)} ŝ + (${n(v.s)})(${n(v.w)}) φ̂ + ${n(v.vz)} ẑ = ${cyl(V, 'm/s')}`,
+        `Centripetal part: −s ω² = −${n(v.s)} × ${n(v.w)}² = ${n(-v.s * v.w ** 2)} m/s² (towards the axis)`,
+        `Coriolis part: 2 (ds/dt) ω = 2 × ${n(v.sd)} × ${n(v.w)} = ${n(2 * v.sd * v.w)} m/s² (along φ̂)`,
+        `a = ${cyl(A, 'm/s²')}`,
+        `Force the rod must supply (F = m a): ${cyl(A.map(x => x * v.mass), 'N')}. The φ̂ part is the sideways push of the rod on the bead.`],
+        results: [['Velocity', cyl(V, 'm/s')], ['Speed', n(Math.hypot(...V)) + ' m/s'], ['Acceleration', cyl(A, 'm/s²')], ['|a|', n(Math.hypot(...A)) + ' m/s²']] };
+    } };
+
+  // which Module 1 topic (note order) each solver belongs to
+  const TOPICS = { vcomp: [1], vectorops: [1], resultant: [2], scaleadd: [2, 3], newton: [3], cubediag: [4], work: [4], distrib: [4], torque: [5], assoc: [5], planenormal: [5], triple: [6], separation: [7], relpos: [7],
+    motion1d: [8], gradient: [9, 14], hill: [9], delthree: [10], divcurl: [11, 12], curlrot: [12], prodrule: [13], secondd: [14], lineint: [15], volint: [15], ftc: [16], gradthm: [17], divthm: [18], stokesrect: [19], ibp: [20], sphball: [21], coords: [21, 22], cylmotion: [22] };
+  Object.entries(TOPICS).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
+
   /* ================= Module 2: electrostatics ================= */
   S.superpos = { title: 'Field, potential and energy of point charges', unit: 'Units 5, 7, 8', intro: 'Charges in μC, positions in metres. Leave a charge at 0 to ignore it.',
     inputs: [['q1', 'q₁ (μC)', 2], ['x1', 'x₁', 0], ['y1', 'y₁', 0], ['q2', 'q₂ (μC)', -3], ['x2', 'x₂', 0.3], ['y2', 'y₂', 0], ['q3', 'q₃ (μC)', 0], ['x3', 'x₃', 0], ['y3', 'y₃', 0.4], ['px', 'Point P: x', 0.15], ['py', 'P: y', 0.2]],

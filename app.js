@@ -210,7 +210,7 @@
   ];
   const MOUNT = () => ({ ...(window.EXTRA_SIMS || {}), vecalg: window.mountVecAlg, lineint: window.mountLineInt, coords3d: window.mountCoords3D, energy: window.mountEnergy, conductor: window.mountConductor, ampere: window.mountAmpere, vecpot: window.mountVecPot, potentiometer: window.mountPotentiometer, thevenin: window.mountThevenin, galvo: window.mountGalvo, vecfield: window.mountVecField, gauss: window.mountGauss, potential: window.mountPotential, lorentz: window.mountLorentz, bwires: window.mountBwires, spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
   // Step-by-step problem solvers (solvers.js), per module.
-  const SOLVER_SETS = { 'PHY4CJ203-0': ['scaleadd', 'distrib', 'assoc', 'cubediag', 'planenormal', 'triple', 'separation', 'vectorops', 'gradient', 'divcurl', 'coords'], 'PHY4CJ203-1': ['superpos', 'gausssym', 'capacitor'], 'PHY4CJ203-2': ['lorentzsolve', 'bsource', 'vecpot'] };
+  const SOLVER_SETS = { 'PHY4CJ203-0': ['vcomp', 'vectorops', 'resultant', 'scaleadd', 'newton', 'cubediag', 'work', 'distrib', 'torque', 'assoc', 'planenormal', 'triple', 'separation', 'relpos', 'motion1d', 'gradient', 'hill', 'delthree', 'divcurl', 'curlrot', 'prodrule', 'secondd', 'lineint', 'volint', 'ftc', 'gradthm', 'divthm', 'stokesrect', 'ibp', 'sphball', 'coords', 'cylmotion'], 'PHY4CJ203-1': ['superpos', 'gausssym', 'capacitor'], 'PHY4CJ203-2': ['lorentzsolve', 'bsource', 'vecpot'] };
   const solverBox = id => `<div class="solverbox" data-solver="${esc(id)}"></div>`;
   const lazySkip = el => { if (el.dataset.m || el.closest('details:not([open])')) return true; el.dataset.m = 1; return false; };
   const mountSolvers = root => root.querySelectorAll('[data-solver]').forEach(el => !lazySkip(el) && window.mountSolver && window.mountSolver(el, el.dataset.solver));
@@ -659,6 +659,19 @@
       return `<details class="unitfold"><summary><div class="unithead">${u === 99 ? '' : `<span>Unit ${u}</span>`}<h3>${esc(unitName(u))}</h3><small>${list.length} ${noun}${list.length === 1 ? '' : 's'}</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${list.map(render).join('')}</div></details>`;
     }).join('');
     const simUnit = s => unitNo(ch && ch.lessons[s.lesson] ? ch.lessons[s.lesson].unit : (s.lesson != null ? 'Unit ' + (s.lesson + 1) : ''));
+    const SV = id => (window.SOLVERS && window.SOLVERS[id]) || {};
+    const solveByTopic = () => {   // unit → topic (the SRK's Notes titles) → solvers
+      const tn = notes.filter(n => n.unit && n.order).sort((a, b) => a.order - b.order);
+      if (!tn.length || !solvers.some(id => SV(id).topic)) return '';
+      const forT = n => solvers.filter(id => (SV(id).topic || []).includes(+n.order));
+      const units = [...new Set(tn.map(n => +n.unit))].sort((a, b) => a - b);
+      const loose = solvers.filter(id => !SV(id).topic);
+      return units.map(u => {
+        const ts = tn.filter(n => +n.unit === u && forT(n).length), cnt = new Set(ts.flatMap(forT)).size;
+        if (!ts.length) return '';
+        return `<details class="unitfold"><summary><div class="unithead"><span>Unit ${u}</span><h3>${esc(unitName(u))}</h3><small>${ts.length} topic${ts.length === 1 ? '' : 's'} · ${cnt} solver${cnt === 1 ? '' : 's'}</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${ts.map(n => { const ids = forT(n); return TOPIC(`${ids.length} problem solver${ids.length === 1 ? '' : 's'}`, n.title.replace(/:\s*$/, ''), ids.map(solverBox).join('')); }).join('')}</div></details>`;
+      }).join('') + (loose.length ? byUnit(loose, id => unitNo(SV(id).unit), id => TOPIC('Problem solver', SV(id).title || id, solverBox(id)), 'solver') : '');
+    };
     const NOTEFOLD = n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`;
     const panel = () => {
       if (tab === 'notes') return notes.length
@@ -674,7 +687,7 @@
       }
       if (tab === 'sim') return byUnit(sims, simUnit, s => TOPIC('Simulator', s.title, `<div class="simpage"><div><p class="meta">${esc(s.blurb)}</p>${simBox(s.type, s.preset)}</div>
           <aside><div class="glass pad"><h3>Things to try</h3><ol>${s.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></aside></div>`), 'simulator');
-      if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the Practice questions.</p>${byUnit(solvers, id => unitNo((window.SOLVERS && window.SOLVERS[id] || {}).unit), id => TOPIC('Problem solver', (window.SOLVERS && window.SOLVERS[id] || {}).title || id, solverBox(id)), 'solver')}`;
+      if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the Practice questions.</p>${solveByTopic() || byUnit(solvers, id => unitNo(SV(id).unit), id => TOPIC('Problem solver', SV(id).title || id, solverBox(id)), 'solver')}`;
       if (tab === 'practice') return `<div class="score"><span id="score">Score: 0 / 0</span><button class="linkbtn" data-restart>Start over</button></div>
         ${byUnit(ch.problems.map((p, i) => ({ p, i })), x => unitNo(x.p.unit), ({ p, i }) => `<div class="problem" data-p="${i}"><div class="unit">Q${i + 1} · ${esc(p.unit)}</div><p>${esc(p.question)}</p>
           ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`, 'question')}`;
