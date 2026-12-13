@@ -36,7 +36,7 @@ This "outflow per unit volume" idea will become the **divergence theorem** in se
 
 > **SRK's tip:** Arrows that merely point the same way do not mean zero divergence. What matters is whether the arrows get **longer or shorter** as you move along them. A field that speeds up along its own direction (like v = x x̂) has positive divergence even though all the arrows are parallel.
 
-Try it below. The window is in 3D: drag it to turn and tilt, and use the sliders to move the box anywhere in space. The box is a closed surface, and each of its six faces is coloured by the flow through it: **red** where the flow comes out, **blue** where it goes in, and **clear** where the flow runs along the face. Only the part of v **perpendicular** to a face carries anything through it (flux = v · da); flow parallel to a face crosses nothing. Turn the box until a face is edge-on to see this. The readouts add up all six faces (the net outflow) and divide by the volume: that number matches ∇ · v.
+Try it below. The window is in 3D: drag it to turn and tilt, and use the sliders to move the closed surface anywhere in space and change its size. For the straight flows (uniform and growing) the surface is a small **box**; for the flows with spherical symmetry (source, sink, point source) it is a **sphere**, the natural shape for a field that points radially. Each part of the surface is coloured by the flow through it: **red** where the flow comes out, **blue** where it goes in, and **clear** where the flow runs along the surface. Only the part of v **perpendicular** to the surface carries anything through it (flux = v · da); flow parallel to the surface crosses nothing. Turn the box until a face is edge-on to see this. The readouts add up the flux over the whole surface (the net outflow) and divide by the volume inside: that number matches ∇ · v.
 
 [[sim:divflow]]
 
@@ -58,7 +58,7 @@ $$
 ∇ · v_a = ∂x/∂x + ∂y/∂y + ∂z/∂z = 1 + 1 + 1 = 3
 $$
 
-Positive everywhere, as expected: the field is spreading out at every point, not only at the origin. (Choose **Source** in the window: every face of the box is red, wherever you put it.)
+Positive everywhere, as expected: the field is spreading out at every point, not only at the origin. (Choose **Source** in the window: the whole sphere is red, and the outflow divided by the volume is 3 for any size or position.)
 
 **(b) v_b = ẑ.** All arrows are equal and parallel.
 
@@ -88,6 +88,6 @@ At (1, 0, 0) this is 3 s⁻¹ (a source region). At (0, 4, 0) it is −2 s⁻¹ 
 
 ### Example C: a point source (the shape of Coulomb's field)
 
-In three dimensions, take v = r̂ / r², which falls off with distance exactly like the field of a point charge. For r ≠ 0, a direct calculation gives ∇ · v = 0. The arrows do spread apart, but they also get **shorter** at exactly the right rate, so the outflow through any box not containing the origin is zero. All the "source" sits at the origin itself. (Choose **Point source** in the window and move the box on and off the origin.) We will meet this famous case again in section 1.5 with the Dirac delta function.
+In three dimensions, take v = r̂ / r², which falls off with distance exactly like the field of a point charge. For r ≠ 0, a direct calculation gives ∇ · v = 0. The arrows do spread apart, but they also get **shorter** at exactly the right rate, so the outflow through any box not containing the origin is zero. All the "source" sits at the origin itself. (Choose **Point source** in the window and move the sphere on and off the origin: the outflow is 4π whenever the origin is inside, and 0 otherwise.) We will meet this famous case again in section 1.5 with the Dirac delta function.
 
 > **Summary:** ∇ · v = ∂v_x/∂x + ∂v_y/∂y + ∂v_z/∂z is a scalar. It measures the net outflow per unit volume: positive at sources, negative at sinks, zero where inflow equals outflow (incompressible fluids, E in empty space).

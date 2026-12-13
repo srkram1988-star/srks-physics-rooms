@@ -279,20 +279,20 @@
   /* 1.2.4 Divergence: sawdust on a pond */
   const rs = () => { const u = 2 * Math.random() - 1, t = 2 * Math.PI * Math.random(), q = Math.sqrt(1 - u * u); return [q * Math.cos(t), q * Math.sin(t), u]; };
   const DIVF = {
-    source: { label: 'Source: v = r = x x̂ + y ŷ + z ẑ (Griffiths vₐ)', F: (x, y, z) => [x, y, z], k: 0.3, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()] },
-    sink: { label: 'Sink: v = −r (a drain)', F: (x, y, z) => [-x, -y, -z], k: 0.3, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()], life: true },
+    source: { label: 'Source: v = r = x x̂ + y ŷ + z ẑ (Griffiths vₐ)', F: (x, y, z) => [x, y, z], k: 0.3, sphere: true, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()] },
+    sink: { label: 'Sink: v = −r (a drain)', F: (x, y, z) => [-x, -y, -z], k: 0.3, sphere: true, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()], life: true },
     uniform: { label: 'Uniform flow: v = ẑ (Griffiths v_b)', F: () => [0, 0, 1], k: 0.5, spawn: () => [-2 + 4 * Math.random(), -2 + 4 * Math.random(), -2.3 + 0.05 * Math.random()] },
     stretch: { label: 'Growing flow: v = z ẑ (Griffiths v_c)', F: (x, y, z) => [0, 0, z], k: 0.3, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()] },
-    point: { label: 'Point source: v = r̂ / r² (shape of a point charge field)', F: (x, y, z) => { const r2 = x * x + y * y + z * z, r = Math.sqrt(r2); return r2 < 0.03 ? [NaN, NaN, NaN] : [x / (r2 * r), y / (r2 * r), z / (r2 * r)]; }, k: 0.25, spawn: () => rs().map(c => c * 0.3) },
+    point: { label: 'Point source: v = r̂ / r² (shape of a point charge field)', F: (x, y, z) => { const r2 = x * x + y * y + z * z, r = Math.sqrt(r2); return r2 < 0.03 ? [NaN, NaN, NaN] : [x / (r2 * r), y / (r2 * r), z / (r2 * r)]; }, k: 0.25, sphere: true, spawn: () => rs().map(c => c * 0.3) },
   };
   window.mountDivFlow = function (el, preset = {}) {
-    const ui = shell(el, 'Try it: divergence as flow through a closed box (3D)',
-      'The dots are tiny particles carried by the flow; the arrows show the velocity v. The box is a closed surface. Each face is coloured by the flow through it: red where the flow comes out, blue where it goes in, and clear where the flow runs along the face (no flow crosses it). Only the part of v perpendicular to a face carries flow through it: flux = v · da. Add up all six faces and divide by the volume: that is the divergence. Drag the picture to turn and tilt it.',
+    const ui = shell(el, 'Try it: divergence as flow through a closed surface (3D)',
+      'The dots are tiny particles carried by the flow; the arrows show the velocity v. The closed surface is a small box for the straight flows, and a sphere for the flows with spherical symmetry (source, sink, point source). Each part of the surface is coloured by the flow through it: red where the flow comes out, blue where it goes in, and clear where the flow runs along the surface (no flow crosses it). Only the part of v perpendicular to the surface carries flow through it: flux = v · da. Add up the flux over the whole surface and divide by the volume inside: that is the divergence. Drag the picture to turn and tilt it.',
       [{ type: 'select', key: 'f', label: 'Flow', value: preset.f || 'source', options: Object.entries(DIVF).map(([k, v]) => [k, v.label]) },
-       { key: 'px', label: 'Box x', min: -1.4, max: 1.4, step: 0.1, value: preset.px ?? 0.9 },
-       { key: 'py', label: 'Box y', min: -1.4, max: 1.4, step: 0.1, value: preset.py ?? 0.6 },
-       { key: 'pz', label: 'Box z', min: -1.4, max: 1.4, step: 0.1, value: preset.pz ?? 0.7 },
-       { key: 'h', label: 'Box size', min: 0.2, max: 0.7, step: 0.05, value: 0.55 }]);
+       { key: 'px', label: 'Box x', min: -1.4, max: 1.4, step: 0.1, value: preset.px ?? 0 },
+       { key: 'py', label: 'Box y', min: -1.4, max: 1.4, step: 0.1, value: preset.py ?? 0 },
+       { key: 'pz', label: 'Box z', min: -1.4, max: 1.4, step: 0.1, value: preset.pz ?? 0 },
+       { key: 'h', label: 'Size (half-width or radius)', min: 0.2, max: 1.2, step: 0.05, value: 0.9 }]);
     layout(el, ui, 4);
     const VW = 600, VH = 400, SC = 56;
     ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '3 / 2';
@@ -306,6 +306,22 @@
     const FACES = [[0, 1, 'x'], [0, -1, 'x'], [1, 1, 'y'], [1, -1, 'y'], [2, 1, 'z'], [2, -1, 'z']];
     const compute = () => {
       const D = DIVF[ui.p.f], F = D.F, c = [ui.p.px, ui.p.py, ui.p.pz], h = ui.p.h, n = 10, ds = 2 * h / n;
+      if (D.sphere) {
+        const NT = 14, NPh = 28, Rr = h; let tot = 0; faces = [];
+        for (let i = 0; i < NT; i++) for (let j = 0; j < NPh; j++) {
+          const t0 = Math.PI * i / NT, t1 = Math.PI * (i + 1) / NT, f0 = 2 * Math.PI * j / NPh, f1 = 2 * Math.PI * (j + 1) / NPh, tm = (t0 + t1) / 2, fm = (f0 + f1) / 2;
+          const nrm = [Math.sin(tm) * Math.cos(fm), Math.sin(tm) * Math.sin(fm), Math.cos(tm)], v = F(c[0] + Rr * nrm[0], c[1] + Rr * nrm[1], c[2] + Rr * nrm[2]);
+          const dens = v[0] * nrm[0] + v[1] * nrm[1] + v[2] * nrm[2], fl = dens * Rr * Rr * (Math.cos(t0) - Math.cos(t1)) * (f1 - f0);
+          faces.push({ sph: true, t0, t1, f0, f1, fl: dens, flux: fl }); tot += fl;
+        }
+        const vol = 4 / 3 * Math.PI * Rr ** 3, e = 1e-3;
+        const dv = [0, 1, 2].reduce((s2, k) => { const a1 = c.slice(), a2 = c.slice(); a1[k] += e; a2[k] -= e; return s2 + (F(...a1)[k] - F(...a2)[k]) / (2 * e); }, 0);
+        const inside = D === DIVF.point && Math.hypot(...c) < Rr;
+        const fmt = v => (Math.abs(v) < 0.005 ? '0.00' : f2(v));
+        info = { tot, div: tot / vol };
+        readouts(ui.ro, [['∇ · v at the centre', inside && Math.hypot(...c) < 0.2 ? 'infinite (on the point source)' : isFinite(dv) ? fmt(dv) : '—'], ['Net outflow ∮ v · da', isFinite(tot) ? fmt(tot) + (inside ? '  (= 4π)' : '') : '—'], ['Outflow ÷ volume', isFinite(tot) ? fmt(info.div) : '—'], ['Closed surface', `sphere, radius ${f2(Rr)}, area ${f2(4 * Math.PI * Rr * Rr)}`], ['The sphere is', !isFinite(tot) ? '—' : inside ? 'around the point source: all of it comes out' : Math.abs(info.div) < 0.03 ? 'neither: in = out' : info.div > 0 ? 'a source (more out)' : 'a sink (more in)']]);
+        return;
+      }
       faces = FACES.map(([ax, sg]) => {
         let fl = 0; const u = (ax + 1) % 3, w = (ax + 2) % 3;
         for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const q = c.slice(); q[ax] += sg * h; q[u] += -h + (i + 0.5) * ds; q[w] += -h + (j + 0.5) * ds; fl += sg * F(...q)[ax] * ds * ds; }
@@ -327,6 +343,13 @@
       P.forEach(({ p, age, life }) => { const s2 = Pj(...p), op = Math.min(1, 0.2 + age * 0.6, D.life ? Math.max(0.05, (life - age) * 0.8) : 1); items.push([s2[2], `<circle cx="${s2[0].toFixed(1)}" cy="${s2[1].toFixed(1)}" r="${(2.4 - 0.25 * s2[2]).toFixed(1)}" fill="${C.gold}" fill-opacity="${op.toFixed(2)}"/>`]); });
       const mx = Math.max(1e-6, ...faces.map(f => Math.abs(f.fl)));
       faces.forEach(f => {
+        if (f.sph) {
+          const sp = (t, ph) => Pj(c[0] + h * Math.sin(t) * Math.cos(ph), c[1] + h * Math.sin(t) * Math.sin(ph), c[2] + h * Math.cos(t));
+          const cs = [sp(f.t0, f.f0), sp(f.t1, f.f0), sp(f.t1, f.f1), sp(f.t0, f.f1)], r = isFinite(f.fl) ? f.fl / mx : 0;
+          const col = Math.abs(r) < 0.04 ? 'rgba(232,236,255,.05)' : r > 0 ? `rgba(248,113,113,${(0.1 + 0.3 * Math.abs(r)).toFixed(2)})` : `rgba(56,189,248,${(0.1 + 0.3 * Math.abs(r)).toFixed(2)})`;
+          items.push([cs.reduce((s2, q) => s2 + q[2], 0) / 4 + 0.001, `<polygon points="${cs.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="${col}" stroke="${C.ink}" stroke-opacity=".22" stroke-width=".6" stroke-linejoin="round"/>`]);
+          return;
+        }
         const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a1, b1]) => { const q = c.slice(); q[f.ax] += f.sg * h; q[f.u] += a1 * h; q[f.w] += b1 * h; return Pj(...q); });
         const r = isFinite(f.fl) ? f.fl / mx : 0, col = Math.abs(r) < 0.04 ? 'rgba(232,236,255,.05)' : r > 0 ? `rgba(248,113,113,${(0.12 + 0.4 * Math.abs(r)).toFixed(2)})` : `rgba(56,189,248,${(0.12 + 0.4 * Math.abs(r)).toFixed(2)})`;
         items.push([corners.reduce((s2, q) => s2 + q[2], 0) / 4 + 0.001, `<polygon points="${corners.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="${col}" stroke="${C.ink}" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>`]);
@@ -337,14 +360,14 @@
       const O = Pj(0, 0, 0);
       [['x', [2.4, 0, 0]], ['y', [0, 2.4, 0]], ['z', [0, 0, 2.4]]].forEach(([nm, d]) => { const e2 = Pj(...d); g += arrow(O[0], O[1], e2[0], e2[1], 'rgba(232,236,255,.35)', 1, 1.2) + txt(e2[0] + (e2[0] > O[0] ? 8 : -8), e2[1] + 4, nm, '#9aa4c7', 12); });
       g += items.map(t => t[1]).join('');
-      const LG = [['rgba(248,113,113,.6)', 'Face: flow comes out'], ['rgba(56,189,248,.6)', 'Face: flow goes in'], ['rgba(232,236,255,.12)', 'Face: flow runs along it (none crosses)']];
+      const LG = [['rgba(248,113,113,.6)', 'Surface: flow comes out'], ['rgba(56,189,248,.6)', 'Surface: flow goes in'], ['rgba(232,236,255,.12)', 'Surface: flow runs along it (none crosses)']];
       g += `<rect x="8" y="8" width="246" height="${LG.length * 19 + 28}" rx="8" fill="rgba(7,11,26,.72)" stroke="rgba(232,236,255,.15)"/>`;
       LG.forEach(([col, t2], i) => { const yy = 24 + i * 19; g += `<rect x="16" y="${yy - 7}" width="22" height="13" rx="2" fill="${col}" stroke="${C.ink}" stroke-opacity=".6"/>` + txt(46, yy + 4, t2, '#e2e8f0', 11.5, 'start'); });
       { const yy = 24 + LG.length * 19; g += arrow(16, yy, 40, yy, C.violet, 1, 1.6) + txt(46, yy + 4, 'Velocity v (longer = faster)', '#e2e8f0', 11.5, 'start'); }
       g += txt(VW - 12, 20, 'Drag to turn and tilt', '#9aa4c7', 12, 'end');
       ui.svg.innerHTML = g;
     };
-    const draw = () => { if (key !== ui.p.f) { key = ui.p.f; P = newParticles(DIVF[key]); } compute(); paint(); };
+    const draw = () => { if (key !== ui.p.f) { const was = key && DIVF[key].sphere, now = !!DIVF[ui.p.f].sphere; if (key && was !== now) { const d = now ? [0, 0, 0, 0.9] : [0.9, 0.6, 0.7, 0.55]; ['px', 'py', 'pz', 'h'].forEach((k2, i) => setSlider(el, ui, k2, d[i])); } key = ui.p.f; P = newParticles(DIVF[key]); } compute(); paint(); };
     let drag = null;
     ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab'; ui.svg.style.userSelect = 'none'; ui.svg.style.webkitUserSelect = 'none';
     ui.svg.addEventListener('pointerdown', e => { e.preventDefault(); drag = { x: e.clientX, y: e.clientY, yaw, elev }; ui.svg.setPointerCapture(e.pointerId); ui.svg.style.cursor = 'grabbing'; });
