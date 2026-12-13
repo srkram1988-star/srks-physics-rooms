@@ -277,35 +277,90 @@
     return g;
   };
   /* 1.2.4 Divergence: sawdust on a pond */
+  const rs = () => { const u = 2 * Math.random() - 1, t = 2 * Math.PI * Math.random(), q = Math.sqrt(1 - u * u); return [q * Math.cos(t), q * Math.sin(t), u]; };
   const DIVF = {
-    source: { label: 'Tap / source: v = x x̂ + y ŷ (Griffiths vₐ = r)', F: (x, y) => [0.5 * x, 0.5 * y], spawn: () => { const a = Math.random() * 2 * Math.PI, r = 0.15 + 1.6 * Math.random(); return { x: r * Math.cos(a), y: r * Math.sin(a), age: 0 }; } },
-    sink: { label: 'Drain / sink: v = −(x x̂ + y ŷ)', F: (x, y) => [-0.5 * x, -0.5 * y], spawn: () => { const a = Math.random() * 2 * Math.PI; return { x: 4 * Math.cos(a), y: 2 * Math.sin(a), age: 0 }; } },
-    uniform: { label: 'Steady current: v = x̂ (Griffiths v_b)', F: () => [1, 0], spawn: () => ({ x: -4.2 + 0.02 * Math.random(), y: -2.2 + 4.4 * Math.random(), age: 0 }), keep: true },
-    stretch: { label: 'Speeding up: v = (0.6 + 0.25(x + 4)) x̂, faster to the right (like Griffiths v_c)', F: (x) => [0.6 + 0.25 * (x + 4), 0], spawn: () => ({ x: -4.2 + 0.02 * Math.random(), y: -2.2 + 4.4 * Math.random(), age: 0 }), keep: true },
-    point: { label: 'Point source in 2D: v = r̂ / r', F: (x, y) => { const r2 = x * x + y * y; return r2 < 0.02 ? [NaN, NaN] : [0.6 * x / r2, 0.6 * y / r2]; }, spawn: () => { const a = Math.random() * 2 * Math.PI; return { x: 0.2 * Math.cos(a), y: 0.2 * Math.sin(a), age: 0 }; }, keep: true },
+    source: { label: 'Source: v = r = x x̂ + y ŷ + z ẑ (Griffiths vₐ)', F: (x, y, z) => [x, y, z], k: 0.3, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()] },
+    sink: { label: 'Sink: v = −r (a drain)', F: (x, y, z) => [-x, -y, -z], k: 0.3, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()], life: true },
+    uniform: { label: 'Uniform flow: v = ẑ (Griffiths v_b)', F: () => [0, 0, 1], k: 0.5, spawn: () => [-2 + 4 * Math.random(), -2 + 4 * Math.random(), -2.3 + 0.05 * Math.random()] },
+    stretch: { label: 'Growing flow: v = z ẑ (Griffiths v_c)', F: (x, y, z) => [0, 0, z], k: 0.3, spawn: () => [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()] },
+    point: { label: 'Point source: v = r̂ / r² (shape of a point charge field)', F: (x, y, z) => { const r2 = x * x + y * y + z * z, r = Math.sqrt(r2); return r2 < 0.03 ? [NaN, NaN, NaN] : [x / (r2 * r), y / (r2 * r), z / (r2 * r)]; }, k: 0.25, spawn: () => rs().map(c => c * 0.3) },
   };
   window.mountDivFlow = function (el, preset = {}) {
-    const ui = shell(el, 'Try it: divergence as spreading out',
-      'The dots are sawdust floating on moving water; the arrows show the velocity v. The box at the probe counts what flows out minus what flows in, per unit area: that is the divergence. Red box: more leaves than enters (a source). Blue box: more enters than leaves (a sink). Drag on the picture to move the box.',
+    const ui = shell(el, 'Try it: divergence as flow through a closed box (3D)',
+      'The dots are tiny particles carried by the flow; the arrows show the velocity v. The box is a closed surface. Each face is coloured by the flow through it: red where the flow comes out, blue where it goes in, and clear where the flow runs along the face (no flow crosses it). Only the part of v perpendicular to a face carries flow through it: flux = v · da. Add up all six faces and divide by the volume: that is the divergence. Drag the picture to turn and tilt it.',
       [{ type: 'select', key: 'f', label: 'Flow', value: preset.f || 'source', options: Object.entries(DIVF).map(([k, v]) => [k, v.label]) },
-       { key: 'px', label: 'Box x', min: -3.5, max: 3.5, step: 0.1, value: preset.px ?? 1.5 },
-       { key: 'py', label: 'Box y', min: -1.6, max: 1.6, step: 0.1, value: preset.py ?? 0.6 },
-       { key: 'h', label: 'Box size', min: 0.15, max: 0.6, step: 0.05, value: 0.35 }]);
-    layout(el, ui, 3);
-    let P = particles(160), base = '', key = '';
-    const draw = () => {
-      const D = DIVF[ui.p.f], F = D.F, { px, py, h } = ui.p, m = boxFlux(F, px, py, h);
-      if (key !== ui.p.f) { P = particles(160); key = ui.p.f; }
-      const tint = !isFinite(m.div) ? 'rgba(232,236,255,.06)' : Math.abs(m.div) < 0.03 ? 'rgba(232,236,255,.08)' : m.div > 0 ? 'rgba(248,113,113,.28)' : 'rgba(56,189,248,.28)';
-      base = linGrid(F, 'rgba(167,139,250,.85)') + axes2() + `<rect x="${(X(px) - h * S).toFixed(1)}" y="${(Y(py) - h * S).toFixed(1)}" width="${(2 * h * S).toFixed(1)}" height="${(2 * h * S).toFixed(1)}" fill="${tint}" stroke="${C.ink}" stroke-width="1.5" rx="3"/>`;
-      const exact = dX((x, y) => F(x, y)[0], px, py) + dY((x, y) => F(x, y)[1], px, py);
-      readouts(ui.ro, [['∇ · v at the box', isFinite(exact) ? f2(exact) : 'infinite (on the source)'], ['Net outflow ∮ v · da', isFinite(m.flux) ? f2(m.flux) : '—'], ['Outflow ÷ area', isFinite(m.div) ? f2(m.div) : '—'], ['The box is', !isFinite(m.div) ? 'on the point source' : Math.abs(m.div) < 0.03 ? 'neither: in = out' : m.div > 0 ? 'a source' : 'a sink']]);
-      paint();
+       { key: 'px', label: 'Box x', min: -1.4, max: 1.4, step: 0.1, value: preset.px ?? 0.9 },
+       { key: 'py', label: 'Box y', min: -1.4, max: 1.4, step: 0.1, value: preset.py ?? 0.6 },
+       { key: 'pz', label: 'Box z', min: -1.4, max: 1.4, step: 0.1, value: preset.pz ?? 0.7 },
+       { key: 'h', label: 'Box size', min: 0.2, max: 0.7, step: 0.05, value: 0.55 }]);
+    layout(el, ui, 4);
+    const VW = 600, VH = 400, SC = 56;
+    ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '3 / 2';
+    let yaw = 30, elev = 24, key = '', P = [], faces = null, info = null;
+    const newParticles = D => Array.from({ length: 220 }, () => {
+      const p = D === DIVF.point ? D.spawn() : [-2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random(), -2.2 + 4.4 * Math.random()];
+      if (D === DIVF.point) for (let k = 0, t = Math.random() * 8; k < 40; k++) { const v = D.F(...p); if (!isFinite(v[0])) break; for (let m = 0; m < 3; m++) p[m] += v[m] * t / 40 * D.k; }
+      return { p, age: 1, life: 1.5 + 3.5 * Math.random() };
+    });
+    const proj = () => { const ph = yaw * Math.PI / 180, e = elev * Math.PI / 180, cp = Math.cos(ph), sp = Math.sin(ph), ce = Math.cos(e), se = Math.sin(e); return (x, y, z) => { const xr = x * cp - y * sp, yr = x * sp + y * cp; return [VW / 2 + SC * xr, VH / 2 + 4 - SC * (yr * se + z * ce), yr * ce - z * se]; }; };
+    const FACES = [[0, 1, 'x'], [0, -1, 'x'], [1, 1, 'y'], [1, -1, 'y'], [2, 1, 'z'], [2, -1, 'z']];
+    const compute = () => {
+      const D = DIVF[ui.p.f], F = D.F, c = [ui.p.px, ui.p.py, ui.p.pz], h = ui.p.h, n = 10, ds = 2 * h / n;
+      faces = FACES.map(([ax, sg]) => {
+        let fl = 0; const u = (ax + 1) % 3, w = (ax + 2) % 3;
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const q = c.slice(); q[ax] += sg * h; q[u] += -h + (i + 0.5) * ds; q[w] += -h + (j + 0.5) * ds; fl += sg * F(...q)[ax] * ds * ds; }
+        return { ax, sg, u, w, fl };
+      });
+      const tot = faces.reduce((s2, f) => s2 + f.fl, 0), vol = 8 * h * h * h, e = 1e-3;
+      const dv = [0, 1, 2].reduce((s2, k) => { const a1 = c.slice(), a2 = c.slice(); a1[k] += e; a2[k] -= e; return s2 + (F(...a1)[k] - F(...a2)[k]) / (2 * e); }, 0);
+      const inside = D === DIVF.point && Math.max(...c.map(Math.abs)) < h;
+      info = { tot, div: tot / vol, dv, inside, pair: [0, 1, 2].map(k => faces.filter(f => f.ax === k).reduce((s2, f) => s2 + f.fl, 0)) };
+      const fmt = v => (Math.abs(v) < 0.005 ? '0.00' : f2(v));
+      readouts(ui.ro, [['∇ · v at the box centre', isFinite(dv) ? fmt(dv) : '—'], ['Net outflow ∮ v · da', isFinite(tot) ? fmt(tot) : '—'], ['Outflow ÷ volume', isFinite(tot) ? fmt(info.div) : '—'], ['Through x, y, z faces', info.pair.map(fmt).join(',  ')], ['The box is', !isFinite(tot) ? '—' : inside ? 'around the point source: all of it comes out' : Math.abs(info.div) < 0.03 ? 'neither: in = out' : info.div > 0 ? 'a source (more out)' : 'a sink (more in)']]);
     };
-    const paint = () => { ui.svg.innerHTML = base + dots(P, C.gold); };
-    dragProbe(el, ui, draw);
+    const paint = () => {
+      const D = DIVF[ui.p.f], F = D.F, Pj = proj(), c = [ui.p.px, ui.p.py, ui.p.pz], h = ui.p.h, items = [];
+      // velocity arrows on a 5 x 5 x 5 grid, length proportional to speed
+      const pts = []; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) for (let k = 0; k < 5; k++) { const q = [-1.8 + 0.9 * i, -1.8 + 0.9 * j, -1.8 + 0.9 * k], v = F(...q), m = Math.hypot(...v); if (isFinite(m) && m > 1e-9) pts.push([q, v, m]); }
+      const ref = pts.map(t => t[2]).sort((x, y) => x - y)[Math.floor(pts.length * 0.9)] || 1;
+      pts.forEach(([q, v, m]) => { const L = 0.75 * Math.max(0.12, Math.min(1, m / ref)) / m, a = Pj(q[0] - v[0] * L / 2, q[1] - v[1] * L / 2, q[2] - v[2] * L / 2), b = Pj(q[0] + v[0] * L / 2, q[1] + v[1] * L / 2, q[2] + v[2] * L / 2); items.push([(a[2] + b[2]) / 2, arrow(a[0], a[1], b[0], b[1], C.violet, (0.95 - 0.12 * (a[2] + b[2]) / 2).toFixed(2), 1.6)]); });
+      P.forEach(({ p, age, life }) => { const s2 = Pj(...p), op = Math.min(1, 0.2 + age * 0.6, D.life ? Math.max(0.05, (life - age) * 0.8) : 1); items.push([s2[2], `<circle cx="${s2[0].toFixed(1)}" cy="${s2[1].toFixed(1)}" r="${(2.4 - 0.25 * s2[2]).toFixed(1)}" fill="${C.gold}" fill-opacity="${op.toFixed(2)}"/>`]); });
+      const mx = Math.max(1e-6, ...faces.map(f => Math.abs(f.fl)));
+      faces.forEach(f => {
+        const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a1, b1]) => { const q = c.slice(); q[f.ax] += f.sg * h; q[f.u] += a1 * h; q[f.w] += b1 * h; return Pj(...q); });
+        const r = isFinite(f.fl) ? f.fl / mx : 0, col = Math.abs(r) < 0.04 ? 'rgba(232,236,255,.05)' : r > 0 ? `rgba(248,113,113,${(0.12 + 0.4 * Math.abs(r)).toFixed(2)})` : `rgba(56,189,248,${(0.12 + 0.4 * Math.abs(r)).toFixed(2)})`;
+        items.push([corners.reduce((s2, q) => s2 + q[2], 0) / 4 + 0.001, `<polygon points="${corners.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="${col}" stroke="${C.ink}" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>`]);
+      });
+      items.sort((x, y) => y[0] - x[0]);
+      let g = '';
+      // frame: the edges of the region and the axes
+      const O = Pj(0, 0, 0);
+      [['x', [2.4, 0, 0]], ['y', [0, 2.4, 0]], ['z', [0, 0, 2.4]]].forEach(([nm, d]) => { const e2 = Pj(...d); g += arrow(O[0], O[1], e2[0], e2[1], 'rgba(232,236,255,.35)', 1, 1.2) + txt(e2[0] + (e2[0] > O[0] ? 8 : -8), e2[1] + 4, nm, '#9aa4c7', 12); });
+      g += items.map(t => t[1]).join('');
+      const LG = [['rgba(248,113,113,.6)', 'Face: flow comes out'], ['rgba(56,189,248,.6)', 'Face: flow goes in'], ['rgba(232,236,255,.12)', 'Face: flow runs along it (none crosses)']];
+      g += `<rect x="8" y="8" width="246" height="${LG.length * 19 + 28}" rx="8" fill="rgba(7,11,26,.72)" stroke="rgba(232,236,255,.15)"/>`;
+      LG.forEach(([col, t2], i) => { const yy = 24 + i * 19; g += `<rect x="16" y="${yy - 7}" width="22" height="13" rx="2" fill="${col}" stroke="${C.ink}" stroke-opacity=".6"/>` + txt(46, yy + 4, t2, '#e2e8f0', 11.5, 'start'); });
+      { const yy = 24 + LG.length * 19; g += arrow(16, yy, 40, yy, C.violet, 1, 1.6) + txt(46, yy + 4, 'Velocity v (longer = faster)', '#e2e8f0', 11.5, 'start'); }
+      g += txt(VW - 12, 20, 'Drag to turn and tilt', '#9aa4c7', 12, 'end');
+      ui.svg.innerHTML = g;
+    };
+    const draw = () => { if (key !== ui.p.f) { key = ui.p.f; P = newParticles(DIVF[key]); } compute(); paint(); };
+    let drag = null;
+    ui.svg.style.touchAction = 'pan-y'; ui.svg.style.cursor = 'grab'; ui.svg.style.userSelect = 'none'; ui.svg.style.webkitUserSelect = 'none';
+    ui.svg.addEventListener('pointerdown', e => { e.preventDefault(); drag = { x: e.clientX, y: e.clientY, yaw, elev }; ui.svg.setPointerCapture(e.pointerId); ui.svg.style.cursor = 'grabbing'; });
+    ui.svg.addEventListener('pointermove', e => { if (!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * 0.5; elev = Math.max(-10, Math.min(80, drag.elev + (e.clientY - drag.y) * 0.3)); paint(); });
+    const up = () => { drag = null; ui.svg.style.cursor = 'grab'; };
+    ui.svg.addEventListener('pointerup', up); ui.svg.addEventListener('pointercancel', up);
     ui.onChange(draw); draw();
-    if (!still) loop(el, dt => { const D = DIVF[ui.p.f]; stepParticles(P, D.F, dt, D.spawn, D.keep ? Infinity : 5); paint(); });
+    if (!still) loop(el, dt => {
+      const D = DIVF[ui.p.f], F = D.F;
+      for (const q of P) {
+        const v = F(...q.p); q.age += dt;
+        if (isFinite(v[0])) for (let k = 0; k < 3; k++) q.p[k] += v[k] * dt * D.k;
+        if (!isFinite(v[0]) || q.p.some(c => Math.abs(c) > 2.4) || (D.life && q.age > q.life)) { q.p = D.spawn(); q.age = 0; q.life = 1.5 + 3.5 * Math.random(); }
+      }
+      paint();
+    });
   };
 
   /* 1.2.5 Curl: a paddle wheel in the flow */
