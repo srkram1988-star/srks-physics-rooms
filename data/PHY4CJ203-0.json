@@ -249,193 +249,3523 @@
  ],
  "problems": [
   {
-   "id": "va1",
+   "id": "m1t1q1",
    "unit": "Unit 1",
-   "question": "A = (1, 2, 3) and B = (4, −5, 6). What is A · B?",
+   "topic": 1,
+   "question": "Which of the following is a vector quantity?",
    "options": [
-    "12",
-    "32",
-    "−6",
-    "0"
+    "Power",
+    "Momentum",
+    "Work",
+    "Kinetic energy"
    ],
-   "answer": 0,
+   "answer": 1,
    "solution": [
-    "A · B = 1×4 + 2×(−5) + 3×6",
-    "= 4 − 10 + 18 = 12"
+    "Momentum p = mv has a magnitude and a direction. Work, kinetic energy and power are scalars."
    ]
   },
   {
-   "id": "va2",
+   "id": "m1t1q2",
    "unit": "Unit 1",
-   "question": "What is ẑ × x̂?",
+   "topic": 1,
+   "question": "The magnitude of A = 3x̂ − 4ŷ + 12ẑ is",
    "options": [
+    "13",
+    "11",
+    "√19",
+    "169"
+   ],
+   "answer": 0,
+   "solution": [
+    "|A| = √(9 + 16 + 144) = √169 = 13."
+   ]
+  },
+  {
+   "id": "m1t1q3",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The unit vector along A = 2x̂ + ŷ − 2ẑ is",
+   "options": [
+    "(2x̂ + ŷ − 2ẑ)/5",
+    "(2x̂ + ŷ − 2ẑ)/9",
+    "2x̂ + ŷ − 2ẑ",
+    "(2x̂ + ŷ − 2ẑ)/3"
+   ],
+   "answer": 3,
+   "solution": [
+    "|A| = √(4 + 1 + 4) = 3, so Â = A/3."
+   ]
+  },
+  {
+   "id": "m1t1q4",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The angle that the vector x̂ + ŷ + ẑ makes with the x axis is",
+   "options": [
+    "30°",
+    "cos⁻¹(1/3) ≈ 70.5°",
+    "cos⁻¹(1/√3) ≈ 54.7°",
+    "45°"
+   ],
+   "answer": 2,
+   "solution": [
+    "cos α = Aₓ/|A| = 1/√3."
+   ]
+  },
+  {
+   "id": "m1t1q5",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A force of 10 N acts along the direction (3x̂ + 4ŷ)/5. The force vector is",
+   "options": [
+    "8x̂ + 6ŷ N",
+    "6x̂ + 8ŷ N",
+    "3x̂ + 4ŷ N",
+    "30x̂ + 40ŷ N"
+   ],
+   "answer": 1,
+   "solution": [
+    "F = 10 × (3x̂ + 4ŷ)/5 = 6x̂ + 8ŷ N."
+   ]
+  },
+  {
+   "id": "m1t1q6",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "If l, m, n are the direction cosines of a vector, then l² + m² + n² equals",
+   "options": [
+    "1",
+    "0",
+    "3",
+    "It depends on the vector"
+   ],
+   "answer": 0,
+   "solution": [
+    "l = Aₓ/A etc., so l² + m² + n² = (Aₓ² + A_y² + A_z²)/A² = 1."
+   ]
+  },
+  {
+   "id": "m1t1q7",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "When the coordinate axes are rotated, which property of a vector stays the same?",
+   "options": [
+    "Its x component",
+    "Each of its components",
+    "None of its properties",
+    "Its magnitude"
+   ],
+   "answer": 3,
+   "solution": [
+    "Components change under rotation (Aₓ′ = Aₓ cos φ + A_y sin φ, …) but the length √(Aₓ² + A_y² + A_z²) does not."
+   ]
+  },
+  {
+   "id": "m1t1q8",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Can a component of a vector be larger than the magnitude of the vector?",
+   "options": [
+    "Only in three dimensions",
+    "Only for unit vectors",
+    "No, never",
+    "Yes, always"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each component is A cos(angle), and |cos| ≤ 1."
+   ]
+  },
+  {
+   "id": "m1t1q9",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Which of these is NOT a vector, even though it has a direction?",
+   "options": [
+    "Angular momentum",
+    "Electric current in a wire",
+    "Displacement",
+    "Torque"
+   ],
+   "answer": 1,
+   "solution": [
+    "Currents meeting at a junction add like numbers (Kirchhoff), not by the vector law, so current is a scalar."
+   ]
+  },
+  {
+   "id": "m1t1q10",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A 10 N force in the xy plane makes 60° with the x axis. Its components are",
+   "options": [
+    "Fₓ = 5 N, F_y = 5√3 N",
+    "Fₓ = 5√3 N, F_y = 5 N",
+    "Fₓ = F_y = 5√2 N",
+    "Fₓ = 10 N, F_y = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "Fₓ = 10 cos 60° = 5 N, F_y = 10 sin 60° = 5√3 N."
+   ]
+  },
+  {
+   "id": "m1t2q1",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Two forces of 3 N and 4 N act on a body. Their resultant can NOT be",
+   "options": [
+    "8 N",
+    "1 N",
+    "5 N",
+    "7 N"
+   ],
+   "answer": 0,
+   "solution": [
+    "The resultant lies between |4 − 3| = 1 N and 4 + 3 = 7 N."
+   ]
+  },
+  {
+   "id": "m1t2q2",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Two forces, each of magnitude F, act at an angle θ. The resultant is",
+   "options": [
+    "2F sin(θ/2)",
+    "F√2",
+    "2F cos θ",
+    "2F cos(θ/2)"
+   ],
+   "answer": 3,
+   "solution": [
+    "R² = F² + F² + 2F² cos θ = 4F² cos²(θ/2)."
+   ]
+  },
+  {
+   "id": "m1t2q3",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Two equal forces have a resultant equal to either force. The angle between them is",
+   "options": [
+    "90°",
+    "180°",
+    "120°",
+    "60°"
+   ],
+   "answer": 2,
+   "solution": [
+    "2F cos(θ/2) = F ⇒ cos(θ/2) = 1/2 ⇒ θ = 120°."
+   ]
+  },
+  {
+   "id": "m1t2q4",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "If A + B = C and A² + B² = C², the angle between A and B is",
+   "options": [
+    "180°",
+    "90°",
+    "0°",
+    "60°"
+   ],
+   "answer": 1,
+   "solution": [
+    "C² = A² + B² + 2AB cos θ, so cos θ = 0."
+   ]
+  },
+  {
+   "id": "m1t2q5",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "If |A + B| = |A − B|, then",
+   "options": [
+    "A is perpendicular to B",
+    "A is parallel to B",
+    "A = B",
+    "B = 0 only"
+   ],
+   "answer": 0,
+   "solution": [
+    "|A + B|² − |A − B|² = 4A · B = 0."
+   ]
+  },
+  {
+   "id": "m1t2q6",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "For A = 2x̂ + 3ŷ and B = x̂ − ŷ + 4ẑ, the magnitude of A + B is",
+   "options": [
+    "√21",
+    "5",
+    "√41",
+    "√29"
+   ],
+   "answer": 3,
+   "solution": [
+    "A + B = 3x̂ + 2ŷ + 4ẑ, so |A + B| = √(9 + 4 + 16) = √29."
+   ]
+  },
+  {
+   "id": "m1t2q7",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "A drone flies 3 m east, 4 m north and then 12 m up. Its net displacement is",
+   "options": [
+    "5 m",
+    "17 m",
+    "13 m",
+    "19 m"
+   ],
+   "answer": 2,
+   "solution": [
+    "√(3² + 4² + 12²) = √169 = 13 m."
+   ]
+  },
+  {
+   "id": "m1t2q8",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Three vectors add to zero. Then the three vectors must be",
+   "options": [
+    "Parallel",
+    "Coplanar",
+    "Mutually perpendicular",
+    "Equal in magnitude"
+   ],
+   "answer": 1,
+   "solution": [
+    "C = −(A + B) lies in the plane of A and B."
+   ]
+  },
+  {
+   "id": "m1t2q9",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "The minimum number of vectors of unequal magnitude that can add to zero is",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "solution": [
+    "Two vectors can cancel only if they are equal and opposite. Three unequal vectors can form a closed triangle."
+   ]
+  },
+  {
+   "id": "m1t2q10",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "A boat heads north at 4 m/s across a river flowing east at 3 m/s. Its speed relative to the bank is",
+   "options": [
+    "7 m/s",
+    "1 m/s",
+    "3.5 m/s",
+    "5 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = 4ŷ + 3x̂, so |v| = 5 m/s."
+   ]
+  },
+  {
+   "id": "m1t3q1",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Compared with A, the vector −2A has",
+   "options": [
+    "twice the length and the same direction",
+    "half the length and the opposite direction",
+    "the same length and the opposite direction",
+    "twice the length and the opposite direction"
+   ],
+   "answer": 3,
+   "solution": [
+    "Multiplying by −2 doubles the length and reverses the direction."
+   ]
+  },
+  {
+   "id": "m1t3q2",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "A 2 kg body is acted on by F = 4x̂ − 6ŷ N. Its acceleration is",
+   "options": [
+    "4x̂ − 6ŷ m/s²",
+    "(4x̂ − 6ŷ)/√52 m/s²",
+    "2x̂ − 3ŷ m/s²",
+    "8x̂ − 12ŷ m/s²"
+   ],
+   "answer": 2,
+   "solution": [
+    "a = F/m: divide each component by 2."
+   ]
+  },
+  {
+   "id": "m1t3q3",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "A 3 kg particle has velocity v = x̂ + 2ŷ − 2ẑ m/s. The magnitude of its momentum is",
+   "options": [
+    "27 kg m/s",
+    "9 kg m/s",
+    "3 kg m/s",
+    "15 kg m/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "|v| = 3 m/s, so |p| = 3 × 3 = 9 kg m/s."
+   ]
+  },
+  {
+   "id": "m1t3q4",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Which law does a(A + B) = aA + aB express?",
+   "options": [
+    "Distributive law for scalar multiplication",
+    "Commutative law of addition",
+    "Associative law of addition",
+    "Distributive law of the dot product"
+   ],
+   "answer": 0,
+   "solution": [
+    "Scalar multiplication distributes over vector addition."
+   ]
+  },
+  {
+   "id": "m1t3q5",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "If A = x̂ + 2ŷ + 2ẑ and |kA| = 15, then |k| is",
+   "options": [
+    "3",
+    "15",
+    "45",
+    "5"
+   ],
+   "answer": 3,
+   "solution": [
+    "|A| = 3, so |k| × 3 = 15."
+   ]
+  },
+  {
+   "id": "m1t3q6",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The unit vector in the direction of −5A, where A = 3x̂ + 4ŷ, is",
+   "options": [
+    "−(3x̂ + 4ŷ)",
+    "−(3x̂ + 4ŷ)/25",
+    "−(3x̂ + 4ŷ)/5",
+    "(3x̂ + 4ŷ)/5"
+   ],
+   "answer": 2,
+   "solution": [
+    "−5A points opposite to A; its unit vector is −Â = −(3x̂ + 4ŷ)/5."
+   ]
+  },
+  {
+   "id": "m1t3q7",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "A constant force F acts for a time Δt > 0. The impulse FΔt is",
+   "options": [
+    "a scalar",
+    "parallel to F",
+    "perpendicular to F",
+    "antiparallel to F"
+   ],
+   "answer": 1,
+   "solution": [
+    "Multiplying by a positive scalar keeps the direction."
+   ]
+  },
+  {
+   "id": "m1t3q8",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Which pair of vectors is antiparallel?",
+   "options": [
+    "A and −3A",
+    "A and 3A",
+    "A and A/2",
+    "A and A + 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "A negative scalar multiple points the opposite way."
+   ]
+  },
+  {
+   "id": "m1t3q9",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "A particle is displaced by Δr = 6x̂ − 8ŷ m in 2 s. Its average speed along that straight path is",
+   "options": [
+    "10 m/s",
+    "7 m/s",
+    "14 m/s",
+    "5 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "Average velocity = Δr/Δt = 3x̂ − 4ŷ m/s, of magnitude 5 m/s."
+   ]
+  },
+  {
+   "id": "m1t3q10",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The weight of a 5 kg mass, with g = −9.8 ẑ m/s², is",
+   "options": [
+    "−9.8 ẑ N",
+    "−0.51 ẑ N",
+    "−49 ẑ N",
+    "49 ẑ N"
+   ],
+   "answer": 2,
+   "solution": [
+    "W = m g = 5 × (−9.8 ẑ) = −49 ẑ N."
+   ]
+  },
+  {
+   "id": "m1t4q1",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "For A = 2x̂ − ŷ + 3ẑ and B = x̂ + 4ŷ + 2ẑ, A · B is",
+   "options": [
+    "−4",
+    "8",
+    "4",
+    "12"
+   ],
+   "answer": 2,
+   "solution": [
+    "2(1) + (−1)(4) + 3(2) = 2 − 4 + 6 = 4."
+   ]
+  },
+  {
+   "id": "m1t4q2",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The angle between x̂ + ŷ and ŷ + ẑ is",
+   "options": [
+    "30°",
+    "60°",
+    "45°",
+    "90°"
+   ],
+   "answer": 1,
+   "solution": [
+    "cos θ = 1/(√2 √2) = 1/2."
+   ]
+  },
+  {
+   "id": "m1t4q3",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "A force F = 3x̂ + 4ŷ N moves a body through d = 2x̂ − ŷ + 5ẑ m. The work done is",
+   "options": [
+    "2 J",
+    "10 J",
+    "6 J",
+    "−4 J"
+   ],
+   "answer": 0,
+   "solution": [
+    "W = F · d = 6 − 4 + 0 = 2 J."
+   ]
+  },
+  {
+   "id": "m1t4q4",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "If A · B = |A × B|, the angle between A and B is",
+   "options": [
+    "30°",
+    "60°",
+    "90°",
+    "45°"
+   ],
+   "answer": 3,
+   "solution": [
+    "AB cos θ = AB sin θ ⇒ tan θ = 1."
+   ]
+  },
+  {
+   "id": "m1t4q5",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "A = 2x̂ + aŷ + ẑ is perpendicular to B = 4x̂ − 2ŷ − 2ẑ when a equals",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "−3"
+   ],
+   "answer": 2,
+   "solution": [
+    "A · B = 8 − 2a − 2 = 0 ⇒ a = 3."
+   ]
+  },
+  {
+   "id": "m1t4q6",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The projection (scalar component) of A = 2x̂ + 3ŷ + 6ẑ on B = x̂ + 2ŷ + 2ẑ is",
+   "options": [
+    "7",
+    "20/3",
+    "20",
+    "20/7"
+   ],
+   "answer": 1,
+   "solution": [
+    "A · B̂ = (2 + 6 + 12)/3 = 20/3."
+   ]
+  },
+  {
+   "id": "m1t4q7",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "A force F = 5x̂ + 2ẑ N acts on a body moving with v = 3x̂ + ŷ − ẑ m/s. The power delivered is",
+   "options": [
+    "13 W",
+    "17 W",
+    "15 W",
+    "−2 W"
+   ],
+   "answer": 0,
+   "solution": [
+    "P = F · v = 15 + 0 − 2 = 13 W."
+   ]
+  },
+  {
+   "id": "m1t4q8",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The angle between two body diagonals of a cube is",
+   "options": [
+    "90°",
+    "60°",
+    "cos⁻¹(1/√3) ≈ 54.7°",
+    "cos⁻¹(1/3) ≈ 70.5°"
+   ],
+   "answer": 3,
+   "solution": [
+    "Diagonals x̂ + ŷ + ẑ and x̂ + ŷ − ẑ: cos θ = 1/3 (Griffiths Problem 1.3)."
+   ]
+  },
+  {
+   "id": "m1t4q9",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "If |A| = 3, |B| = 4 and |A + B| = 5, then A · B is",
+   "options": [
+    "6",
+    "−6",
+    "0",
+    "12"
+   ],
+   "answer": 2,
+   "solution": [
+    "|A + B|² = 9 + 16 + 2A · B = 25 ⇒ A · B = 0."
+   ]
+  },
+  {
+   "id": "m1t4q10",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "(A + B) · (A − B) = 0 means",
+   "options": [
+    "A = B",
+    "|A| = |B|",
+    "A ⊥ B",
+    "A ∥ B"
+   ],
+   "answer": 1,
+   "solution": [
+    "(A + B) · (A − B) = A² − B²."
+   ]
+  },
+  {
+   "id": "m1t5q1",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "ẑ × x̂ equals",
+   "options": [
+    "0",
     "ŷ",
     "−ŷ",
+    "x̂"
+   ],
+   "answer": 1,
+   "solution": [
+    "Cyclic order x → y → z → x: ẑ × x̂ = ŷ."
+   ]
+  },
+  {
+   "id": "m1t5q2",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "(2x̂ + 3ŷ) × (x̂ − ŷ) equals",
+   "options": [
+    "−5ẑ",
+    "5ẑ",
+    "−ẑ",
+    "x̂ + 4ŷ"
+   ],
+   "answer": 0,
+   "solution": [
+    "z component: (2)(−1) − (3)(1) = −5."
+   ]
+  },
+  {
+   "id": "m1t5q3",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "The area of the triangle with sides A = x̂ + 2ŷ and B = 3x̂ is",
+   "options": [
+    "6",
+    "1.5",
+    "9",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "A × B = −6ẑ; triangle area = ½|A × B| = 3."
+   ]
+  },
+  {
+   "id": "m1t5q4",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "A force F = 5ẑ N acts at r = x̂ m from a pivot. The torque r × F is",
+   "options": [
+    "5x̂ N m",
+    "0",
+    "−5ŷ N m",
+    "5ŷ N m"
+   ],
+   "answer": 2,
+   "solution": [
+    "x̂ × ẑ = −ŷ, so τ = −5ŷ N m."
+   ]
+  },
+  {
+   "id": "m1t5q5",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "For two non-zero vectors, A × B = 0 means",
+   "options": [
+    "A · B = 0",
+    "A and B are parallel or antiparallel",
+    "A ⊥ B",
+    "|A| = |B|"
+   ],
+   "answer": 1,
+   "solution": [
+    "|A × B| = AB sin θ = 0 ⇒ θ = 0 or 180°."
+   ]
+  },
+  {
+   "id": "m1t5q6",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "If |A × B| = √3 A · B, the angle between A and B is",
+   "options": [
+    "60°",
+    "30°",
+    "45°",
+    "90°"
+   ],
+   "answer": 0,
+   "solution": [
+    "tan θ = √3."
+   ]
+  },
+  {
+   "id": "m1t5q7",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "A × A equals",
+   "options": [
+    "A²",
+    "2A",
+    "|A|",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "sin 0 = 0."
+   ]
+  },
+  {
+   "id": "m1t5q8",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "A particle at r = 2x̂ m has momentum p = 3ŷ kg m/s. Its angular momentum about the origin is",
+   "options": [
+    "6x̂ kg m²/s",
+    "5ẑ kg m²/s",
+    "6ẑ kg m²/s",
+    "−6ẑ kg m²/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "L = r × p = 6 (x̂ × ŷ) = 6ẑ."
+   ]
+  },
+  {
+   "id": "m1t5q9",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "A disc spins with ω = 2ẑ rad/s. The velocity of the point r = x̂ + ŷ m is",
+   "options": [
+    "0",
+    "−2x̂ + 2ŷ m/s",
+    "2x̂ − 2ŷ m/s",
+    "2x̂ + 2ŷ m/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "v = ω × r = 2ẑ × (x̂ + ŷ) = 2ŷ − 2x̂."
+   ]
+  },
+  {
+   "id": "m1t5q10",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "Which is always true?",
+   "options": [
+    "(A × B) · A = 0",
+    "A × B = B × A",
+    "(A × B) × C = A × (B × C)",
+    "|A × B| = |A||B|"
+   ],
+   "answer": 0,
+   "solution": [
+    "A × B is perpendicular to A."
+   ]
+  },
+  {
+   "id": "m1t6q1",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "x̂ · (ŷ × ẑ) equals",
+   "options": [
+    "1",
+    "0",
+    "−1",
+    "x̂"
+   ],
+   "answer": 0,
+   "solution": [
+    "ŷ × ẑ = x̂, and x̂ · x̂ = 1."
+   ]
+  },
+  {
+   "id": "m1t6q2",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "The volume of the parallelepiped with edges x̂, 2ŷ and x̂ + ŷ + 3ẑ is",
+   "options": [
+    "3",
+    "5",
+    "12",
+    "6"
+   ],
+   "answer": 3,
+   "solution": [
+    "Determinant of rows (1,0,0), (0,2,0), (1,1,3) = 1 × 6 = 6."
+   ]
+  },
+  {
+   "id": "m1t6q3",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "A = x̂ + ŷ + ẑ, B = x̂ − ŷ and C = 2x̂ + kẑ are coplanar when k is",
+   "options": [
+    "2",
+    "−1",
+    "1",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "A · (B × C) = 2 − 2k = 0 ⇒ k = 1."
+   ]
+  },
+  {
+   "id": "m1t6q4",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "A · (C × B) equals",
+   "options": [
+    "(A · C) B",
+    "−A · (B × C)",
+    "A · (B × C)",
+    "0"
+   ],
+   "answer": 1,
+   "solution": [
+    "Swapping two vectors changes the sign of the scalar triple product."
+   ]
+  },
+  {
+   "id": "m1t6q5",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "A × (B × C) equals",
+   "options": [
+    "B(A · C) − C(A · B)",
+    "C(A · B) − B(A · C)",
+    "A(B · C) − B(A · C)",
+    "(A × B) × C"
+   ],
+   "answer": 0,
+   "solution": [
+    "The BAC-CAB rule."
+   ]
+  },
+  {
+   "id": "m1t6q6",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "x̂ × (x̂ × ŷ) equals",
+   "options": [
+    "ŷ",
+    "ẑ",
+    "0",
+    "−ŷ"
+   ],
+   "answer": 3,
+   "solution": [
+    "x̂ × ŷ = ẑ; x̂ × ẑ = −ŷ."
+   ]
+  },
+  {
+   "id": "m1t6q7",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "A · (A × B) equals",
+   "options": [
+    "|A × B|",
+    "A · B",
+    "0",
+    "A²B"
+   ],
+   "answer": 2,
+   "solution": [
+    "A × B is perpendicular to A (two equal vectors in a triple product)."
+   ]
+  },
+  {
+   "id": "m1t6q8",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "In general (A × B) × C and A × (B × C) are",
+   "options": [
+    "both zero",
+    "not equal, so the cross product is not associative",
+    "always equal",
+    "always opposite"
+   ],
+   "answer": 1,
+   "solution": [
+    "Example: (x̂ × x̂) × ŷ = 0 but x̂ × (x̂ × ŷ) = −ŷ."
+   ]
+  },
+  {
+   "id": "m1t6q9",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "The scalar triple product A · (B × C) is zero if",
+   "options": [
+    "two of the vectors are parallel",
+    "the vectors are mutually perpendicular",
+    "all have unit length",
+    "A · B = 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "Parallel vectors make a flat (zero-volume) box."
+   ]
+  },
+  {
+   "id": "m1t6q10",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "F = 3x̂ N acts at r = x̂ + 2ŷ m. The torque about the z axis, ẑ · (r × F), is",
+   "options": [
+    "6 N m",
+    "3 N m",
+    "0",
+    "−6 N m"
+   ],
+   "answer": 3,
+   "solution": [
+    "r × F = (x̂ + 2ŷ) × 3x̂ = 6 (ŷ × x̂) = −6ẑ."
+   ]
+  },
+  {
+   "id": "m1t7q1",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "The source is at r′ = (1, 2, 3) and the field point at r = (4, 6, 3). The magnitude of the separation vector is",
+   "options": [
+    "7",
+    "√74",
+    "25",
+    "5"
+   ],
+   "answer": 3,
+   "solution": [
+    "𝓇 = r − r′ = (3, 4, 0), so 𝓇 = 5."
+   ]
+  },
+  {
+   "id": "m1t7q2",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "Griffiths’ separation vector 𝓇 points",
+   "options": [
+    "from the origin to the source point",
+    "from the origin to the field point",
+    "from the source point to the field point",
+    "from the field point to the source point"
+   ],
+   "answer": 2,
+   "solution": [
+    "𝓇 = r − r′."
+   ]
+  },
+  {
+   "id": "m1t7q3",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "For the points above, the unit vector 𝓇̂ is",
+   "options": [
+    "3x̂ + 4ŷ",
+    "(3x̂ + 4ŷ)/5",
+    "(4x̂ + 3ŷ)/5",
+    "(x̂ + ŷ)/√2"
+   ],
+   "answer": 1,
+   "solution": [
+    "𝓇̂ = 𝓇/𝓇."
+   ]
+  },
+  {
+   "id": "m1t7q4",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "The infinitesimal displacement vector in Cartesian coordinates is",
+   "options": [
+    "dl = dx x̂ + dy ŷ + dz ẑ",
+    "dl = dx dy dz",
+    "dl = √(dx² + dy² + dz²)",
+    "dl = x dx x̂"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each coordinate changes by its own small amount."
+   ]
+  },
+  {
+   "id": "m1t7q5",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "A particle is at r = 2x̂ − ŷ + 2ẑ m. Its distance from the origin is",
+   "options": [
+    "5 m",
+    "√3 m",
+    "9 m",
+    "3 m"
+   ],
+   "answer": 3,
+   "solution": [
+    "√(4 + 1 + 4) = 3."
+   ]
+  },
+  {
+   "id": "m1t7q6",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "A particle moves from (1, 2, 0) m to (4, 6, 0) m in 2 s. The magnitude of its average velocity is",
+   "options": [
+    "3.5 m/s",
+    "10 m/s",
+    "2.5 m/s",
+    "5 m/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "Δr = (3, 4, 0), |Δr| = 5 m, divided by 2 s."
+   ]
+  },
+  {
+   "id": "m1t7q7",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "The distance between particles at (0, 0, 0) and (1, 2, 2) is",
+   "options": [
+    "9",
+    "3",
+    "5",
+    "√5"
+   ],
+   "answer": 1,
+   "solution": [
+    "√(1 + 4 + 4) = 3."
+   ]
+  },
+  {
+   "id": "m1t7q8",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "If the source and field points are interchanged, the separation vector",
+   "options": [
+    "changes sign",
+    "stays the same",
+    "becomes zero",
+    "doubles"
+   ],
+   "answer": 0,
+   "solution": [
+    "r′ − r = −(r − r′)."
+   ]
+  },
+  {
+   "id": "m1t7q9",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "Car A moves at 3x̂ m/s and car B at 4ŷ m/s. The speed of B relative to A is",
+   "options": [
+    "7 m/s",
+    "1 m/s",
+    "12 m/s",
+    "5 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v_B − v_A = −3x̂ + 4ŷ, magnitude 5."
+   ]
+  },
+  {
+   "id": "m1t7q10",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "The position vector r = x x̂ + y ŷ + z ẑ has unit vector",
+   "options": [
+    "r̂ = r/(x + y + z)",
+    "r̂ = r²",
+    "r̂ = r/√(x² + y² + z²)",
+    "r̂ = x̂ + ŷ + ẑ"
+   ],
+   "answer": 2,
+   "solution": [
+    "Divide r by its length."
+   ]
+  },
+  {
+   "id": "m1t8q1",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "x(t) = 3t² − 2t (SI units). The velocity at t = 2 s is",
+   "options": [
+    "12 m/s",
+    "6 m/s",
+    "10 m/s",
+    "8 m/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "v = 6t − 2 = 10 m/s."
+   ]
+  },
+  {
+   "id": "m1t8q2",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "For x(t) = t³ − 6t², the acceleration is zero at",
+   "options": [
+    "t = 6 s",
+    "t = 2 s",
+    "t = 0",
+    "t = 4 s"
+   ],
+   "answer": 1,
+   "solution": [
+    "a = 6t − 12 = 0."
+   ]
+  },
+  {
+   "id": "m1t8q3",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "For f(x) = x², x = 3, the change in f for dx = 0.01 is approximately",
+   "options": [
+    "0.06",
+    "0.0001",
+    "0.6",
+    "0.03"
+   ],
+   "answer": 0,
+   "solution": [
+    "df ≈ f′(x) dx = 6 × 0.01."
+   ]
+  },
+  {
+   "id": "m1t8q4",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "A particle moves along x = t³ − 3t. It is momentarily at rest at",
+   "options": [
+    "t = 0",
+    "t = √3 s",
+    "t = 3 s",
+    "t = 1 s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = 3t² − 3 = 0 ⇒ t = 1 s (t > 0)."
+   ]
+  },
+  {
+   "id": "m1t8q5",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "The slope of a velocity–time graph gives the",
+   "options": [
+    "speed",
+    "jerk",
+    "acceleration",
+    "displacement"
+   ],
+   "answer": 2,
+   "solution": [
+    "a = dv/dt."
+   ]
+  },
+  {
+   "id": "m1t8q6",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "For simple harmonic motion x = A sin ωt, the maximum speed is",
+   "options": [
+    "ω",
+    "Aω",
+    "Aω²",
+    "A/ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "v = Aω cos ωt."
+   ]
+  },
+  {
+   "id": "m1t8q7",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "A particle has v = 4 − 2t m/s. It reverses its direction at",
+   "options": [
+    "t = 2 s",
+    "t = 4 s",
+    "t = 1 s",
+    "never"
+   ],
+   "answer": 0,
+   "solution": [
+    "v changes sign at t = 2 s."
+   ]
+  },
+  {
+   "id": "m1t8q8",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "If d²x/dt² > 0 at an instant, the x–t graph there is",
+   "options": [
+    "a straight line",
+    "curving downwards",
+    "horizontal",
+    "curving upwards (concave up)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The slope (velocity) is increasing."
+   ]
+  },
+  {
+   "id": "m1t8q9",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "The potential energy U(x) = (x − 1)² has its minimum (stable equilibrium) at",
+   "options": [
+    "x = −1",
+    "x = 2",
+    "x = 1",
+    "x = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "dU/dx = 2(x − 1) = 0 and d²U/dx² > 0."
+   ]
+  },
+  {
+   "id": "m1t8q10",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "For x = 2t³, the jerk d³x/dt³ is",
+   "options": [
+    "0",
+    "12",
+    "6t",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "dx/dt = 6t², d²x/dt² = 12t, d³x/dt³ = 12."
+   ]
+  },
+  {
+   "id": "m1t9q1",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "∇(x²y) equals",
+   "options": [
+    "2xy + x²",
+    "2xy x̂ + x² ŷ",
+    "2x x̂ + ŷ",
+    "x² x̂ + 2xy ŷ"
+   ],
+   "answer": 1,
+   "solution": [
+    "∂/∂x = 2xy, ∂/∂y = x², ∂/∂z = 0."
+   ]
+  },
+  {
+   "id": "m1t9q2",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "∇r (r = distance from the origin) equals",
+   "options": [
+    "r̂",
+    "r",
+    "1",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "∂r/∂x = x/r etc. (Griffiths Problem 1.13)."
+   ]
+  },
+  {
+   "id": "m1t9q3",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "∇(1/r) equals",
+   "options": [
+    "r̂/r²",
+    "−1/r²",
+    "−r̂/r",
+    "−r̂/r²"
+   ],
+   "answer": 3,
+   "solution": [
+    "d(1/r)/dr = −1/r², in the r̂ direction."
+   ]
+  },
+  {
+   "id": "m1t9q4",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "The gradient ∇T points in the direction of",
+   "options": [
+    "constant T",
+    "zero T",
+    "the fastest increase of T",
+    "the fastest decrease of T"
+   ],
+   "answer": 2,
+   "solution": [
+    "|∇T| is the largest rate of change, along ∇T."
+   ]
+  },
+  {
+   "id": "m1t9q5",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "For T = xy + z, the rate of change of T along x̂ at (1, 2, 0) is",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "3"
+   ],
+   "answer": 1,
+   "solution": [
+    "x̂ · ∇T = ∂T/∂x = y = 2."
+   ]
+  },
+  {
+   "id": "m1t9q6",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "The gradient of T at a point is",
+   "options": [
+    "perpendicular to the surface T = constant through that point",
+    "tangent to that surface",
+    "along the z axis",
+    "zero always"
+   ],
+   "answer": 0,
+   "solution": [
+    "Moving along the level surface does not change T, so ∇T · dl = 0 there."
+   ]
+  },
+  {
+   "id": "m1t9q7",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "For the potential energy U = ½k(x² + y²), the force F = −∇U is",
+   "options": [
+    "k(x x̂ + y ŷ)",
+    "−½k(x x̂ + y ŷ)",
+    "−k(x + y)",
+    "−k(x x̂ + y ŷ)"
+   ],
+   "answer": 3,
+   "solution": [
+    "∇U = k(x x̂ + y ŷ)."
+   ]
+  },
+  {
+   "id": "m1t9q8",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "The magnitude of ∇(x² + y² + z²) at (1, 1, 1) is",
+   "options": [
+    "6",
+    "3",
+    "2√3",
+    "√3"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇ = (2, 2, 2), magnitude 2√3."
+   ]
+  },
+  {
+   "id": "m1t9q9",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "At the top of a hill (a maximum of the height h), ∇h is",
+   "options": [
+    "pointing downhill",
+    "zero",
+    "vertical",
+    "largest"
+   ],
+   "answer": 1,
+   "solution": [
+    "All partial derivatives vanish at a stationary point."
+   ]
+  },
+  {
+   "id": "m1t9q10",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "The directional derivative of T = x² + y² at (1, 1) along (x̂ + ŷ)/√2 is",
+   "options": [
+    "2√2",
+    "4",
+    "2",
+    "√2"
+   ],
+   "answer": 0,
+   "solution": [
+    "∇T = (2, 2); (2 + 2)/√2 = 2√2."
+   ]
+  },
+  {
+   "id": "m1t10q1",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The del operator in Cartesian coordinates is",
+   "options": [
+    "x̂ ∂/∂x + ŷ ∂/∂y + ẑ ∂/∂z",
+    "∂/∂x + ∂/∂y + ∂/∂z",
+    "x̂ + ŷ + ẑ",
+    "∂²/∂x² + ∂²/∂y² + ∂²/∂z²"
+   ],
+   "answer": 0,
+   "solution": [
+    "∇ is a vector operator."
+   ]
+  },
+  {
+   "id": "m1t10q2",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "∇ acting on a scalar function gives",
+   "options": [
+    "a scalar",
+    "zero",
+    "an operator",
+    "a vector (the gradient)"
+   ],
+   "answer": 3,
+   "solution": [
+    "∇T = gradient."
+   ]
+  },
+  {
+   "id": "m1t10q3",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "∇ · v is",
+   "options": [
+    "an operator",
+    "a tensor",
+    "a scalar",
+    "a vector"
+   ],
+   "answer": 2,
+   "solution": [
+    "Dot product of the operator with a vector."
+   ]
+  },
+  {
+   "id": "m1t10q4",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "∇ × v is",
+   "options": [
+    "an operator",
+    "a vector",
+    "a scalar",
+    "always zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Cross product of ∇ with a vector."
+   ]
+  },
+  {
+   "id": "m1t10q5",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "Which expression is meaningless for a scalar T?",
+   "options": [
+    "∇ · T",
+    "∇T",
+    "∇²T",
+    "∇ × (∇T)"
+   ],
+   "answer": 0,
+   "solution": [
+    "You cannot take the dot product of ∇ with a scalar."
+   ]
+  },
+  {
+   "id": "m1t10q6",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "For vectors A and B, (A · ∇)B is",
+   "options": [
+    "a scalar",
+    "meaningless",
+    "always zero",
+    "a vector"
+   ],
+   "answer": 3,
+   "solution": [
+    "A · ∇ is a scalar operator acting on each component of B."
+   ]
+  },
+  {
+   "id": "m1t10q7",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "Which statement is true?",
+   "options": [
+    "∇ is an ordinary vector with components",
+    "∇ commutes with every function",
+    "∇f is a vector, but f∇ is an operator",
+    "∇f = f∇"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇ must act on something to its right."
+   ]
+  },
+  {
+   "id": "m1t10q8",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "(x̂ · ∇)T equals",
+   "options": [
+    "∂T/∂x x̂",
+    "∂T/∂x",
+    "x ∂T/∂x",
+    "T"
+   ],
+   "answer": 1,
+   "solution": [
+    "x̂ · ∇ = ∂/∂x."
+   ]
+  },
+  {
+   "id": "m1t10q9",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "∇(xyz) at (1, 1, 1) is",
+   "options": [
+    "x̂ + ŷ + ẑ",
+    "3",
     "0",
     "x̂"
    ],
    "answer": 0,
    "solution": [
-    "Cyclic order x → y → z → x: x̂ × ŷ = ẑ, ŷ × ẑ = x̂, ẑ × x̂ = ŷ"
+    "∇(xyz) = yz x̂ + xz ŷ + xy ẑ."
    ]
   },
   {
-   "id": "va3",
+   "id": "m1t10q10",
    "unit": "Unit 2",
-   "question": "Find ∇(x²y) at the point (1, 2, 0).",
+   "topic": 10,
+   "question": "For a constant vector a, (a · ∇)r equals",
    "options": [
-    "(4, 1, 0)",
-    "(2, 1, 0)",
-    "(4, 2, 0)",
-    "(1, 4, 0)"
+    "0",
+    "r",
+    "3a",
+    "a"
+   ],
+   "answer": 3,
+   "solution": [
+    "(a · ∇)x = aₓ, etc."
+   ]
+  },
+  {
+   "id": "m1t11q1",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "∇ · (x x̂ + y ŷ + z ẑ) equals",
+   "options": [
+    "1",
+    "0",
+    "r",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "1 + 1 + 1 = 3."
+   ]
+  },
+  {
+   "id": "m1t11q2",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "∇ · (r̂/r²) for r ≠ 0 equals",
+   "options": [
+    "4π",
+    "2/r³",
+    "0",
+    "1/r²"
+   ],
+   "answer": 2,
+   "solution": [
+    "(1/r²) d(r² · 1/r²)/dr = 0; all the divergence is at the origin."
+   ]
+  },
+  {
+   "id": "m1t11q3",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "∇ · (x² x̂) equals",
+   "options": [
+    "0",
+    "2x",
+    "x²",
+    "2"
+   ],
+   "answer": 1,
+   "solution": [
+    "∂(x²)/∂x."
+   ]
+  },
+  {
+   "id": "m1t11q4",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "An incompressible fluid has a velocity field with",
+   "options": [
+    "zero divergence",
+    "zero curl",
+    "zero velocity",
+    "constant speed"
    ],
    "answer": 0,
    "solution": [
-    "∇(x²y) = (2xy, x², 0)",
-    "At (1, 2, 0): (4, 1, 0)"
+    "No fluid is created or destroyed anywhere."
    ]
   },
   {
-   "id": "va4",
+   "id": "m1t11q5",
    "unit": "Unit 2",
-   "question": "What is the divergence of r = (x, y, z)?",
+   "topic": 11,
+   "question": "At a point where ∇ · v > 0, the point is",
+   "options": [
+    "a sink",
+    "the centre of a vortex",
+    "a point of no flow",
+    "a source"
+   ],
+   "answer": 3,
+   "solution": [
+    "More flows out than in."
+   ]
+  },
+  {
+   "id": "m1t11q6",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "For v = xy x̂ + yz ŷ + zx ẑ, ∇ · v equals",
+   "options": [
+    "3",
+    "xy + yz + zx",
+    "x + y + z",
+    "xyz"
+   ],
+   "answer": 2,
+   "solution": [
+    "y + z + x."
+   ]
+  },
+  {
+   "id": "m1t11q7",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The divergence of a uniform field is",
+   "options": [
+    "equal to its magnitude",
+    "zero",
+    "one",
+    "infinite"
+   ],
+   "answer": 1,
+   "solution": [
+    "Constant components have zero derivatives."
+   ]
+  },
+  {
+   "id": "m1t11q8",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "∇ · (−y x̂ + x ŷ) equals",
+   "options": [
+    "0",
+    "2",
+    "−2",
+    "x − y"
+   ],
+   "answer": 0,
+   "solution": [
+    "∂(−y)/∂x + ∂x/∂y = 0."
+   ]
+  },
+  {
+   "id": "m1t11q9",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "∇ · (r r̂) (that is, ∇ · r) in spherical form equals",
+   "options": [
+    "1",
+    "2",
+    "r",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "(1/r²) d(r³)/dr = 3."
+   ]
+  },
+  {
+   "id": "m1t11q10",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "Inside a uniform planet (density ρ) the field is g = −(4πGρ/3) r. Then ∇ · g equals",
+   "options": [
+    "−4πGρ/3",
+    "4πGρ",
+    "−4πGρ",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇ · r = 3, so ∇ · g = −4πGρ (Gauss’s law for gravity)."
+   ]
+  },
+  {
+   "id": "m1t12q1",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "∇ × (−y x̂ + x ŷ) equals",
+   "options": [
+    "−2ẑ",
+    "ẑ",
+    "2ẑ",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "z component: ∂x/∂x − ∂(−y)/∂y = 2."
+   ]
+  },
+  {
+   "id": "m1t12q2",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "∇ × r equals",
+   "options": [
+    "ẑ",
+    "0",
+    "3",
+    "r̂"
+   ],
+   "answer": 1,
+   "solution": [
+    "All cross derivatives of x, y, z vanish."
+   ]
+  },
+  {
+   "id": "m1t12q3",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "For a rigid body rotating with angular velocity ω, v = ω × r and ∇ × v equals",
+   "options": [
+    "2ω",
+    "ω",
+    "0",
+    "ω/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "The curl is twice the angular velocity."
+   ]
+  },
+  {
+   "id": "m1t12q4",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "A force with ∇ × F = 0 everywhere (in all space) is",
+   "options": [
+    "dissipative",
+    "always zero",
+    "velocity dependent",
+    "conservative"
+   ],
+   "answer": 3,
+   "solution": [
+    "Then ∮ F · dl = 0 and F = −∇U."
+   ]
+  },
+  {
+   "id": "m1t12q5",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "Is F = (2xy + z³) x̂ + x² ŷ + 3xz² ẑ conservative?",
+   "options": [
+    "No, its divergence is not zero",
+    "Only in the xy plane",
+    "Yes, its curl is zero",
+    "No, its curl is 2ẑ"
+   ],
+   "answer": 2,
+   "solution": [
+    "x: 0 − 0; y: 3z² − 3z²; z: 2x − 2x. All zero."
+   ]
+  },
+  {
+   "id": "m1t12q6",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "∇ × (x x̂ + y ŷ) equals",
+   "options": [
+    "x̂ + ŷ",
+    "0",
+    "2ẑ",
+    "ẑ"
+   ],
+   "answer": 1,
+   "solution": [
+    "A purely radial (spreading) field has no curl."
+   ]
+  },
+  {
+   "id": "m1t12q7",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "For a bathtub vortex v = (k/s) φ̂ (s ≠ 0), the curl is",
+   "options": [
+    "zero",
+    "2k ẑ",
+    "k/s² ẑ",
+    "infinite everywhere"
+   ],
+   "answer": 0,
+   "solution": [
+    "(1/s) d(s · k/s)/ds = 0."
+   ]
+  },
+  {
+   "id": "m1t12q8",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "∇ × (x² ẑ) equals",
+   "options": [
+    "2x ŷ",
+    "2x x̂",
+    "0",
+    "−2x ŷ"
+   ],
+   "answer": 3,
+   "solution": [
+    "y component: ∂Fₓ/∂z − ∂F_z/∂x = −2x."
+   ]
+  },
+  {
+   "id": "m1t12q9",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "A small paddle wheel placed in a flow will spin where",
+   "options": [
+    "v is large",
+    "v = 0",
+    "∇ × v ≠ 0",
+    "∇ · v ≠ 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "The curl measures local rotation."
+   ]
+  },
+  {
+   "id": "m1t12q10",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "Wind blowing faster at greater height, v = ky x̂, has curl",
+   "options": [
+    "k x̂",
+    "−k ẑ",
+    "0",
+    "k ẑ"
+   ],
+   "answer": 1,
+   "solution": [
+    "z component: ∂v_y/∂x − ∂vₓ/∂y = −k. Straight streamlines can still have curl."
+   ]
+  },
+  {
+   "id": "m1t13q1",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "∇(fg) equals",
+   "options": [
+    "fg∇",
+    "f∇g + g∇f",
+    "∇f ∇g",
+    "f∇g − g∇f"
+   ],
+   "answer": 1,
+   "solution": [
+    "Product rule for gradients."
+   ]
+  },
+  {
+   "id": "m1t13q2",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "∇ · (fA) equals",
+   "options": [
+    "f(∇ · A) + A · (∇f)",
+    "f(∇ · A) − A · (∇f)",
+    "(∇f) · (∇ · A)",
+    "f(∇ × A)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Product rule for divergence."
+   ]
+  },
+  {
+   "id": "m1t13q3",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "∇ × (fA) equals",
+   "options": [
+    "f(∇ × A) + A × (∇f)",
+    "∇f × ∇ × A",
+    "f(∇ · A)",
+    "f(∇ × A) − A × (∇f)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Note the minus sign: −A × ∇f = ∇f × A."
+   ]
+  },
+  {
+   "id": "m1t13q4",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "∇ · (A × B) equals",
+   "options": [
+    "(∇ · A)(∇ · B)",
+    "0",
+    "B · (∇ × A) − A · (∇ × B)",
+    "A · (∇ × B) − B · (∇ × A)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Griffiths rule (vi)."
+   ]
+  },
+  {
+   "id": "m1t13q5",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "∇ · (r² r) (r = position vector) equals",
+   "options": [
+    "r³",
+    "5r²",
+    "3r²",
+    "2r²"
+   ],
+   "answer": 1,
+   "solution": [
+    "r²(∇ · r) + r · ∇(r²) = 3r² + r · 2r = 5r²."
+   ]
+  },
+  {
+   "id": "m1t13q6",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "∇(r²) equals",
+   "options": [
+    "2r (the vector)",
+    "2r̂",
+    "r²",
+    "6"
+   ],
+   "answer": 0,
+   "solution": [
+    "∇(x² + y² + z²) = 2x x̂ + 2y ŷ + 2z ẑ."
+   ]
+  },
+  {
+   "id": "m1t13q7",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "∇ × (f(r) r) for any function f(r) equals",
+   "options": [
+    "f′ r̂",
+    "f ∇ × r + r",
+    "2f ẑ",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "f ∇ × r = 0, and ∇f ∥ r so r × ∇f = 0."
+   ]
+  },
+  {
+   "id": "m1t13q8",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "How many terms are there in the product rule for ∇(A · B)?",
+   "options": [
+    "3",
+    "6",
+    "4",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "A × (∇ × B) + B × (∇ × A) + (A · ∇)B + (B · ∇)A."
+   ]
+  },
+  {
+   "id": "m1t13q9",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "∇ · (xy ŷ) equals",
+   "options": [
+    "0",
+    "x",
+    "y",
+    "xy"
+   ],
+   "answer": 1,
+   "solution": [
+    "∂(xy)/∂y = x."
+   ]
+  },
+  {
+   "id": "m1t13q10",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "Using the product rule, ∇ · (r/r³) for r ≠ 0 equals",
+   "options": [
+    "0",
+    "3/r³",
+    "−3/r³",
+    "1/r²"
+   ],
+   "answer": 0,
+   "solution": [
+    "(1/r³)(3) + r · (−3r/r⁵) = 3/r³ − 3/r³ = 0."
+   ]
+  },
+  {
+   "id": "m1t14q1",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "∇ × (∇T) is",
+   "options": [
+    "always zero",
+    "always ∇²T",
+    "zero only for linear T",
+    "a scalar"
+   ],
+   "answer": 0,
+   "solution": [
+    "Mixed partial derivatives are equal."
+   ]
+  },
+  {
+   "id": "m1t14q2",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "∇ · (∇ × v) is",
+   "options": [
+    "∇²v",
+    "always positive",
+    "undefined",
+    "always zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "Mixed partial derivatives cancel."
+   ]
+  },
+  {
+   "id": "m1t14q3",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "∇²(x² + y² + z²) equals",
+   "options": [
+    "3",
+    "0",
+    "6",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "2 + 2 + 2."
+   ]
+  },
+  {
+   "id": "m1t14q4",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "∇²(1/r) for r ≠ 0 equals",
+   "options": [
+    "1/r",
+    "0",
+    "−1/r³",
+    "2/r³"
+   ],
+   "answer": 1,
+   "solution": [
+    "1/r solves Laplace’s equation away from the origin."
+   ]
+  },
+  {
+   "id": "m1t14q5",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "∇ × (∇ × v) equals",
+   "options": [
+    "∇(∇ · v) − ∇²v",
+    "∇²v − ∇(∇ · v)",
+    "∇(∇ · v) + ∇²v",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "The standard identity."
+   ]
+  },
+  {
+   "id": "m1t14q6",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "A solution of Laplace’s equation ∇²T = 0 in a region",
+   "options": [
+    "must be constant",
+    "must be zero",
+    "has a maximum at the centre",
+    "has no local maximum or minimum inside the region"
+   ],
+   "answer": 3,
+   "solution": [
+    "T at a point is the average of its surroundings."
+   ]
+  },
+  {
+   "id": "m1t14q7",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "∇²(xyz) equals",
+   "options": [
+    "xyz",
+    "6",
+    "0",
+    "3"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each second derivative of xyz with respect to one variable is zero."
+   ]
+  },
+  {
+   "id": "m1t14q8",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "∇²(x²y) equals",
+   "options": [
+    "0",
+    "2y",
+    "2x",
+    "2"
+   ],
+   "answer": 1,
+   "solution": [
+    "∂²/∂x² (x²y) = 2y; the others are 0."
+   ]
+  },
+  {
+   "id": "m1t14q9",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "Which of these second derivatives is a vector?",
+   "options": [
+    "∇(∇ · v)",
+    "∇²T",
+    "∇ · (∇T)",
+    "∇ · (∇ × v)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Gradient of a scalar is a vector."
+   ]
+  },
+  {
+   "id": "m1t14q10",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "If ∇ × F = 0 everywhere, then F can be written as",
+   "options": [
+    "∇ × A",
+    "a constant",
+    "zero",
+    "−∇U (minus a gradient)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Curl-free fields are gradients; divergence-free fields are curls."
+   ]
+  },
+  {
+   "id": "m1t15q1",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "For F = y² x̂ + 2x(y + 1) ŷ (Griffiths Example 1.6), the work along the straight line from (1, 1, 0) to (2, 2, 0) is",
+   "options": [
+    "11",
+    "−1",
+    "0",
+    "10"
+   ],
+   "answer": 3,
+   "solution": [
+    "On y = x: F · dl = (x² + 2x² + 2x) dx; ∫₁² (3x² + 2x) dx = 7 + 3 = 10."
+   ]
+  },
+  {
+   "id": "m1t15q2",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "A constant force F = x̂ N moves a body along a quarter circle of radius 1 m from (1, 0) to (0, 1). The work done is",
+   "options": [
+    "π/2 J",
+    "0",
+    "−1 J",
+    "1 J"
+   ],
+   "answer": 2,
+   "solution": [
+    "W = ∫ Fₓ dx = ∫₁⁰ dx = −1 J (only the start and end x matter)."
+   ]
+  },
+  {
+   "id": "m1t15q3",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "The work done by a conservative force around any closed path is",
+   "options": [
+    "equal to the path length",
+    "zero",
+    "positive",
+    "negative"
+   ],
+   "answer": 1,
+   "solution": [
+    "∮ F · dl = 0 for conservative forces."
+   ]
+  },
+  {
+   "id": "m1t15q4",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "Water flows with uniform velocity 3ẑ m/s through a square of side 2 m lying in the xy plane. The flux is",
+   "options": [
+    "12 m³/s",
+    "6 m³/s",
+    "4 m³/s",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "Φ = v · A ẑ = 3 × 4."
+   ]
+  },
+  {
+   "id": "m1t15q5",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "∫ xyz² dτ over the unit cube 0 ≤ x, y, z ≤ 1 equals",
+   "options": [
+    "1/6",
+    "1/24",
+    "1/3",
+    "1/12"
+   ],
+   "answer": 3,
+   "solution": [
+    "(1/2)(1/2)(1/3) = 1/12."
+   ]
+  },
+  {
+   "id": "m1t15q6",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "A rod from x = 0 to x = 3 m has linear density λ = 2x kg/m. Its mass is",
+   "options": [
+    "18 kg",
+    "3 kg",
+    "9 kg",
+    "6 kg"
+   ],
+   "answer": 2,
+   "solution": [
+    "∫₀³ 2x dx = 9."
+   ]
+  },
+  {
+   "id": "m1t15q7",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "For a closed surface, the vector area element da points",
+   "options": [
+    "along ẑ",
+    "outward, perpendicular to the surface",
+    "inward",
+    "along the surface"
+   ],
+   "answer": 1,
+   "solution": [
+    "Convention for closed surfaces."
+   ]
+  },
+  {
+   "id": "m1t15q8",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "A flat frame of area A sits in a uniform flow v. The normal makes 60° with v. The flux is",
+   "options": [
+    "vA/2",
+    "vA",
+    "vA√3/2",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "Φ = vA cos 60°."
+   ]
+  },
+  {
+   "id": "m1t15q9",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "The work done by kinetic friction on a block taken round a closed loop is",
+   "options": [
+    "zero",
+    "positive",
+    "path independent",
+    "negative, not zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "Friction always opposes the motion; it is not conservative."
+   ]
+  },
+  {
+   "id": "m1t15q10",
+   "unit": "Unit 3",
+   "topic": 15,
+   "question": "The moment of inertia of a thin uniform rod (mass M, length L) about one end is",
+   "options": [
+    "ML²/2",
+    "ML²",
+    "ML²/3",
+    "ML²/12"
+   ],
+   "answer": 2,
+   "solution": [
+    "∫₀ᴸ x² (M/L) dx = ML²/3."
+   ]
+  },
+  {
+   "id": "m1t16q1",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "The fundamental theorem of calculus states ∫ₐᵇ (df/dx) dx =",
+   "options": [
+    "f(a) − f(b)",
+    "(b − a) f(b)",
+    "f(b) − f(a)",
+    "f′(b) − f′(a)"
+   ],
+   "answer": 2,
+   "solution": [
+    "The integral of a derivative is fixed by the end values."
+   ]
+  },
+  {
+   "id": "m1t16q2",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "A particle has v = 3t² m/s. Its displacement from t = 0 to t = 2 s is",
+   "options": [
+    "4 m",
+    "8 m",
+    "12 m",
+    "6 m"
+   ],
+   "answer": 1,
+   "solution": [
+    "x(t) = t³; 8 − 0."
+   ]
+  },
+  {
+   "id": "m1t16q3",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "The work done in stretching a spring (F = kx) from 0 to x is",
+   "options": [
+    "kx²/2",
+    "kx²",
+    "kx",
+    "2kx²"
+   ],
+   "answer": 0,
+   "solution": [
+    "∫₀ˣ kx dx."
+   ]
+  },
+  {
+   "id": "m1t16q4",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "A force F = 6t N acts from t = 0 to t = 2 s. The impulse is",
+   "options": [
+    "24 N s",
+    "6 N s",
+    "3 N s",
+    "12 N s"
+   ],
+   "answer": 3,
+   "solution": [
+    "∫₀² 6t dt = 3t² |₀² = 12."
+   ]
+  },
+  {
+   "id": "m1t16q5",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "For an increasing v(t), adding v Δt at the left end of each step",
+   "options": [
+    "gives the exact value",
+    "gives zero",
+    "underestimates the displacement",
+    "overestimates the displacement"
+   ],
+   "answer": 2,
+   "solution": [
+    "The left-end value is the smallest in each step."
+   ]
+  },
+  {
+   "id": "m1t16q6",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "In the fundamental theorem, the “boundary” of the interval [a, b] is",
+   "options": [
+    "there is no boundary",
+    "the two end points a and b",
+    "the whole interval",
+    "the midpoint"
+   ],
+   "answer": 1,
+   "solution": [
+    "The 1D version of a boundary."
+   ]
+  },
+  {
+   "id": "m1t16q7",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "∫₀^π cos x dx equals",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "−2"
+   ],
+   "answer": 0,
+   "solution": [
+    "sin π − sin 0."
+   ]
+  },
+  {
+   "id": "m1t16q8",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "A particle has v = 4 − 2t m/s. The distance it travels from t = 0 to t = 4 s is",
+   "options": [
+    "0 m",
+    "4 m",
+    "16 m",
+    "8 m"
+   ],
+   "answer": 3,
+   "solution": [
+    "Displacement is 0 (forward 4 m, back 4 m), but the distance is 4 + 4 = 8 m."
+   ]
+  },
+  {
+   "id": "m1t16q9",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "d/dx ∫ₐˣ f(t) dt equals",
+   "options": [
+    "f(x) − f(a)",
+    "0",
+    "f(x)",
+    "f(a)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Differentiation undoes integration."
+   ]
+  },
+  {
+   "id": "m1t16q10",
+   "unit": "Unit 3",
+   "topic": 16,
+   "question": "A 2 kg block starts from rest and is pushed by F = 4x N from x = 0 to x = 3 m (no friction). Its final speed is",
+   "options": [
+    "18 m/s",
+    "3√2 m/s",
+    "6 m/s",
+    "3 m/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "W = ∫₀³ 4x dx = 18 J = ½(2)v² ⇒ v = √18."
+   ]
+  },
+  {
+   "id": "m1t17q1",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "∫ₐᵇ (∇T) · dl equals",
+   "options": [
+    "0",
+    "T(b) − T(a)",
+    "T(a) − T(b)",
+    "∇T(b) − ∇T(a)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Gradient theorem."
+   ]
+  },
+  {
+   "id": "m1t17q2",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "A consequence of the gradient theorem is that ∫ (∇T) · dl is",
+   "options": [
+    "independent of the path between a and b",
+    "always zero",
+    "equal to the path length",
+    "always positive"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only the end points enter."
+   ]
+  },
+  {
+   "id": "m1t17q3",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "For T = x² + 4xy + 2yz³ (Problem 1.32), ∫ ∇T · dl from (0, 0, 0) to (1, 1, 1) is",
+   "options": [
+    "8",
+    "6",
+    "0",
+    "7"
+   ],
+   "answer": 3,
+   "solution": [
+    "T(1, 1, 1) − T(0, 0, 0) = 1 + 4 + 2 = 7."
+   ]
+  },
+  {
+   "id": "m1t17q4",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "A 2 kg ball falls from z = 5 m to z = 0 (g = 10 m/s²). The work done by gravity is",
+   "options": [
+    "50 J",
+    "10 J",
+    "100 J",
+    "−100 J"
+   ],
+   "answer": 2,
+   "solution": [
+    "W = U(a) − U(b) = mg(5 − 0)."
+   ]
+  },
+  {
+   "id": "m1t17q5",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "A spring (k = 100 N/m) is stretched from x = 0.1 m to x = 0.3 m. The work done BY the spring is",
+   "options": [
+    "9 J",
+    "−4 J",
+    "4 J",
+    "−2 J"
+   ],
+   "answer": 1,
+   "solution": [
+    "W = −ΔU = −½(100)(0.09 − 0.01) = −4 J."
+   ]
+  },
+  {
+   "id": "m1t17q6",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "If F = −∇U, the work done by F from a to b is",
+   "options": [
+    "U(a) − U(b)",
+    "U(b) − U(a)",
+    "U(a) + U(b)",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "∫ F · dl = −[U(b) − U(a)]."
+   ]
+  },
+  {
+   "id": "m1t17q7",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "If ∮ F · dl = 0 for every closed loop, then",
+   "options": [
+    "F = 0",
+    "F is uniform",
+    "∇ · F = 0",
+    "F can be written as minus a gradient"
+   ],
+   "answer": 3,
+   "solution": [
+    "Path independence ⇔ F = −∇U."
+   ]
+  },
+  {
+   "id": "m1t17q8",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "For T = xy, ∫ ∇T · dl from (0, 0) to (2, 3) along any path is",
+   "options": [
+    "0",
+    "12",
+    "6",
+    "5"
+   ],
+   "answer": 2,
+   "solution": [
+    "T(2, 3) − T(0, 0) = 6."
+   ]
+  },
+  {
+   "id": "m1t17q9",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "With U = −GMm/r, the work done by gravity as a satellite moves from r = R to r = 2R is",
+   "options": [
+    "GMm/R",
+    "−GMm/(2R)",
+    "GMm/(2R)",
+    "−GMm/R"
+   ],
+   "answer": 1,
+   "solution": [
+    "W = U(R) − U(2R) = −GMm/R + GMm/(2R)."
+   ]
+  },
+  {
+   "id": "m1t17q10",
+   "unit": "Unit 3",
+   "topic": 17,
+   "question": "∮ ∇(x² + y²) · dl around the unit circle equals",
+   "options": [
+    "0",
+    "2π",
+    "4π",
+    "π"
+   ],
+   "answer": 0,
+   "solution": [
+    "Closed loop: start and end points coincide."
+   ]
+  },
+  {
+   "id": "m1t18q1",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "The divergence theorem states ∫_V (∇ · v) dτ =",
+   "options": [
+    "∮_S v · da",
+    "∫_S (∇ × v) · da",
+    "∮_P v · dl",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "Sources inside = flow out through the surface."
+   ]
+  },
+  {
+   "id": "m1t18q2",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "For v = y² x̂ + (2xy + z²) ŷ + 2yz ẑ on the unit cube (Example 1.10), both sides equal",
+   "options": [
+    "1",
+    "3",
+    "4/3",
+    "2"
+   ],
+   "answer": 3,
+   "solution": [
+    "∇ · v = 2(x + y); ∫ 2(x + y) dτ = 2."
+   ]
+  },
+  {
+   "id": "m1t18q3",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "For v = r (the position vector) and a sphere of radius R, the flux ∮ v · da is",
+   "options": [
+    "(4/3)πR³",
+    "0",
+    "4πR³",
+    "4πR²"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇ · r = 3; 3 × (4/3)πR³."
+   ]
+  },
+  {
+   "id": "m1t18q4",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "The net flux of a uniform field through any closed surface is",
+   "options": [
+    "infinite",
+    "zero",
+    "positive",
+    "equal to the area"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇ · v = 0 for a uniform field."
+   ]
+  },
+  {
+   "id": "m1t18q5",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "The flux of v = r̂/r² through a sphere of any radius about the origin is",
+   "options": [
+    "4π",
+    "0",
+    "4πR²",
+    "1/R²"
+   ],
+   "answer": 0,
+   "solution": [
+    "v · da = (1/R²) R² sin θ dθ dφ; integral 4π. The divergence is concentrated at the origin."
+   ]
+  },
+  {
+   "id": "m1t18q6",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "The flux of v = x x̂ out of the unit cube (0 ≤ x, y, z ≤ 1) is",
+   "options": [
+    "0",
+    "3",
+    "1/2",
+    "1"
+   ],
+   "answer": 3,
+   "solution": [
+    "∇ · v = 1, volume 1."
+   ]
+  },
+  {
+   "id": "m1t18q7",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "For a steady, incompressible fluid, the net outflow through any closed surface is",
+   "options": [
+    "negative",
+    "equal to the volume",
+    "zero",
+    "positive"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇ · v = 0 everywhere."
+   ]
+  },
+  {
+   "id": "m1t18q8",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "Gauss’s law for gravity reads ∮ g · da =",
+   "options": [
+    "0",
+    "−4πG M_enclosed",
+    "4πG M_enclosed",
+    "−GM/r²"
+   ],
+   "answer": 1,
+   "solution": [
+    "From ∇ · g = −4πGρ and the divergence theorem."
+   ]
+  },
+  {
+   "id": "m1t18q9",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "For v = x² x̂ and a cube of side a with one corner at the origin, ∮ v · da equals",
+   "options": [
+    "a⁴",
+    "a³",
+    "2a⁴",
+    "a²"
+   ],
+   "answer": 0,
+   "solution": [
+    "∫ 2x dτ = a² × a² = a⁴; or the face x = a gives a² × a² directly."
+   ]
+  },
+  {
+   "id": "m1t18q10",
+   "unit": "Unit 3",
+   "topic": 18,
+   "question": "In the divergence theorem the surface S must be",
+   "options": [
+    "any open surface",
+    "a plane",
+    "a sphere",
+    "the closed boundary of the volume V"
+   ],
+   "answer": 3,
+   "solution": [
+    "The surface encloses V."
+   ]
+  },
+  {
+   "id": "m1t19q1",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "Stokes’ theorem states ∫_S (∇ × v) · da =",
+   "options": [
+    "∮_S v · da",
+    "∫_V (∇ · v) dτ",
+    "0",
+    "∮_P v · dl"
+   ],
+   "answer": 3,
+   "solution": [
+    "P is the boundary line of S."
+   ]
+  },
+  {
+   "id": "m1t19q2",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "For v = (2xz + 3y²) ŷ + 4yz² ẑ on the unit square in the yz plane (Example 1.11), both sides equal",
+   "options": [
+    "1",
+    "1/3",
+    "4/3",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "∫ 4z² dy dz = 4/3."
+   ]
+  },
+  {
+   "id": "m1t19q3",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "A turntable rotates with angular speed ω. The circulation of v around a circle of radius R about the centre is",
+   "options": [
+    "ωR",
+    "2πωR²",
+    "πωR²",
+    "2πωR"
+   ],
+   "answer": 1,
+   "solution": [
+    "v = ωR, length 2πR."
+   ]
+  },
+  {
+   "id": "m1t19q4",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "For any closed surface, ∮ (∇ × v) · da equals",
+   "options": [
+    "0",
+    "4π",
+    "∫ (∇ · v) dτ",
+    "the area"
+   ],
+   "answer": 0,
+   "solution": [
+    "A closed surface has no boundary line."
+   ]
+  },
+  {
+   "id": "m1t19q5",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "The direction of da in Stokes’ theorem is fixed by",
+   "options": [
+    "always pointing up",
+    "always outward",
+    "the left-hand rule",
+    "the right-hand rule with the direction round the loop"
+   ],
+   "answer": 3,
+   "solution": [
+    "Fingers along the loop, thumb along da."
+   ]
+  },
+  {
+   "id": "m1t19q6",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "For a vortex v = (k/s) φ̂, the circulation around any loop enclosing the axis once is",
+   "options": [
+    "k",
+    "2πk/s",
+    "2πk",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "(k/s)(2πs) = 2πk; all the curl is on the axis."
+   ]
+  },
+  {
+   "id": "m1t19q7",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "For v = −y x̂ + x ŷ, the circulation around the unit square (anticlockwise) is",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇ × v = 2ẑ; times area 1."
+   ]
+  },
+  {
+   "id": "m1t19q8",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "If ∇ × F = 0 everywhere, the circulation of F around any loop is",
+   "options": [
+    "zero",
+    "2π",
+    "the area",
+    "positive"
+   ],
+   "answer": 0,
+   "solution": [
+    "Directly from Stokes’ theorem."
+   ]
+  },
+  {
+   "id": "m1t19q9",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "∫ (∇ × v) · da over a surface depends only on",
+   "options": [
+    "the area of the surface",
+    "the shape of the surface",
+    "the volume enclosed",
+    "the boundary line of the surface"
+   ],
+   "answer": 3,
+   "solution": [
+    "Any surface with the same boundary gives the same answer."
+   ]
+  },
+  {
+   "id": "m1t19q10",
+   "unit": "Unit 3",
+   "topic": 19,
+   "question": "A whirlpool force F = k(−y x̂ + x ŷ) does how much work on a boat taken once round a circle of radius R (anticlockwise)?",
+   "options": [
+    "0",
+    "2πkR",
+    "2πkR²",
+    "πkR²"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇ × F = 2k ẑ; 2k × πR²."
+   ]
+  },
+  {
+   "id": "m1t20q1",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "Integration by parts: ∫ₐᵇ f (dg/dx) dx =",
+   "options": [
+    "∫ₐᵇ g (df/dx) dx",
+    "f(b)g(b)",
+    "[fg]ₐᵇ − ∫ₐᵇ g (df/dx) dx",
+    "[fg]ₐᵇ + ∫ₐᵇ g (df/dx) dx"
+   ],
+   "answer": 2,
+   "solution": [
+    "From the product rule d(fg)/dx = f g′ + g f′."
+   ]
+  },
+  {
+   "id": "m1t20q2",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "∫₀¹ x eˣ dx equals",
    "options": [
     "0",
     "1",
-    "3",
-    "r"
+    "e",
+    "e − 1"
+   ],
+   "answer": 1,
+   "solution": [
+    "[x eˣ]₀¹ − ∫₀¹ eˣ dx = e − (e − 1) = 1."
+   ]
+  },
+  {
+   "id": "m1t20q3",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "The 3D version is ∫_V f (∇ · A) dτ =",
+   "options": [
+    "−∫_V A · (∇f) dτ + ∮_S f A · da",
+    "∫_V A · (∇f) dτ",
+    "∮_S f A · da only",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "From ∇ · (fA) = f ∇ · A + A · ∇f and the divergence theorem."
+   ]
+  },
+  {
+   "id": "m1t20q4",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "If the boundary term vanishes, ∫ f (dg/dx) dx equals",
+   "options": [
+    "∫ g (df/dx) dx",
+    "0",
+    "fg",
+    "−∫ g (df/dx) dx"
+   ],
+   "answer": 3,
+   "solution": [
+    "The derivative moves across with a minus sign."
+   ]
+  },
+  {
+   "id": "m1t20q5",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "∫₀^π x sin x dx equals",
+   "options": [
+    "2",
+    "−π",
+    "π",
+    "0"
    ],
    "answer": 2,
    "solution": [
-    "∇ · r = ∂x/∂x + ∂y/∂y + ∂z/∂z = 3"
+    "[−x cos x]₀^π + ∫₀^π cos x dx = π + 0."
    ]
   },
   {
-   "id": "va5",
-   "unit": "Unit 2",
-   "question": "What is the curl of v = (−y, x, 0)?",
+   "id": "m1t20q6",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "∫ x cos x dx equals",
+   "options": [
+    "sin x + C",
+    "x sin x + cos x + C",
+    "x sin x − cos x + C",
+    "−x sin x + C"
+   ],
+   "answer": 1,
+   "solution": [
+    "f = x, dg = cos x dx ⇒ x sin x − ∫ sin x dx."
+   ]
+  },
+  {
+   "id": "m1t20q7",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "Integration by parts comes from",
+   "options": [
+    "the product rule for derivatives",
+    "the chain rule",
+    "the quotient rule",
+    "Taylor series"
+   ],
+   "answer": 0,
+   "solution": [
+    "Integrate d(fg)/dx = f g′ + g f′."
+   ]
+  },
+  {
+   "id": "m1t20q8",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "∫₀^∞ t e^(−t) dt equals",
    "options": [
     "0",
-    "2ẑ",
-    "ẑ",
-    "−2ẑ"
+    "∞",
+    "1/2",
+    "1"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
-    "(∇ × v)_z = ∂v_y/∂x − ∂v_x/∂y = 1 − (−1) = 2",
-    "The x and y parts vanish, so ∇ × v = 2ẑ"
+    "[−t e^(−t)]₀^∞ + ∫ e^(−t) dt = 0 + 1."
    ]
   },
   {
-   "id": "va6",
-   "unit": "Unit 2",
-   "question": "Which is always zero for any smooth scalar T?",
-   "options": [
-    "∇ · ∇T",
-    "∇ × ∇T",
-    "∇T",
-    "∇²T"
-   ],
-   "answer": 1,
-   "solution": [
-    "The curl of a gradient is identically zero",
-    "∇ · ∇T = ∇²T, the Laplacian, is not zero in general"
-   ]
-  },
-  {
-   "id": "va7",
+   "id": "m1t20q9",
    "unit": "Unit 3",
-   "question": "The divergence theorem converts a volume integral of ∇ · v into…",
+   "topic": 20,
+   "question": "With f = x and g = x³, ∫₀² f (dg/dx) dx equals",
    "options": [
-    "a line integral around a loop",
-    "the flux of v through the closing surface",
-    "the difference of v at two points",
-    "zero"
+    "4",
+    "8",
+    "12",
+    "16"
    ],
-   "answer": 1,
+   "answer": 2,
    "solution": [
-    "∫_V (∇ · v) dτ = ∮_S v · da: total outflow through the boundary surface"
+    "[x · x³]₀² − ∫₀² x³ dx = 16 − 4 = 12 (or directly ∫ 3x³ dx = 12)."
    ]
   },
   {
-   "id": "va8",
-   "unit": "Unit 4",
-   "question": "What is the volume element in spherical coordinates?",
+   "id": "m1t20q10",
+   "unit": "Unit 3",
+   "topic": 20,
+   "question": "If x f(x) → 0 as x → ±∞, then ∫ x f′(x) dx over all x equals",
    "options": [
-    "dr dθ dφ",
+    "f(0)",
+    "−∫ f(x) dx",
+    "∫ f(x) dx",
+    "0"
+   ],
+   "answer": 1,
+   "solution": [
+    "Boundary term vanishes; d(x)/dx = 1."
+   ]
+  },
+  {
+   "id": "m1t21q1",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "In spherical coordinates, x equals",
+   "options": [
+    "r cos θ",
+    "r sin θ cos φ",
+    "r cos θ cos φ",
+    "r sin φ cos θ"
+   ],
+   "answer": 1,
+   "solution": [
+    "Shadow on the xy plane is r sin θ, then times cos φ."
+   ]
+  },
+  {
+   "id": "m1t21q2",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "The range of the polar angle θ is",
+   "options": [
+    "0 to π",
+    "0 to 2π",
+    "−π to π",
+    "0 to π/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "Going round in φ covers the other side."
+   ]
+  },
+  {
+   "id": "m1t21q3",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "The volume element in spherical coordinates is",
+   "options": [
     "r dr dθ dφ",
-    "r² sin θ dr dθ dφ",
-    "r sin θ dr dθ dφ"
-   ],
-   "answer": 2,
-   "solution": [
-    "The sides of the small box are dr, r dθ and r sin θ dφ",
-    "Multiplying: r² sin θ dr dθ dφ"
-   ]
-  },
-  {
-   "id": "x1",
-   "unit": "Unit 1",
-   "question": "Find A × B for A = x̂ + 2ŷ and B = 3ŷ.",
-   "options": [
-    "6ẑ",
-    "3x̂",
-    "2ẑ",
-    "3ẑ"
+    "r² dr dθ dφ",
+    "sin θ dr dθ dφ",
+    "r² sin θ dr dθ dφ"
    ],
    "answer": 3,
    "solution": [
-    "A × B = (A_yB_z − A_zB_y)x̂ + (A_zBₓ − AₓB_z)ŷ + (AₓB_y − A_yBₓ)ẑ",
-    "= 0 x̂ + 0 ŷ + (1 × 3 − 2 × 0)ẑ = 3ẑ"
+    "Edges dr, r dθ and r sin θ dφ."
    ]
   },
   {
-   "id": "x2",
-   "unit": "Unit 2",
-   "question": "In which direction does T = 2x + 3y − z increase fastest?",
-   "options": [
-    "Along (1, 1, 1)",
-    "Along ẑ",
-    "It increases equally in all directions",
-    "Along (2, 3, −1)"
-   ],
-   "answer": 3,
-   "solution": [
-    "The fastest increase is along ∇T.",
-    "∇T = (∂T/∂x, ∂T/∂y, ∂T/∂z) = (2, 3, −1)."
-   ]
-  },
-  {
-   "id": "x3",
-   "unit": "Unit 3",
-   "question": "For any closed loop, what is ∮ (∇T) · dl?",
-   "options": [
-    "T at the start",
-    "It depends on the loop",
-    "0",
-    "The area of the loop"
-   ],
-   "answer": 2,
-   "solution": [
-    "By the fundamental theorem for gradients, ∫ₐᵇ ∇T · dl = T(b) − T(a).",
-    "For a closed loop b = a, so the integral is T(a) − T(a) = 0."
-   ]
-  },
-  {
-   "id": "x4",
+   "id": "m1t21q4",
    "unit": "Unit 4",
-   "question": "A point has spherical coordinates r = 2, θ = 90°, φ = 90°. What are its Cartesian coordinates?",
+   "topic": 21,
+   "question": "The point r = 2, θ = 90°, φ = 90° in Cartesian coordinates is",
    "options": [
     "(0, 0, 2)",
-    "(1, 1, 0)",
+    "(0, 2, 2)",
     "(0, 2, 0)",
     "(2, 0, 0)"
    ],
    "answer": 2,
    "solution": [
-    "x = r sin θ cos φ = 2 × 1 × 0 = 0",
-    "y = r sin θ sin φ = 2 × 1 × 1 = 2",
-    "z = r cos θ = 0"
+    "x = 2 sin 90° cos 90° = 0, y = 2, z = 0."
+   ]
+  },
+  {
+   "id": "m1t21q5",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "The point (1, 1, √2) in spherical coordinates is",
+   "options": [
+    "r = 4, θ = 30°, φ = 45°",
+    "r = 2, θ = 45°, φ = 45°",
+    "r = 2, θ = 45°, φ = 90°",
+    "r = √2, θ = 45°, φ = 45°"
+   ],
+   "answer": 1,
+   "solution": [
+    "r = √(1 + 1 + 2) = 2; cos θ = √2/2; tan φ = 1."
+   ]
+  },
+  {
+   "id": "m1t21q6",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "The surface element on a sphere of radius R is",
+   "options": [
+    "R² sin θ dθ dφ r̂",
+    "R dθ dφ r̂",
+    "R² dθ dφ r̂",
+    "R sin θ dθ dφ θ̂"
+   ],
+   "answer": 0,
+   "solution": [
+    "dl_θ × dl_φ = R dθ × R sin θ dφ."
+   ]
+  },
+  {
+   "id": "m1t21q7",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "∂r̂/∂θ equals",
+   "options": [
+    "φ̂",
+    "0",
+    "−r̂",
+    "θ̂"
+   ],
+   "answer": 3,
+   "solution": [
+    "The unit vectors change with position (Griffiths’ “snake”)."
+   ]
+  },
+  {
+   "id": "m1t21q8",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "For the potential energy U = −k/r (k > 0), the force F = −∇U is",
+   "options": [
+    "−(k/r) r̂",
+    "0",
+    "−(k/r²) r̂ (attractive)",
+    "(k/r²) r̂ (repulsive)"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇U = (k/r²) r̂."
+   ]
+  },
+  {
+   "id": "m1t21q9",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "∇ · (r² r̂) equals",
+   "options": [
+    "3r²",
+    "4r",
+    "2r",
+    "r²"
+   ],
+   "answer": 1,
+   "solution": [
+    "(1/r²) d(r⁴)/dr = 4r."
+   ]
+  },
+  {
+   "id": "m1t21q10",
+   "unit": "Unit 4",
+   "topic": 21,
+   "question": "The moment of inertia of a uniform solid sphere about a diameter is",
+   "options": [
+    "(2/5)MR²",
+    "(2/3)MR²",
+    "(1/2)MR²",
+    "MR²"
+   ],
+   "answer": 0,
+   "solution": [
+    "∫ (r sin θ)² ρ r² sin θ dr dθ dφ = (8π/15)ρR⁵ = (2/5)MR²."
+   ]
+  },
+  {
+   "id": "m1t22q1",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "In cylindrical coordinates, x and y are",
+   "options": [
+    "x = s cos φ, y = s sin φ",
+    "x = s sin φ, y = s cos φ",
+    "x = s cos θ, y = s sin θ",
+    "x = s, y = φ"
+   ],
+   "answer": 0,
+   "solution": [
+    "Plane polar coordinates plus z."
+   ]
+  },
+  {
+   "id": "m1t22q2",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "The volume element in cylindrical coordinates is",
+   "options": [
+    "ds dφ dz",
+    "s² ds dφ dz",
+    "s sin φ ds dφ dz",
+    "s ds dφ dz"
+   ],
+   "answer": 3,
+   "solution": [
+    "Edges ds, s dφ, dz."
+   ]
+  },
+  {
+   "id": "m1t22q3",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "The coordinate s is the distance from",
+   "options": [
+    "the xy plane",
+    "the x axis",
+    "the z axis",
+    "the origin"
+   ],
+   "answer": 2,
+   "solution": [
+    "r is the distance from the origin; r² = s² + z²."
+   ]
+  },
+  {
+   "id": "m1t22q4",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "For uniform circular motion (s = R, dφ/dt = ω), the acceleration is",
+   "options": [
+    "0",
+    "−Rω² ŝ",
+    "Rω² ŝ",
+    "Rω φ̂"
+   ],
+   "answer": 1,
+   "solution": [
+    "a_s = d²s/dt² − s(dφ/dt)² = −Rω²."
+   ]
+  },
+  {
+   "id": "m1t22q5",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "The term 2(ds/dt)(dφ/dt) φ̂ in the acceleration is called the",
+   "options": [
+    "Coriolis term",
+    "centripetal term",
+    "tangential term",
+    "radial term"
+   ],
+   "answer": 0,
+   "solution": [
+    "It appears when the particle moves outward while turning."
+   ]
+  },
+  {
+   "id": "m1t22q6",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "The moment of inertia of a uniform solid cylinder about its axis is",
+   "options": [
+    "MR²",
+    "(2/5)MR²",
+    "(1/3)MR²",
+    "(1/2)MR²"
+   ],
+   "answer": 3,
+   "solution": [
+    "∫ s² ρ s ds dφ dz = ρπR⁴L/2 = MR²/2."
+   ]
+  },
+  {
+   "id": "m1t22q7",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "For a turntable, v = ωs φ̂. Its curl is",
+   "options": [
+    "0",
+    "ωs ẑ",
+    "2ω ẑ",
+    "ω ẑ"
+   ],
+   "answer": 2,
+   "solution": [
+    "(1/s) d(s · ωs)/ds = 2ω."
+   ]
+  },
+  {
+   "id": "m1t22q8",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "The point (1, √3, 5) in cylindrical coordinates is",
+   "options": [
+    "s = √3, φ = 60°, z = 5",
+    "s = 2, φ = 60°, z = 5",
+    "s = 2, φ = 30°, z = 5",
+    "s = 4, φ = 60°, z = 5"
+   ],
+   "answer": 1,
+   "solution": [
+    "s = √(1 + 3) = 2; tan φ = √3."
+   ]
+  },
+  {
+   "id": "m1t22q9",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "∇ · (s ŝ) equals",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "s"
+   ],
+   "answer": 0,
+   "solution": [
+    "(1/s) d(s²)/ds = 2."
+   ]
+  },
+  {
+   "id": "m1t22q10",
+   "unit": "Unit 4",
+   "topic": 22,
+   "question": "A bead moves in a circle of radius 2 m at ω = 3 rad/s. Its velocity is",
+   "options": [
+    "6 ŝ m/s",
+    "18 φ̂ m/s",
+    "1.5 φ̂ m/s",
+    "6 φ̂ m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = s ω φ̂."
    ]
   }
  ]

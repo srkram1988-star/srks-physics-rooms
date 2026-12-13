@@ -24,7 +24,8 @@
   const bar = f => `<div class="bar"><i style="width:${Math.round(f * 100)}%"></i></div>`;
   const splitKey = k => { const m = /^(.+)-(\d+)$/.exec(k); return m ? { code: m[1], idx: +m[2] } : null; };
   const modOf = k => { const s = splitKey(k); const c = s && courses.find(x => x.code === s.code); return c && c.modules[s.idx] ? { c, m: c.modules[s.idx], idx: s.idx } : null; };
-  const getChapter = async k => chapterCache[k] || (chapterCache[k] = await fetch(`data/${k}.json`).then(r => r.json()));
+  const DATA_V = ((document.currentScript && /[?&]v=(\d+)/.exec(document.currentScript.src)) || [, Date.now()])[1];
+  const getChapter = async k => chapterCache[k] || (chapterCache[k] = await fetch(`data/${k}.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.json()));
 
   /* ---------- simulation lab ---------- */
   const T = {
@@ -517,7 +518,7 @@
     const total = courses.reduce((a, c) => a + c.modules.length, 0);
     view.innerHTML = `<div class="wrap">
       <div class="page-head"><div class="kicker">Study materials</div><h1 class="page-title">The library</h1>
-        <p class="sub">${courses.length} core courses, ${total} modules. Each module has its syllabus, SRK's notes and an AI tutor; ${CHAPTERS.length} also have full concept lessons, simulators and practice.</p>${searchForm()}</div>
+        <p class="sub">${courses.length} core courses, ${total} modules. Each module has its syllabus, SRK's notes and an AI tutor; ${CHAPTERS.length} also have full concept lessons, simulators and JRF/JEE practice.</p>${searchForm()}</div>
       <section class="band"><h2>Semester ${esc(mySem)}</h2><br><div class="grid">${bySem(mySem).map(courseCard).join('')}</div></section>
       <section class="band"><h2>All courses</h2><br>
         <div class="years">${years.map(([y, sems]) => `<div class="year glass"><h3>${y}</h3>${sems.map(s => `<h4>Semester ${s}</h4>${bySem(s).map(c => `<a href="#c-${esc(c.code)}"><small>${esc(c.code)}</small>${esc(c.title)}</a>`).join('')}`).join('')}</div>`).join('')}</div>
@@ -619,7 +620,7 @@
           return `<div class="module">
             <button class="check" data-k="${k}" aria-pressed="${isDone(k)}" aria-label="Mark module ${i + 1} studied">${isDone(k) ? '✓' : ''}</button>
             <div><h3>Module ${i + 1}: ${esc(m.module)}</h3>
-              <div class="pills">${nn ? `<span class="tag">${nn} SRK's note${nn > 1 ? 's' : ''}</span>` : ''}${has ? '<span class="tag">Concept lessons</span><span class="tag">Practice</span>' : ''}${ns ? `<span class="tag">${ns} simulator${ns > 1 ? 's' : ''}</span>` : ''}${(SOLVER_SETS[k] || []).length ? `<span class="tag">${SOLVER_SETS[k].length} problem solvers</span>` : ''}<span class="tag">AI tutor</span></div>
+              <div class="pills">${nn ? `<span class="tag">${nn} SRK's note${nn > 1 ? 's' : ''}</span>` : ''}${has ? '<span class="tag">Concept lessons</span><span class="tag">JRF/JEE Practice</span>' : ''}${ns ? `<span class="tag">${ns} simulator${ns > 1 ? 's' : ''}</span>` : ''}${(SOLVER_SETS[k] || []).length ? `<span class="tag">${SOLVER_SETS[k].length} problem solvers</span>` : ''}<span class="tag">AI tutor</span></div>
               ${m.units.length ? `<details><summary>${m.units.length} syllabus units</summary><ul>${m.units.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}
               <a class="btn" href="#l-${k}">Open module</a>
             </div></div>`;
@@ -647,7 +648,7 @@
     const [ch, { notes: all }] = await Promise.all([has ? getChapter(k) : null, loadNotes()]);
     if (location.hash.slice(1).split('/')[0] !== 'l-' + k) return;
     const notes = all.filter(n => n.k === k), sims = SIMS.filter(s => s.k === k).sort((a, b) => a.lesson - b.lesson), solvers = SOLVER_SETS[k] || [], topic = topicFor(k);
-    const tabs = [['notes', `SRK's Notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
+    const tabs = [['notes', `SRK's Notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `JRF/JEE Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
     let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
     let score = { right: 0, tried: 0 }, chat = null;
 
@@ -672,6 +673,18 @@
         return `<details class="unitfold"><summary><div class="unithead"><span>Unit ${u}</span><h3>${esc(unitName(u))}</h3><small>${ts.length} topic${ts.length === 1 ? '' : 's'} · ${cnt} solver${cnt === 1 ? '' : 's'}</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${ts.map(n => { const ids = forT(n); return TOPIC(`${ids.length} problem solver${ids.length === 1 ? '' : 's'}`, n.title.replace(/:\s*$/, ''), ids.map(solverBox).join('')); }).join('')}</div></details>`;
       }).join('') + (loose.length ? byUnit(loose, id => unitNo(SV(id).unit), id => TOPIC('Problem solver', SV(id).title || id, solverBox(id)), 'solver') : '');
     };
+    const PROB = (p, i, label) => `<div class="problem" data-p="${i}"><div class="unit">${esc(label)}</div><p>${esc(p.question)}</p>
+          ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`;
+    const practiceByTopic = () => {   // unit → topic (the SRK's Notes titles) → questions
+      const tn = notes.filter(n => n.unit && n.order).sort((a, b) => a.order - b.order), ps = ch.problems.map((p, i) => ({ p, i }));
+      if (!tn.length || !ps.some(x => x.p.topic)) return '';
+      const forT = n => ps.filter(x => +x.p.topic === +n.order), loose = ps.filter(x => !x.p.topic);
+      return [...new Set(tn.map(n => +n.unit))].sort((a, b) => a - b).map(u => {
+        const ts = tn.filter(n => +n.unit === u && forT(n).length), cnt = ts.reduce((a, n) => a + forT(n).length, 0);
+        if (!ts.length) return '';
+        return `<details class="unitfold"><summary><div class="unithead"><span>Unit ${u}</span><h3>${esc(unitName(u))}</h3><small>${ts.length} topic${ts.length === 1 ? '' : 's'} · ${cnt} questions</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${ts.map(n => TOPIC(`${forT(n).length} questions`, n.title.replace(/:\s*$/, ''), forT(n).map((x, j) => PROB(x.p, x.i, `Q${j + 1} · ${n.title.replace(/:\s*$/, '')}`)).join(''))).join('')}</div></details>`;
+      }).join('') + (loose.length ? byUnit(loose, x => unitNo(x.p.unit), ({ p, i }) => PROB(p, i, `Q${i + 1} · ${p.unit}`), 'question') : '');
+    };
     const NOTEFOLD = n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`;
     const panel = () => {
       if (tab === 'notes') return notes.length
@@ -687,10 +700,9 @@
       }
       if (tab === 'sim') return byUnit(sims, simUnit, s => TOPIC('Simulator', s.title, `<div class="simpage"><div><p class="meta">${esc(s.blurb)}</p>${simBox(s.type, s.preset)}</div>
           <aside><div class="glass pad"><h3>Things to try</h3><ol>${s.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></aside></div>`), 'simulator');
-      if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the Practice questions.</p>${solveByTopic() || byUnit(solvers, id => unitNo(SV(id).unit), id => TOPIC('Problem solver', SV(id).title || id, solverBox(id)), 'solver')}`;
+      if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the JRF/JEE Practice questions.</p>${solveByTopic() || byUnit(solvers, id => unitNo(SV(id).unit), id => TOPIC('Problem solver', SV(id).title || id, solverBox(id)), 'solver')}`;
       if (tab === 'practice') return `<div class="score"><span id="score">Score: 0 / 0</span><button class="linkbtn" data-restart>Start over</button></div>
-        ${byUnit(ch.problems.map((p, i) => ({ p, i })), x => unitNo(x.p.unit), ({ p, i }) => `<div class="problem" data-p="${i}"><div class="unit">Q${i + 1} · ${esc(p.unit)}</div><p>${esc(p.question)}</p>
-          ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`, 'question')}`;
+        ${practiceByTopic() || byUnit(ch.problems.map((p, i) => ({ p, i })), x => unitNo(x.p.unit), ({ p, i }) => PROB(p, i, `Q${i + 1} · ${p.unit}`), 'question')}`;
       return '<div id="modchat" class="askwide"></div>';
     };
 
