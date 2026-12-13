@@ -551,7 +551,7 @@
 
   async function notesPage() {
     view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">From SRK</div><h1 class="page-title">SRK's Notes</h1>
-      <p class="sub">Notes, tips and exam pointers for each module. <a href="#notes-help">Teachers: how to add a note</a></p></div><div id="nl"><p class="loading">Loading notes…</p></div></div>`;
+      <p class="sub">Notes, tips and exam pointers for each module.</p></div><div id="nl"><p class="loading">Loading notes…</p></div></div>`;
     const { notes, failed } = await loadNotes();
     const el = document.getElementById('nl'); if (!el) return;
     if (!notes.length) { el.innerHTML = `<p class="loading">${failed ? 'Notes could not be loaded right now. Please try again later.' : 'No notes yet.'}</p>`; return; }
@@ -644,13 +644,12 @@
     const tabs = [['notes', `SRK's Notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
     let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
     let score = { right: 0, tried: 0 }, chat = null;
-    const addUrl = newNoteUrl(`${c.code}-module-${idx + 1}${notes.length ? '-' + (notes.length + 1) : ''}.md`, m.module);
 
     const panel = () => {
       if (tab === 'notes') return notes.length
-        ? notes.map(n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`).join('') + `<a class="linkbtn small" href="${addUrl}" target="_blank" rel="noopener">Teachers: add another note</a>`
+        ? notes.map(n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`).join('')
         : `<div class="glass pad empty"><h3>No SRK's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
-           <a class="btn ghost" href="${addUrl}" target="_blank" rel="noopener">Teachers: add a note</a> <a class="linkbtn" href="#notes-help">How it works</a></div>`;
+           </div>`;
       if (tab === 'concepts') {
         const units = m.units.length ? `<div class="glass pad units"><h3>Syllabus units</h3><p class="meta">Tap a unit to ask the AI tutor about it.</p><div class="unitlist">${m.units.map(u => `<button class="unitbtn" data-unit="${esc(u)}">${esc(u)}<span>Ask</span></button>`).join('')}</div></div>` : '';
         if (!ch) return `<div class="glass pad empty"><h3>Interactive concept lessons for this module are coming</h3><p class="meta">Until then, use the syllabus units below with the AI tutor${notes.length ? ', and read SRK’s notes' : ''}.</p></div>${units}`;
