@@ -655,7 +655,8 @@
       if (tab === 'notes') return notes.length
         ? (notes.some(n => n.unit) ? [...new Set(notes.map(n => +n.unit || 99))].sort((a, b) => a - b).map(u => {
             const name = u === 99 ? 'Other notes' : String(m.units[u - 1] || '').replace(/^\s*\d+\.\s*/, '');
-            return `<div class="unithead"><span>${u === 99 ? '' : 'Unit ' + u}</span><h3>${esc(name)}</h3></div>` + notes.filter(n => (+n.unit || 99) === u).map(NOTEFOLD).join('');
+            const list = notes.filter(n => (+n.unit || 99) === u);
+            return `<details class="unitfold"><summary><div class="unithead">${u === 99 ? '' : `<span>Unit ${u}</span>`}<h3>${esc(name)}</h3><small>${list.length} topic${list.length === 1 ? '' : 's'}</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${list.map(NOTEFOLD).join('')}</div></details>`;
           }).join('') : notes.map(NOTEFOLD).join(''))
         : `<div class="glass pad empty"><h3>No SRK's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
            </div>`;
