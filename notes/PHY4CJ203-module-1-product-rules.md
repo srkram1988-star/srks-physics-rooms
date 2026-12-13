@@ -33,13 +33,9 @@ $$
 
 > **SRK's tip:** The product rule simply says: change one factor at a time, keep the other fixed, and add up the two effects. Every vector product rule below is built the same way, one term for each factor being differentiated.
 
-Try it below. Make dt large: the corner is clearly visible and the "strips only" estimate is off. Make dt small: the corner shrinks much faster than the strips (it goes like dt²), and the product rule becomes exact.
-
-[[sim:prodrule]]
-
 ## 3. Physical examples
 
-- **A rocket:** momentum p = m v, where the mass m decreases (fuel is burnt) and the speed v increases. Then dp/dt = m dv/dt + v dm/dt. The first term is the effect of speeding up, the second (negative) term is the effect of losing mass. Choose **Rocket** in the window: the strip for the mass change is drawn negative.
+- **A rocket:** momentum p = m v, where the mass m decreases (fuel is burnt) and the speed v increases. Then dp/dt = m dv/dt + v dm/dt. The first term is the effect of speeding up, the second (negative) term is the effect of losing mass.
 - **Electrical power:** P = V I. If the voltage and the current both change, dP/dt = V dI/dt + I dV/dt.
 - **Kinetic energy:** K = ½ m v · v. Using the product rule for a dot product, dK/dt = ½ m (v · dv/dt + dv/dt · v) = m v · a = F · v. The rate of change of kinetic energy is the power delivered by the force.
 
