@@ -73,10 +73,10 @@
   };
 
   /* ---------- 2.1.2 Coulomb's law ---------- */
-  const CLM = { force: 'Forces on both charges', sep: 'Separation vector 𝓇 = r − r′', graph: 'How F falls off with distance' };
+  const CLM = { force: 'Position vectors and the forces', sep: 'Position and separation vectors only', graph: 'How F falls off with distance' };
   window.mountCoulomb = function (el, preset = {}) {
     const { ui, V, home } = setup(el, "Try it: Coulomb's law between two point charges",
-      'The source charge q sits at r′ and the test charge Q at r. The force on Q points along 𝓇̂, the direction from q to Q: away from q for like charges, towards q for unlike charges. Q pulls on q with an equal and opposite force. Change the charges, the distance and the direction, and drag the picture to turn it.',
+      'The source charge q sits at position r′ and the test charge Q at position r, both measured from the origin O. The separation vector 𝓇 = r − r′ runs from q to Q. The force on Q points along 𝓇̂, the direction from q to Q: away from q for like charges, towards q for unlike charges. Q pulls on q with an equal and opposite force. Change the charges, the distance and the direction, and drag the picture to turn it.',
       [{ type: 'select', key: 'm', label: 'Show', value: preset.m || 'force', options: Object.entries(CLM) },
        { key: 'q', label: 'Source q (μC)', min: -5, max: 5, step: 0.5, value: 2 },
        { key: 'Q', label: 'Test Q (μC)', min: -5, max: 5, step: 0.5, value: 1 },
@@ -87,9 +87,11 @@
       const rp = [-0.9, -0.5, 0.35], u = [Math.cos(a) * Math.cos(20 * RAD), Math.sin(a) * Math.cos(20 * RAD), Math.sin(20 * RAD)], R = add(rp, mul(u, r));
       const F = K * q * Q / (r * r), Fref = K * 25e-12 / 0.04, len = F ? Math.sign(F) * (0.35 + 1.0 * Math.min(1, Math.log10(1 + 9 * Math.abs(F) / (K * 25e-12)) / 1.0)) : 0;
       let g = plane(Pj) + axes(Pj, 2.2);
-      if (m === 'sep') {
-        g += vec(Pj, [0, 0, 0], rp, C.violet || '#a78bfa', 'r′', 2.4) + vec(Pj, [0, 0, 0], R, '#cbd5f5', 'r', 2.4) + vec(Pj, rp, mul(u, r), C.gold, '𝓇', 3.4);
-      } else g += seg(Pj, rp, R, 'rgba(232,236,255,.35)', 1.4, DASH) + away(Pj, add(rp, mul(u, r / 2)), `𝓇 = ${f2(r)} m`, '#cbd5f5', Pj(0, 0, -1), 14, 12);
+      const cut = (v, e = 0.15) => { const L = norm(v); return mul(v, Math.max(0, L - e) / L); };   // stop the arrowhead at the edge of the ball
+      g += vec(Pj, [0, 0, 0], cut(rp), '#a78bfa', '', 2.4) + vec(Pj, [0, 0, 0], cut(R), '#cbd5f5', '', 2.4) + vec(Pj, add(rp, mul(u, 0.13)), cut(mul(u, r - 0.13)), C.sky, '', 3.2);
+      g += away(Pj, mul(rp, 0.5), 'r′', '#a78bfa', Pj(...R), 16, 15) + away(Pj, mul(R, 0.5), 'r', '#cbd5f5', Pj(...rp), 16, 15);
+      g += away(Pj, add(rp, mul(u, r * 0.6)), `𝓇 = ${f2(r)} m`, C.sky, Pj(0, 0, 0), 26, 13);
+      const o = Pj(0, 0, 0); g += dot(o[0], o[1], '#e2e8f0', 3.5) + txt(o[0] - 12, o[1] + 16, 'O', '#e2e8f0', 13);
       if (m !== 'sep' && F) { g += vec(Pj, R, mul(u, len), C.gold, 'F on Q', 3.6) + vec(Pj, rp, mul(u, -len), GREEN, 'F on q', 3.6); }
       g += ball(Pj, rp, ui.p.q, 12, 'q') + ball(Pj, R, ui.p.Q, 12, 'Q');
       if (m === 'graph') {   // inset: F against 𝓇 for the present charges
@@ -99,11 +101,13 @@
         g += `<rect x="${x0 - 10}" y="${y0 - 22}" width="${w + 20}" height="${h + 46}" rx="8" fill="rgba(7,11,26,.82)" stroke="rgba(232,236,255,.15)"/>` + ln(x0, y0 + h, x0 + w, y0 + h, 'rgba(232,236,255,.5)', 1) + ln(x0, y0, x0, y0 + h, 'rgba(232,236,255,.5)', 1)
           + `<path d="${path}" fill="none" stroke="${C.sky}" stroke-width="2"/>` + dot(cx, cy, C.gold, 5) + txt(x0 + w / 2, y0 - 8, '|F| against 𝓇: inverse square', '#e2e8f0', 11.5) + txt(x0 + w, y0 + h + 15, '𝓇 →', '#9aa4c7', 11, 'end');
       }
-      g += legend(m === 'sep' ? [['#a78bfa', 'r′: where the source q is', 'arrow'], ['#cbd5f5', 'r: where the test charge Q is', 'arrow'], [C.gold, '𝓇 = r − r′, from q to Q', 'arrow']] : [[C.gold, 'Force on Q', 'arrow'], [GREEN, 'Force on q (equal, opposite)', 'arrow']], 8, 8, 214);
+      g += legend([['#a78bfa', 'r′: position of the source q', 'arrow'], ['#cbd5f5', 'r: position of the test charge Q', 'arrow'], [C.sky, '𝓇 = r − r′: from q to Q', 'arrow']].concat(m === 'sep' ? [] : [[C.gold, 'Force on Q', 'arrow'], [GREEN, 'Force on q (equal, opposite)', 'arrow']]), 8, 8, 226);
       g += txt(VW - 12, 20, HINT, '#9aa4c7', 12, 'end');
       ui.svg.innerHTML = SCS(g);
       const kind = !F ? 'no force (a charge is zero)' : F > 0 ? 'repulsive (like charges)' : 'attractive (unlike charges)';
-      RO(ui, [['|F| = k|qQ|/𝓇²', sn(Math.abs(F)) + ' N'], ['Type', kind], ['Force on Q', cs(mul(u, F)) + ' N'], ['𝓇̂ (from q to Q)', cs(u)], ['|F| if 𝓇 were doubled', sn(Math.abs(F) / 4) + ' N (one quarter)']]);
+      const v3 = a => `(${a.map(c => f2(c)).join(', ')}) m`.replace(/-/g, '−');
+      if (m === 'sep') RO(ui, [['Position of q: r′', v3(rp)], ['Position of Q: r', v3(R)], ['𝓇 = r − r′', v3(sub(R, rp))], ['|𝓇|', f2(r) + ' m'], ['𝓇̂ = 𝓇/|𝓇|', cs(u)]]);
+      else RO(ui, [['|F| = k|qQ|/𝓇²', sn(Math.abs(F)) + ' N'], ['Type', kind], ['Force on Q', cs(mul(u, F)) + ' N'], ['𝓇 = r − r′', v3(sub(R, rp))], ['|F| if 𝓇 were doubled', sn(Math.abs(F) / 4) + ' N (one quarter)']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
   };
