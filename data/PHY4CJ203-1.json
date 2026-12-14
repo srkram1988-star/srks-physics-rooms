@@ -275,7 +275,8 @@
    "solution": [
     "E = kq/r² = (9 × 10⁹)(10⁻⁶)/(0.3)²",
     "= 9 × 10³/0.09 = 1 × 10⁵ N/C"
-   ]
+   ],
+   "topic": 3
   },
   {
    "id": "es2",
@@ -447,6 +448,648 @@
    "solution": [
     "C = ε₀A/d = 8.85 × 10⁻¹² × 0.01 / 0.001",
     "= 8.85 × 10⁻¹¹ F = 88.5 pF"
+   ]
+  },
+  {
+   "id": "m2t1q1",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "In Griffiths' language, the charges whose force we want to find, and the charge that feels it, are called",
+   "options": [
+    "the field and the potential charges",
+    "the source charges and the test charge",
+    "the free and bound charges",
+    "the positive and negative charges"
+   ],
+   "answer": 1,
+   "solution": [
+    "Source charges q₁, q₂, … are given; the test charge Q feels their force and its motion is to be found."
+   ]
+  },
+  {
+   "id": "m2t1q2",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "The principle of superposition states that",
+   "options": [
+    "the force between two charges is unaffected by other charges present",
+    "the force between two charges doubles when a third is added",
+    "charges always arrange themselves to minimise force",
+    "the total charge of an isolated system is conserved"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each pair interacts as if the others were absent; the total force is the vector sum. (Charge conservation is a different law.)"
+   ]
+  },
+  {
+   "id": "m2t1q3",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "Superposition for electric forces is",
+   "options": [
+    "true only for like charges",
+    "a logical necessity",
+    "a consequence of Newton's third law",
+    "an experimental fact"
+   ],
+   "answer": 3,
+   "solution": [
+    "Griffiths stresses it did not have to hold: a force ∝ (total charge)² would break it through cross terms. Experiment shows it holds."
+   ]
+  },
+  {
+   "id": "m2t1q4",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "If the force on Q were proportional to the square of the total source charge, two sources q₁ and q₂ together would give a force proportional to",
+   "options": [
+    "q₁q₂",
+    "q₁² + q₂²",
+    "q₁² + q₂² + 2q₁q₂",
+    "(q₁ − q₂)²"
+   ],
+   "answer": 2,
+   "solution": [
+    "(q₁ + q₂)² = q₁² + q₂² + 2q₁q₂. The cross term 2q₁q₂ means the joint force is not the sum of the separate forces, so superposition would fail."
+   ]
+  },
+  {
+   "id": "m2t1q5",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "Two forces of 3 N and 4 N act on a test charge at right angles. The net force is",
+   "options": [
+    "1 N",
+    "5 N",
+    "12 N",
+    "7 N"
+   ],
+   "answer": 1,
+   "solution": [
+    "Add as vectors: √(3² + 4²) = 5 N, not 3 + 4."
+   ]
+  },
+  {
+   "id": "m2t1q6",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "Three forces on a test charge have equal magnitude F and directions 120° apart. The net force is",
+   "options": [
+    "zero",
+    "3F",
+    "F",
+    "√3 F"
+   ],
+   "answer": 0,
+   "solution": [
+    "Three equal vectors 120° apart form a closed triangle tip to tail, so they add to zero."
+   ]
+  },
+  {
+   "id": "m2t1q7",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "In general (moving charges), the force of q on Q depends on all of these EXCEPT",
+   "options": [
+    "the acceleration of q",
+    "the separation between them",
+    "the velocity of q",
+    "the acceleration of Q's own mass"
+   ],
+   "answer": 3,
+   "solution": [
+    "Griffiths: the force depends on the separation, both velocities and the acceleration of q (at the retarded time). Q's acceleration is the result, not an input."
+   ]
+  },
+  {
+   "id": "m2t1q8",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "Why does the force on Q depend on where q was at an earlier time, not where it is now?",
+   "options": [
+    "The test charge is too small",
+    "Charges have inertia",
+    "Electromagnetic 'news' travels at the finite speed c",
+    "Coulomb's law is only approximate"
+   ],
+   "answer": 2,
+   "solution": [
+    "The influence of q reaches Q at the speed of light, so Q responds to q's state at the moment the signal left (the retarded time)."
+   ]
+  },
+  {
+   "id": "m2t1q9",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "Electrostatics is the special case in which",
+   "options": [
+    "all charges, including the test charge, are at rest",
+    "the source charges are at rest; the test charge may move",
+    "only positive charges are present",
+    "the charges move with constant velocity"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the sources need be stationary. A test charge moving through the field of fixed charges is still electrostatics."
+   ]
+  },
+  {
+   "id": "m2t1q10",
+   "unit": "Unit 5",
+   "topic": 1,
+   "question": "A test charge Q at the centre feels force F₁ from charge A alone and F₂ from charge B alone. With both present, the force is",
+   "options": [
+    "F₁ + F₂ (vector sum) always",
+    "larger than F₁ + F₂ because A and B also interact",
+    "|F₁| + |F₂| along F₁",
+    "F₁ + F₂ only if A and B have the same sign"
+   ],
+   "answer": 0,
+   "solution": [
+    "By superposition the A–B interaction does not change the force each exerts on Q. The force on Q is the vector sum F₁ + F₂."
+   ]
+  },
+  {
+   "id": "m2t2q1",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "The SI value of the permittivity of free space ε₀ is",
+   "options": [
+    "8.99 × 10⁹ N m²/C²",
+    "1.26 × 10⁻⁶ N/A²",
+    "6.67 × 10⁻¹¹ N m²/kg²",
+    "8.85 × 10⁻¹² C²/(N m²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "ε₀ = 8.85 × 10⁻¹² C²/(N m²). 8.99 × 10⁹ N m²/C² is k = 1/4πε₀; the others are μ₀ and G."
+   ]
+  },
+  {
+   "id": "m2t2q2",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "In F = (1/4πε₀)(qQ/𝓇²)𝓇̂, the separation vector 𝓇 points",
+   "options": [
+    "always along +x",
+    "from the test charge Q to the source charge q",
+    "from the source charge q to the test charge Q",
+    "from the origin to Q"
+   ],
+   "answer": 2,
+   "solution": [
+    "𝓇 = r − r′ runs from the source point r′ (where q is) to the field point r (where Q is)."
+   ]
+  },
+  {
+   "id": "m2t2q3",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "Two point charges exert a force F on each other. If the distance between them is tripled, the force becomes",
+   "options": [
+    "3F",
+    "F/9",
+    "9F",
+    "F/3"
+   ],
+   "answer": 1,
+   "solution": [
+    "F ∝ 1/𝓇². Tripling 𝓇 divides F by 9."
+   ]
+  },
+  {
+   "id": "m2t2q4",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "Two identical small spheres carry +6 μC and −2 μC and attract with force F at some distance. They are touched together and returned to the same distance. The new force is",
+   "options": [
+    "F/3, repulsive",
+    "F/3, attractive",
+    "4F/3, repulsive",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "After touching, each carries (6 − 2)/2 = +2 μC. Before: |q₁q₂| = 12; after: 4. So F′ = F/3, and now both are positive, so repulsive."
+   ]
+  },
+  {
+   "id": "m2t2q5",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "The ratio of the electric to the gravitational force between an electron and a proton is about",
+   "options": [
+    "10⁶⁰",
+    "10⁹",
+    "10²⁰",
+    "10³⁹"
+   ],
+   "answer": 3,
+   "solution": [
+    "F_e/F_g = ke²/(Gm_em_p) ≈ 2.3 × 10³⁹, independent of distance since both go as 1/𝓇²."
+   ]
+  },
+  {
+   "id": "m2t2q6",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "q = +2 μC is at the origin and Q = +3 μC at (0, 3, 4) m. The force on Q is",
+   "options": [
+    "(0, −1.29, −1.73) × 10⁻³ N",
+    "(0, 3.6, 4.8) × 10⁻³ N",
+    "(0, 1.29, 1.73) × 10⁻³ N",
+    "(0, 2.16, 2.88) × 10⁻³ N"
+   ],
+   "answer": 2,
+   "solution": [
+    "𝓇 = (0, 3, 4) m, 𝓇 = 5 m, 𝓇̂ = (0, 0.6, 0.8).",
+    "|F| = (8.99 × 10⁹)(6 × 10⁻¹²)/25 = 2.16 × 10⁻³ N, repulsive, so F = 2.16 × 10⁻³ (0, 0.6, 0.8) = (0, 1.29, 1.73) × 10⁻³ N."
+   ]
+  },
+  {
+   "id": "m2t2q7",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "Twelve equal charges q sit on the numerals of a clock face of radius a. The one at 6 o'clock is removed. The force on a positive test charge Q at the centre (qQ > 0) is",
+   "options": [
+    "kqQ/a², towards 12 o'clock",
+    "kqQ/a², towards 6 o'clock",
+    "11kqQ/a², towards 6 o'clock",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Full clock: zero force. So the 11 remaining = − (force of the 6 o'clock charge alone).",
+    "That charge alone would push Q up, towards 12. Reversed: kqQ/a² towards 6 o'clock."
+   ]
+  },
+  {
+   "id": "m2t2q8",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "Thirteen equal charges sit at the corners of a regular 13-gon. The force on a test charge at the centre is",
+   "options": [
+    "zero, by rotational symmetry",
+    "kqQ/a² towards one corner",
+    "13kqQ/a²",
+    "undefined, since 13 is odd"
+   ],
+   "answer": 0,
+   "solution": [
+    "Rotating by 360°/13 leaves the arrangement unchanged, so the net force must be unchanged by that rotation. Only the zero vector qualifies."
+   ]
+  },
+  {
+   "id": "m2t2q9",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "Which statement about Coulomb's law and Newton's law of gravitation is FALSE?",
+   "options": [
+    "Both obey Newton's third law for bodies at rest",
+    "Both are inverse-square laws",
+    "Both act along the line joining the two bodies",
+    "Both can be attractive or repulsive"
+   ],
+   "answer": 3,
+   "solution": [
+    "Gravity is always attractive (mass is never negative). Only the electric force can repel."
+   ]
+  },
+  {
+   "id": "m2t2q10",
+   "unit": "Unit 5",
+   "topic": 2,
+   "question": "Charges +q and +4q are a distance L apart. Where on the line joining them is the net force on a third charge zero?",
+   "options": [
+    "L/3 from +4q",
+    "2L/3 from +q, outside the pair",
+    "L/3 from +q",
+    "L/2 from +q"
+   ],
+   "answer": 2,
+   "solution": [
+    "Between them the forces oppose. Set q/x² = 4q/(L − x)² ⇒ L − x = 2x ⇒ x = L/3 from +q (nearer the smaller charge)."
+   ]
+  },
+  {
+   "id": "m2t3q1",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "The electric field E at a point is defined as",
+   "options": [
+    "the force on any charge placed there",
+    "the force per unit charge on a test charge placed there",
+    "the charge per unit area there",
+    "the work done per unit charge from infinity"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = F/Q: the force a unit positive test charge would feel. The work per unit charge is the potential, a scalar."
+   ]
+  },
+  {
+   "id": "m2t3q2",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "The electric field of a set of source charges depends on",
+   "options": [
+    "the source charges and the field point only",
+    "the test charge's size",
+    "the test charge's mass",
+    "the test charge's velocity"
+   ],
+   "answer": 0,
+   "solution": [
+    "E(r) = (1/4πε₀) Σ qᵢ 𝓇̂ᵢ/𝓇ᵢ² contains no reference to Q."
+   ]
+  },
+  {
+   "id": "m2t3q3",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "An electron is placed in a uniform field E = 1000 N/C pointing along +x. The force on it is",
+   "options": [
+    "1.6 × 10⁻²² N along −x",
+    "zero",
+    "1.6 × 10⁻¹⁶ N along +x",
+    "1.6 × 10⁻¹⁶ N along −x"
+   ],
+   "answer": 3,
+   "solution": [
+    "F = QE with Q = −e: |F| = (1.6 × 10⁻¹⁹)(1000) = 1.6 × 10⁻¹⁶ N, opposite to E because the charge is negative."
+   ]
+  },
+  {
+   "id": "m2t3q4",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "The gravitational analogue of the electric field E = F/Q is",
+   "options": [
+    "p = mv",
+    "U = mgh",
+    "g = F/m",
+    "G = F𝓇²/m²"
+   ],
+   "answer": 2,
+   "solution": [
+    "Force per unit mass, g = F/m, plays the role of force per unit charge."
+   ]
+  },
+  {
+   "id": "m2t3q5",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "Two equal charges +q are at x = ±d/2. The field at height z above their midpoint is",
+   "options": [
+    "zero",
+    "(1/4πε₀) 2qz/(z² + d²/4)^{3/2} ẑ",
+    "(1/4πε₀) 2q/z² ẑ exactly",
+    "(1/4πε₀) qd/(z² + d²/4)^{3/2} x̂"
+   ],
+   "answer": 1,
+   "solution": [
+    "x components cancel, z components add: E = 2(kq/𝓇²)(z/𝓇) ẑ with 𝓇² = z² + d²/4 (Griffiths Example 2.1)."
+   ]
+  },
+  {
+   "id": "m2t3q6",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "For two equal charges +q a distance d apart, the field far above their midpoint (z ≫ d) is approximately",
+   "options": [
+    "2kq/z²",
+    "kqd/z³",
+    "zero",
+    "kq/z²"
+   ],
+   "answer": 0,
+   "solution": [
+    "From far away they look like a single charge 2q, so E ≈ k(2q)/z² (set d → 0 in Example 2.1)."
+   ]
+  },
+  {
+   "id": "m2t3q7",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "+q is at x = −d/2 and −q at x = +d/2. The field at height z above the midpoint points",
+   "options": [
+    "along −x",
+    "along +z",
+    "along −z",
+    "along +x (from +q towards −q)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The z components cancel. Both x components point towards +x (away from +q, towards −q). E = kqd/(z² + d²/4)^{3/2} x̂ (Problem 2.2)."
+   ]
+  },
+  {
+   "id": "m2t3q8",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "For the equal and opposite pair of the previous question, far away (z ≫ d) the field falls off as",
+   "options": [
+    "1/z",
+    "1/z²",
+    "1/z³",
+    "it stays constant"
+   ],
+   "answer": 2,
+   "solution": [
+    "E ≈ kqd/z³. The two charges nearly cancel from far away, so the field dies faster than a point charge's: the signature of a dipole."
+   ]
+  },
+  {
+   "id": "m2t3q9",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "Four equal charges +q sit at the corners of a square. The field at the centre of the square is",
+   "options": [
+    "√2 kq/a²",
+    "zero",
+    "4kq/a²",
+    "2kq/a²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Opposite corners give equal and opposite fields at the centre; both pairs cancel."
+   ]
+  },
+  {
+   "id": "m2t3q10",
+   "unit": "Unit 5",
+   "topic": 3,
+   "question": "Charges +q at (a, 0) and +q at (0, a). The magnitude of E at the origin is",
+   "options": [
+    "√2 kq/a²",
+    "2kq/a²",
+    "zero",
+    "kq/a²"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each gives kq/a², one along −x and one along −y. The magnitude of the sum is √2 kq/a²."
+   ]
+  },
+  {
+   "id": "m2t4q1",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "For a uniform surface charge, the charge of a small piece is",
+   "options": [
+    "dq = ρ dτ′",
+    "dq = σ dl′",
+    "dq = λ dl′",
+    "dq = σ da′"
+   ],
+   "answer": 3,
+   "solution": [
+    "Surface: σ (C/m²) times area da′. Line: λ dl′. Volume: ρ dτ′."
+   ]
+  },
+  {
+   "id": "m2t4q2",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "In E = (1/4πε₀) ∫ (𝓇̂/𝓇²) dq, why must the integral be done in Cartesian components?",
+   "options": [
+    "dq is a vector",
+    "𝓇 is constant",
+    "𝓇̂ changes direction from piece to piece, while x̂, ŷ, ẑ are constant",
+    "Curvilinear coordinates cannot be integrated"
+   ],
+   "answer": 2,
+   "solution": [
+    "Griffiths' warning: 𝓇̂ depends on the source point, so it cannot come out of the integral. The Cartesian unit vectors can."
+   ]
+  },
+  {
+   "id": "m2t4q3",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "The field at distance z above the midpoint of a segment of length 2L with uniform λ is",
+   "options": [
+    "(1/4πε₀) 2λL/(z² + L²)",
+    "(1/4πε₀) 2λL/(z√(z² + L²))",
+    "(1/4πε₀) 2λ/z",
+    "(1/4πε₀) λL/z²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Griffiths Example 2.2. It tends to 2kλL/z² far away and to 2kλ/z for an infinite wire."
+   ]
+  },
+  {
+   "id": "m2t4q4",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "The field of an infinite straight wire with uniform λ, at distance s, varies as",
+   "options": [
+    "1/s",
+    "1/s³",
+    "s",
+    "1/s²"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = 2kλ/s = λ/(2πε₀s). More charge stays 'in view' as you move away, so it falls more slowly than a point charge."
+   ]
+  },
+  {
+   "id": "m2t4q5",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "On the axis of a uniformly charged ring of radius R, the field is zero",
+   "options": [
+    "at z = R/√2",
+    "nowhere",
+    "only at infinity",
+    "at the centre and at infinity"
+   ],
+   "answer": 3,
+   "solution": [
+    "E = kqz/(z² + R²)^{3/2}: zero at z = 0 (all pieces cancel) and → 0 as z → ∞. It is largest at z = R/√2."
+   ]
+  },
+  {
+   "id": "m2t4q6",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "On the axis of a uniformly charged ring of radius R, the field is maximum at",
+   "options": [
+    "z = 0",
+    "z = R",
+    "z = R/√2",
+    "z = √2 R"
+   ],
+   "answer": 2,
+   "solution": [
+    "dE/dz ∝ (z² + R²) − 3z² = 0 ⇒ z = R/√2."
+   ]
+  },
+  {
+   "id": "m2t4q7",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "The field just above the centre of a very large disk (R → ∞) of uniform σ is",
+   "options": [
+    "σ/ε₀",
+    "σ/(2ε₀)",
+    "σ/(4πε₀)",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = (σ/2ε₀)[1 − z/√(z² + R²)] → σ/2ε₀ as R → ∞: the field of an infinite sheet, independent of the distance."
+   ]
+  },
+  {
+   "id": "m2t4q8",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "A thin spherical shell of radius R carries charge q uniformly. The field at distance z < R from the centre is",
+   "options": [
+    "zero",
+    "kq/z²",
+    "kq/R²",
+    "kqz/R³"
+   ],
+   "answer": 0,
+   "solution": [
+    "Inside a uniform shell the contributions cancel exactly (Problem 2.7), like Newton's shell theorem for gravity."
+   ]
+  },
+  {
+   "id": "m2t4q9",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "Inside a uniformly charged solid ball of radius R and charge q, the field at distance r from the centre is",
+   "options": [
+    "kq/R²",
+    "zero",
+    "kq/r²",
+    "kqr/R³"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only the charge q(r/R)³ inside radius r contributes: E = k q(r/R)³/r² = kqr/R³ (Problem 2.8)."
+   ]
+  },
+  {
+   "id": "m2t4q10",
+   "unit": "Unit 5",
+   "topic": 4,
+   "question": "A segment of length L carries uniform λ. At height z above ONE END, the component of E parallel to the segment is",
+   "options": [
+    "(1/4πε₀) 2λ/z",
+    "zero, by symmetry",
+    "(1/4πε₀)(λ/z)[1 − z/√(z² + L²)], pointing away from the segment",
+    "(1/4πε₀) λL/(z√(z² + L²)), towards the segment"
+   ],
+   "answer": 2,
+   "solution": [
+    "All the charge is on one side, so the sideways parts do not cancel. E_x = −kλ[1/z − 1/√(z² + L²)] with the segment along +x: it points away from the segment (Problem 2.3)."
    ]
   }
  ]

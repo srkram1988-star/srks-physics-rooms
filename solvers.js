@@ -643,16 +643,145 @@
         results: [['A at s', `${n(A)} T m`], ['Direction', 'φ̂, circling the axis'], ['Flux inside', `${n(flux)} Wb`]] };
     } };
 
+  /* ---- Griffiths 2.1: one or two solvers per topic ---- */
+  const GN = 6.6743e-11;
+  S.polygonq = { title: 'Charges on a regular polygon (Problem 2.1)', unit: 'Unit 5', intro: 'N equal charges q sit on the corners of a regular N-sided polygon, a distance a from the centre. Remove some of them and find the force on a test charge Q at the centre.',
+    inputs: [['N', 'Number of corners N', 12], ['rm', 'Corners removed (numbers 1…N, e.g. 6 or 6, 7)', '6', 'text'], ['q', 'Each charge q (μC)', 1], ['Q', 'Test charge Q (μC)', 1], ['a', 'Centre-to-corner distance a (m)', 0.1]],
+    solve(v) {
+      const N = Math.round(v.N); if (N < 2 || N > 360) throw new Error('Choose N between 2 and 360.');
+      if (v.a <= 0) throw new Error('a must be positive.');
+      const gone = String(v.rm).split(/[^0-9]+/).filter(Boolean).map(Number);
+      if (gone.some(k => k < 1 || k > N)) throw new Error(`Corner numbers run from 1 to ${N}.`);
+      const q = v.q * 1e-6, Q = v.Q * 1e-6, f1 = K * q * Q / (v.a * v.a), st = [];
+      st.push(`Number the corners 1…${N} clockwise from the top (like a clock face when N = 12). Corner k is at angle 360°·k/${N} from the top.`);
+      st.push(`Each corner charge alone pushes Q with a force of size kqQ/a² = ${n(Math.abs(f1))} N, along the line from that corner to the centre.`);
+      st.push(`With all ${N} charges present, the forces come in a symmetric star and add to zero: turning the whole polygon by 360°/${N} changes nothing, so the net force cannot point in any one direction.`);
+      let Fx = 0, Fy = 0;
+      gone.forEach(k => { const t = 2 * Math.PI * k / N; Fx += f1 * Math.sin(t); Fy += f1 * Math.cos(t); });
+      if (gone.length) st.push(`Superposition: (full polygon) = (what is left) + (the removed charges). So the force now = 0 − (force of the removed charges) = the removed charges' forces reversed.`);
+      gone.forEach(k => st.push(`Corner ${k} alone would push Q ${q * Q > 0 ? 'away from corner ' + k : 'towards corner ' + k}. Removing it leaves a force of ${n(Math.abs(f1))} N pointing ${q * Q > 0 ? 'towards' : 'away from'} corner ${k}.`));
+      const F = Math.hypot(Fx, Fy), ang = (todeg(Math.atan2(Fx, Fy)) + 360) % 360;
+      if (gone.length) st.push(`Add the reversed forces: F = ${vec([Fx, Fy, 0], 'N')} (x to the right, y up), |F| = ${n(F)} N.`);
+      return { steps: st, results: [['Net force on Q', F < 1e-12 * Math.abs(f1) || !gone.length ? '0' : vec([Fx, Fy, 0], 'N')], ['|F|', `${n(gone.length ? F : 0)} N`], ...(gone.length && F > 1e-12 * Math.abs(f1) ? [['Direction', `${n(ang)}° clockwise from the top`]] : [])] };
+    } };
+  S.coulomb2 = { title: "Coulomb's law with position vectors", unit: 'Unit 5', intro: 'Source charge q at r′, test charge Q at r. Positions in metres, charges in μC.',
+    inputs: [['q', 'Source q (μC)', 3], ['xs', 'r′: x', 1], ['ys', 'r′: y', 0], ['zs', 'r′: z', 2], ['Q', 'Test Q (μC)', -2], ['x', 'r: x', 3], ['y', 'r: y', 1], ['z', 'r: z', 0]],
+    solve(v) {
+      const r = [v.x - v.xs, v.y - v.ys, v.z - v.zs], d = Math.hypot(...r); if (d < 1e-12) throw new Error('The two charges are at the same point.');
+      const q = v.q * 1e-6, Q = v.Q * 1e-6, F = K * q * Q / (d * d), u = r.map(c => c / d), st = [];
+      st.push(`Separation vector from q to Q: 𝓇 = r − r′ = ${vec(r, 'm')}`);
+      st.push(`𝓇 = √(${r.map(c => n(c) + '²').join(' + ')}) = ${n(d)} m, 𝓇̂ = 𝓇/𝓇 = ${vec(u)}`);
+      st.push(`Size: kqQ/𝓇² = (8.99 × 10⁹)(${n(q)})(${n(Q)})/(${n(d)})² = ${n(F)} N. ${F > 0 ? 'Positive: like charges, so the force on Q points along +𝓇̂ (repulsion).' : F < 0 ? 'Negative: unlike charges, so the force on Q points along −𝓇̂, back towards q (attraction).' : 'Zero.'}`);
+      st.push(`F on Q = ${n(F)} 𝓇̂ = ${vec(u.map(c => c * F), 'N')}. By Newton's third law the force on q is the same vector reversed.`);
+      return { steps: st, results: [['𝓇 = r − r′', vec(r, 'm')], ['|F|', `${n(Math.abs(F))} N (${F > 0 ? 'repulsive' : F < 0 ? 'attractive' : 'none'})`], ['Force on Q', vec(u.map(c => c * F), 'N')], ['Force on q', vec(u.map(c => -c * F), 'N')]] };
+    } };
+  S.elecgrav = { title: 'Electric force against gravity', unit: 'Unit 5', intro: 'Both forces fall off as 1/𝓇², so their ratio does not depend on the distance. Pick a pair of particles or enter your own.',
+    inputs: [['p', 'Pair', 'ep', 'select', [['ep', 'Electron and proton (hydrogen atom)'], ['pp', 'Two protons (inside a nucleus)'], ['ee', 'Two electrons'], ['own', 'My own charges and masses']]],
+      ['q1', 'q₁ (C)', 1e-6], ['m1', 'm₁ (kg)', 0.001], ['q2', 'q₂ (C)', 1e-6], ['m2', 'm₂ (kg)', 0.001], ['r', 'Distance 𝓇 (m)', 5.29e-11]],
+    show: { q1: v => v.p === 'own', m1: v => v.p === 'own', q2: v => v.p === 'own', m2: v => v.p === 'own' },
+    solve(v) {
+      const P = { ep: [-QE, ME, QE, MP], pp: [QE, MP, QE, MP], ee: [-QE, ME, -QE, ME], own: [v.q1, v.m1, v.q2, v.m2] }[v.p], [q1, m1, q2, m2] = P, r = v.r;
+      if (r <= 0 || m1 <= 0 || m2 <= 0) throw new Error('Distance and masses must be positive.');
+      const Fe = K * q1 * q2 / (r * r), Fg = GN * m1 * m2 / (r * r), st = [];
+      st.push(`Coulomb: F_e = k|q₁q₂|/𝓇² = ${n(Math.abs(Fe))} N, ${Fe < 0 ? 'attractive' : Fe > 0 ? 'repulsive' : 'zero'}.`);
+      st.push(`Newton's gravitation: F_g = Gm₁m₂/𝓇² = (6.674 × 10⁻¹¹)(${n(m1)})(${n(m2)})/(${n(r)})² = ${n(Fg)} N, always attractive.`);
+      st.push(`Ratio F_e/F_g = k|q₁q₂|/(Gm₁m₂) = ${n(Math.abs(Fe) / Fg)}. The 𝓇² cancels, so this holds at every distance.`);
+      return { steps: st, results: [['Electric force', `${n(Math.abs(Fe))} N`], ['Gravitational force', `${n(Fg)} N`], ['F_e / F_g', n(Math.abs(Fe) / Fg)]] };
+    } };
+  S.pairfield = { title: 'Field above the midpoint of two charges (Ex. 2.1, Prob. 2.2)', unit: 'Unit 5', intro: 'Charges on the x axis at x = −d/2 and x = +d/2; P is a height z above the midpoint.',
+    inputs: [['s', 'Charges', 'same', 'select', [['same', '+q and +q (Example 2.1)'], ['opp', '+q at −d/2, −q at +d/2 (Problem 2.2)']]], ['q', 'q (nC)', 5], ['d', 'Separation d (m)', 0.2], ['z', 'Height z (m)', 0.1]],
+    solve(v) {
+      if (v.d <= 0 || v.z < 0) throw new Error('d must be positive and z not negative.');
+      const q = v.q * 1e-9, r = Math.hypot(v.z, v.d / 2), st = [];
+      st.push(`Distance from each charge to P: 𝓇 = √(z² + (d/2)²) = ${n(r)} m. Each charge alone gives a field of size kq/𝓇² = ${n(K * Math.abs(q) / (r * r))} N/C.`);
+      let E;
+      if (v.s === 'same') {
+        st.push(`Both fields point away from their charges. Their x components are equal and opposite and cancel; their z components add. cos θ = z/𝓇 = ${n(v.z / r)}.`);
+        E = 2 * K * q * v.z / r ** 3;
+        st.push(`E = 2(kq/𝓇²) cos θ ẑ = 2kqz/(z² + d²/4)^{3/2} ẑ = ${n(E)} N/C ẑ`);
+        st.push(`Check: if z ≫ d this tends to k(2q)/z² = ${n(2 * K * q / (v.z * v.z))} N/C, the field of a single charge 2q.`);
+        return { steps: st, results: [['E at P', `${n(E)} N/C ẑ`], ['|E|', `${n(Math.abs(E))} N/C`]] };
+      }
+      st.push(`The field of +q points away from it, up and to the right; the field of −q points towards it, down and to the right. The z components cancel; the x components add. sin θ = (d/2)/𝓇 = ${n(v.d / 2 / r)}.`);
+      E = K * q * v.d / r ** 3;
+      st.push(`E = 2(kq/𝓇²)(d/2)/𝓇 x̂ = kqd/(z² + d²/4)^{3/2} x̂ = ${n(E)} N/C x̂`);
+      st.push(`Check: for z ≫ d this falls as kqd/z³ = ${n(K * q * v.d / v.z ** 3)} N/C, faster than 1/z², because from far away the two charges almost cancel.`);
+      return { steps: st, results: [['E at P', `${n(E)} N/C x̂`], ['|E|', `${n(Math.abs(E))} N/C`]] };
+    } };
+  S.linecharge = { title: 'Field of a straight line charge (Ex. 2.2, Probs. 2.3, 2.4)', unit: 'Unit 5', intro: 'Uniform line charge λ. Distances in metres, λ in nC/m.',
+    inputs: [['g', 'Shape and point', 'mid', 'select', [['mid', 'Segment of length 2L, P a height z above its midpoint (Ex. 2.2)'], ['end', 'Segment of length L, P a height z above one end (Prob. 2.3)'], ['sq', 'Square loop of side a, P a height z above its centre (Prob. 2.4)'], ['inf', 'Infinitely long wire, P a distance z away (Eq. 2.9)']]],
+      ['lam', 'λ (nC/m)', 2], ['L', 'L, or side a for the square (m)', 0.5], ['z', 'Height or distance z (m)', 0.3]],
+    show: { L: v => v.g !== 'inf' },
+    solve(v) {
+      const l = v.lam * 1e-9, L = v.L, z = v.z, st = [];
+      if (z <= 0 || (v.g !== 'inf' && L <= 0)) throw new Error('Lengths must be positive.');
+      if (v.g === 'mid') {
+        st.push('Put the segment on the x axis from −L to L and P at (0, 0, z). For the piece at x: dq = λ dx, 𝓇 = z ẑ − x x̂, 𝓇 = √(z² + x²).');
+        st.push('The x̂ part integrates to zero (pieces at ±x cancel). The ẑ part: E = kλz ∫ dx/(z² + x²)^{3/2} from −L to L = 2kλL/(z√(z² + L²)).');
+        const E = 2 * K * l * L / (z * Math.sqrt(z * z + L * L));
+        st.push(`E = 2(8.99 × 10⁹)(${n(l)})(${n(L)})/(${n(z)} × ${n(Math.sqrt(z * z + L * L))}) = ${n(E)} N/C ẑ`);
+        st.push(`Checks: far away (z ≫ L) it looks like a point charge 2λL: k(2λL)/z² = ${n(2 * K * l * L / (z * z))} N/C. Very long wire (L ≫ z): 2kλ/z = ${n(2 * K * l / z)} N/C.`);
+        return { steps: st, results: [['E at P', `${n(E)} N/C ẑ`]] };
+      }
+      if (v.g === 'end') {
+        st.push('Put the segment from x = 0 to x = L and P at (0, 0, z), above the end at the origin. 𝓇 = z ẑ − x x̂.');
+        const s = Math.sqrt(z * z + L * L), Ez = K * l * L / (z * s), Ex = -K * l * (1 / z - 1 / s);
+        st.push(`ẑ part: kλz ∫₀ᴸ dx/(z² + x²)^{3/2} = kλL/(z√(z² + L²)) = ${n(Ez)} N/C.`);
+        st.push(`x̂ part: −kλ ∫₀ᴸ x dx/(z² + x²)^{3/2} = −kλ[1/z − 1/√(z² + L²)] = ${n(Ex)} N/C. Nothing cancels it, because all the charge is on one side: E tilts away from the segment.`);
+        st.push(`Check: for z ≫ L, Ez → kλL/z² (a point charge λL) and Ex → 0. Here kλL/z² = ${n(K * l * L / (z * z))} N/C.`);
+        return { steps: st, results: [['E at P', vec([Ex, 0, Ez], 'N/C')], ['|E|', `${n(Math.hypot(Ex, Ez))} N/C`]] };
+      }
+      if (v.g === 'sq') {
+        const a = L, d = Math.sqrt(z * z + a * a / 4), Es = 2 * K * l * (a / 2) / (d * Math.sqrt(d * d + a * a / 4)), E = 4 * Es * z / d;
+        st.push(`Each side is a segment of length a (half-length a/2). Its midpoint is a distance 𝓇 = √(z² + a²/4) = ${n(d)} m from P.`);
+        st.push(`From Ex. 2.2 with L → a/2 and z → 𝓇, one side gives a field 2kλ(a/2)/(𝓇√(𝓇² + a²/4)) = ${n(Es)} N/C, pointing from that side's midpoint to P.`);
+        st.push(`By symmetry the horizontal parts of the four sides cancel. Each vertical part is that field × z/𝓇.`);
+        st.push(`E = 4kλaz/[(z² + a²/4)√(z² + a²/2)] = ${n(E)} N/C ẑ`);
+        return { steps: st, results: [['E at P', `${n(E)} N/C ẑ`]] };
+      }
+      const E = 2 * K * l / z;
+      st.push('Let L → ∞ in Ex. 2.2: 2kλL/(z√(z² + L²)) → 2kλ/z.');
+      st.push(`E = 2(8.99 × 10⁹)(${n(l)})/${n(z)} = ${n(E)} N/C, pointing straight away from the wire.`);
+      return { steps: st, results: [['|E|', `${n(E)} N/C, radially outward`]] };
+    } };
+  S.ringdisk = { title: 'Field of a ring, disk, shell or ball (Probs. 2.5 – 2.8)', unit: 'Unit 5', intro: 'P is on the symmetry axis (ring, disk) or a distance z from the centre (shell, ball). Charge in nC, distances in metres.',
+    inputs: [['g', 'Charge distribution', 'ring', 'select', [['ring', 'Circular ring of radius R (Prob. 2.5)'], ['disk', 'Flat disk of radius R (Prob. 2.6)'], ['shell', 'Spherical shell of radius R (Prob. 2.7)'], ['ball', 'Solid ball of radius R (Prob. 2.8)']]],
+      ['q', 'Total charge q (nC)', 10], ['R', 'Radius R (m)', 0.1], ['z', 'Distance z (m)', 0.05]],
+    solve(v) {
+      const q = v.q * 1e-9, R = v.R, z = v.z, st = []; if (R <= 0 || z < 0) throw new Error('R must be positive and z not negative.');
+      let E;
+      if (v.g === 'ring') {
+        const l = q / (2 * Math.PI * R); st.push(`λ = q/(2πR) = ${n(l)} C/m. Every piece of the ring is the same distance 𝓇 = √(z² + R²) = ${n(Math.hypot(z, R))} m from P.`);
+        st.push('The sideways parts of dE cancel in opposite pairs. The axial part of each piece is k dq/𝓇² · (z/𝓇), the same for every piece.');
+        E = K * q * z / (z * z + R * R) ** 1.5; st.push(`E = kqz/(z² + R²)^{3/2} ẑ = ${n(E)} N/C ẑ. At the centre (z = 0) it is zero; far away (z ≫ R) it is kq/z².`);
+      } else if (v.g === 'disk') {
+        const s = q / (Math.PI * R * R); st.push(`σ = q/(πR²) = ${n(s)} C/m². Chop the disk into rings of radius s′ and width ds′: dq = σ 2πs′ ds′.`);
+        st.push('Use the ring result for each, and add the rings: E = kσz ∫₀ᴿ 2πs′ ds′/(z² + s′²)^{3/2} = 2πkσ[1 − z/√(z² + R²)].');
+        E = 2 * Math.PI * K * s * (1 - z / Math.sqrt(z * z + R * R)); st.push(`E = ${n(E)} N/C ẑ (for z > 0).`);
+        st.push(`Checks: R → ∞ gives σ/(2ε₀) = ${n(s / (2 * EPS0))} N/C, the infinite sheet. z ≫ R gives kq/z² = ${n(K * q / (z * z || 1))} N/C.`);
+      } else if (v.g === 'shell') {
+        st.push('Chop the shell into rings at polar angle θ. The law of cosines gives each ring\'s distance from P: 𝓇² = R² + z² − 2Rz cos θ. Integrating the axial parts gives two cases.');
+        E = z > R ? K * q / (z * z) : 0;
+        st.push(z > R ? `Outside (z > R): E = kq/z² = ${n(E)} N/C, as if all the charge were at the centre.` : 'Inside (z < R): E = 0. The near side has less charge but is closer; the far side has more but is further. They cancel exactly.');
+      } else {
+        st.push('Build the ball from thin shells. A point at distance z feels only the shells inside it (Prob. 2.7: the shells outside give zero).');
+        E = z >= R ? K * q / (z * z) : K * q * z / R ** 3;
+        st.push(z >= R ? `Outside: all of q is inside, E = kq/z² = ${n(E)} N/C.` : `Inside: the charge inside radius z is q(z/R)³, so E = k q(z/R)³/z² = kqz/R³ = ${n(E)} N/C. It grows linearly from zero at the centre.`);
+      }
+      return { steps: st, results: [['|E|', `${n(Math.abs(E))} N/C`], ['Direction', v.g === 'ring' || v.g === 'disk' ? (q >= 0 ? 'along +ẑ (away from the charge)' : 'along −ẑ') : (q >= 0 ? 'radially outward' : 'radially inward')]] };
+    } };
+  Object.entries({ superpos: [1, 3], polygonq: [1, 2], coulomb2: [2], elecgrav: [2], pairfield: [3], linecharge: [4], ringdisk: [4] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
   window.SOLVERS = S;
+  const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {
     const sv = S[id]; if (!sv) { el.textContent = 'Unknown solver'; return; }
     const ins = sv.inputs.map(([k, label, val, type, opts]) => ({ k, label, val, type: type || 'num', opts }));
-    el.innerHTML = `<div class="solver-head"><span class="unit">Problem solver · ${esc(sv.unit)}</span><h3>${esc(sv.title)}</h3><p class="meta">${esc(sv.intro)}</p></div>
+    el.innerHTML = scrH(`<div class="solver-head"><span class="unit">Problem solver · ${esc(sv.unit)}</span><h3>${esc(sv.title)}</h3><p class="meta">${esc(sv.intro)}</p></div>
       <form class="solver-in">${ins.map(i => `<label data-f="${i.k}" class="${i.type === 'text' || i.type === 'select' ? 'wide' : ''}">${esc(i.label)}${i.type === 'select'
         ? `<select name="${i.k}">${i.opts.map(([v, l]) => `<option value="${v}" ${v === i.val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`
         : `<input name="${i.k}" value="${esc(i.val)}" ${i.type === 'num' ? 'inputmode="decimal"' : 'spellcheck="false" autocomplete="off"'}>`}</label>`).join('')}
         <button class="btn">Solve</button></form>
-      <div class="solver-out" aria-live="polite"></div>`;
+      <div class="solver-out" aria-live="polite"></div>`);
     const form = el.querySelector('form'), out = el.querySelector('.solver-out');
     const read = () => { const v = {}; ins.forEach(i => { const raw = form[i.k].value; v[i.k] = i.type === 'num' ? num(raw) : raw; }); return v; };
     const vis = () => { const v = read(); Object.entries(sv.show || {}).forEach(([k, f]) => { el.querySelector(`[data-f="${k}"]`).hidden = !f(v); }); };
@@ -663,8 +792,8 @@
       if (bad) { out.innerHTML = `<div class="solver-err">Check “${esc(bad.label)}”: type a number such as 2.5 or 3e-6.</div>`; return; }
       try {
         const r = sv.solve(v);
-        out.innerHTML = `<div class="solver-res">${r.results.map(([l, x]) => `<div><span>${esc(l)}</span><b>${esc(x)}</b></div>`).join('')}</div>
-          <details class="solver-steps" open><summary>Working, step by step</summary><ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`;
+        out.innerHTML = scrH(`<div class="solver-res">${r.results.map(([l, x]) => `<div><span>${esc(l)}</span><b>${esc(x)}</b></div>`).join('')}</div>
+          <details class="solver-steps" open><summary>Working, step by step</summary><ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`);
       } catch (e) { out.innerHTML = `<div class="solver-err">${esc(e.message)}</div>`; }
     };
     form.addEventListener('submit', e => { e.preventDefault(); run(); });

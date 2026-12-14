@@ -205,5 +205,6 @@
     if (!still) loop(el, dt => { if (ui.p.m === 'move') { t += dt; paint(); } });
   };
 
+  window.Sims11Kit = { VW, VH, RAD, dot, legend, viewFrom, makeProj, drag3D, glassSphere, poly, hull, add, mul, dotp, crv, seg, vec, lab, away, axes, comp, ROSE, GREEN };
   window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { sphcoord: window.mountSphCoord, cylcoord: window.mountCylCoord });
 }
