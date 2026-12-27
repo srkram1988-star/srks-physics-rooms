@@ -2,89 +2,237 @@
  "courseCode": "PHY4CJ205",
  "moduleIndex": 2,
  "title": "The Wave-Like Properties of Particles",
- "summary": "De Broglie waves and their experimental evidence, uncertainty relations for classical waves and Heisenberg's principle, wave packets, and the probability amplitude.",
+ "summary": "De Broglie waves and their experimental evidence, uncertainty relations for classical waves and for particles, wave packets, and the probability amplitude.",
+ "unitNames": {
+  "16": "De Broglie’s Hypothesis",
+  "17": "Evidence for De Broglie Waves",
+  "18": "Uncertainty for Classical Waves",
+  "19": "Heisenberg Uncertainty Relations",
+  "20": "Wave Packets and Their Motion",
+  "21": "Probability and Amplitude"
+ },
  "lessons": [
   {
-   "unit": "Units 16 to 17",
-   "title": "De Broglie's hypothesis and the evidence",
+   "unit": "Unit 16",
+   "title": "De Broglie’s hypothesis",
    "blocks": [
     {
      "kind": "text",
-     "text": "If light waves behave like particles, perhaps particles behave like waves. De Broglie proposed that any particle with momentum p has a wavelength"
+     "text": "Every moving particle has a wave. Its wavelength is fixed by the momentum. The wave shows only when it meets an opening of about its own size, so we see it for electrons and atoms but not for balls."
     },
     {
      "kind": "formula",
-     "text": "λ = h / p"
-    },
-    {
-     "kind": "formula",
-     "text": "Electron through V volts:  λ ≈ 1.226 / √V nm",
-     "note": "Non-relativistic"
+     "text": "λ = h/p     f = E/h",
+     "note": "Electrons through V volts: λ = 1.226/√V nm"
     },
     {
      "kind": "sim",
-     "type": "davisson",
-     "preset": {},
-     "_u": 1
+     "type": "debroglie",
+     "preset": {}
     },
     {
-     "kind": "text",
-     "text": "Davisson and Germer (1927) fired electrons at a nickel crystal and saw a diffraction peak exactly where de Broglie predicted. Electron, neutron and even molecule diffraction have since been seen. Everyday objects have far too small a wavelength to notice."
+     "kind": "tip",
+     "text": "Check K against mc² before you choose the formula. If K is not small, use pc = √(K² + 2K mc²)."
+    },
+    {
+     "kind": "solver",
+     "id": "mpdb"
     }
    ]
   },
   {
-   "unit": "Units 18 to 19",
-   "title": "Uncertainty relations",
+   "unit": "Unit 17",
+   "title": "Experimental evidence for de Broglie waves",
    "blocks": [
     {
      "kind": "text",
-     "text": "Even classical waves obey uncertainty rules: a short pulse needs a wide spread of wavenumbers and frequencies."
+     "text": "Electrons of 54 eV reflected from nickel gave a peak at 50°. The wavelength from the peak, 0.165 nm, agrees with h/p = 0.167 nm. Electrons through a thin foil give rings."
     },
     {
      "kind": "formula",
-     "text": "Δx Δk ~ 1,    Δω Δt ~ 1",
-     "note": "Classical waves"
-    },
-    {
-     "kind": "text",
-     "text": "Combine with p = ħk and E = ħω and you get Heisenberg's relations. They are not about clumsy measurement: a particle simply does not have a sharp position and momentum at the same time."
+     "text": "d sin φ = nλ     r ≈ Lλ/d"
     },
     {
      "kind": "sim",
-     "type": "uncert",
-     "preset": {},
-     "_u": 1
+     "type": "ringdiff",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpdg"
+    },
+    {
+     "kind": "text",
+     "text": "Electrons, neutrons, atoms and C₆₀ molecules also give double-slit fringes. Each particle makes one random spot, and the spots together make the fringes."
     },
     {
      "kind": "formula",
-     "text": "Δx Δp ≥ ħ/2,    ΔE Δt ≳ ħ/2",
-     "note": "ħ = h/2π = 1.055 × 10⁻³⁴ J s"
+     "text": "Δy = λD/d"
+    },
+    {
+     "kind": "sim",
+     "type": "eslit",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpslit"
+    },
+    {
+     "kind": "text",
+     "text": "A detector that tells which slit was used destroys the fringes. This is Bohr’s principle of complementarity."
+    },
+    {
+     "kind": "sim",
+     "type": "eslit",
+     "preset": {
+      "w": "on"
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "It travels like a wave and arrives like a particle."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 18",
+   "title": "Uncertainty relationships for classical waves",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "This holds for every wave, also for water and sound. A short wave has no exact wavelength, and a short signal has no exact frequency."
+    },
+    {
+     "kind": "formula",
+     "text": "Δx Δλ ~ ελ²     Δf Δt ~ ε",
+     "note": "ε is the part of a cycle that cannot be judged, about 0.1"
+    },
+    {
+     "kind": "sim",
+     "type": "wavemeasure",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpwave"
+    },
+    {
+     "kind": "tip",
+     "text": "To know a frequency well you must listen for a long time."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 19",
+   "title": "Heisenberg uncertainty relationships",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "With p = h/λ and E = hf the relations for waves become Heisenberg’s relations. A particle cannot have a sharp position and a sharp momentum along the same line at the same time."
+    },
+    {
+     "kind": "formula",
+     "text": "Δx Δpₓ ≥ ħ/2     ΔE Δt ≥ ħ/2",
+     "note": "For estimates use ~ ħ"
+    },
+    {
+     "kind": "sim",
+     "type": "slitunc",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mphup"
+    },
+    {
+     "kind": "text",
+     "text": "A state that lives only for a time τ has an energy spread ħ/τ."
+    },
+    {
+     "kind": "sim",
+     "type": "energytime",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpet"
+    },
+    {
+     "kind": "text",
+     "text": "Δp is the standard deviation of many measurements. A particle shut in a small region must have kinetic energy."
+    },
+    {
+     "kind": "formula",
+     "text": "K ≈ ħ²/2m(Δx)²"
+    },
+    {
+     "kind": "sim",
+     "type": "pstat",
+     "preset": {
+      "m": "conf"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "mpconf"
     }
    ]
   },
   {
    "unit": "Unit 20",
-   "title": "Wave packets",
+   "title": "Wave packets and their motion",
    "blocks": [
     {
      "kind": "text",
-     "text": "A localized particle is a wave packet: many waves with nearby wavenumbers adding up in one region and cancelling elsewhere. The packet moves at the group velocity, which equals the particle's velocity:"
+     "text": "Adding waves with a range of wavelengths gives a packet that is large in one place only. A narrow packet needs a wide range."
     },
     {
      "kind": "formula",
-     "text": "v_group = dω/dk = v,    v_phase = ω/k = v/2",
-     "note": "For a free non-relativistic particle"
-    },
-    {
-     "kind": "text",
-     "text": "The individual crests move at the phase velocity, but nothing physical travels with them."
+     "text": "Δx Δk ≥ 1/2"
     },
     {
      "kind": "sim",
-     "type": "packet",
-     "preset": {},
-     "_u": 1
+     "type": "packbuild",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mppack"
+    },
+    {
+     "kind": "text",
+     "text": "Crests move with the phase speed, the packet with the group speed."
+    },
+    {
+     "kind": "formula",
+     "text": "v_phase = ω/k     v_group = dω/dk = v_phase − λ dv_phase/dλ"
+    },
+    {
+     "kind": "sim",
+     "type": "groupmove",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpgroup"
+    },
+    {
+     "kind": "text",
+     "text": "For matter waves the group speed is the speed of the particle. The packet spreads because its parts have different speeds."
+    },
+    {
+     "kind": "sim",
+     "type": "spread",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpspread"
+    },
+    {
+     "kind": "tip",
+     "text": "A phase speed above c breaks no law, because no energy travels with it."
     }
    ]
   },
@@ -94,150 +242,2553 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Each electron in a two-slit experiment lands at one spot, yet many electrons build up an interference pattern. The wave tells us the probability of where each one lands."
-    },
-    {
-     "kind": "formula",
-     "text": "P(x) dx = |ψ(x)|² dx",
-     "note": "ψ is the probability amplitude; |ψ|² is the probability density"
-    },
-    {
-     "kind": "text",
-     "text": "Amplitudes add, then you square: that is what makes interference possible."
+     "text": "Quantum theory gives the chance of each result. One result is random, but many results follow the law closely."
     },
     {
      "kind": "sim",
-     "type": "probability",
-     "preset": {},
-     "_u": 1
+     "type": "chance",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpchance"
+    },
+    {
+     "kind": "text",
+     "text": "The wave is a probability amplitude. If the path is not known, add the amplitudes and then square. If it is known, square and then add."
+    },
+    {
+     "kind": "formula",
+     "text": "P = |A₁ + A₂|²     or     P = |A₁|² + |A₂|²"
+    },
+    {
+     "kind": "sim",
+     "type": "psiamp",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpamp"
     }
    ]
   }
  ],
  "problems": [
   {
-   "id": "wp1",
-   "unit": "Units 16 to 17",
+   "id": "mp3t1q1",
+   "unit": "Unit 16",
+   "topic": 1,
    "question": "What is the de Broglie wavelength of an electron accelerated through 100 V?",
    "options": [
     "0.0123 nm",
     "0.123 nm",
-    "1.23 nm",
-    "12.3 nm"
+    "12.3 nm",
+    "1.23 nm"
    ],
    "answer": 1,
    "solution": [
-    "λ ≈ 1.226/√100 nm = 0.1226 nm",
-    "That is about atomic spacing, which is why crystals diffract electrons"
+    "λ = 1.226/√V nm = 1.226/10 = 0.123 nm.",
+    "This is about the spacing of atoms in a crystal."
    ]
   },
   {
-   "id": "wp2",
-   "unit": "Units 16 to 17",
+   "id": "mp3t1q2",
+   "unit": "Unit 16",
+   "topic": 1,
    "question": "Estimate the de Broglie wavelength of a 1000 kg car at 30 m/s.",
    "options": [
-    "2 × 10⁻³⁸ m",
     "2 × 10⁻²⁰ m",
     "2 × 10⁻¹⁰ m",
-    "30 m"
+    "30 m",
+    "2 × 10⁻³⁸ m"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": [
-    "λ = h/(mv) = 6.63 × 10⁻³⁴ / (3 × 10⁴) ≈ 2.2 × 10⁻³⁸ m",
-    "Far too small to ever observe"
+    "λ = h/mv = 6.63 × 10⁻³⁴/(3 × 10⁴) = 2.2 × 10⁻³⁸ m."
    ]
   },
   {
-   "id": "wp3",
-   "unit": "Units 16 to 17",
-   "question": "If a particle's momentum doubles, its de Broglie wavelength…",
+   "id": "mp3t1q3",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "If the momentum of a particle doubles, its de Broglie wavelength",
    "options": [
-    "doubles",
     "halves",
     "stays the same",
-    "quadruples"
+    "becomes 4 times larger",
+    "doubles"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = h/p."
+   ]
+  },
+  {
+   "id": "mp3t1q4",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "An electron and a proton have the same kinetic energy (both slow). The ratio λₑ/λₚ is",
+   "options": [
+    "mₚ/mₑ",
+    "1",
+    "√(mₚ/mₑ)",
+    "√(mₑ/mₚ)"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = h/√(2mK), so λ ∝ 1/√m at the same K.",
+    "The ratio is √1836 = 42.8."
+   ]
+  },
+  {
+   "id": "mp3t1q5",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "A proton and an alpha particle are accelerated from rest through the same voltage. λₚ/λ_α is",
+   "options": [
+    "√2",
+    "4",
+    "2√2",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = h/√(2mqV), so λ ∝ 1/√(mq).",
+    "√(4 × 2) = √8 = 2√2."
+   ]
+  },
+  {
+   "id": "mp3t1q6",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "The kinetic energy of a slow electron is increased 9 times. Its wavelength becomes",
+   "options": [
+    "3 times the first value",
+    "1/3 of the first value",
+    "1/9 of the first value",
+    "1/81 of the first value"
    ],
    "answer": 1,
    "solution": [
-    "λ = h/p, so λ ∝ 1/p"
+    "λ ∝ 1/√K."
    ]
   },
   {
-   "id": "wp4",
-   "unit": "Units 18 to 19",
-   "question": "An electron is confined to Δx = 0.1 nm. What is the minimum uncertainty in its momentum?",
+   "id": "mp3t1q7",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "An electron and a photon have the same wavelength of 0.10 nm. Which statement is true?",
    "options": [
-    "5.3 × 10⁻²⁵ kg m/s",
-    "5.3 × 10⁻³⁴ kg m/s",
-    "1.1 × 10⁻²⁴ kg m/s",
-    "6.6 × 10⁻²⁴ kg m/s"
+    "The electron has more momentum",
+    "They have equal kinetic energy",
+    "They have equal momentum and equal energy",
+    "They have equal momentum, but the photon has more kinetic energy"
+   ],
+   "answer": 3,
+   "solution": [
+    "p = h/λ is the same for both.",
+    "Photon: hc/λ = 12.4 keV. Electron: K = (1.226/0.10)² eV = 150 eV."
+   ]
+  },
+  {
+   "id": "mp3t1q8",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "What voltage gives electrons a de Broglie wavelength of 0.20 nm?",
+   "options": [
+    "37.6 V",
+    "6.1 V",
+    "75 V",
+    "150 V"
    ],
    "answer": 0,
    "solution": [
-    "Δp ≥ ħ/(2Δx) = 1.055 × 10⁻³⁴ / (2 × 10⁻¹⁰)",
-    "≈ 5.3 × 10⁻²⁵ kg m/s"
+    "V = (1.226/0.20)² = 6.13² = 37.6 V."
    ]
   },
   {
-   "id": "wp5",
-   "unit": "Units 18 to 19",
-   "question": "An excited atomic state lives about 10⁻⁸ s. Estimate the spread in its energy.",
+   "id": "mp3t1q9",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "For a particle whose energy is much larger than its rest energy, λ is proportional to",
+   "options": [
+    "1/√K",
+    "1/K",
+    "√K",
+    "1/K²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Then pc ≈ E ≈ K, so λ = hc/K."
+   ]
+  },
+  {
+   "id": "mp3t1q10",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "The de Broglie wavelength of a 100 MeV electron is about",
+   "options": [
+    "1.2 fm",
+    "120 fm",
+    "0.12 nm",
+    "12 fm"
+   ],
+   "answer": 3,
+   "solution": [
+    "K is far above 0.511 MeV, so λ ≈ hc/K = 1240 MeV fm/100 MeV = 12 fm.",
+    "h/√(2mK) would give 123 fm, which is wrong here."
+   ]
+  },
+  {
+   "id": "mp3t1q11",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "At what kinetic energy does an electron have λ equal to its Compton wavelength h/mc?",
+   "options": [
+    "(√2 − 1)mc² = 0.21 MeV",
+    "½mc² = 0.26 MeV",
+    "mc² = 0.51 MeV",
+    "2mc² = 1.02 MeV"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = h/mc means p = mc.",
+    "E = √(p²c² + m²c⁴) = √2 mc², so K = (√2 − 1)mc² = 0.212 MeV."
+   ]
+  },
+  {
+   "id": "mp3t1q12",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "Gas molecules of mass m are in thermal equilibrium at temperature T. Their typical de Broglie wavelength varies as",
+   "options": [
+    "1/(mT)",
+    "√(mT)",
+    "1/√(mT)",
+    "√(T/m)"
+   ],
+   "answer": 2,
+   "solution": [
+    "K = (3/2)k_BT and λ = h/√(2mK) = h/√(3mk_BT)."
+   ]
+  },
+  {
+   "id": "mp3t2q1",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "What did the Davisson–Germer experiment show?",
+   "options": [
+    "Electrons are diffracted like waves",
+    "The atom has a nucleus",
+    "Photons have momentum",
+    "Energy levels are discrete"
+   ],
+   "answer": 0,
+   "solution": [
+    "Electrons reflected from a nickel crystal gave a peak, as waves from a grating do."
+   ]
+  },
+  {
+   "id": "mp3t2q2",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "In the Davisson–Germer experiment the strong peak was found for",
+   "options": [
+    "100 V at 50°",
+    "54 V at 50°",
+    "50 V at 54°",
+    "54 kV at 5°"
+   ],
+   "answer": 1,
+   "solution": [
+    "With d = 0.215 nm, d sin 50° = 0.165 nm. h/p for 54 eV is 0.167 nm."
+   ]
+  },
+  {
+   "id": "mp3t2q3",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "In the Davisson–Germer experiment the accelerating voltage is raised. The first-order peak moves",
+   "options": [
+    "to a larger angle φ",
+    "nowhere",
+    "to 90°",
+    "to a smaller angle φ"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ falls as 1/√V, and sin φ = λ/d."
+   ]
+  },
+  {
+   "id": "mp3t2q4",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "In G. P. Thomson’s experiment the electrons passed through a thin foil and gave rings because the foil",
+   "options": [
+    "is a single perfect crystal",
+    "has round holes",
+    "is made of many small crystals pointing in all directions",
+    "was heated"
+   ],
+   "answer": 2,
+   "solution": [
+    "For each set of planes some crystals have the right angle, all around the beam."
+   ]
+  },
+  {
+   "id": "mp3t2q5",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "Electron rings on a screen have radius r at 5 kV. At 20 kV (ignoring relativity) the radius is",
+   "options": [
+    "2r",
+    "r/4",
+    "r",
+    "r/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "r ∝ λ ∝ 1/√V, and √4 = 2."
+   ]
+  },
+  {
+   "id": "mp3t2q6",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "Surface rows of atoms are 0.215 nm apart. Electrons of 100 eV strike the surface at right angles. The first peak is at about",
+   "options": [
+    "25°",
+    "50°",
+    "35°",
+    "71°"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = 0.1226 nm. sin φ = 0.1226/0.215 = 0.570, φ = 34.8°."
+   ]
+  },
+  {
+   "id": "mp3t2q7",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "What is the smallest electron energy that gives a first-order peak for rows 0.215 nm apart (beam at right angles to the surface)?",
+   "options": [
+    "32.5 eV",
+    "16 eV",
+    "130 eV",
+    "54 eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "sin φ cannot exceed 1, so λ ≤ 0.215 nm.",
+    "K = (1.226/0.215)² = 32.5 eV."
+   ]
+  },
+  {
+   "id": "mp3t2q8",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "Protons of 1 GeV are used to find the size of a nucleus because",
+   "options": [
+    "they are absorbed by electrons",
+    "their wavelength is smaller than the nucleus",
+    "they have no charge",
+    "their wavelength is as large as the atom"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ = 0.73 fm, while the nucleus is several fm wide."
+   ]
+  },
+  {
+   "id": "mp3t2q9",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "1 GeV protons (λ = 0.73 fm) give a first diffraction minimum at 8.5° from a nucleus. For a round disc, sin θ = 1.22λ/D. The diameter D is about",
+   "options": [
+    "6.0 fm",
+    "12 fm",
+    "0.9 fm",
+    "3.0 fm"
+   ],
+   "answer": 0,
+   "solution": [
+    "D = 1.22 × 0.73/sin 8.5° = 0.891/0.148 = 6.0 fm. The radius is 3.0 fm, as for oxygen."
+   ]
+  },
+  {
+   "id": "mp3t2q10",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "Slow neutrons are often better than X-rays for finding the places of hydrogen atoms in a crystal because",
+   "options": [
+    "neutrons have a shorter wavelength than any X-ray",
+    "neutrons are scattered by nuclei, also by hydrogen, while X-rays are scattered by electrons",
+    "X-rays cannot be diffracted by crystals",
+    "neutrons are charged"
+   ],
+   "answer": 1,
+   "solution": [
+    "Hydrogen has only one electron, so it scatters X-rays very weakly."
+   ]
+  },
+  {
+   "id": "mp3t2q11",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "A neutron of wavelength 0.15 nm has kinetic energy of about (mc² = 939.6 MeV)",
+   "options": [
+    "67 eV",
+    "36 eV",
+    "8.3 keV",
+    "0.036 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "pc = 1240/0.15 = 8265 eV. K = (pc)²/2mc² = 6.83 × 10⁷/1.879 × 10⁹ = 0.036 eV."
+   ]
+  },
+  {
+   "id": "mp3t3q1",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "In a double-slit experiment with particles of wavelength λ, slit separation d and screen distance D, the fringe spacing is",
+   "options": [
+    "λd/D",
+    "λD/d",
+    "dD/λ",
+    "λ/dD"
+   ],
+   "answer": 1,
+   "solution": [
+    "The same formula as for light."
+   ]
+  },
+  {
+   "id": "mp3t3q2",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Electrons are sent one at a time through a double slit for a long time. The screen shows",
+   "options": [
+    "nothing, because the electrons must meet each other",
+    "a uniform grey patch",
+    "two bright lines behind the slits only",
+    "fringes made of many single spots"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each electron makes one spot. The spots together make the fringes."
+   ]
+  },
+  {
+   "id": "mp3t3q3",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "The fringes in a one-at-a-time experiment prove that interference is due to",
+   "options": [
+    "the wave of each single particle",
+    "collisions with the slits",
+    "the electric force between electrons",
+    "two electrons passing together"
+   ],
+   "answer": 0,
+   "solution": [
+    "There was never a second electron to interfere with."
+   ]
+  },
+  {
+   "id": "mp3t3q4",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Neutrons pass two slits 126 μm apart. The fringes are 75 μm apart on a detector 5.0 m away. Their wavelength is",
+   "options": [
+    "18.9 nm",
+    "0.19 nm",
+    "1.89 nm",
+    "3.0 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = dΔy/D = 126 × 10⁻⁶ × 75 × 10⁻⁶/5.0 = 1.89 × 10⁻⁹ m."
+   ]
+  },
+  {
+   "id": "mp3t3q5",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "The accelerating voltage of slow electrons in a double-slit experiment is made 4 times larger. The fringe spacing",
+   "options": [
+    "does not change",
+    "becomes one fourth",
+    "becomes half",
+    "becomes double"
+   ],
+   "answer": 2,
+   "solution": [
+    "Δy ∝ λ ∝ 1/√V."
+   ]
+  },
+  {
+   "id": "mp3t3q6",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "A C₆₀ molecule (720 u) moves at 117 m/s. Its de Broglie wavelength is about (1 u = 1.66 × 10⁻²⁷ kg)",
+   "options": [
+    "2.8 fm",
+    "4.7 pm",
+    "4.7 nm",
+    "0.28 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "Mv = 1.195 × 10⁻²⁴ × 117 = 1.40 × 10⁻²² kg m/s. λ = 6.63 × 10⁻³⁴/1.40 × 10⁻²² = 4.7 × 10⁻¹² m."
+   ]
+  },
+  {
+   "id": "mp3t3q7",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "For the de Broglie wavelength of a molecule we must use",
+   "options": [
+    "the mass of the whole molecule",
+    "the mass of one atom",
+    "the reduced mass of its atoms",
+    "the mass of one electron"
+   ],
+   "answer": 0,
+   "solution": [
+    "The molecule passes as one body with momentum Mv."
+   ]
+  },
+  {
+   "id": "mp3t3q8",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "At a certain point of the screen, electrons arrive when only slit 1 is open, but none arrive when both slits are open. This can be explained only if",
+   "options": [
+    "slit 2 absorbs electrons",
+    "the electrons collide",
+    "probabilities of the two paths cancel",
+    "amplitudes of the two paths cancel"
+   ],
+   "answer": 3,
+   "solution": [
+    "Probabilities are positive and cannot cancel. Amplitudes can."
+   ]
+  },
+  {
+   "id": "mp3t3q9",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Why are electron double-slit fringes so hard to see?",
+   "options": [
+    "electrons do not pass through slits",
+    "electrons are too heavy to be diffracted",
+    "λ is much larger than the slits",
+    "λ is very small, so the fringes are very close together"
+   ],
+   "answer": 3,
+   "solution": [
+    "For 50 keV electrons λ = 5.4 pm. With d = 2 μm and D = 0.35 m, Δy is only about 1 μm."
+   ]
+  },
+  {
+   "id": "mp3t3q10",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "A beam of electrons of momentum p meets a double slit. Each slit has width w and the slits are d apart. A screen is at a distance D. For the interference fringes to be seen clearly, the fringe spacing must be larger than the width of a slit. Which quantity must ħ/p exceed, in order of size?",
+   "options": [
+    "dw/D",
+    "d²/√(Dw)",
+    "Dw/d",
+    "d²/D"
+   ],
+   "answer": 0,
+   "solution": [
+    "Fringe spacing = λD/d ~ (ħ/p)(D/d).",
+    "It must be larger than w: ħ/p > dw/D."
+   ],
+   "pyq": "GATE 2022"
+  },
+  {
+   "id": "mp3t3q11",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "In a double-slit pattern the slits are 2.0 μm apart and 0.5 μm wide. How many bright fringes lie inside the central diffraction peak?",
+   "options": [
+    "4",
+    "8",
+    "7",
+    "9"
+   ],
+   "answer": 2,
+   "solution": [
+    "d/a = 4, so the 4th order falls on the diffraction minimum and is missing.",
+    "Orders −3 to +3 remain: 7 fringes."
+   ]
+  },
+  {
+   "id": "mp3t4q1",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "A detector behind the slits tells which slit each electron used. The screen then shows",
+   "options": [
+    "only one spot",
+    "sharper fringes",
+    "fringes twice as wide",
+    "no double-slit fringes"
+   ],
+   "answer": 3,
+   "solution": [
+    "Path information and fringes cannot be had together."
+   ]
+  },
+  {
+   "id": "mp3t4q2",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The statement that wave and particle pictures are both needed but cannot be shown in one experiment is",
+   "options": [
+    "the correspondence principle",
+    "Pauli’s principle",
+    "Bohr’s principle of complementarity",
+    "the Ritz combination principle"
+   ],
+   "answer": 2,
+   "solution": [
+    "Niels Bohr stated it."
+   ]
+  },
+  {
+   "id": "mp3t4q3",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "To see which of two slits d apart an electron used, the light must have a wavelength",
+   "options": [
+    "not larger than about d",
+    "equal to the electron’s wavelength",
+    "of any value",
+    "much larger than d"
+   ],
+   "answer": 0,
+   "solution": [
+    "Light cannot show details smaller than its wavelength."
+   ]
+  },
+  {
+   "id": "mp3t4q4",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "A photon of wavelength d gives an electron (wavelength λ) a sideways push of about h/d. The electron is turned by about",
+   "options": [
+    "λd",
+    "λ/d",
+    "(λ/d)²",
+    "d/λ"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δp/p = (h/d)/(h/λ) = λ/d, the angle between two bright fringes."
+   ]
+  },
+  {
+   "id": "mp3t4q5",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "In the which-slit experiment weak light is used, so some electrons are not seen. The electrons that were not seen",
+   "options": [
+    "never reach the screen",
+    "all go through slit 1",
+    "still make fringes",
+    "make no fringes"
+   ],
+   "answer": 2,
+   "solution": [
+    "Nothing in the experiment tells their path."
+   ]
+  },
+  {
+   "id": "mp3t4q6",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The light used to watch the slits has a wavelength much longer than d. Then",
+   "options": [
+    "fringes are seen, but the slit is not known",
+    "fringes vanish and the slit is known",
+    "fringes are seen and the slit is known",
+    "fringes vanish and the slit is not known"
+   ],
+   "answer": 0,
+   "solution": [
+    "Long waves have little momentum but cannot separate the slits."
+   ]
+  },
+  {
+   "id": "mp3t4q7",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "Behind the slits a detector always finds",
+   "options": [
+    "half an electron at each slit",
+    "an electron at both slits",
+    "no electron",
+    "a whole electron at one slit"
+   ],
+   "answer": 3,
+   "solution": [
+    "Detection shows the particle side."
+   ]
+  },
+  {
+   "id": "mp3t4q8",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "Both slits give equal amplitude A at the screen. With a perfect which-slit detector, the probability at every point near the centre is",
+   "options": [
+    "A²",
+    "2A²",
+    "0 to 4A²",
+    "4A²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Add the probabilities: A² + A²."
+   ]
+  },
+  {
+   "id": "mp3t4q9",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "Electrons with λ = 0.05 nm pass slits 25 nm apart. Light that can tell the slit turns them by up to about",
+   "options": [
+    "5 × 10² rad",
+    "2 × 10⁻³ rad",
+    "0.5 rad",
+    "2 × 10⁻⁶ rad"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ/d = 0.05/25 = 0.002 rad, one whole fringe."
+   ]
+  },
+  {
+   "id": "mp3t4q10",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "Which statement is best when fringes are seen?",
+   "options": [
+    "The electron did not pass the slits",
+    "The electron used slit 1, but we do not know it",
+    "The electron split into two halves",
+    "The question “which slit?” has no answer"
+   ],
+   "answer": 3,
+   "solution": [
+    "A definite path gives no double-slit fringes. So no definite path exists."
+   ]
+  },
+  {
+   "id": "mp3t4q11",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The fringes disappear when the which-slit detector is on. Does someone have to look at the detector’s result?",
+   "options": [
+    "No, because fringes never disappear",
+    "Yes, only a person can destroy the fringes",
+    "No, it is enough that the information exists",
+    "Yes, within one second"
+   ],
+   "answer": 2,
+   "solution": [
+    "The interaction that marks the path removes the interference, whether or not anyone reads it."
+   ]
+  },
+  {
+   "id": "mp3t5q1",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "A wave train has N waves of wavelength λ. Its uncertainty in position is about",
+   "options": [
+    "λ/N",
+    "Nλ",
+    "λ",
+    "N/λ"
+   ],
+   "answer": 1,
+   "solution": [
+    "The wave is spread over its whole length."
+   ]
+  },
+  {
+   "id": "mp3t5q2",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "If a part ε of a cycle cannot be judged, the uncertainty in the wavelength from N waves is",
+   "options": [
+    "εN/λ",
+    "λ/ε",
+    "εNλ",
+    "ελ/N"
+   ],
+   "answer": 3,
+   "solution": [
+    "An error ελ in the total length is shared by N waves."
+   ]
+  },
+  {
+   "id": "mp3t5q3",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "For classical waves the product Δx Δλ is about",
+   "options": [
+    "ε/λ²",
+    "ελ",
+    "ελ²",
+    "εh"
+   ],
+   "answer": 2,
+   "solution": [
+    "(Nλ)(ελ/N) = ελ². The number N cancels."
+   ]
+  },
+  {
+   "id": "mp3t5q4",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Ten wave cycles of water extend over 196 cm. With ε = 0.1 the uncertainty of the wavelength is",
+   "options": [
+    "0.2 cm",
+    "19.6 cm",
+    "2 cm",
+    "0.02 cm"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = 19.6 cm and Δλ = 0.1 × 19.6/10 = 0.196 cm."
+   ]
+  },
+  {
+   "id": "mp3t5q5",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "The relation Δx Δλ ~ ελ² for a water wave is a result of",
+   "options": [
+    "the nature of waves",
+    "quantum mechanics",
+    "poor rulers",
+    "relativity"
+   ],
+   "answer": 0,
+   "solution": [
+    "It contains no h. It holds for every wave."
+   ]
+  },
+  {
+   "id": "mp3t5q6",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "The number of waves in a train is made 5 times larger. Then Δλ",
+   "options": [
+    "does not change",
+    "becomes 25 times smaller",
+    "becomes 5 times larger",
+    "becomes 5 times smaller"
+   ],
+   "answer": 3,
+   "solution": [
+    "Δλ = ελ/N."
+   ]
+  },
+  {
+   "id": "mp3t5q7",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Which wave has the best-known wavelength?",
+   "options": [
+    "A sharp click",
+    "A single pulse",
+    "A long train of 1000 waves",
+    "A train of 3 waves"
+   ],
+   "answer": 2,
+   "solution": [
+    "A long train gives a small Δλ."
+   ]
+  },
+  {
+   "id": "mp3t5q8",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "In terms of k = 2π/λ, the smallest possible value of Δx Δk (standard deviations) is",
+   "options": [
+    "0",
+    "1/2",
+    "2π",
+    "ħ/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is a mathematical result for waves, reached by a Gaussian pulse."
+   ]
+  },
+  {
+   "id": "mp3t5q9",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "For a fixed number of waves N, a wave of twice the wavelength has Δx Δλ",
+   "options": [
+    "2 times larger",
+    "the same",
+    "half as large",
+    "4 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "The product is ελ²."
+   ]
+  },
+  {
+   "id": "mp3t5q10",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Light of 500 nm is chopped into flashes of 0.10 mm length. With ε = 0.1, the smallest spread of wavelength is about",
+   "options": [
+    "0.25 nm",
+    "2.5 nm",
+    "0.025 nm",
+    "25 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δλ = ελ²/Δx = 0.1 × (500 nm)²/(10⁵ nm) = 0.25 nm."
+   ]
+  },
+  {
+   "id": "mp3t5q11",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "How many waves must be measured to know λ to 0.1 % if ε = 0.1?",
+   "options": [
+    "10 000",
+    "1000",
+    "100",
+    "10"
+   ],
+   "answer": 2,
+   "solution": [
+    "Δλ/λ = ε/N = 0.001, so N = 100."
+   ]
+  },
+  {
+   "id": "mp3t6q1",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "For classical waves the product Δf Δt is about",
+   "options": [
+    "2πħ",
+    "εh",
+    "ελ²",
+    "ε"
+   ],
+   "answer": 3,
+   "solution": [
+    "ΔT Δt ~ εT² and Δf = ΔT/T²."
+   ]
+  },
+  {
+   "id": "mp3t6q2",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "A meter counts a signal for 1 s. With ε = 0.1 its best accuracy in frequency is",
+   "options": [
+    "0.1 Hz",
+    "10 Hz",
+    "1 kHz",
+    "0.01 Hz"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δf = ε/Δt."
+   ]
+  },
+  {
+   "id": "mp3t6q3",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "To measure a frequency to 0.01 Hz (ε = 0.1) one needs a time of about",
+   "options": [
+    "0.1 s",
+    "10 s",
+    "1000 s",
+    "1 s"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δt = ε/Δf = 0.1/0.01."
+   ]
+  },
+  {
+   "id": "mp3t6q4",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "If a period T has the uncertainty ΔT, the uncertainty of f = 1/T is",
+   "options": [
+    "TΔT",
+    "1/ΔT",
+    "ΔT/T²",
+    "ΔT/T"
+   ],
+   "answer": 2,
+   "solution": [
+    "Differentiate: |df| = dT/T²."
+   ]
+  },
+  {
+   "id": "mp3t6q5",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "A very short pulse of sound contains",
+   "options": [
+    "a wide range of frequencies",
+    "one frequency",
+    "only high frequencies",
+    "no frequency"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δf is about 1/Δt in size."
+   ]
+  },
+  {
+   "id": "mp3t6q6",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "A radio crackles on all stations when a switch sparks near it because the spark",
+   "options": [
+    "is long",
+    "changes the speed of light",
+    "is short, so it has a wide range of frequencies",
+    "has exactly the frequency of each station by chance"
+   ],
+   "answer": 2,
+   "solution": [
+    "Small Δt means large Δf."
+   ]
+  },
+  {
+   "id": "mp3t6q7",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "The lowest possible value of Δω Δt (standard deviations) is",
+   "options": [
+    "1/4π",
+    "1/2",
+    "0",
+    "ħ/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "The same mathematics as Δx Δk ≥ 1/2. In terms of f it is 1/4π."
+   ]
+  },
+  {
+   "id": "mp3t6q8",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "A laser pulse lasts 10 fs. For the best shape (Δf Δt = 1/4π) its spread of frequency is about",
+   "options": [
+    "10⁵ Hz",
+    "10¹⁵ Hz",
+    "8 × 10⁹ Hz",
+    "8 × 10¹² Hz"
+   ],
+   "answer": 3,
+   "solution": [
+    "Δf = 1/(4π × 10⁻¹⁴) = 8.0 × 10¹² Hz."
+   ]
+  },
+  {
+   "id": "mp3t6q9",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "Two tuning forks give 440.0 Hz and 440.5 Hz. The shortest time in which one full beat is heard is",
+   "options": [
+    "2 s",
+    "440 s",
+    "0.5 s",
+    "0.1 s"
+   ],
+   "answer": 0,
+   "solution": [
+    "Beat frequency 0.5 Hz, so one beat takes 2 s. A small difference in f needs a long time."
+   ]
+  },
+  {
+   "id": "mp3t6q10",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "When the relation Δf Δt ~ ε is multiplied by h, it becomes a relation for",
+   "options": [
+    "charge and time",
+    "energy and time",
+    "momentum and position",
+    "mass and length"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = hf."
+   ]
+  },
+  {
+   "id": "mp3t6q11",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "A telephone must carry pulses of 1 μs. The frequency range it must pass is of the order of",
+   "options": [
+    "1 GHz",
+    "1 kHz",
+    "1 MHz",
+    "1 Hz"
+   ],
+   "answer": 2,
+   "solution": [
+    "Δf ~ 1/Δt = 10⁶ Hz, to within a small factor."
+   ]
+  },
+  {
+   "id": "mp3t7q1",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "Heisenberg’s relation between position and momentum is",
+   "options": [
+    "Δx Δpₓ ≤ ħ/2",
+    "Δx Δp_y ≥ ħ/2",
+    "Δx Δpₓ = 0",
+    "Δx Δpₓ ≥ ħ/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "The coordinate and the momentum must be along the same direction."
+   ]
+  },
+  {
+   "id": "mp3t7q2",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "An electron is confined to Δx = 0.1 nm. The minimum uncertainty in its momentum is",
+   "options": [
+    "1.1 × 10⁻²³ kg m/s",
+    "5.3 × 10⁻²⁵ kg m/s",
+    "6.6 × 10⁻²⁴ kg m/s",
+    "5.3 × 10⁻³⁴ kg m/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δp = ħ/2Δx = 1.055 × 10⁻³⁴/(2 × 10⁻¹⁰) = 5.3 × 10⁻²⁵ kg m/s."
+   ]
+  },
+  {
+   "id": "mp3t7q3",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "Which pair can both be known exactly at the same time?",
+   "options": [
+    "x and p_y",
+    "z and p_z",
+    "x and pₓ",
+    "y and p_y"
+   ],
+   "answer": 0,
+   "solution": [
+    "The relation joins only the same direction."
+   ]
+  },
+  {
+   "id": "mp3t7q4",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "A parallel beam of electrons passes a slit. The slit is made narrower. The central peak on the screen",
+   "options": [
+    "moves to one side",
+    "stays the same",
+    "becomes wider",
+    "becomes narrower"
+   ],
+   "answer": 2,
+   "solution": [
+    "Smaller Δx gives larger Δpₓ."
+   ]
+  },
+  {
+   "id": "mp3t7q5",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "Electrons pass a slit of width a. Their sideways momentum at the first diffraction minimum is",
+   "options": [
+    "h/λ",
+    "a/h",
+    "h/a",
+    "ħa"
+   ],
+   "answer": 2,
+   "solution": [
+    "pₓ = p sin θ = (h/λ)(λ/a) = h/a."
+   ]
+  },
+  {
+   "id": "mp3t7q6",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The uncertainty relation is due to",
+   "options": [
+    "the charge of the electron",
+    "poor instruments",
+    "friction",
+    "the wave nature of particles"
+   ],
+   "answer": 3,
+   "solution": [
+    "It follows from Δx Δk ≥ 1/2 and p = ħk."
+   ]
+  },
+  {
+   "id": "mp3t7q7",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "An electron moves at 3.6 × 10⁶ m/s, known to 1 %. Using Δx ~ ħ/Δp, its position can be known to about",
+   "options": [
+    "3.2 μm",
+    "3.2 nm",
+    "0.032 nm",
+    "32 fm"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δp = 9.11 × 10⁻³¹ × 3.6 × 10⁴ = 3.3 × 10⁻²⁶ kg m/s. ħ/Δp = 3.2 × 10⁻⁹ m."
+   ]
+  },
+  {
+   "id": "mp3t7q8",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The uncertainty in the position of a particle equals its de Broglie wavelength. Using Δx Δp ~ ħ, Δp/p is about",
+   "options": [
+    "1/2π",
+    "1/2",
+    "2π",
+    "1"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δp ~ ħ/λ = (h/2π)/λ = p/2π."
+   ]
+  },
+  {
+   "id": "mp3t7q9",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The uncertainties of the velocities of an electron and a proton, both held in the same length, are in the ratio",
+   "options": [
+    "1 : 1",
+    "43 : 1",
+    "1 : 1836",
+    "1836 : 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "Δp is the same, and Δv = Δp/m."
+   ]
+  },
+  {
+   "id": "mp3t7q10",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "Why is the uncertainty relation not noticed for a cricket ball?",
+   "options": [
+    "ħ/mΔx is far too small to measure",
+    "The ball has no wavelength",
+    "The relation does not hold for heavy bodies",
+    "The ball is charged"
+   ],
+   "answer": 0,
+   "solution": [
+    "It holds, but Δv is about 10⁻³⁰ m/s."
+   ]
+  },
+  {
+   "id": "mp3t7q11",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "An electron has Δx = 0.05 nm. Taking Δx Δp ~ ħ, the uncertainty of its speed is about",
+   "options": [
+    "1.2 × 10⁴ m/s",
+    "2.3 × 10⁶ m/s",
+    "3 × 10⁸ m/s",
+    "2.3 × 10³ m/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δv = 1.055 × 10⁻³⁴/(9.11 × 10⁻³¹ × 5 × 10⁻¹¹) = 2.3 × 10⁶ m/s."
+   ]
+  },
+  {
+   "id": "mp3t8q1",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "An excited state of an atom lives for about 10⁻⁸ s. Using ΔE = ħ/2Δt, its smallest spread of energy is about",
    "options": [
     "3 × 10⁻⁸ eV",
     "3 × 10⁻³ eV",
     "1 eV",
-    "Zero"
+    "zero"
    ],
    "answer": 0,
    "solution": [
-    "ΔE ≈ ħ/(2Δt) = 1.055 × 10⁻³⁴/(2 × 10⁻⁸) ≈ 5.3 × 10⁻²⁷ J",
-    "÷ 1.6 × 10⁻¹⁹ ≈ 3.3 × 10⁻⁸ eV: the natural line width"
+    "6.58 × 10⁻¹⁶/(2 × 10⁻⁸) = 3.3 × 10⁻⁸ eV."
    ]
   },
   {
-   "id": "wp6",
+   "id": "mp3t8q2",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "The energy–time uncertainty relation is",
+   "options": [
+    "ΔE/Δt ≥ ħ",
+    "ΔE Δt ≤ ħ/2",
+    "ΔE Δt = 0",
+    "ΔE Δt ≥ ħ/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "For estimates ΔE Δt ~ ħ."
+   ]
+  },
+  {
+   "id": "mp3t8q3",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "The rest energy of the ρ meson has a natural width of 150 MeV. Its lifetime is about",
+   "options": [
+    "1.5 × 10⁻⁸ s",
+    "4.4 × 10⁻³⁰ s",
+    "4.4 × 10⁻²⁴ s",
+    "4.4 × 10⁻¹⁸ s"
+   ],
+   "answer": 2,
+   "solution": [
+    "τ = ħ/ΔE = 6.58 × 10⁻²² MeV s/150 MeV = 4.4 × 10⁻²⁴ s."
+   ]
+  },
+  {
+   "id": "mp3t8q4",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "Which particle can have an exactly sharp rest energy?",
+   "options": [
+    "The ρ meson",
+    "A stable particle",
+    "A particle with a lifetime of 10⁻²⁰ s",
+    "An excited atom"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δt can be as long as we like, so ΔE can be zero."
+   ]
+  },
+  {
+   "id": "mp3t8q5",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "The lifetime of an excited state is made shorter. The spectral line becomes",
+   "options": [
+    "brighter in the middle only",
+    "shifted to red",
+    "wider",
+    "narrower"
+   ],
+   "answer": 2,
+   "solution": [
+    "ΔE ~ ħ/τ."
+   ]
+  },
+  {
+   "id": "mp3t8q6",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "The natural width Δf of a line from a state with lifetime τ is",
+   "options": [
+    "1/(2πτ)",
+    "2πτ",
+    "τ/h",
+    "h/τ"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δf = ΔE/h = (ħ/τ)/h = 1/2πτ."
+   ]
+  },
+  {
+   "id": "mp3t8q7",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "The π⁰ lives for 8.3 × 10⁻¹⁷ s. The spread of its rest energy is about",
+   "options": [
+    "0.79 meV",
+    "7.9 MeV",
+    "135 MeV",
+    "7.9 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "6.58 × 10⁻¹⁶/8.3 × 10⁻¹⁷ = 7.9 eV, against 135 MeV."
+   ]
+  },
+  {
+   "id": "mp3t8q8",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "A force is carried by a particle of rest energy mc². Its range is about",
+   "options": [
+    "mc²/ħc",
+    "ħc/mc²",
+    "h/mc²",
+    "ħ/c"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δt ~ ħ/mc², and the particle covers at most cΔt."
+   ]
+  },
+  {
+   "id": "mp3t8q9",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "The W boson has mc² = 80 GeV. The range of the weak force is about (ħc = 197 MeV fm)",
+   "options": [
+    "400 fm",
+    "2.5 × 10⁻³ fm",
+    "2.5 fm",
+    "1.4 fm"
+   ],
+   "answer": 1,
+   "solution": [
+    "197/80 000 = 0.0025 fm."
+   ]
+  },
+  {
+   "id": "mp3t8q10",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "An atom stays excited for 10 ns. The natural width of its line is about",
+   "options": [
+    "16 MHz",
+    "100 MHz",
+    "1.6 GHz",
+    "16 kHz"
+   ],
+   "answer": 0,
+   "solution": [
+    "1/(2π × 10⁻⁸) = 1.6 × 10⁷ Hz."
+   ]
+  },
+  {
+   "id": "mp3t8q11",
+   "unit": "Unit 19",
+   "topic": 8,
+   "question": "A narrow-band laser must excite hydrogen from the ground state to n = 100 and to no other level. The largest linewidth allowed is of the order of",
+   "options": [
+    "6.5 Hz",
+    "6.5 MHz",
+    "6.5 kHz",
+    "6.5 GHz"
+   ],
+   "answer": 3,
+   "solution": [
+    "Distance to the next level: ΔE ≈ 2 × 13.6/n³ = 2.7 × 10⁻⁵ eV.",
+    "Δf = ΔE/h = 6.5 × 10⁹ Hz."
+   ],
+   "pyq": "CSIR-NET June 2013"
+  },
+  {
+   "id": "mp3t9q1",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "In Heisenberg’s relation Δpₓ means",
+   "options": [
+    "the rms spread of many measurements of pₓ",
+    "the average of pₓ",
+    "the error of one measurement",
+    "the largest value of pₓ"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δp = √((p²)ₐᵥ − (pₐᵥ)²)."
+   ]
+  },
+  {
+   "id": "mp3t9q2",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "Electrons leave a slit. The average of their sideways momentum is",
+   "options": [
+    "infinite",
+    "not zero, and its spread is zero",
+    "zero, but its spread is not zero",
+    "ħ/a"
+   ],
+   "answer": 2,
+   "solution": [
+    "Left and right are equally likely."
+   ]
+  },
+  {
+   "id": "mp3t9q3",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "Measurements of pₓ give −3, −1, 0, 1, 3 (in some unit). Δpₓ is",
+   "options": [
+    "0",
+    "2",
+    "1.6",
+    "4"
+   ],
+   "answer": 1,
+   "solution": [
+    "Average 0. Average of squares 20/5 = 4. √4 = 2."
+   ]
+  },
+  {
+   "id": "mp3t9q4",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "Measurements give p = 4, 6, 8 with equal frequency. Δp is about",
+   "options": [
+    "2.67",
+    "0",
+    "6",
+    "1.63"
+   ],
+   "answer": 3,
+   "solution": [
+    "Average 6, average of squares (16 + 36 + 64)/3 = 38.67. 38.67 − 36 = 2.67, and √2.67 = 1.63."
+   ]
+  },
+  {
+   "id": "mp3t9q5",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "A particle of mass m is shut in a region Δx. Its kinetic energy is at least of the order of",
+   "options": [
+    "ħ²/2m(Δx)²",
+    "zero",
+    "2m(Δx)²/ħ²",
+    "ħ/2mΔx"
+   ],
+   "answer": 0,
+   "solution": [
+    "p ~ ħ/Δx and K = p²/2m."
+   ]
+  },
+  {
+   "id": "mp3t9q6",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "The width of the region is halved. The smallest kinetic energy of the slow particle becomes about",
+   "options": [
+    "4 times smaller",
+    "4 times larger",
+    "2 times larger",
+    "half"
+   ],
+   "answer": 1,
+   "solution": [
+    "K ∝ 1/(Δx)²."
+   ]
+  },
+  {
+   "id": "mp3t9q7",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "An electron shut in a nucleus of 10⁻¹⁴ m would have a kinetic energy of about",
+   "options": [
+    "19 eV",
+    "19 keV",
+    "0.2 MeV",
+    "19 MeV"
+   ],
+   "answer": 3,
+   "solution": [
+    "Δp c = 197/10 = 19.7 MeV. K = √(19.7² + 0.511²) − 0.511 = 19.2 MeV."
+   ]
+  },
+  {
+   "id": "mp3t9q8",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "Why do we say that no electrons live inside nuclei?",
+   "options": [
+    "Electrons are larger than nuclei",
+    "Electrons are repelled by protons",
+    "Electrons from beta decay have only about 1 MeV, far less than 19 MeV",
+    "Nuclei are neutral"
+   ],
+   "answer": 2,
+   "solution": [
+    "Electrons kept in a nucleus would come out with about 20 MeV."
+   ]
+  },
+  {
+   "id": "mp3t9q9",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "The energy of an electron at a distance r from a proton is estimated as ħ²/2mr² − e²/4πε₀r. It is lowest at r =",
+   "options": [
+    "me²/4πε₀ħ²",
+    "ħ/mc",
+    "4πε₀ħ²/me²",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "dE/dr = −ħ²/mr³ + e²/4πε₀r² = 0 gives r = 4πε₀ħ²/me² = a₀ = 0.053 nm."
+   ]
+  },
+  {
+   "id": "mp3t9q10",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "What stops the electron in a hydrogen atom from falling into the nucleus?",
+   "options": [
+    "Its magnetic moment",
+    "A small region needs a large momentum, so the kinetic energy would become too large",
+    "Friction",
+    "The nucleus repels it"
+   ],
+   "answer": 1,
+   "solution": [
+    "The kinetic energy grows as 1/r², faster than the attraction, 1/r."
+   ]
+  },
+  {
+   "id": "mp3t9q11",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "A particle moves in the harmonic potential ½mω²x². Taking Δx Δp = ħ/2, the lowest energy is",
+   "options": [
+    "½ħω",
+    "zero",
+    "ħω",
+    "¼ħω"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = ħ²/8mx² + ½mω²x². The minimum is at x² = ħ/2mω, which gives ¼ħω + ¼ħω = ½ħω."
+   ]
+  },
+  {
+   "id": "mp3t10q1",
    "unit": "Unit 20",
-   "question": "For a free non-relativistic particle, how do the group and phase velocities compare with the particle speed v?",
+   "topic": 10,
+   "question": "A wave packet is made by",
    "options": [
-    "Both equal v",
-    "Group = v, phase = v/2",
-    "Group = v/2, phase = v",
-    "Group = c, phase = c²/v"
+    "stopping a wave",
+    "making one wave stronger",
+    "adding waves of many wavelengths",
+    "reflecting one wave"
    ],
-   "answer": 1,
+   "answer": 2,
    "solution": [
-    "ω = ħk²/2m, so dω/dk = ħk/m = v",
-    "ω/k = ħk/2m = v/2"
+    "The waves add in one region and cancel outside it."
    ]
   },
   {
-   "id": "wp7",
-   "unit": "Units 16 to 17",
-   "question": "What did the Davisson–Germer experiment show?",
+   "id": "mp3t10q2",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "A wave with exactly one wavelength",
    "options": [
-    "Photons have momentum",
-    "Electrons diffract like waves",
-    "The atom has a nucleus",
-    "Energy levels are discrete"
+    "is a short pulse",
+    "extends over all space",
+    "cannot exist in mathematics",
+    "is zero at x = 0"
    ],
    "answer": 1,
    "solution": [
-    "Electrons scattered from a nickel crystal showed a diffraction maximum at the angle λ = h/p predicts"
+    "Δk = 0 needs Δx = ∞."
    ]
   },
   {
-   "id": "wp8",
+   "id": "mp3t10q3",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "Two waves with wave numbers k₁ and k₂ are added. The distance between neighbouring zeros of the envelope is",
+   "options": [
+    "2π/|k₁ − k₂|",
+    "π(k₁ + k₂)",
+    "2π/(k₁ + k₂)",
+    "|k₁ − k₂|/2π"
+   ],
+   "answer": 0,
+   "solution": [
+    "The envelope is cos(Δk x/2), which is zero every 2π/Δk."
+   ]
+  },
+  {
+   "id": "mp3t10q4",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "Waves with λ = 9 and λ = 11 are added. The beats repeat every",
+   "options": [
+    "99",
+    "10",
+    "2",
+    "49.5"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ₁λ₂/(λ₂ − λ₁) = 99/2 = 49.5."
+   ]
+  },
+  {
+   "id": "mp3t10q5",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "To get one single packet that never repeats we need",
+   "options": [
+    "a continuous range of wavelengths",
+    "ten waves of different λ",
+    "two waves",
+    "waves of equal λ"
+   ],
+   "answer": 0,
+   "solution": [
+    "A finite number of waves always comes into step again."
+   ]
+  },
+  {
+   "id": "mp3t10q6",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "A narrow wave packet has",
+   "options": [
+    "one wave number",
+    "no wave number",
+    "a wide range of wave numbers",
+    "a narrow range of wave numbers"
+   ],
+   "answer": 2,
+   "solution": [
+    "Δx Δk ≥ 1/2."
+   ]
+  },
+  {
+   "id": "mp3t10q7",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "Which shape of A(k) gives the smallest Δx Δk?",
+   "options": [
+    "Rectangle",
+    "Gaussian",
+    "Triangle",
+    "Two sharp lines"
+   ],
+   "answer": 1,
+   "solution": [
+    "A Gaussian reaches Δx Δk = 1/2."
+   ]
+  },
+  {
+   "id": "mp3t10q8",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "Equal amplitudes for wave numbers from k₀ − Δk/2 to k₀ + Δk/2 give the envelope",
+   "options": [
+    "cos k₀x",
+    "e^(−x²)",
+    "a constant",
+    "sin(Δk x/2)/x"
+   ],
+   "answer": 3,
+   "solution": [
+    "∫cos kx dk over the range = 2 sin(Δk x/2) cos(k₀x)/x."
+   ]
+  },
+  {
+   "id": "mp3t10q9",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The first zero of the packet sin(Δk x/2)/x is at",
+   "options": [
+    "x = Δk/2π",
+    "x = 0",
+    "x = π/2Δk",
+    "x = 2π/Δk"
+   ],
+   "answer": 3,
+   "solution": [
+    "Δk x/2 = π."
+   ]
+  },
+  {
+   "id": "mp3t10q10",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "Multiplying Δx Δk ≥ 1/2 by ħ gives",
+   "options": [
+    "E = hf",
+    "λ = h/p",
+    "Δx Δp ≥ ħ/2",
+    "ΔE Δt ≥ ħ/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "p = ħk."
+   ]
+  },
+  {
+   "id": "mp3t10q11",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "A light pulse at 600 nm is 3 μm long (Δx). Its smallest spread Δλ is about (Δx Δk = 1/2)",
+   "options": [
+    "95 nm",
+    "9.5 nm",
+    "0.95 nm",
+    "600 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δk = 1/(6 μm) = 1.67 × 10⁵ m⁻¹. Δλ = λ²Δk/2π = 9.5 nm."
+   ]
+  },
+  {
+   "id": "mp3t11q1",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The group speed of a wave packet is",
+   "options": [
+    "dω/dk",
+    "ω/k",
+    "k/ω",
+    "dk/dω"
+   ],
+   "answer": 0,
+   "solution": [
+    "ω/k is the phase speed."
+   ]
+  },
+  {
+   "id": "mp3t11q2",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The energy of a wave packet travels with",
+   "options": [
+    "the phase speed",
+    "no speed",
+    "the group speed",
+    "the speed of light always"
+   ],
+   "answer": 2,
+   "solution": [
+    "The hump carries the energy."
+   ]
+  },
+  {
+   "id": "mp3t11q3",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "Group speed and phase speed are equal when",
+   "options": [
+    "the wavelength is long",
+    "the amplitude is small",
+    "never",
+    "all wavelengths have the same phase speed"
+   ],
+   "answer": 3,
+   "solution": [
+    "Then dv/dλ = 0 and v_group = v − λ dv/dλ = v."
+   ]
+  },
+  {
+   "id": "mp3t11q4",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "For waves on deep water ω = √(gk). Then v_group/v_phase is",
+   "options": [
+    "3/2",
+    "1/2",
+    "2",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "dω/dk = ½√(g/k) = ½ω/k."
+   ]
+  },
+  {
+   "id": "mp3t11q5",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "For small ripples ω² ∝ k³. Then v_group/v_phase is",
+   "options": [
+    "1/2",
+    "2/3",
+    "3",
+    "3/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "For ω ∝ k^s the ratio is s. Here s = 3/2."
+   ]
+  },
+  {
+   "id": "mp3t11q6",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "Two waves have λ₁ = 9, v₁ = 6 and λ₂ = 11, v₂ = 4. The group speed is",
+   "options": [
+    "15",
+    "10",
+    "5",
+    "2"
+   ],
+   "answer": 0,
+   "solution": [
+    "ω₁ − ω₂ = 2π(6/9 − 4/11) and k₁ − k₂ = 2π(1/9 − 1/11).",
+    "The ratio is 0.3030/0.02020 = 15."
+   ]
+  },
+  {
+   "id": "mp3t11q7",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "On a graph of ω against k, the phase speed at a point is",
+   "options": [
+    "the slope of the tangent",
+    "the area under the curve",
+    "the slope of the line from the origin to the point",
+    "the height of the point"
+   ],
+   "answer": 2,
+   "solution": [
+    "ω/k is the slope from the origin, dω/dk that of the tangent."
+   ]
+  },
+  {
+   "id": "mp3t11q8",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "In normal dispersion (long waves faster than short ones)",
+   "options": [
+    "v_group = 0",
+    "v_group < v_phase",
+    "v_group > v_phase",
+    "v_group = v_phase"
+   ],
+   "answer": 1,
+   "solution": [
+    "v_group = v_phase − λ dv/dλ with dv/dλ > 0."
+   ]
+  },
+  {
+   "id": "mp3t11q9",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The dispersion relation of a one-dimensional chain is ω = A sin(Ka/2). The group velocity at the zone boundary K = π/a is",
+   "options": [
+    "Aa/2",
+    "0",
+    "A",
+    "Aa"
+   ],
+   "answer": 1,
+   "solution": [
+    "dω/dK = (Aa/2) cos(Ka/2) and cos(π/2) = 0."
+   ],
+   "pyq": "GATE 2012"
+  },
+  {
+   "id": "mp3t11q10",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The refractive index of a medium near ω₀ is n(ω) = 1 − (ω/ω₀)² for ω < ω₀. The ratio of group velocity to phase velocity at ω = ω₀/2 is",
+   "options": [
+    "1/4",
+    "2/3",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "k = nω/c = (ω − ω³/ω₀²)/c, so dk/dω = (1 − 3ω²/ω₀²)/c = 1/(4c) at ω₀/2.",
+    "v_g = 4c. n = 3/4, so v_p = 4c/3. The ratio is 3."
+   ],
+   "pyq": "CSIR-NET December 2018"
+  },
+  {
+   "id": "mp3t11q11",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "In a waveguide ω² = c²k² + ω_c². At the cut-off frequency ω = ω_c the energy travels with the speed",
+   "options": [
+    "c",
+    "ω_c/k",
+    "∞",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "v_g = c²k/ω and k = 0 at cut-off. The phase speed there is infinite."
+   ],
+   "pyq": "CSIR-NET June 2018"
+  },
+  {
+   "id": "mp3t11q12",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "For a wave with ω² = c²k² + ω_c², the product v_group v_phase is",
+   "options": [
+    "c²",
+    "c²/2",
+    "c",
+    "ω_c²/k²"
+   ],
+   "answer": 0,
+   "solution": [
+    "2ω dω = 2c²k dk gives (dω/dk)(ω/k) = c²."
+   ]
+  },
+  {
+   "id": "mp3t12q1",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "For a free slow particle of speed v (E = p²/2m), the group and phase speeds of its wave are",
+   "options": [
+    "v/2 and v",
+    "c and c²/v",
+    "v and v",
+    "v and v/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "dE/dp = p/m = v. E/p = p/2m = v/2."
+   ]
+  },
+  {
+   "id": "mp3t12q2",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The group speed of a de Broglie packet is",
+   "options": [
+    "the speed of the particle",
+    "always larger than c",
+    "half the speed of the particle",
+    "always c"
+   ],
+   "answer": 0,
+   "solution": [
+    "v_group = dE/dp = v."
+   ]
+  },
+  {
+   "id": "mp3t12q3",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "With the total relativistic energy, the phase speed of the matter wave of a particle of speed v is",
+   "options": [
+    "v/2",
+    "v²/c",
+    "c²/v",
+    "c"
+   ],
+   "answer": 2,
+   "solution": [
+    "E/p = γmc²/γmv."
+   ]
+  },
+  {
+   "id": "mp3t12q4",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "A phase speed larger than c does not break relativity because",
+   "options": [
+    "it cannot be calculated",
+    "no energy or information travels with it",
+    "the particle has no mass",
+    "relativity holds only for light"
+   ],
+   "answer": 1,
+   "solution": [
+    "Energy travels with the group speed, which is smaller than c."
+   ]
+  },
+  {
+   "id": "mp3t12q5",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "An electron moves at 0.8c. Its group speed and phase speed are",
+   "options": [
+    "1.25c and 0.8c",
+    "0.8c and 0.4c",
+    "0.8c and 1.25c",
+    "c and c"
+   ],
+   "answer": 2,
+   "solution": [
+    "v_phase = c²/0.8c = 1.25c."
+   ]
+  },
+  {
+   "id": "mp3t12q6",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "A matter-wave packet spreads because",
+   "options": [
+    "of the force of gravity",
+    "it contains a range of momenta, so its parts have different speeds",
+    "the particle loses energy",
+    "the particle gets bigger"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δv = Δp/m ~ ħ/mΔx₀."
+   ]
+  },
+  {
+   "id": "mp3t12q7",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "Two electron packets have widths 0.5 nm and 1.0 nm at t = 0. After a long time the ratio of their widths (first to second) is about",
+   "options": [
+    "2 : 1",
+    "4 : 1",
+    "1 : 1",
+    "1 : 2"
+   ],
+   "answer": 0,
+   "solution": [
+    "At late times Δx ≈ ħt/mΔx₀, so the narrower one is wider."
+   ]
+  },
+  {
+   "id": "mp3t12q8",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "Which packet spreads the least?",
+   "options": [
+    "An electron located to 1 nm",
+    "A proton located to 1 nm",
+    "An electron located to 0.1 nm",
+    "A dust grain located to 1 μm"
+   ],
+   "answer": 3,
+   "solution": [
+    "Δv = ħ/mΔx₀ is smallest for a large mass and a large width."
+   ]
+  },
+  {
+   "id": "mp3t12q9",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "A light pulse in vacuum does not spread along its path because",
+   "options": [
+    "light has no wavelength",
+    "its Δk is zero",
+    "all wavelengths travel at c",
+    "photons are heavy"
+   ],
+   "answer": 2,
+   "solution": [
+    "No dispersion, so the shape stays."
+   ]
+  },
+  {
+   "id": "mp3t12q10",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The width of a packet is Δx = √(Δx₀² + (ħt/mΔx₀)²). It doubles after a time",
+   "options": [
+    "2mΔx₀²/ħ",
+    "mΔx₀²/ħ",
+    "√3 ħ/mΔx₀²",
+    "√3 mΔx₀²/ħ"
+   ],
+   "answer": 3,
+   "solution": [
+    "Set 4Δx₀² = Δx₀² + (ħt/mΔx₀)²."
+   ]
+  },
+  {
+   "id": "mp3t12q11",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "For a free electron with E = ħω and p = ħk, the graph of ω against k (slow electron) is",
+   "options": [
+    "a hyperbola",
+    "a parabola",
+    "a circle",
+    "a straight line"
+   ],
+   "answer": 1,
+   "solution": [
+    "ω = ħk²/2m."
+   ]
+  },
+  {
+   "id": "mp3t13q1",
    "unit": "Unit 21",
+   "topic": 13,
+   "question": "Quantum theory predicts for one electron",
+   "options": [
+    "nothing at all",
+    "the probability of each result",
+    "its exact path",
+    "the exact place where it lands"
+   ],
+   "answer": 1,
+   "solution": [
+    "Single events are random. The probabilities are exact."
+   ]
+  },
+  {
+   "id": "mp3t13q2",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "After N trials with probability P each, the expected number of successes is",
+   "options": [
+    "N/P",
+    "P/N",
+    "N + P",
+    "NP"
+   ],
+   "answer": 3,
+   "solution": [
+    "The scatter around it is about √(NP(1 − P))."
+   ]
+  },
+  {
+   "id": "mp3t13q3",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "When the number of trials is made 100 times larger, the relative scatter of the result becomes",
+   "options": [
+    "10 times smaller",
+    "10 times larger",
+    "100 times smaller",
+    "unchanged"
+   ],
+   "answer": 0,
+   "solution": [
+    "It goes as 1/√N."
+   ]
+  },
+  {
+   "id": "mp3t13q4",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "The randomness of a tossed coin differs from that of an electron because",
+   "options": [
+    "the electron obeys Newton’s laws",
+    "there is no difference",
+    "the coin could be predicted if all details were known",
+    "the coin has no mass"
+   ],
+   "answer": 2,
+   "solution": [
+    "Tests of Bell’s theorem speak against hidden instructions (of a reasonable kind) in the electron."
+   ]
+  },
+  {
+   "id": "mp3t13q5",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "Theories in which particles carry unknown instructions that fix every result are called",
+   "options": [
+    "Bohr theories",
+    "wave theories",
+    "hidden variable theories",
+    "relativity theories"
+   ],
+   "answer": 2,
+   "solution": [
+    "Bell showed in 1964 how experiments can test them."
+   ]
+  },
+  {
+   "id": "mp3t13q6",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "The probability per electron of landing in a strip is 0.002. After 70 000 electrons the strip has about",
+   "options": [
+    "1400 spots",
+    "14 spots",
+    "35 spots",
+    "140 spots"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.002 × 70 000 = 140."
+   ]
+  },
+  {
+   "id": "mp3t13q7",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "A probability density P(x) must satisfy",
+   "options": [
+    "P(x) can be negative",
+    "∫P(x) dx = 1 over all x",
+    "∫P(x) dx = 0",
+    "P(x) = 1 for all x"
+   ],
+   "answer": 1,
+   "solution": [
+    "The particle must be somewhere."
+   ]
+  },
+  {
+   "id": "mp3t13q8",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "The probability of finding the electron within one Bohr radius a₀ of the proton in the ground state of hydrogen is about",
+   "options": [
+    "0.32",
+    "0.16",
+    "0.60",
+    "0.90"
+   ],
+   "answer": 0,
+   "solution": [
+    "P(r)dr = (4/a₀³)r²e^(−2r/a₀)dr.",
+    "The integral from 0 to a₀ is 1 − 5e⁻² = 0.32."
+   ],
+   "pyq": "CSIR-NET June 2014"
+  },
+  {
+   "id": "mp3t13q9",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "A particle is in the ground state of a box with walls at x = ±a. The probability of finding it between −a/2 and a/2 is",
+   "options": [
+    "1/π",
+    "1/2",
+    "1/2 + 1/π",
+    "1/2 − 1/π"
+   ],
+   "answer": 2,
+   "solution": [
+    "ψ² = (1/a) cos²(πx/2a).",
+    "∫ from −a/2 to a/2 = (1/a)[x/2 + (a/2π) sin(πx/a)] = 1/2 + 1/π = 0.82."
+   ],
+   "pyq": "CSIR-NET December 2013"
+  },
+  {
+   "id": "mp3t13q10",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "P(x) = C for 0 < x < 4 and zero elsewhere. The probability of finding the particle between 1 and 2 is",
+   "options": [
+    "1",
+    "1/8",
+    "1/2",
+    "1/4"
+   ],
+   "answer": 3,
+   "solution": [
+    "4C = 1, so C = 1/4."
+   ]
+  },
+  {
+   "id": "mp3t13q11",
+   "unit": "Unit 21",
+   "topic": 13,
+   "question": "100 coins are tossed many times. The typical scatter of the number of heads is",
+   "options": [
+    "5",
+    "1",
+    "50",
+    "10"
+   ],
+   "answer": 0,
+   "solution": [
+    "√(100 × ½ × ½) = 5."
+   ]
+  },
+  {
+   "id": "mp3t14q1",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "The probability of finding a particle is proportional to",
+   "options": [
+    "the amplitude",
+    "the square of the size of the amplitude",
+    "the square root of the amplitude",
+    "the wavelength"
+   ],
+   "answer": 1,
+   "solution": [
+    "P ∝ |A|², like the brightness of light, which goes as E²."
+   ]
+  },
+  {
+   "id": "mp3t14q2",
+   "unit": "Unit 21",
+   "topic": 14,
    "question": "What does |ψ(x)|² represent?",
    "options": [
-    "The particle's energy",
+    "The charge of the particle",
+    "The energy of the particle",
     "The probability density of finding the particle at x",
-    "The particle's charge density",
-    "The wave's speed"
+    "The speed of the wave"
+   ],
+   "answer": 2,
+   "solution": [
+    "ψ is the probability amplitude."
+   ]
+  },
+  {
+   "id": "mp3t14q3",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "A particle can reach a point by two paths, and nobody can tell which. The probability is",
+   "options": [
+    "|A₁A₂|",
+    "|A₁| + |A₂|",
+    "|A₁|² + |A₂|²",
+    "|A₁ + A₂|²"
+   ],
+   "answer": 3,
+   "solution": [
+    "Add first, then square."
+   ]
+  },
+  {
+   "id": "mp3t14q4",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "If the experiment tells which path was used, the probability is",
+   "options": [
+    "|A₁|² + |A₂|²",
+    "|A₁ − A₂|²",
+    "zero",
+    "|A₁ + A₂|²"
+   ],
+   "answer": 0,
+   "solution": [
+    "Square first, then add. There are no fringes."
+   ]
+  },
+  {
+   "id": "mp3t14q5",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "At a point, slit 1 gives amplitude 3 and slit 2 gives amplitude 4, exactly out of step. The probability is proportional to",
+   "options": [
+    "25",
+    "49",
+    "7",
+    "1"
+   ],
+   "answer": 3,
+   "solution": [
+    "(4 − 3)² = 1."
+   ]
+  },
+  {
+   "id": "mp3t14q6",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "Two slits of equal amplitude A give at the central maximum",
+   "options": [
+    "4A²",
+    "0",
+    "2A²",
+    "A²"
+   ],
+   "answer": 0,
+   "solution": [
+    "(A + A)² = 4A²."
+   ]
+  },
+  {
+   "id": "mp3t14q7",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "Averaged over the whole pattern, two equal slits give",
+   "options": [
+    "4A²",
+    "2A², the same as without interference",
+    "0",
+    "A²"
    ],
    "answer": 1,
    "solution": [
-    "Born's rule: |ψ|² dx is the probability of finding the particle between x and x + dx"
+    "Interference only moves the electrons. It does not create or destroy them."
+   ]
+  },
+  {
+   "id": "mp3t14q8",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "Equal amplitudes meet with a path difference of λ/3. P is",
+   "options": [
+    "0",
+    "2A²",
+    "A²",
+    "3A²"
+   ],
+   "answer": 2,
+   "solution": [
+    "δ = 120°, so P = 2A² + 2A² cos 120° = A²."
+   ]
+  },
+  {
+   "id": "mp3t14q9",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "Slit 1 alone gives a rate of 9 and slit 2 alone 16 (same units). With both open the rate varies between",
+   "options": [
+    "7 and 25",
+    "0 and 25",
+    "1 and 49",
+    "9 and 16"
+   ],
+   "answer": 2,
+   "solution": [
+    "Amplitudes 3 and 4: (4 − 3)² = 1 and (4 + 3)² = 49."
+   ]
+  },
+  {
+   "id": "mp3t14q10",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "Which quantity can be negative?",
+   "options": [
+    "The probability amplitude",
+    "The probability density",
+    "The number of electrons",
+    "The probability"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is why amplitudes can cancel."
+   ]
+  },
+  {
+   "id": "mp3t14q11",
+   "unit": "Unit 21",
+   "topic": 14,
+   "question": "In Tonomura’s experiment, fringes became clear only after many thousand electrons because",
+   "options": [
+    "the first electrons were not waves",
+    "each electron gives one random spot, and only many spots show the probabilities",
+    "the electrons had to meet each other",
+    "the screen had to warm up"
+   ],
+   "answer": 1,
+   "solution": [
+    "The pattern is the graph of the probability."
    ]
   }
  ]

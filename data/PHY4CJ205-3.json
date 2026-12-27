@@ -2,34 +2,109 @@
  "courseCode": "PHY4CJ205",
  "moduleIndex": 3,
  "title": "The Rutherford–Bohr Model of the Atom",
- "summary": "Line spectra, the Bohr model of hydrogen, the Franck–Hertz experiment, the correspondence principle, and where the Bohr model fails.",
+ "summary": "Basic properties of atoms, the Thomson and Rutherford models, line spectra, the Bohr model, the Franck–Hertz experiment, the correspondence principle, and where the Bohr model fails.",
+ "unitNames": {
+  "22": "Rutherford’s Nuclear Atom",
+  "23": "Line Spectra",
+  "24": "The Bohr Model",
+  "25": "The Franck–Hertz Experiment",
+  "26": "The Correspondence Principle",
+  "27": "The Failure of the Bohr Model"
+ },
  "lessons": [
   {
    "unit": "Unit 22",
-   "title": "Rutherford's nuclear atom",
+   "title": "The nuclear atom",
    "blocks": [
     {
      "kind": "text",
-     "text": "Thomson pictured the atom as a sphere of positive charge with electrons embedded in it. Geiger and Marsden fired alpha particles at thin gold foil and found a few bounced back at large angles, impossible for a spread-out charge."
-    },
-    {
-     "kind": "text",
-     "text": "Rutherford explained this with a tiny, massive, positive nucleus. Coulomb scattering from a point charge predicts the number scattered at angle θ falls as 1/sin⁴(θ/2), exactly what was measured."
+     "text": "Atoms are about 0.1 nm in radius, stable and neutral, and they give out light of certain wavelengths only."
     },
     {
      "kind": "formula",
-     "text": "d_min = (1/4πε₀) z Z e² / K",
-     "note": "Distance of closest approach for a head-on collision of a projectile with kinetic energy K"
+     "text": "d ≈ (M/ρN_A)^(1/3)"
     },
     {
      "kind": "sim",
-     "type": "rutherford",
-     "preset": {},
-     "_u": 1
+     "type": "atompack",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpsize"
     },
     {
      "kind": "text",
-     "text": "For 5 MeV alphas on gold (Z = 79), d_min ≈ 45 fm, so the nucleus must be smaller than that."
+     "text": "Thomson’s atom is a soft ball of positive charge. It turns an alpha particle by only 0.01°, and a whole foil by about 1°. But 1 alpha in 10⁴ was turned by more than 90°."
+    },
+    {
+     "kind": "formula",
+     "text": "θ ≈ √N θₐᵥ"
+    },
+    {
+     "kind": "sim",
+     "type": "thomson",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpthom"
+    },
+    {
+     "kind": "text",
+     "text": "Rutherford put the charge and the mass into a tiny nucleus. A close shot is turned far, a wide shot only a little."
+    },
+    {
+     "kind": "formula",
+     "text": "b = (zZe²/8πε₀K) cot(θ/2)",
+     "note": "e²/4πε₀ = 1.44 MeV fm"
+    },
+    {
+     "kind": "sim",
+     "type": "ruthorbit",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpimpact"
+    },
+    {
+     "kind": "text",
+     "text": "Geiger and Marsden tested the scattering formula in four ways, and it passed them all."
+    },
+    {
+     "kind": "formula",
+     "text": "N ∝ t Z²/(K² sin⁴(θ/2))"
+    },
+    {
+     "kind": "sim",
+     "type": "ruthtest",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpruth"
+    },
+    {
+     "kind": "text",
+     "text": "In a head-on collision all kinetic energy becomes potential energy at the distance d."
+    },
+    {
+     "kind": "formula",
+     "text": "d = zZe²/4πε₀K     b² = r_min(r_min − d)"
+    },
+    {
+     "kind": "sim",
+     "type": "closest",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpclose"
+    },
+    {
+     "kind": "tip",
+     "text": "If r_min becomes as small as the nucleus, the formula fails. This is how its size was found."
     }
    ]
   },
@@ -39,21 +114,38 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Hot hydrogen gas emits light only at sharp wavelengths. Balmer found a formula for the visible lines in 1885, and Rydberg generalized it:"
-    },
-    {
-     "kind": "formula",
-     "text": "1/λ = R (1/n_l² − 1/n_u²),   R = 1.097 × 10⁷ m⁻¹"
-    },
-    {
-     "kind": "text",
-     "text": "n_l = 1 gives the Lyman series (ultraviolet), n_l = 2 Balmer (visible), n_l = 3 Paschen (infrared), and so on."
+     "text": "A thin gas gives separate lines, a fingerprint of the element. A cold gas takes out fewer lines than it can give."
     },
     {
      "kind": "sim",
-     "type": "spectra",
-     "preset": {},
-     "_u": 1
+     "type": "linespec",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpphoton"
+    },
+    {
+     "kind": "text",
+     "text": "The lines of hydrogen form series, each with a limit."
+    },
+    {
+     "kind": "formula",
+     "text": "1/λ = R(1/n₀² − 1/n²)",
+     "note": "n₀ = 1 Lyman, 2 Balmer, 3 Paschen, 4 Brackett, 5 Pfund"
+    },
+    {
+     "kind": "sim",
+     "type": "hseries",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpseries"
+    },
+    {
+     "kind": "tip",
+     "text": "Frequencies of lines add up to those of other lines. This is the Ritz principle."
     }
    ]
   },
@@ -63,33 +155,54 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Rutherford showed the atom has a tiny nucleus, but a classical orbiting electron should radiate and spiral in. Bohr postulated stationary orbits with quantized angular momentum, and light emitted only in jumps between them:"
+     "text": "Bohr allowed only orbits with a whole number of ħ of angular momentum. In them the electron does not radiate."
     },
     {
      "kind": "formula",
-     "text": "L = m v r = n ħ"
-    },
-    {
-     "kind": "formula",
-     "text": "r_n = n² a₀,   a₀ = 0.0529 nm",
-     "note": "Bohr radius"
-    },
-    {
-     "kind": "formula",
-     "text": "E_n = −13.6 eV / n²",
-     "note": "For hydrogen; for a one-electron ion of charge Z, multiply by Z²"
-    },
-    {
-     "kind": "formula",
-     "text": "h f = E_u − E_l"
+     "text": "mvr = nħ     r_n = a₀n²/Z     E_n = −13.6 Z²/n² eV"
     },
     {
      "kind": "sim",
-     "type": "bohr",
-     "preset": {
-      "u": 3,
-      "l": 2
-     }
+     "type": "bohrfree",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpbohr"
+    },
+    {
+     "kind": "text",
+     "text": "When the electron falls to a lower level, a photon carries the difference."
+    },
+    {
+     "kind": "formula",
+     "text": "hf = E₁ − E₂"
+    },
+    {
+     "kind": "sim",
+     "type": "hlevels",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpjump"
+    },
+    {
+     "kind": "sim",
+     "type": "bohrnano",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "In every orbit K = −E and U = 2E."
+    },
+    {
+     "kind": "text",
+     "text": "For ions with one electron, energies grow as Z² and wavelengths shrink as 1/Z²."
+    },
+    {
+     "kind": "solver",
+     "id": "mpion"
     }
    ]
   },
@@ -99,65 +212,1380 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Electrons are accelerated through mercury vapour. The collected current rises with voltage, then drops sharply every 4.9 V. Electrons with at least 4.9 eV can give exactly that energy to a mercury atom, which then emits ultraviolet light at 1240/4.9 ≈ 253 nm."
+     "text": "Electrons that fly through mercury vapour lose energy only in steps of 4.9 eV. The current drops each time the voltage rises by 4.9 V. This is a direct proof of energy levels."
     },
     {
-     "kind": "text",
-     "text": "This was direct proof that atomic energy levels are discrete, using collisions rather than light."
+     "kind": "formula",
+     "text": "λ = hc/ΔE = 1240/4.9 = 253 nm"
     },
     {
      "kind": "sim",
-     "type": "franckhertz",
-     "preset": {},
-     "_u": 1
+     "type": "fhertz",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpfh"
+    },
+    {
+     "kind": "tip",
+     "text": "Use the distance between the drops, not the first drop."
     }
    ]
   },
   {
-   "unit": "Units 26 to 27",
-   "title": "Correspondence principle and the failure of the Bohr model",
+   "unit": "Unit 26",
+   "title": "The correspondence principle",
    "blocks": [
     {
      "kind": "text",
-     "text": "For large n, the frequency of light emitted in a jump n → n − 1 approaches the classical orbital frequency. Quantum results must reduce to classical ones in the limit where classical physics works: this is the correspondence principle."
+     "text": "For large quantum numbers, quantum physics gives the classical results. In hydrogen the photon of the jump n → n − 1 then has the frequency of rotation of the electron."
     },
     {
-     "kind": "text",
-     "text": "The Bohr model fails for atoms with more than one electron, cannot explain the relative brightness of lines or the fine structure, and gives the ground state angular momentum ħ where quantum mechanics gives zero. It also assigns electrons definite orbits, which the uncertainty principle forbids."
-    },
-    {
-     "kind": "tip",
-     "text": "Choose n = 7 → 2 in the simulator, then 7 → 1. The same upper level gives a violet visible line in one case and far-ultraviolet light in the other."
+     "kind": "formula",
+     "text": "f_photon/f_rotation ≈ 1 + 3/(2n)"
     },
     {
      "kind": "sim",
-     "type": "correspondence",
-     "preset": {},
-     "_u": 1
+     "type": "corresp",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpcorr"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 27",
+   "title": "The failure of the Bohr model",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The motion of the nucleus can be repaired with the reduced mass. But the model fails for two or more electrons, gives no intensities or doublets, gives L = ħ in place of 0, and breaks the uncertainty relation."
+    },
+    {
+     "kind": "formula",
+     "text": "m = m_eM/(m_e + M)     R = R∞/(1 + m_e/M)"
+    },
+    {
+     "kind": "sim",
+     "type": "redmass",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "mpred"
+    },
+    {
+     "kind": "tip",
+     "text": "The levels and the jumps are still true. The sharp orbits are not."
     }
    ]
   }
  ],
  "problems": [
   {
-   "id": "bh1",
-   "unit": "Unit 24",
-   "question": "What wavelength does hydrogen emit in the n = 3 → 2 transition?",
+   "id": "mp4t1q1",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "The radius of an atom is of the order of",
    "options": [
-    "486 nm",
-    "656 nm",
-    "122 nm",
-    "1875 nm"
+    "10⁻⁸ m",
+    "10⁻¹⁰ m",
+    "10⁻⁶ m",
+    "10⁻¹⁵ m"
    ],
    "answer": 1,
    "solution": [
-    "ΔE = 13.6(1/4 − 1/9) = 13.6 × 0.1389 = 1.89 eV",
-    "λ = 1240/1.89 ≈ 656 nm (the red H-alpha line)"
+    "About 0.1 nm."
    ]
   },
   {
-   "id": "bh2",
+   "id": "mp4t1q2",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "Which is NOT a basic property that a model of the atom must explain?",
+   "options": [
+    "Atoms are visible in ordinary light",
+    "Atoms are neutral",
+    "Atoms give out certain wavelengths",
+    "Atoms are stable"
+   ],
+   "answer": 0,
+   "solution": [
+    "Light waves are thousands of times longer than an atom."
+   ]
+  },
+  {
+   "id": "mp4t1q3",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "The diameter of an atom in a solid of molar mass M and density ρ is about",
+   "options": [
+    "M/ρN_A",
+    "(ρN_A/M)^(1/3)",
+    "(M/ρN_A)^(1/3)",
+    "(M/ρN_A)^(1/2)"
+   ],
+   "answer": 2,
+   "solution": [
+    "M/ρN_A is the volume of one atom."
+   ]
+  },
+  {
+   "id": "mp4t1q4",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "Iron has ρ = 7.87 g/cm³ and M = 55.85 g/mol. The volume for each atom is about",
+   "options": [
+    "1.2 × 10⁻²⁰ cm³",
+    "7.1 cm³",
+    "4.3 × 10⁻²⁴ cm³",
+    "1.2 × 10⁻²³ cm³"
+   ],
+   "answer": 3,
+   "solution": [
+    "55.85/7.87 = 7.10 cm³ per mole. Divide by 6.02 × 10²³."
+   ]
+  },
+  {
+   "id": "mp4t1q5",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "Nearly all the mass of an atom belongs to",
+   "options": [
+    "the space between",
+    "equal parts of both",
+    "its electrons",
+    "its positive part"
+   ],
+   "answer": 3,
+   "solution": [
+    "An electron has only 1/1836 of the mass of a proton."
+   ]
+  },
+  {
+   "id": "mp4t1q6",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "From light to heavy elements, the radius of the atom",
+   "options": [
+    "grows in proportion to Z",
+    "falls as 1/Z",
+    "changes little, staying between about 0.1 and 0.3 nm",
+    "grows as Z²"
+   ],
+   "answer": 2,
+   "solution": [
+    "The larger nuclear charge pulls the electrons closer."
+   ]
+  },
+  {
+   "id": "mp4t1q7",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "Aluminium has ρ = 2.70 g/cm³ and M = 27.0 g/mol. The distance between atoms is about",
+   "options": [
+    "0.026 nm",
+    "0.26 nm",
+    "2.6 nm",
+    "0.17 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "27.0/2.70 = 10.0 cm³ per mole, 1.66 × 10⁻²³ cm³ per atom. The cube root is 2.55 × 10⁻⁸ cm."
+   ]
+  },
+  {
+   "id": "mp4t1q8",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "The electric field at 0.1 nm from a proton is about",
+   "options": [
+    "1.4 × 10¹¹ V/m",
+    "3 × 10⁶ V/m",
+    "1.4 × 10⁷ V/m",
+    "1.4 × 10³ V/m"
+   ],
+   "answer": 0,
+   "solution": [
+    "1.44 V nm/(0.1 nm)² = 144 V/nm."
+   ]
+  },
+  {
+   "id": "mp4t1q9",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "An atom is neutral and contains 6 electrons. The positive charge in it is",
+   "options": [
+    "−9.6 × 10⁻¹⁹ C",
+    "9.6 × 10⁻¹⁹ C",
+    "1.6 × 10⁻¹⁹ C",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "6 × 1.602 × 10⁻¹⁹ C."
+   ]
+  },
+  {
+   "id": "mp4t1q10",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "Atoms cannot be seen with a light microscope because",
+   "options": [
+    "the wavelength of light is much larger than an atom",
+    "atoms do not reflect light at all",
+    "atoms move too slowly",
+    "light is absorbed by glass"
+   ],
+   "answer": 0,
+   "solution": [
+    "500 nm against 0.2 nm."
+   ]
+  },
+  {
+   "id": "mp4t1q11",
+   "unit": "Unit 22",
+   "topic": 1,
+   "question": "Two metals have the same atomic size. Metal A has twice the molar mass of metal B. The ratio of their densities ρ_A/ρ_B is",
+   "options": [
+    "8",
+    "1/2",
+    "1",
+    "2"
+   ],
+   "answer": 3,
+   "solution": [
+    "ρ = M/(N_A d³) with the same d."
+   ]
+  },
+  {
+   "id": "mp4t2q1",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "In the Thomson model the positive charge is",
+   "options": [
+    "spread evenly over the whole atom",
+    "absent",
+    "at the centre",
+    "on the surface"
+   ],
+   "answer": 0,
+   "solution": [
+    "The electrons sit inside this ball of charge."
+   ]
+  },
+  {
+   "id": "mp4t2q2",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "In a Geiger–Marsden experiment the particles fired at the foil were",
+   "options": [
+    "neutrons",
+    "X-rays",
+    "alpha particles",
+    "electrons"
+   ],
+   "answer": 2,
+   "solution": [
+    "They came from a radioactive source."
+   ]
+  },
+  {
+   "id": "mp4t2q3",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "One Thomson atom turns an alpha particle by about",
+   "options": [
+    "1°",
+    "10°",
+    "90°",
+    "0.01°"
+   ],
+   "answer": 3,
+   "solution": [
+    "The spread-out charge gives only a weak field."
+   ]
+  },
+  {
+   "id": "mp4t2q4",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "Small random pushes θₐᵥ in N atoms give a total angle of about",
+   "options": [
+    "Nθₐᵥ",
+    "√N θₐᵥ",
+    "N²θₐᵥ",
+    "θₐᵥ/N"
+   ],
+   "answer": 1,
+   "solution": [
+    "The pushes partly cancel, as in a random walk."
+   ]
+  },
+  {
+   "id": "mp4t2q5",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "With θₐᵥ = 0.01° and 10⁴ atoms on the path, the likely total angle is",
+   "options": [
+    "0.01°",
+    "100°",
+    "1°",
+    "10°"
+   ],
+   "answer": 2,
+   "solution": [
+    "√10⁴ × 0.01° = 1°."
+   ]
+  },
+  {
+   "id": "mp4t2q6",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "The part of the alphas turned by more than 90° was found to be about",
+   "options": [
+    "1 in 10",
+    "none",
+    "1 in 10³⁰⁰⁰",
+    "1 in 10⁴"
+   ],
+   "answer": 3,
+   "solution": [
+    "Thomson’s model gives an impossibly small number."
+   ]
+  },
+  {
+   "id": "mp4t2q7",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "Why can the electrons of an atom not turn an alpha particle much?",
+   "options": [
+    "They are about 7000 times lighter",
+    "They are too fast",
+    "They are inside the nucleus",
+    "They are neutral"
+   ],
+   "answer": 0,
+   "solution": [
+    "Like ping-pong balls against a bowling ball."
+   ]
+  },
+  {
+   "id": "mp4t2q8",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "The foil is made 4 times thicker. In the many-pushes picture the likely angle becomes",
+   "options": [
+    "4 times larger",
+    "2 times larger",
+    "unchanged",
+    "16 times larger"
+   ],
+   "answer": 1,
+   "solution": [
+    "θ ∝ √N."
+   ]
+  },
+  {
+   "id": "mp4t2q9",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "The field at the surface of a charge Ze of radius R is proportional to",
+   "options": [
+    "R",
+    "1/R",
+    "R²",
+    "1/R²"
+   ],
+   "answer": 3,
+   "solution": [
+    "So packing the charge into a small ball gives the strong field needed for large angles."
+   ]
+  },
+  {
+   "id": "mp4t2q10",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "The largest electric field in a Thomson gold atom (Z = 79, R = 0.18 nm) is about",
+   "options": [
+    "3.5 × 10¹² V/m",
+    "3.5 × 10²¹ V/m",
+    "3 × 10⁶ V/m",
+    "1.4 × 10¹¹ V/m"
+   ],
+   "answer": 0,
+   "solution": [
+    "79 × 1.44 V nm/(0.18 nm)² = 3511 V/nm = 3.5 × 10¹² V/m.",
+    "At the surface of the real nucleus (7 fm) it is 10⁹ times larger."
+   ]
+  },
+  {
+   "id": "mp4t2q11",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "An electron inside a uniform ball of positive charge e and radius R (Thomson hydrogen) oscillates with ω² =",
+   "options": [
+    "e²/4πε₀mR",
+    "e²/4πε₀mR²",
+    "e²/4πε₀mR³",
+    "4πε₀mR³/e²"
+   ],
+   "answer": 2,
+   "solution": [
+    "Inside the ball the field is er/4πε₀R³, so F = −(e²/4πε₀R³)r, a spring force."
+   ]
+  },
+  {
+   "id": "mp4t3q1",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "Rutherford concluded that the positive charge of an atom is",
+   "options": [
+    "on the surface",
+    "carried by moving electrons",
+    "in a very small region at the centre",
+    "spread over the atom"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only a small, heavy nucleus can turn an alpha back."
+   ]
+  },
+  {
+   "id": "mp4t3q2",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "The radius of a nucleus is of the order of",
+   "options": [
+    "10⁻¹⁰ m",
+    "10⁻¹⁴ m",
+    "10⁻¹⁸ m",
+    "10⁻¹² m"
+   ],
+   "answer": 1,
+   "solution": [
+    "About 10⁴ times smaller than the atom."
+   ]
+  },
+  {
+   "id": "mp4t3q3",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "Most alpha particles pass through the foil almost undeflected because",
+   "options": [
+    "most of the atom is empty space",
+    "gold is transparent",
+    "the alphas are neutral",
+    "the nuclei attract them"
+   ],
+   "answer": 0,
+   "solution": [
+    "Few come near a nucleus."
+   ]
+  },
+  {
+   "id": "mp4t3q4",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "The path of an alpha particle near a nucleus is",
+   "options": [
+    "a parabola",
+    "an ellipse",
+    "a circle",
+    "a hyperbola"
+   ],
+   "answer": 3,
+   "solution": [
+    "Repulsive 1/r² force and positive total energy."
+   ]
+  },
+  {
+   "id": "mp4t3q5",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "The impact parameter for a head-on collision is",
+   "options": [
+    "equal to d",
+    "equal to the atomic radius",
+    "infinite",
+    "zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "Then θ = 180°."
+   ]
+  },
+  {
+   "id": "mp4t3q6",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "If the impact parameter becomes larger, the scattering angle",
+   "options": [
+    "becomes larger",
+    "becomes smaller",
+    "does not change",
+    "becomes 180°"
+   ],
+   "answer": 1,
+   "solution": [
+    "b ∝ cot(θ/2)."
+   ]
+  },
+  {
+   "id": "mp4t3q7",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "An alpha of 8 MeV is turned by 90° by a gold nucleus. Its impact parameter is (e²/4πε₀ = 1.44 MeV fm)",
+   "options": [
+    "14 fm",
+    "28 fm",
+    "140 fm",
+    "7 fm"
+   ],
+   "answer": 0,
+   "solution": [
+    "b = (2 × 79 × 1.44/(2 × 8)) cot 45° = 14.2 fm."
+   ]
+  },
+  {
+   "id": "mp4t3q8",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "For the same scattering angle, the kinetic energy is doubled. The impact parameter",
+   "options": [
+    "becomes 4 times smaller",
+    "does not change",
+    "halves",
+    "doubles"
+   ],
+   "answer": 2,
+   "solution": [
+    "b ∝ 1/K."
+   ]
+  },
+  {
+   "id": "mp4t3q9",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "The impact parameters for 60° and 120° (same beam and target) are in the ratio",
+   "options": [
+    "2 : 1",
+    "1 : 3",
+    "√3 : 1",
+    "3 : 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "cot 30°/cot 60° = √3/(1/√3) = 3."
+   ]
+  },
+  {
+   "id": "mp4t3q10",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "Alpha particles with an impact parameter smaller than b are scattered through angles",
+   "options": [
+    "smaller than θ(b)",
+    "equal to θ(b)",
+    "larger than θ(b)",
+    "of zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "Closer aim, larger turn."
+   ]
+  },
+  {
+   "id": "mp4t3q11",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "A proton and an alpha of the same kinetic energy have the same impact parameter with the same nucleus. tan(θ/2) for the proton is",
+   "options": [
+    "one fourth of that for the alpha",
+    "half that for the alpha",
+    "twice that for the alpha",
+    "the same"
+   ],
+   "answer": 1,
+   "solution": [
+    "tan(θ/2) = zZe²/(8πε₀Kb) ∝ z."
+   ]
+  },
+  {
+   "id": "mp4t3q12",
+   "unit": "Unit 22",
+   "topic": 3,
+   "question": "By classical physics Rutherford’s atom should",
+   "options": [
+    "collapse, because the circling electron radiates",
+    "be stable for ever",
+    "have no electrons",
+    "give sharp lines"
+   ],
+   "answer": 0,
+   "solution": [
+    "This was the problem that Bohr attacked."
+   ]
+  },
+  {
+   "id": "mp4t4q1",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "In Rutherford scattering the number of particles at angle θ is proportional to",
+   "options": [
+    "sin⁴(θ/2)",
+    "1/sin²(θ/2)",
+    "1/cos⁴(θ/2)",
+    "1/sin⁴(θ/2)"
+   ],
+   "answer": 3,
+   "solution": [
+    "This was checked from 5° to 150°."
+   ]
+  },
+  {
+   "id": "mp4t4q2",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "The number scattered depends on the kinetic energy as",
+   "options": [
+    "1/K²",
+    "K²",
+    "1/K",
+    "1/K⁴"
+   ],
+   "answer": 0,
+   "solution": [
+    "The factor (zZ/2K)²."
+   ]
+  },
+  {
+   "id": "mp4t4q3",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "The alphas are slowed to half their energy. The count at a fixed angle becomes",
+   "options": [
+    "16 times larger",
+    "4 times larger",
+    "2 times larger",
+    "4 times smaller"
+   ],
+   "answer": 1,
+   "solution": [
+    "N ∝ 1/K²."
+   ]
+  },
+  {
+   "id": "mp4t4q4",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "The foil thickness is doubled. The number at a given angle",
+   "options": [
+    "becomes √2 times larger",
+    "becomes 4 times larger",
+    "doubles",
+    "halves"
+   ],
+   "answer": 2,
+   "solution": [
+    "N ∝ t, which shows that each particle is scattered only once."
+   ]
+  },
+  {
+   "id": "mp4t4q5",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "How many times more alphas reach a detector at 60° than at 90°?",
+   "options": [
+    "4",
+    "2",
+    "1.5",
+    "16"
+   ],
+   "answer": 0,
+   "solution": [
+    "sin⁴45°/sin⁴30° = (1/4)/(1/16) = 4."
+   ]
+  },
+  {
+   "id": "mp4t4q6",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "For equal numbers of nuclei per unit area, the ratio of counts for gold (79) and silver (47) is about",
+   "options": [
+    "1.7",
+    "2.8",
+    "7.9",
+    "4.7"
+   ],
+   "answer": 1,
+   "solution": [
+    "(79/47)² = 2.83."
+   ]
+  },
+  {
+   "id": "mp4t4q7",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "In the experiments of Geiger and Marsden the energy of the alphas was changed by",
+   "options": [
+    "changing the foil angle",
+    "an electric generator",
+    "placing thin sheets of mica in the beam",
+    "cooling the source"
+   ],
+   "answer": 2,
+   "solution": [
+    "The alphas lose energy in the mica."
+   ]
+  },
+  {
+   "id": "mp4t4q8",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "Which of these was NOT one of the four tests of the Rutherford formula?",
+   "options": [
+    "Dependence on angle",
+    "Dependence on foil thickness",
+    "Dependence on Z",
+    "Dependence on the temperature of the foil"
+   ],
+   "answer": 3,
+   "solution": [
+    "The four are t, Z², K⁻² and sin⁻⁴(θ/2)."
+   ]
+  },
+  {
+   "id": "mp4t4q9",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "The detector is moved from 10 cm to 20 cm from the foil at the same angle. The number per unit area",
+   "options": [
+    "does not change",
+    "becomes 16 times smaller",
+    "becomes 4 times smaller",
+    "halves"
+   ],
+   "answer": 2,
+   "solution": [
+    "N ∝ 1/r²."
+   ]
+  },
+  {
+   "id": "mp4t4q10",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "The count at 90° is 100 per minute. At 180° it would be",
+   "options": [
+    "25 per minute",
+    "400 per minute",
+    "50 per minute",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "sin⁴45° = 1/4 and sin⁴90° = 1. The count falls to a quarter."
+   ]
+  },
+  {
+   "id": "mp4t4q11",
+   "unit": "Unit 22",
+   "topic": 4,
+   "question": "The number of nuclei per m³ in gold (19.3 g/cm³, 197 g/mol) is",
+   "options": [
+    "6.0 × 10²³",
+    "5.9 × 10²⁸",
+    "5.9 × 10²²",
+    "1.2 × 10²⁵"
+   ],
+   "answer": 1,
+   "solution": [
+    "19.3 × 6.02 × 10²³/197 = 5.9 × 10²² per cm³ = 5.9 × 10²⁸ per m³."
+   ]
+  },
+  {
+   "id": "mp4t5q1",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "At the distance of closest approach in a head-on collision",
+   "options": [
+    "the total energy is zero",
+    "the force is zero",
+    "the potential energy is zero",
+    "the kinetic energy is zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "All the kinetic energy has become potential energy."
+   ]
+  },
+  {
+   "id": "mp4t5q2",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "The distance of closest approach for a head-on collision is",
+   "options": [
+    "zZe/4πε₀K²",
+    "4πε₀K/zZe²",
+    "zZe²/4πε₀K",
+    "zZe²/8πε₀K"
+   ],
+   "answer": 2,
+   "solution": [
+    "Set K equal to zZe²/4πε₀d."
+   ]
+  },
+  {
+   "id": "mp4t5q3",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "An 8 MeV alpha flies head-on towards a gold nucleus. The closest distance is about",
+   "options": [
+    "28 fm",
+    "7 fm",
+    "280 fm",
+    "14 fm"
+   ],
+   "answer": 0,
+   "solution": [
+    "2 × 79 × 1.44/8 = 28.4 fm."
+   ]
+  },
+  {
+   "id": "mp4t5q4",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "The kinetic energy of the alpha is doubled. The distance of closest approach (head-on)",
+   "options": [
+    "doubles",
+    "halves",
+    "becomes √2 times smaller",
+    "becomes 4 times smaller"
+   ],
+   "answer": 1,
+   "solution": [
+    "d ∝ 1/K."
+   ]
+  },
+  {
+   "id": "mp4t5q5",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "A proton and an alpha with the same kinetic energy go head-on to the same nucleus. d_p/d_α is",
+   "options": [
+    "1",
+    "1/2",
+    "2",
+    "1/4"
+   ],
+   "answer": 1,
+   "solution": [
+    "d ∝ z."
+   ]
+  },
+  {
+   "id": "mp4t5q6",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "A proton and an alpha are accelerated through the same voltage. Their head-on distances from the same nucleus are in the ratio",
+   "options": [
+    "1 : 2",
+    "2 : 1",
+    "1 : 1",
+    "1 : 4"
+   ],
+   "answer": 2,
+   "solution": [
+    "K = zeV, so z cancels in d = zZe²/4πε₀K."
+   ]
+  },
+  {
+   "id": "mp4t5q7",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "For an impact parameter b that is not zero, the closest distance is",
+   "options": [
+    "smaller than d",
+    "equal to d",
+    "zero",
+    "larger than d"
+   ],
+   "answer": 3,
+   "solution": [
+    "r_min = (d/2)(1 + √(1 + 4b²/d²))."
+   ]
+  },
+  {
+   "id": "mp4t5q8",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "Which quantity, together with energy, is conserved and gives r_min for b ≠ 0?",
+   "options": [
+    "Angular momentum about the nucleus",
+    "Linear momentum of the alpha",
+    "Its potential energy",
+    "Speed of the alpha"
+   ],
+   "answer": 0,
+   "solution": [
+    "The force points along the line to the nucleus, so it has no torque."
+   ]
+  },
+  {
+   "id": "mp4t5q9",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "When the alpha is scattered through 90°, r_min is",
+   "options": [
+    "(1 + √2)d/2",
+    "2d",
+    "d",
+    "√2 d"
+   ],
+   "answer": 0,
+   "solution": [
+    "b = d/2 gives √(1 + 1) = √2."
+   ]
+  },
+  {
+   "id": "mp4t5q10",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "The Rutherford formula fails for fast alphas on light nuclei because",
+   "options": [
+    "gravity acts",
+    "the alpha reaches the nucleus and feels the nuclear force",
+    "the alpha becomes neutral",
+    "electrons stop the alpha"
+   ],
+   "answer": 1,
+   "solution": [
+    "r_min becomes as small as the nuclear radius."
+   ]
+  },
+  {
+   "id": "mp4t5q11",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "The energy needed for an alpha to touch a gold nucleus of radius 7.0 fm, taking the alpha as a point, is about",
+   "options": [
+    "3.3 MeV",
+    "330 MeV",
+    "33 MeV",
+    "8 MeV"
+   ],
+   "answer": 2,
+   "solution": [
+    "K = 227.5 MeV fm/7.0 fm = 32.5 MeV."
+   ]
+  },
+  {
+   "id": "mp4t5q12",
+   "unit": "Unit 22",
+   "topic": 5,
+   "question": "The closest distance of a particle with impact parameter b satisfies",
+   "options": [
+    "b = r_min − d",
+    "b² = d(r_min − d)",
+    "b² = r_min(r_min + d)",
+    "b² = r_min(r_min − d)"
+   ],
+   "answer": 3,
+   "solution": [
+    "From K = K b²/r² + K d/r."
+   ]
+  },
+  {
+   "id": "mp4t6q1",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "The spectrum of a hot solid is",
+   "options": [
+    "continuous",
+    "an absorption spectrum with few lines",
+    "a line spectrum",
+    "always dark"
+   ],
+   "answer": 0,
+   "solution": [
+    "All wavelengths are present."
+   ]
+  },
+  {
+   "id": "mp4t6q2",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "A gas at low pressure in a discharge tube gives",
+   "options": [
+    "white light",
+    "no light",
+    "a line spectrum",
+    "a continuous spectrum"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each line is one definite wavelength."
+   ]
+  },
+  {
+   "id": "mp4t6q3",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "Dark lines on a bright background are",
+   "options": [
+    "a diffraction error",
+    "an absorption spectrum",
+    "an emission spectrum",
+    "a continuous spectrum"
+   ],
+   "answer": 1,
+   "solution": [
+    "A cool gas takes out certain wavelengths."
+   ]
+  },
+  {
+   "id": "mp4t6q4",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "For the same gas, the number of absorption lines compared with emission lines is",
+   "options": [
+    "larger",
+    "zero in every range",
+    "always equal",
+    "smaller"
+   ],
+   "answer": 3,
+   "solution": [
+    "A cold gas absorbs only from its ground state."
+   ]
+  },
+  {
+   "id": "mp4t6q5",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "Line spectra are used to identify elements because",
+   "options": [
+    "all elements have the same lines",
+    "each element has its own set of lines",
+    "lines depend only on temperature",
+    "lines depend on the shape of the tube"
+   ],
+   "answer": 1,
+   "solution": [
+    "A fingerprint of the element."
+   ]
+  },
+  {
+   "id": "mp4t6q6",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "The dark lines in sunlight are due to",
+   "options": [
+    "holes in the Sun",
+    "sunspots only",
+    "cooler gas in the outer layers of the Sun",
+    "the Moon"
+   ],
+   "answer": 2,
+   "solution": [
+    "They are called Fraunhofer lines."
+   ]
+  },
+  {
+   "id": "mp4t6q7",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "Which element was first found in the light of the Sun?",
+   "options": [
+    "Neon",
+    "Hydrogen",
+    "Mercury",
+    "Helium"
+   ],
+   "answer": 3,
+   "solution": [
+    "An unknown yellow line in 1868."
+   ]
+  },
+  {
+   "id": "mp4t6q8",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "The photon of the sodium line at 589 nm has the energy",
+   "options": [
+    "2.1 eV",
+    "21 eV",
+    "4.9 eV",
+    "0.21 eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "1240/589 = 2.105 eV."
+   ]
+  },
+  {
+   "id": "mp4t6q9",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "The two sodium D lines, 589.0 and 589.6 nm, differ in energy by about",
+   "options": [
+    "0.21 meV",
+    "21 meV",
+    "2.1 eV",
+    "2.1 meV"
+   ],
+   "answer": 3,
+   "solution": [
+    "ΔE = hcΔλ/λ² = 1240 × 0.6/589.3² = 2.1 × 10⁻³ eV."
+   ]
+  },
+  {
+   "id": "mp4t6q10",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "A sharp spectral line tells us that the atom has",
+   "options": [
+    "a continuous range of energies",
+    "a definite temperature",
+    "definite energy levels",
+    "no electrons"
+   ],
+   "answer": 2,
+   "solution": [
+    "hf is the difference of two fixed energies."
+   ]
+  },
+  {
+   "id": "mp4t6q11",
+   "unit": "Unit 23",
+   "topic": 6,
+   "question": "White light passes through cold hydrogen gas. In the visible range you see",
+   "options": [
+    "no dark lines",
+    "bright lines",
+    "dark lines at 656 and 486 nm",
+    "no light"
+   ],
+   "answer": 0,
+   "solution": [
+    "Cold hydrogen absorbs only ultraviolet lines (the Lyman series)."
+   ]
+  },
+  {
+   "id": "mp4t7q1",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "In which part of the spectrum is the Lyman series?",
+   "options": [
+    "Visible",
+    "Radio",
+    "Infrared",
+    "Ultraviolet"
+   ],
+   "answer": 3,
+   "solution": [
+    "91 to 122 nm."
+   ]
+  },
+  {
+   "id": "mp4t7q2",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "The shortest wavelength in the Balmer series is",
+   "options": [
+    "365 nm",
+    "656 nm",
+    "122 nm",
+    "410 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "The series limit n₀²/R = 4 × 91.13 nm = 364.5 nm."
+   ]
+  },
+  {
+   "id": "mp4t7q3",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "The first line of the Balmer series is at 656 nm. The second is at",
+   "options": [
+    "434 nm",
+    "486 nm",
+    "365 nm",
+    "410 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "364.5 × 16/12 = 486 nm."
+   ]
+  },
+  {
+   "id": "mp4t7q4",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "The series of hydrogen that is in the visible range was described by",
+   "options": [
+    "Pfund",
+    "Paschen",
+    "Balmer",
+    "Lyman"
+   ],
+   "answer": 2,
+   "solution": [
+    "In 1885."
+   ]
+  },
+  {
+   "id": "mp4t7q5",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "The ratio of the longest to the shortest wavelength in the Lyman series is",
+   "options": [
+    "4/3",
+    "2",
+    "3/4",
+    "9/5"
+   ],
+   "answer": 0,
+   "solution": [
+    "1/R(1 − 1/4) divided by 1/R = 4/3."
+   ]
+  },
+  {
+   "id": "mp4t7q6",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "The ratio of the longest wavelength of the Balmer series to that of the Lyman series is",
+   "options": [
+    "5/27",
+    "4",
+    "9/4",
+    "27/5"
+   ],
+   "answer": 3,
+   "solution": [
+    "(36/5)/(4/3) = 108/20 = 27/5."
+   ]
+  },
+  {
+   "id": "mp4t7q7",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "According to the Ritz combination principle",
+   "options": [
+    "wavelengths of lines add up",
+    "lines never overlap",
+    "frequencies of some pairs of lines add up to the frequency of another line",
+    "all lines have equal strength"
+   ],
+   "answer": 2,
+   "solution": [
+    "1/λ also adds, but λ does not."
+   ]
+  },
+  {
+   "id": "mp4t7q8",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "The first Lyman line has f = 24.67 × 10¹⁴ Hz and the first Balmer line 4.57 × 10¹⁴ Hz. The second Lyman line has",
+   "options": [
+    "20.10 × 10¹⁴ Hz",
+    "29.24 × 10¹⁴ Hz",
+    "24.67 × 10¹⁴ Hz",
+    "14.62 × 10¹⁴ Hz"
+   ],
+   "answer": 1,
+   "solution": [
+    "(3 → 2) + (2 → 1) = (3 → 1), so the frequencies add."
+   ]
+  },
+  {
+   "id": "mp4t7q9",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "The Paschen series limit is 820.1 nm. Its longest wavelength is",
+   "options": [
+    "1094 nm",
+    "1875 nm",
+    "820 nm",
+    "1281 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "820.1 × 16/(16 − 9) = 1875 nm."
+   ]
+  },
+  {
+   "id": "mp4t7q10",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "How many lines of the Balmer series have wavelengths longer than 400 nm?",
+   "options": [
+    "infinitely many",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "solution": [
+    "656, 486, 434, 410 nm. The next is 397 nm."
+   ]
+  },
+  {
+   "id": "mp4t7q11",
+   "unit": "Unit 23",
+   "topic": 7,
+   "question": "A hydrogen line has λ = 1/R × 16/3, with R the Rydberg constant. It belongs to the transition",
+   "options": [
+    "4 → 2",
+    "4 → 1",
+    "3 → 2",
+    "4 → 3"
+   ],
+   "answer": 0,
+   "solution": [
+    "1/4 − 1/16 = 3/16."
+   ]
+  },
+  {
+   "id": "mp4t8q1",
    "unit": "Unit 24",
+   "topic": 8,
+   "question": "Bohr’s condition for the allowed orbits is",
+   "options": [
+    "mv = nħ",
+    "mvr² = nħ",
+    "mvr = nh",
+    "mvr = nħ"
+   ],
+   "answer": 3,
+   "solution": [
+    "The angular momentum comes in steps of ħ."
+   ]
+  },
+  {
+   "id": "mp4t8q2",
+   "unit": "Unit 24",
+   "topic": 8,
+   "question": "The radius of the n = 3 orbit of hydrogen is",
+   "options": [
+    "0.476 nm",
+    "0.0529 nm",
+    "0.159 nm",
+    "0.212 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "9 × 0.0529 nm."
+   ]
+  },
+  {
+   "id": "mp4t8q3",
+   "unit": "Unit 24",
+   "topic": 8,
    "question": "How much energy is needed to ionize hydrogen from the n = 2 level?",
    "options": [
     "13.6 eV",
@@ -167,99 +1595,1051 @@
    ],
    "answer": 2,
    "solution": [
-    "E₂ = −13.6/4 = −3.4 eV, so 3.4 eV brings it to zero"
+    "|E₂| = 13.6/4."
    ]
   },
   {
-   "id": "bh3",
+   "id": "mp4t8q4",
    "unit": "Unit 24",
-   "question": "What is the radius of the n = 3 Bohr orbit?",
+   "topic": 8,
+   "question": "The energy of the electron in a hydrogen atom is −1.51 eV. Its angular momentum is",
    "options": [
-    "0.159 nm",
-    "0.476 nm",
-    "0.0529 nm",
-    "0.212 nm"
+    "1.05 × 10⁻³⁴ J s",
+    "3.16 × 10⁻³⁴ J s",
+    "6.63 × 10⁻³⁴ J s",
+    "2.11 × 10⁻³⁴ J s"
    ],
    "answer": 1,
    "solution": [
-    "r₃ = 9a₀ = 9 × 0.0529 ≈ 0.476 nm"
+    "n² = 13.6/1.51 = 9, n = 3, L = 3ħ."
    ]
   },
   {
-   "id": "bh4",
-   "unit": "Unit 25",
-   "question": "In the Franck–Hertz experiment with mercury, what wavelength of light is emitted?",
+   "id": "mp4t8q5",
+   "unit": "Unit 24",
+   "topic": 8,
+   "question": "In a Bohr orbit the kinetic energy K, the potential energy U and the total energy E obey",
    "options": [
-    "4.9 nm",
-    "253 nm",
-    "490 nm",
-    "656 nm"
+    "K = −E and U = 2E",
+    "K = −2E and U = 3E",
+    "K = 2E and U = −E",
+    "K = E and U = 0"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
-    "Mercury's first excitation is 4.9 eV",
-    "λ = 1240/4.9 ≈ 253 nm, in the ultraviolet"
+    "Because mv²/r equals the Coulomb force, U = −2K."
    ]
   },
   {
-   "id": "bh5",
-   "unit": "Unit 23",
-   "question": "In which part of the spectrum is the Lyman series?",
+   "id": "mp4t8q6",
+   "unit": "Unit 24",
+   "topic": 8,
+   "question": "The electron goes to a higher Bohr orbit. Its kinetic energy",
    "options": [
-    "Infrared",
-    "Visible",
-    "Ultraviolet",
-    "Radio"
+    "decreases, and its total energy decreases",
+    "increases, and its total energy increases",
+    "decreases, and its total energy increases",
+    "does not change"
    ],
    "answer": 2,
    "solution": [
-    "Lyman lines end on n = 1: energies 10.2 to 13.6 eV, wavelengths 91 to 122 nm"
+    "K = 13.6/n² eV and E = −13.6/n² eV."
    ]
   },
   {
-   "id": "bh6",
+   "id": "mp4t8q7",
    "unit": "Unit 24",
+   "topic": 8,
+   "question": "The speed of the electron in the n-th orbit is proportional to",
+   "options": [
+    "n²",
+    "n",
+    "1/n²",
+    "1/n"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = nħ/mr and r ∝ n²."
+   ]
+  },
+  {
+   "id": "mp4t8q8",
+   "unit": "Unit 24",
+   "topic": 8,
+   "question": "The time for one turn in the n-th orbit is proportional to",
+   "options": [
+    "n",
+    "n³",
+    "1/n³",
+    "n²"
+   ],
+   "answer": 1,
+   "solution": [
+    "T = 2πr/v ∝ n²/(1/n)."
+   ]
+  },
+  {
+   "id": "mp4t8q9",
+   "unit": "Unit 24",
+   "topic": 8,
+   "question": "The number of de Broglie waves that fit around the n-th Bohr orbit is",
+   "options": [
+    "2n",
+    "n",
+    "n²",
+    "1/n"
+   ],
+   "answer": 1,
+   "solution": [
+    "2πr = nλ is the same as mvr = nħ."
+   ]
+  },
+  {
+   "id": "mp4t8q10",
+   "unit": "Unit 24",
+   "topic": 8,
+   "question": "The speed of the electron in the first orbit of hydrogen, divided by c, is about",
+   "options": [
+    "1/2",
+    "1/1836",
+    "1/137",
+    "1/13.6"
+   ],
+   "answer": 2,
+   "solution": [
+    "e²/4πε₀ħc = 1/137, called the fine-structure constant."
+   ]
+  },
+  {
+   "id": "mp4t8q11",
+   "unit": "Unit 24",
+   "topic": 8,
+   "question": "The excitation energy of the n = 3 state of hydrogen is",
+   "options": [
+    "12.1 eV",
+    "1.51 eV",
+    "10.2 eV",
+    "13.6 eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "−1.51 − (−13.60) = 12.09 eV."
+   ]
+  },
+  {
+   "id": "mp4t8q12",
+   "unit": "Unit 24",
+   "topic": 8,
+   "question": "The ratio of the areas of the orbits n = 2 and n = 1 is",
+   "options": [
+    "2 : 1",
+    "8 : 1",
+    "4 : 1",
+    "16 : 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "Area ∝ r² ∝ n⁴."
+   ]
+  },
+  {
+   "id": "mp4t9q1",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "What wavelength does hydrogen give out in the 3 → 2 transition?",
+   "options": [
+    "122 nm",
+    "656 nm",
+    "486 nm",
+    "1875 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "ΔE = 13.6(1/4 − 1/9) = 1.89 eV. λ = 1240/1.89 = 656 nm."
+   ]
+  },
+  {
+   "id": "mp4t9q2",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "A transition that gives an ultraviolet line of hydrogen is",
+   "options": [
+    "2 → 1",
+    "5 → 4",
+    "3 → 2",
+    "4 → 3"
+   ],
+   "answer": 0,
+   "solution": [
+    "10.2 eV, 122 nm."
+   ]
+  },
+  {
+   "id": "mp4t9q3",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "Cold hydrogen gas absorbs only the Lyman series because",
+   "options": [
+    "its atoms are ionized",
+    "it has no other levels",
+    "visible light is too strong",
+    "its atoms are in the n = 1 state"
+   ],
+   "answer": 3,
+   "solution": [
+    "Absorption must start from n = 1."
+   ]
+  },
+  {
+   "id": "mp4t9q4",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "Which photon can be absorbed by a hydrogen atom in its ground state?",
+   "options": [
+    "12.5 eV",
+    "9.0 eV",
+    "12.09 eV",
+    "11.0 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "E₃ − E₁ = 12.09 eV. The others fit no level and are below 13.6 eV."
+   ]
+  },
+  {
+   "id": "mp4t9q5",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "A photon of 15.6 eV hits a hydrogen atom in the ground state. The electron leaves with",
+   "options": [
+    "15.6 eV",
+    "13.6 eV",
+    "2.0 eV",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "15.6 − 13.6."
+   ]
+  },
+  {
+   "id": "mp4t9q6",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "A large number of hydrogen atoms is excited to n = 4. How many different lines can they give?",
+   "options": [
+    "6",
+    "10",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "solution": [
+    "n(n − 1)/2 = 6."
+   ]
+  },
+  {
+   "id": "mp4t9q7",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "One hydrogen atom in the state n = 4 returns to the ground state. The largest number of photons it can give is",
+   "options": [
+    "1",
+    "3",
+    "6",
+    "4"
+   ],
+   "answer": 1,
+   "solution": [
+    "4 → 3 → 2 → 1."
+   ]
+  },
+  {
+   "id": "mp4t9q8",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "Bohr’s formula for the Rydberg constant contains",
+   "options": [
+    "a number that must be measured from the spectrum",
+    "the temperature of the gas",
+    "the size of the tube",
+    "m, e, ħ, c and ε₀ only"
+   ],
+   "answer": 3,
+   "solution": [
+    "R∞ = me⁴/64π³ε₀²ħ³c. This was the success of the model."
+   ]
+  },
+  {
+   "id": "mp4t9q9",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "The series limit of the Lyman series is 91.1 nm. That of the Paschen series is",
+   "options": [
+    "364 nm",
+    "273 nm",
+    "820 nm",
+    "91.1 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ_limit = n₀²/R = 9 × 91.13 nm."
+   ]
+  },
+  {
+   "id": "mp4t9q10",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "In which hydrogen transition is the photon energy the largest?",
+   "options": [
+    "∞ → 2",
+    "5 → 2",
+    "4 → 3",
+    "2 → 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "2 → 1 gives 10.2 eV, but ∞ → 2 only 3.4 eV."
+   ]
+  },
+  {
+   "id": "mp4t9q11",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "A ground-state hydrogen atom absorbs 12.75 eV. It is then in the state",
+   "options": [
+    "n = 3",
+    "n = 4",
+    "n = 2",
+    "n = 5"
+   ],
+   "answer": 1,
+   "solution": [
+    "−13.6 + 12.75 = −0.85 eV = −13.6/16 eV."
+   ]
+  },
+  {
+   "id": "mp4t9q12",
+   "unit": "Unit 24",
+   "topic": 9,
+   "question": "In a quantum treatment of hydrogen without spin and relativity, the energy of the state with quantum numbers n, l, m",
+   "options": [
+    "depends on n only",
+    "depends on l and m",
+    "depends on n and l",
+    "depends on n, l and m"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = −13.6/n² eV, the same as Bohr’s result, for every l and m."
+   ],
+   "pyq": "CSIR-NET June 2011"
+  },
+  {
+   "id": "mp4t10q1",
+   "unit": "Unit 24",
+   "topic": 10,
    "question": "What is the ground-state energy of He⁺ (Z = 2)?",
    "options": [
-    "−13.6 eV",
     "−27.2 eV",
+    "−13.6 eV",
     "−54.4 eV",
     "−6.8 eV"
    ],
    "answer": 2,
    "solution": [
-    "E₁ = −13.6 Z² = −13.6 × 4 = −54.4 eV"
+    "−13.6 × 4."
    ]
   },
   {
-   "id": "bh7",
-   "unit": "Unit 23",
-   "question": "What is the shortest wavelength in the Balmer series?",
+   "id": "mp4t10q2",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "The radius of the n-th orbit of a one-electron ion is",
    "options": [
-    "365 nm",
-    "410 nm",
-    "656 nm",
-    "122 nm"
+    "a₀n/Z",
+    "a₀Z/n²",
+    "a₀n²Z",
+    "a₀n²/Z"
+   ],
+   "answer": 3,
+   "solution": [
+    "A stronger pull gives a smaller orbit."
+   ]
+  },
+  {
+   "id": "mp4t10q3",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "The first Lyman line of hydrogen is at 121.5 nm. For Li²⁺ it is at",
+   "options": [
+    "13.5 nm",
+    "40.5 nm",
+    "1094 nm",
+    "121.5 nm"
    ],
    "answer": 0,
    "solution": [
-    "The series limit is n = ∞ → 2: ΔE = 3.4 eV",
-    "λ = 1240/3.4 ≈ 365 nm"
+    "λ ∝ 1/Z² = 1/9."
    ]
   },
   {
-   "id": "bh8",
-   "unit": "Units 26 to 27",
-   "question": "Which of these could the Bohr model NOT explain?",
+   "id": "mp4t10q4",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "Which ion has the n = 2 orbit of the same radius as the first orbit of hydrogen?",
    "options": [
-    "The hydrogen Balmer lines",
-    "The Rydberg constant",
-    "The spectrum of helium",
-    "Hydrogen's ionization energy"
+    "Li⁺",
+    "Be³⁺",
+    "He⁺",
+    "Li²⁺"
+   ],
+   "answer": 1,
+   "solution": [
+    "n²/Z = 1 with n = 2 needs Z = 4."
+   ]
+  },
+  {
+   "id": "mp4t10q5",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "The 6 → 4 line of He⁺ has nearly the same wavelength as which hydrogen line?",
+   "options": [
+    "4 → 2",
+    "2 → 1",
+    "3 → 2",
+    "6 → 4"
    ],
    "answer": 2,
    "solution": [
-    "The model works only for one-electron systems; electron–electron interactions in helium are beyond it"
+    "4(1/16 − 1/36) = 1/4 − 1/9."
+   ]
+  },
+  {
+   "id": "mp4t10q6",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "Bohr’s formulas do NOT hold for",
+   "options": [
+    "Be³⁺",
+    "He",
+    "He⁺",
+    "Li²⁺"
+   ],
+   "answer": 1,
+   "solution": [
+    "Neutral helium has two electrons."
+   ]
+  },
+  {
+   "id": "mp4t10q7",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "The speed of the electron in the first orbit of Li²⁺, compared with that in hydrogen, is",
+   "options": [
+    "3 times smaller",
+    "the same",
+    "9 times larger",
+    "3 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "v ∝ Z/n."
+   ]
+  },
+  {
+   "id": "mp4t10q8",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "The energy needed to remove the electron from the n = 2 level of He⁺ is",
+   "options": [
+    "13.6 eV",
+    "27.2 eV",
+    "54.4 eV",
+    "3.4 eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "13.6 × 4/4 = 13.6 eV."
+   ]
+  },
+  {
+   "id": "mp4t10q9",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "The two longest wavelengths of the series ending on n = 2 in Be³⁺ are",
+   "options": [
+    "656 and 486 nm",
+    "10.3 and 7.6 nm",
+    "164 and 122 nm",
+    "41.0 and 30.4 nm"
+   ],
+   "answer": 3,
+   "solution": [
+    "Divide 656.1 and 486.0 nm by 16."
+   ]
+  },
+  {
+   "id": "mp4t10q10",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "The ionization energy of an ion with one electron is 122.4 eV. Its Z is",
+   "options": [
+    "3",
+    "9",
+    "4",
+    "2"
+   ],
+   "answer": 0,
+   "solution": [
+    "122.4/13.6 = 9 = Z²."
+   ]
+  },
+  {
+   "id": "mp4t10q11",
+   "unit": "Unit 24",
+   "topic": 10,
+   "question": "The minimum energy to remove both electrons from helium is 79.0 eV. The energy to remove the first is",
+   "options": [
+    "54.4 eV",
+    "13.6 eV",
+    "24.6 eV",
+    "39.5 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "The second needs 54.4 eV (He⁺). 79.0 − 54.4 = 24.6 eV."
+   ]
+  },
+  {
+   "id": "mp4t11q1",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "The Franck–Hertz experiment proves that",
+   "options": [
+    "atoms have a nucleus",
+    "electrons are waves",
+    "light is a wave",
+    "atoms have discrete energy levels"
+   ],
+   "answer": 3,
+   "solution": [
+    "Electrons lose energy only in fixed amounts."
+   ]
+  },
+  {
+   "id": "mp4t11q2",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "In the Franck–Hertz experiment with mercury, the light given out has the wavelength",
+   "options": [
+    "254 nm",
+    "4.9 nm",
+    "656 nm",
+    "490 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "1240/4.9 = 253 nm."
+   ]
+  },
+  {
+   "id": "mp4t11q3",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "The current in the mercury tube drops each time the voltage rises by",
+   "options": [
+    "13.6 V",
+    "10.2 V",
+    "4.9 V",
+    "2.1 V"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is the first excitation energy of mercury in volts."
+   ]
+  },
+  {
+   "id": "mp4t11q4",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "Below 4.9 V, the collisions of electrons with mercury atoms are",
+   "options": [
+    "always ionizing",
+    "elastic",
+    "inelastic",
+    "impossible"
+   ],
+   "answer": 1,
+   "solution": [
+    "The atom has no level that it could reach."
+   ]
+  },
+  {
+   "id": "mp4t11q5",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "Why is the plate at a slightly lower voltage than the grid?",
+   "options": [
+    "To make light",
+    "To heat the gas",
+    "To stop electrons that have lost their energy",
+    "To speed up the electrons"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only electrons with more than eV₀ reach the plate."
+   ]
+  },
+  {
+   "id": "mp4t11q6",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "The voltage in a mercury tube is 16 V. The largest number of atoms that one electron can excite is",
+   "options": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "16/4.9 = 3.3."
+   ]
+  },
+  {
+   "id": "mp4t11q7",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "With atomic hydrogen in the tube the drops would be separated by",
+   "options": [
+    "10.2 V",
+    "3.4 V",
+    "4.9 V",
+    "13.6 V"
+   ],
+   "answer": 0,
+   "solution": [
+    "The step from n = 1 to n = 2."
+   ]
+  },
+  {
+   "id": "mp4t11q8",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "A gas gives drops 2.1 V apart. The wavelength of its light is about",
+   "options": [
+    "210 nm",
+    "590 nm",
+    "1180 nm",
+    "254 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "1240/2.1 = 590 nm, the yellow light of sodium."
+   ]
+  },
+  {
+   "id": "mp4t11q9",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "The best value of the excitation energy comes from",
+   "options": [
+    "the voltage of the first drop",
+    "the distance between two drops",
+    "the largest current",
+    "the retarding voltage"
+   ],
+   "answer": 1,
+   "solution": [
+    "A contact voltage shifts the whole curve but not the distances."
+   ]
+  },
+  {
+   "id": "mp4t11q10",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "An electron of 5.5 eV excites a mercury atom at rest. It leaves with about",
+   "options": [
+    "4.9 eV",
+    "0",
+    "0.6 eV",
+    "5.5 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "5.5 − 4.9."
+   ]
+  },
+  {
+   "id": "mp4t11q11",
+   "unit": "Unit 25",
+   "topic": 11,
+   "question": "In an elastic head-on collision an electron can give a mercury atom at most about this part of its energy",
+   "options": [
+    "10⁻⁵",
+    "1/2",
+    "10⁻²",
+    "all of it"
+   ],
+   "answer": 0,
+   "solution": [
+    "4m/M = 4/(200.6 × 1823) = 1.1 × 10⁻⁵."
+   ]
+  },
+  {
+   "id": "mp4t12q1",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "The correspondence principle says that quantum results become classical results when",
+   "options": [
+    "the quantum numbers are small",
+    "the temperature is low",
+    "the speed is large",
+    "the quantum numbers are large"
+   ],
+   "answer": 3,
+   "solution": [
+    "Classical physics works for large systems."
+   ]
+  },
+  {
+   "id": "mp4t12q2",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "Who stated the correspondence principle?",
+   "options": [
+    "De Broglie",
+    "Rutherford",
+    "Bohr",
+    "Einstein"
+   ],
+   "answer": 2,
+   "solution": [
+    "He used it as a guide to the new theory."
+   ]
+  },
+  {
+   "id": "mp4t12q3",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "For large n, the frequency of the photon of the jump n → n − 1 in hydrogen equals",
+   "options": [
+    "the frequency of Lyman alpha",
+    "the frequency of rotation of the electron",
+    "twice the rotation frequency",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Both become (2 × 13.6 eV/h)/n³."
+   ]
+  },
+  {
+   "id": "mp4t12q4",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "The rotation frequency in the n-th Bohr orbit is proportional to",
+   "options": [
+    "1/n³",
+    "n³",
+    "1/n²",
+    "1/n"
+   ],
+   "answer": 0,
+   "solution": [
+    "f = v/2πr with v ∝ 1/n and r ∝ n²."
+   ]
+  },
+  {
+   "id": "mp4t12q5",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "For n = 2 → 1, the photon frequency divided by the rotation frequency in n = 2 is",
+   "options": [
+    "8",
+    "1",
+    "3",
+    "1.5"
+   ],
+   "answer": 2,
+   "solution": [
+    "(2n − 1)n/2(n − 1)² = 3 × 2/2 = 3."
+   ]
+  },
+  {
+   "id": "mp4t12q6",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "At n = 100, the photon and the rotation frequencies differ by about",
+   "options": [
+    "0.15 %",
+    "15 %",
+    "50 %",
+    "1.5 %"
+   ],
+   "answer": 3,
+   "solution": [
+    "3/2n = 0.015."
+   ]
+  },
+  {
+   "id": "mp4t12q7",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "The spacing between neighbouring levels of hydrogen at large n is about",
+   "options": [
+    "2 × 13.6/n³ eV",
+    "13.6/n² eV",
+    "13.6/n eV",
+    "13.6 n eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "dE/dn of −13.6/n²."
+   ]
+  },
+  {
+   "id": "mp4t12q8",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "The frequency of the jump n → n − 2 at large n is, compared with the rotation frequency,",
+   "options": [
+    "4 times",
+    "2 times",
+    "equal",
+    "half"
+   ],
+   "answer": 1,
+   "solution": [
+    "ΔE ≈ 2 × (2 × 13.6/n³). It matches the second harmonic of the classical radiation."
+   ]
+  },
+  {
+   "id": "mp4t12q9",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "Which is another example of the same idea?",
+   "options": [
+    "E = mc²",
+    "mvr = nħ",
+    "λ = h/p",
+    "γmv becomes mv for v ≪ c"
+   ],
+   "answer": 3,
+   "solution": [
+    "A new theory must give the old results in the old region."
+   ]
+  },
+  {
+   "id": "mp4t12q10",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "Why do we not see the quantum steps of a swinging pendulum?",
+   "options": [
+    "A pendulum has no energy",
+    "The quantum number is huge, so the steps are far too small",
+    "The steps are too large",
+    "A pendulum is not a wave"
+   ],
+   "answer": 1,
+   "solution": [
+    "For E = 1 J and f = 1 Hz, n = E/hf is about 10³³."
+   ]
+  },
+  {
+   "id": "mp4t12q11",
+   "unit": "Unit 26",
+   "topic": 12,
+   "question": "The jump 110 → 109 in hydrogen gives a photon of about",
+   "options": [
+    "5 GHz (radio wave)",
+    "5 × 10¹⁴ Hz (light)",
+    "5 × 10¹⁸ Hz (X-ray)",
+    "5 MHz"
+   ],
+   "answer": 0,
+   "solution": [
+    "f ≈ 6.58 × 10¹⁵/109.5³ = 5.0 × 10⁹ Hz."
+   ]
+  },
+  {
+   "id": "mp4t13q1",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "Which of these could the Bohr model NOT explain?",
+   "options": [
+    "The Rydberg constant",
+    "The spectrum of helium",
+    "The ionization energy of hydrogen",
+    "The hydrogen Balmer lines"
+   ],
+   "answer": 1,
+   "solution": [
+    "It cannot treat two electrons."
+   ]
+  },
+  {
+   "id": "mp4t13q2",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "In the ground state of hydrogen the angular momentum is really",
+   "options": [
+    "ħ, as in Bohr’s model",
+    "ħ/2, as in Bohr’s model",
+    "2ħ",
+    "0, while Bohr’s model gives ħ"
+   ],
+   "answer": 3,
+   "solution": [
+    "Experiments agree with L = 0 for the orbital motion."
+   ]
+  },
+  {
+   "id": "mp4t13q3",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "Bohr’s flat orbit breaks the uncertainty relation because",
+   "options": [
+    "both z and p_z would be exactly zero",
+    "the electron is too fast",
+    "both x and y would be zero",
+    "the energy is negative"
+   ],
+   "answer": 0,
+   "solution": [
+    "Then Δz Δp_z = 0, less than ħ/2."
+   ]
+  },
+  {
+   "id": "mp4t13q4",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "To allow for the motion of the nucleus, the electron mass is replaced by",
+   "options": [
+    "m_e + M",
+    "√(m_eM)",
+    "m_eM/(m_e + M)",
+    "M/m_e"
+   ],
+   "answer": 2,
+   "solution": [
+    "The reduced mass."
+   ]
+  },
+  {
+   "id": "mp4t13q5",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "With the motion of the nucleus, the wavelengths of hydrogen become",
+   "options": [
+    "unchanged",
+    "about 5 % longer",
+    "about 0.05 % longer",
+    "about 0.05 % shorter"
+   ],
+   "answer": 2,
+   "solution": [
+    "R = R∞/(1 + mₑ/M) is smaller, so λ is larger by the part mₑ/M = 1/1836."
+   ]
+  },
+  {
+   "id": "mp4t13q6",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "The Rydberg constant for deuterium, compared with ordinary hydrogen, is",
+   "options": [
+    "exactly equal",
+    "slightly larger",
+    "twice as large",
+    "slightly smaller"
+   ],
+   "answer": 1,
+   "solution": [
+    "A heavier nucleus moves less, so the reduced mass is nearer to mₑ."
+   ]
+  },
+  {
+   "id": "mp4t13q7",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "The ground state energy of positronium (an electron bound to a positron) is",
+   "options": [
+    "−6.8 eV",
+    "+6.8 eV",
+    "−27.2 eV",
+    "−13.6 eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "The reduced mass is mₑ/2, so the energy is halved."
+   ],
+   "pyq": "CSIR-NET December 2011"
+  },
+  {
+   "id": "mp4t13q8",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "The electron in hydrogen is replaced by a muon, about 200 times heavier. Allowing for the reduced mass, the longest wavelength of the Lyman series is about",
+   "options": [
+    "5.62 Å",
+    "13.3 Å",
+    "3.75 Å",
+    "6.67 Å"
+   ],
+   "answer": 3,
+   "solution": [
+    "Reduced mass: 200 × 1836/2036 ≈ 180 mₑ.",
+    "λ = 1215 Å/180 ≈ 6.7 Å."
+   ],
+   "pyq": "CSIR-NET June 2013"
+  },
+  {
+   "id": "mp4t13q9",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "The radius of the ground state of positronium (distance between the two particles) is",
+   "options": [
+    "a₀/2",
+    "a₀",
+    "4a₀",
+    "2a₀"
+   ],
+   "answer": 3,
+   "solution": [
+    "The radius goes as 1/(reduced mass)."
+   ]
+  },
+  {
+   "id": "mp4t13q10",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "Close pairs of lines (doublets) in the spectrum of hydrogen are due to",
+   "options": [
+    "the spin of the electron, which is not in Bohr’s model",
+    "two kinds of hydrogen atoms in the tube",
+    "the motion of the tube",
+    "the air"
+   ],
+   "answer": 0,
+   "solution": [
+    "Fine structure."
+   ]
+  },
+  {
+   "id": "mp4t13q11",
+   "unit": "Unit 27",
+   "topic": 13,
+   "question": "Which idea of Bohr is still true in quantum mechanics?",
+   "options": [
+    "L = ħ in the ground state",
+    "Sharp circular orbits",
+    "Stationary states and jumps with hf = E₁ − E₂",
+    "The electron at a fixed distance a₀"
+   ],
+   "answer": 2,
+   "solution": [
+    "The orbits are gone, but the levels and the jumps remain."
    ]
   }
  ]

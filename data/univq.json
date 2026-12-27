@@ -3612,5 +3612,1138 @@
    "question": "Discuss bioinspired adhesion. Explain the structure of the gecko foot, the part played by van der Waals forces and why many small contacts hold better than one large contact.",
    "topic": 12
   }
+ ],
+ "PHY4CJ205-2": [
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State de Broglie’s hypothesis. Write the expression for the wavelength of a matter wave.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the wave nature of a cricket ball not seen?",
+   "topic": 1,
+   "hint": "λ is about 10⁻³⁴ m, far smaller than any opening."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the de Broglie wavelength of an electron accelerated through V volts is 1.226/√V nm. Find it for 100 V and 400 V.",
+   "topic": 1,
+   "hint": "0.123 nm; 0.0613 nm."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the de Broglie wavelength of (a) a neutron at 300 K with K = (3/2)k_BT and (b) an electron of 100 MeV.",
+   "topic": 1,
+   "hint": "0.145 nm; 12 fm (use the relativistic momentum)."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain de Broglie’s hypothesis. Obtain expressions for the wavelength of a particle in terms of its kinetic energy, for slow and for relativistic particles, and discuss when the wave nature can be observed.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give three experimental evidences for de Broglie waves.",
+   "topic": 2,
+   "hint": "Davisson–Germer reflection from nickel, G. P. Thomson’s rings from a foil, neutron (or proton) diffraction, or a double slit with electrons."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why did G. P. Thomson obtain rings and not spots?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In the Davisson–Germer experiment 54 V electrons gave a peak at 50° from a nickel surface with d = 0.215 nm. Show that this agrees with de Broglie’s relation.",
+   "topic": 2,
+   "hint": "0.165 nm and 0.167 nm."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Protons of 1 GeV are scattered by oxygen nuclei of radius 3 fm. Find the wavelength and the angle of the first diffraction minimum.",
+   "topic": 2,
+   "hint": "0.73 fm; 8.5°."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the Davisson–Germer experiment with a diagram. Show how its results confirm de Broglie’s hypothesis, and mention other diffraction experiments with particles.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the expression for the fringe spacing in a double-slit experiment with particles and explain the symbols.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is seen on the screen when electrons pass a double slit one at a time?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Neutrons of kinetic energy 0.24 meV pass two slits 126 μm apart. The fringes on a detector 5 m away are 75 μm apart. Compare the measured wavelength with de Broglie’s value.",
+   "topic": 3,
+   "hint": "1.89 nm and 1.85 nm."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A C₆₀ molecule moves at 117 m/s through a grating of 100 nm. Find its wavelength and the distance of the first side maximum on a screen 1.2 m away.",
+   "topic": 3,
+   "hint": "4.7 pm; 57 μm (50 μm was measured)."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss double-slit experiments with electrons, neutrons, atoms and molecules. Explain what they tell us about the wave nature of a single particle.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the principle of complementarity.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What happens to the double-slit pattern when a detector finds the slit used by each electron?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the light needed to find the slit used by an electron turns the electron by about the angle between two fringes.",
+   "topic": 4,
+   "hint": "Δp ~ h/d, so the angle is λ/d."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Electrons of wavelength 0.10 nm pass slits 50 nm apart, with a screen 1 m away. Find the fringe spacing and the shift on the screen caused by a photon of wavelength 50 nm.",
+   "topic": 4,
+   "hint": "2.0 mm and 2.0 mm."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "“Through which slit does the particle pass?” Discuss this question with the help of the double-slit experiment, and explain Bohr’s principle of complementarity.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can a short wave pulse not have a definite wavelength?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the uncertainty relation between position and wavelength for a classical wave.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the relation Δx Δλ ~ ελ² for a classical wave.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In a measurement of water waves, 10 cycles extend over 196 cm. Estimate the uncertainty in the wavelength if ε = 0.1.",
+   "topic": 5,
+   "hint": "0.2 cm."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the uncertainty relations for classical waves. Derive the relations for Δx Δλ and for Δf Δt and give one example of each.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the frequency–time uncertainty relation for a classical wave.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does a very short pulse of sound have no definite pitch?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the relation Δf Δt ~ ε for a classical wave.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A meter that measures the frequency of a signal once every second is said to be accurate to 0.01 Hz. Is the claim reasonable?",
+   "topic": 6,
+   "hint": "No: with ε = 0.1, Δf is about 0.1 Hz."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Show that a precise measurement of frequency needs a long time. Discuss the meaning of this result for sound, for radio signals and for short laser pulses.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Heisenberg’s uncertainty principle for position and momentum.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Can the x coordinate and the y component of the momentum be measured exactly at the same time? Explain.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An electron moves in the x direction at 3.6 × 10⁶ m/s, known to 1 %. How precisely can its x coordinate be known? What can be said about y?",
+   "topic": 7,
+   "hint": "3.2 nm; nothing is said about y."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain Δx Δpₓ ~ h from the diffraction of electrons at a single slit.",
+   "topic": 7,
+   "hint": "First minimum: pₓ = p sin θ = h/a."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Starting from the uncertainty relation for classical waves, obtain Heisenberg’s relation for position and momentum. Illustrate it with diffraction at a single slit, and explain why it is not noticed for large bodies.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the energy–time uncertainty relation and explain Δt.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by the natural width of a spectral line?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The ρ meson has a rest energy of 765 MeV and a lifetime of 4.4 × 10⁻²⁴ s. Find the spread of its rest energy. Compare it with that of the charged pion (lifetime 26 ns).",
+   "topic": 8,
+   "hint": "150 MeV; 2.5 × 10⁻⁸ eV."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An excited atomic state has a lifetime of 10 ns. Find the width of the level in eV and the spread of the frequency.",
+   "topic": 8,
+   "hint": "6.6 × 10⁻⁸ eV; 16 MHz."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the energy–time uncertainty relation. Discuss its use for the lifetimes of unstable particles, the width of spectral lines and the range of the nuclear force.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the statistical meaning of Δpₓ? Write its definition.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can a particle shut in a small region not be at rest?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use the uncertainty principle to show that electrons cannot exist inside a nucleus of diameter 10⁻¹⁴ m.",
+   "topic": 9,
+   "hint": "K ≈ 19 MeV, but beta electrons have only about 1 MeV."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Using the uncertainty relation, estimate the radius and the energy of the ground state of hydrogen.",
+   "topic": 9,
+   "hint": "Minimize ħ²/2mr² − e²/4πε₀r: 0.053 nm, −13.6 eV."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the statistical interpretation of the uncertainty relations. Use them to estimate the kinetic energy of an electron and of a proton in a nucleus, and the size of the hydrogen atom.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a wave packet?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can a single wave of definite wavelength not represent a localized particle?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two waves of slightly different wavelengths are added. Obtain the resultant and the distance between two beats.",
+   "topic": 10,
+   "hint": "λ₁λ₂/(λ₂ − λ₁)."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that adding waves of equal amplitude with wave numbers from k₀ − Δk/2 to k₀ + Δk/2 gives a packet of width of the order of 1/Δk.",
+   "topic": 10,
+   "hint": "Envelope sin(Δk x/2)/x."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how a wave packet is built by adding waves. Discuss the cases of two waves, of many waves and of a continuous range of wavelengths, and obtain the relation between Δx and Δk.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Differentiate between group velocity and phase velocity.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When are the group velocity and the phase velocity equal?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the relation v_group = v_phase − λ dv_phase/dλ.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "For waves on deep water v_phase = √(gλ/2π). Show that the group velocity is half the phase velocity.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define phase velocity and group velocity. Derive the expression v_group = dω/dk by adding two waves, and discuss normal and anomalous dispersion.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the group velocity of a de Broglie wave equals the velocity of the particle.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does a wave packet of a free particle spread with time?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the phase velocity of a matter wave with the relativistic energy is c²/v. Why does this not break relativity?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An electron packet has a width of 0.5 nm. Find the time in which it doubles.",
+   "topic": 12,
+   "hint": "√3 m(Δx₀)²/ħ = 3.7 fs."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the motion of a de Broglie wave packet. Show that it moves with the speed of the particle, in Newton’s mechanics and in relativity, and explain why it spreads.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between the randomness of a tossed coin and that of an electron.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by a hidden variable theory?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how quantum theory can be tested although it gives only probabilities.",
+   "topic": 13,
+   "hint": "Repeat with many particles prepared in the same way; relative scatter 1/√N."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The probability per electron of landing in a small strip of a screen is 0.002. Find the expected number of spots after 100 and after 70 000 electrons, with the typical scatter.",
+   "topic": 13,
+   "hint": "0.2; 140 ± 12."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the role of probability and randomness in quantum physics. Compare it with chance in classical physics.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a probability amplitude? How is it related to the probability?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can two probability amplitudes cancel, while two probabilities cannot?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two paths have amplitudes of 3 and 4 units. Find the largest and the smallest probability if the path is not known, and the probability if it is known.",
+   "topic": 14,
+   "hint": "49, 1 and 25."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the double-slit pattern builds up from single spots in terms of the probability amplitude.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the concept of the probability amplitude. Use it to discuss the double-slit experiment with single electrons, with and without a which-slit detector.",
+   "topic": 14
+  }
+ ],
+ "PHY4CJ205-3": [
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "List the basic properties of atoms that a model must explain.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How do we know that nearly all the mass of an atom belongs to its positive part?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Estimate the diameter of an iron atom. Density 7.87 g/cm³, molar mass 55.85 g/mol.",
+   "topic": 1,
+   "hint": "0.23 nm."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Estimate the spacing of atoms in aluminium (2.70 g/cm³, 27.0 g/mol) and in gold (19.3 g/cm³, 197 g/mol). Comment on the result.",
+   "topic": 1,
+   "hint": "0.255 and 0.257 nm: nearly equal."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the basic properties of atoms: size, stability, charge, mass and radiation. Explain how the size can be found from the density.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Describe the Thomson model of the atom.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why do the electrons of an atom not turn an alpha particle noticeably?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that an alpha particle passing through a foil of 10⁴ Thomson atoms is turned by only about 1° if each atom turns it by 0.01°.",
+   "topic": 2,
+   "hint": "√N θₐᵥ."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In the Thomson model of hydrogen the electron moves inside a uniform ball of charge e and radius R. Show that it performs simple harmonic motion and find the frequency for R = 0.053 nm.",
+   "topic": 2,
+   "hint": "f = (1/2π)√(e²/4πε₀mR³) = 6.6 × 10¹⁵ Hz."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the scattering experiments of Geiger and Marsden. Discuss the prediction of the Thomson model and explain why the model had to be given up.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the postulates of Rutherford atom model.",
+   "topic": 3,
+   "hint": "Tiny heavy positive nucleus; electrons around it; mostly empty space; atom neutral."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the impact parameter? How does the scattering angle depend on it?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An 8 MeV alpha particle is scattered through 90° by a gold nucleus. Find the impact parameter.",
+   "topic": 3,
+   "hint": "14 fm."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the scattering of alpha particles led Rutherford to the nuclear atom. Why could the scattering not be due to many small pushes?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the Rutherford nuclear atom. Discuss the path of an alpha particle near a nucleus, the relation between impact parameter and scattering angle, and the difficulties of the model.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the Rutherford scattering formula and explain the symbols.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the number of scattered particles depend on Z, K and θ?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the numbers of alpha particles scattered at 60° and at 90° by the same foil.",
+   "topic": 4,
+   "hint": "4 : 1."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An 8 MeV alpha beam falls on a gold foil 2.0 μm thick. Find the fraction that reaches each cm² of a detector 10 cm away at 60°. (n = 5.9 × 10²⁸ m⁻³)",
+   "topic": 4,
+   "hint": "9.5 × 10⁻⁷ per cm²."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State the Rutherford scattering formula. Describe the four experimental tests made by Geiger and Marsden and explain what each of them showed.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define the distance of closest approach.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the Rutherford formula fail for fast alpha particles on light nuclei?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "What is meant by the distance of closest approach of a projectile to the nucleus? Derive the expression for the same.",
+   "topic": 5,
+   "hint": "K = zZe²/4πε₀d for a head-on collision."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the distance of closest approach of an 8 MeV alpha particle to a gold nucleus for a head-on collision and for scattering through 90°.",
+   "topic": 5,
+   "hint": "28 fm; 34 fm."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the distance of closest approach for a head-on collision and for a non-zero impact parameter. Explain how the size of the nucleus can be found in this way.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between continuous and line spectra.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between emission and absorption spectra.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Why does an absorption spectrum of a cold gas have fewer lines than its emission spectrum?",
+   "topic": 6,
+   "hint": "Absorption starts from the ground state only."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The sodium lines are at 589.0 nm and 589.6 nm. Find the photon energies and the difference of the two levels.",
+   "topic": 6,
+   "hint": "2.105 eV, 2.103 eV; 2.1 meV."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe how emission and absorption spectra are obtained. Explain what line spectra tell us about atoms and give two uses.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write Balmer’s formula and name the region of the spectrum of the Balmer series.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the Ritz combination principle.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the spectral series of Hydrogen atom.",
+   "topic": 7,
+   "hint": "Lyman, Balmer, Paschen, Brackett, Pfund; 1/λ = R(1/n₀² − 1/n²)."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The series limit of the Paschen series is 820.1 nm. Find its three longest wavelengths.",
+   "topic": 7,
+   "hint": "1875, 1281, 1094 nm."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the spectral series of hydrogen. Show that the Rydberg formula contains all the series and the Ritz combination principle.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the postulates of the Bohr model.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that a whole number of de Broglie waves fits around a Bohr orbit.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The total energy of an electron in the hydrogen atom is – 1.51 eV. What is the value of its angular momentum?",
+   "topic": 8,
+   "hint": "n = 3, L = 3ħ = 3.16 × 10⁻³⁴ J s."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the radius, the speed, the kinetic energy and the potential energy of the electron in the n = 2 orbit of hydrogen.",
+   "topic": 8,
+   "hint": "0.212 nm; 1.09 × 10⁶ m/s; 3.4 eV; −6.8 eV."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Bohr’s postulates and derive the expressions for the radius and the energy of the n-th orbit of the hydrogen atom.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the Rydberg constant? Write its expression from the Bohr model.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does cold hydrogen gas absorb only the Lyman series?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the wavelengths of the transitions 3 → 2 and 4 → 2 in hydrogen.",
+   "topic": 9,
+   "hint": "656.1 and 486.0 nm."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A hydrogen atom in the ground state absorbs a photon of 12.75 eV. To which level does it go, and how many different lines can a gas of such atoms give?",
+   "topic": 9,
+   "hint": "n = 4; 6 lines."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the expression for the wavelengths of hydrogen from the Bohr model. Explain the origin of the different series with an energy level diagram, and the difference between the emission and absorption spectra.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How do the radius and the energy of a one-electron ion depend on Z?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the Bohr model fail for the helium atom but work for He⁺?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the two longest wavelengths of the series ending on n = 2 in Be³⁺.",
+   "topic": 10,
+   "hint": "41.0 and 30.4 nm."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the ground state energy, the ionization energy and the radius of the first orbit of Li²⁺.",
+   "topic": 10,
+   "hint": "−122.4 eV; 122.4 eV; 0.0176 nm."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Extend the Bohr model to atoms with Z > 1 that have one electron. Obtain the radii, the energies and the wavelengths, and compare He⁺ with hydrogen.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What did the Franck–Hertz experiment prove?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a small retarding voltage used between the grid and the plate?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Briefly explain the Franck – Hertz experiment. What is its significance?",
+   "topic": 11,
+   "hint": "Current drops every 4.9 V in mercury; light of 254 nm; discrete energy levels."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In a Franck–Hertz tube with an unknown gas the current drops at 2.6, 4.7 and 6.8 V. Find the excitation energy and the wavelength of the light.",
+   "topic": 11,
+   "hint": "2.1 eV; 590 nm. The first drop is shifted by a contact voltage of 0.5 V."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the Franck–Hertz experiment with a diagram of the apparatus and a graph of the current. Explain the drops in the current and the importance of the result.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is Correspondence principle? What is its significance?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give one example of the correspondence principle from relativity.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that for large n the frequency of the photon of the transition n → n − 1 is equal to the frequency of rotation in the Bohr orbit.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the photon frequency and the rotation frequency for n = 2 and for n = 100.",
+   "topic": 12,
+   "hint": "Ratios 3.0 and 1.015."
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and explain the correspondence principle. Verify it for the hydrogen atom and discuss its importance for the development of quantum theory.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 27",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "List any three failures of the Bohr model.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 27",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the reduced mass? Why is it needed in the hydrogen atom?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 27",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the Bohr orbit breaks the uncertainty principle.",
+   "topic": 13,
+   "hint": "z = 0 and p_z = 0, so Δz Δp_z = 0."
+  },
+  {
+   "unit": "Unit 27",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the ground state energy and the first Lyman wavelength of positronium.",
+   "topic": 13,
+   "hint": "−6.8 eV; 243 nm."
+  },
+  {
+   "unit": "Unit 27",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the successes and the failures of the Bohr model. Which of its errors can be corrected, and which show that a new theory is needed?",
+   "topic": 13
+  }
  ]
 }
