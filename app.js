@@ -547,6 +547,7 @@
       </div></section>`;
     wireSearch();
     wireShelves();
+    const at = view.querySelector('.atom'); if (at && window.mountAtom3D) window.mountAtom3D(at);
     loadNotes().then(({ notes, failed }) => {
       const el = document.getElementById('latest'); if (!el) return;
       el.innerHTML = notes.length ? notes.slice(0, 4).map(noteRow).join('') + `<a class="note more-row" href="#notes">All SRK's notes</a>`
