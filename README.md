@@ -32,4 +32,5 @@ Any static server works, for example `python3 -m http.server` in this folder, th
 - `sim.js`, `sims2.js`, `sims3.js`: simulators
 - `data/`: syllabus and chapter lessons
 - `notes/`: teacher's notes
+- `data/notes.json`: list of the files in `notes/`. New files show up without it (through the GitHub API); add them here so they also show when that API is slow or unavailable.
 - `tutor/`: the AI tutor proxy (Cloudflare Worker)

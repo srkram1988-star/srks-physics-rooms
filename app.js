@@ -406,17 +406,26 @@
   const NOTE_RE = /^(PHY\d[CE]J\d{3})-module-(\d+)(?:-([^.]*))?\.(md|pdf)$/i;
   let notesP = null;
   const pretty = s => (s || '').replace(/[-_]+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
-  async function listNoteFiles() {
-    if (Array.isArray(CFG.notesFiles)) return CFG.notesFiles;
+  // The note list ships with the site (data/notes.json), so notes show even when GitHub's API is stale, slow or rate-limited.
+  // The API only adds files uploaded to notes/ since then.
+  const newerNotes = async () => {
     try {
       const c = JSON.parse(sessionStorage.getItem('pr-notes') || 'null');
-      if (c && Date.now() - c.t < 5 * 60e3) return c.files;
+      if (c && c.v === DATA_V && Date.now() - c.t < 5 * 60e3) return c.files;
     } catch {}
-    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/notes?ref=${BRANCH}`);
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/notes?ref=${BRANCH}`, { signal: AbortSignal.timeout(4000) });
     if (!r.ok) throw new Error('list');
     const files = (await r.json()).filter(f => f.type === 'file').map(f => f.name);
-    try { sessionStorage.setItem('pr-notes', JSON.stringify({ t: Date.now(), files })); } catch {}
+    try { sessionStorage.setItem('pr-notes', JSON.stringify({ v: DATA_V, t: Date.now(), files })); } catch {}
     return files;
+  };
+  async function listNoteFiles() {
+    if (Array.isArray(CFG.notesFiles)) return CFG.notesFiles;
+    const [own, more] = await Promise.all([
+      fetch(`data/notes.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      newerNotes().catch(() => null)]);
+    if (!own && !more) throw new Error('list');
+    return [...new Set([...(own || []), ...(more || [])])];
   }
   const NOTE_V = ((document.currentScript && /[?&]v=(\d+)/.exec(document.currentScript.src)) || [, Date.now()])[1];
   function loadNotes() {
