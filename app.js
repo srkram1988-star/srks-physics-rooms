@@ -175,11 +175,11 @@
     { id: 'packbuild', title: 'Build a wave packet', type: 'packbuild', preset: {}, k: 'PHY4CJ205-2', lesson: 4, pic: T.wave,
       blurb: 'Add waves of different wavelengths until only one packet is left.', tries: ['Go from two waves to many, then to a continuous range.', 'Widen the range. What happens to the packet?'] },
     { id: 'packet', title: 'Phase and group speed', type: 'groupmove', preset: {}, k: 'PHY4CJ205-2', lesson: 4, pic: T.wave,
-      blurb: 'Follow a crest and the hump of a packet at the same time.', tries: ['Try the sea waves: the crests run through the group.', 'Make both speeds equal.'] },
+      blurb: 'Follow a crest and the hump of a packet at the same time.', tries: ['Follow the de Broglie waves: the hump leaves the crests behind.', 'Choose light in empty space: both speeds are equal.'] },
     { id: 'packspread', title: 'Spreading of a wave packet', type: 'spread', preset: {}, k: 'PHY4CJ205-2', lesson: 4, pic: T.wave,
       blurb: 'Two packets start with different widths. The narrow one is soon the wider one.', tries: ['Find when both have the same width.', 'Change the electron to a heavier particle.'] },
     { id: 'chance', title: 'Chance and large numbers', type: 'chance', preset: {}, k: 'PHY4CJ205-2', lesson: 5, pic: T.dot,
-      blurb: 'One atom gives a random result, a thousand atoms give a clear curve.', tries: ['Raise the number of measurements step by step.', 'Compare with the tossed coin.'] },
+      blurb: 'One atom gives a random result, a thousand atoms give a clear curve.', tries: ['Raise the number of measurements step by step.', 'Send photons at a half-silvered mirror.'] },
     { id: 'probability', title: 'Probability and ψ', type: 'probability', preset: {}, k: 'PHY4CJ205-2', lesson: 5, pic: T.string,
       blurb: 'Detections of a particle in a box build up |ψ|².', tries: ['Try n = 2: the particle is never found in the middle.'] },
     { id: 'psiamp', title: 'Add the amplitudes, then square', type: 'psiamp', preset: {}, k: 'PHY4CJ205-2', lesson: 5, pic: T.vec,
@@ -389,7 +389,27 @@
   const solverBox = id => `<div class="solverbox" data-solver="${esc(id)}"></div>`;
   const lazySkip = el => { if (el.dataset.m || el.closest('details:not([open])')) return true; el.dataset.m = 1; return false; };
   const mountSolvers = root => root.querySelectorAll('[data-solver]').forEach(el => !lazySkip(el) && window.mountSolver && window.mountSolver(el, el.dataset.solver));
-  const mountSims = root => root.querySelectorAll('.sim').forEach(el => !lazySkip(el) && (MOUNT()[el.dataset.type] || window.mountOscillator)(el, JSON.parse(el.dataset.preset)));
+  // A browser can keep an old index.html (and so old scripts) for a while after an update, and the new
+  // notes then ask for panels it does not have. Fetch the current page once and reload if it is newer.
+  let lastCheck = 0;
+  const refreshIfOld = async () => {
+    if (Date.now() - lastCheck < 10e3) return;
+    lastCheck = Date.now();
+    try {
+      const html = await fetch(location.pathname, { cache: 'reload' }).then(r => r.ok ? r.text() : '');
+      const v = (/app\.js\?v=(\d+)/.exec(html) || [])[1];
+      if (!v || +v <= +DATA_V || sessionStorage.getItem('pr-refresh') === v) return;
+      sessionStorage.setItem('pr-refresh', v);
+      location.reload();
+    } catch {}
+  };
+  // A panel that is not available says so. It must never show another topic's model.
+  const missingSim = el => {
+    el.innerHTML = '<div class="glass simmissing"><p>This interactive panel did not load. Please refresh the page to get it.</p><button class="btn" type="button">Refresh</button></div>';
+    el.querySelector('button').addEventListener('click', async () => { try { await fetch(location.pathname, { cache: 'reload' }); } catch {} location.reload(); });
+    refreshIfOld();
+  };
+  const mountSims = root => root.querySelectorAll('.sim').forEach(el => !lazySkip(el) && (MOUNT()[el.dataset.type] || missingSim)(el, JSON.parse(el.dataset.preset)));
   const simBox = (type, preset) => `<div class="sim" data-type="${esc(type)}" data-preset='${esc(JSON.stringify(preset || {}))}'></div>`;
   const courseTitle = k => (modOf(k) || {}).c?.title || '';
   const simCard = s => `<a class="glass labcard" href="#sim-${s.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${s.pic || T.wave}</svg><h4>${esc(s.title)}</h4><small>${esc(courseTitle(s.k))}</small></a>`;
@@ -1021,6 +1041,7 @@
     };
   });
 
+  refreshIfOld();
   fetch('data/syllabus.json').then(r => r.json()).then(d => { courses = d; route(); window.addEventListener('hashchange', route); })
     .catch(() => { view.innerHTML = '<p class="loading">Could not load the syllabus data.</p>'; });
 }

@@ -398,3 +398,5 @@ p .katex,li .katex,td .katex{font-size:1.05em}
 .uqsec:first-child{margin-top:.2rem}
 .poster .live.elec{top:auto;bottom:10px;left:10px;right:auto;background:rgba(251,191,36,.18);color:#fcd34d;border:1px solid rgba(251,191,36,.5)}
 .year a.elec small{color:#fcd34d}
+.simmissing { padding: 24px; text-align: center; }
+.simmissing p { margin: 0 0 14px; }
