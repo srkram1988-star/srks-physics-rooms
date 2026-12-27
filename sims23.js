@@ -162,13 +162,13 @@
   };
 
   /* ---------- 8. Phase speed and group speed ---------- */
-  const GM = { own: 'Book example: choose the speeds', sea: 'Deep-water sea waves (m, s)', light: 'Light in empty space (same speed)', mat: 'De Broglie waves' };
+  const GM = { mat: 'De Broglie waves of an electron', light: 'Light in empty space (same speed)', own: 'Book example: choose the speeds' };
   window.mountGroupMove = function (el, preset = {}) {
     const { ui } = setup(el, 'Try it: phase speed and group speed',
-      'Two waves travel to the right (top) and are added (bottom). The pink dot rides on a crest. The gold dot rides on the hump of the envelope. With λ₁ = 9, λ₂ = 11, v₁ = 6 and v₂ = 4 the hump moves at 15, faster than both waves. In the sea the hump moves at half the speed of the crests. For matter waves it moves at about twice their speed. The speed sliders work in the book example.',
-      [{ type: 'select', key: 'm', label: 'Waves', value: preset.m || 'own', options: Object.entries(GM) }, { key: 'l1', label: 'λ₁', min: 6, max: 14, step: 0.5, value: 9 }, { key: 'l2', label: 'λ₂', min: 6, max: 14, step: 0.5, value: 11 }, { key: 'v1', label: 'v₁', min: 0, max: 10, step: 0.5, value: 6 }, { key: 'v2', label: 'v₂', min: 0, max: 10, step: 0.5, value: 4 }, { key: 't', label: 'Time t', min: 0, max: 6, step: 0.02, value: 1 }], 5, 0, 0);
+      'Two waves travel to the right (top) and are added (bottom). The pink dot rides on a crest. The gold dot rides on the hump of the envelope. For the de Broglie waves of an electron the hump moves at twice the speed of the crests, and the hump is what moves with the electron. For light in empty space both speeds are equal. In the book example (λ₁ = 9, λ₂ = 11, v₁ = 6, v₂ = 4) the hump moves at 15, faster than both waves. The speed sliders work only there.',
+      [{ type: 'select', key: 'm', label: 'Waves', value: preset.m || 'mat', options: Object.entries(GM) }, { key: 'l1', label: 'λ₁', min: 6, max: 14, step: 0.5, value: 9 }, { key: 'l2', label: 'λ₂', min: 6, max: 14, step: 0.5, value: 11 }, { key: 'v1', label: 'v₁', min: 0, max: 10, step: 0.5, value: 6 }, { key: 'v2', label: 'v₂', min: 0, max: 10, step: 0.5, value: 4 }, { key: 't', label: 'Time t', min: 0, max: 6, step: 0.02, value: 1 }], 5, 0, 0);
     const paint = () => {
-      const { m, l1, t } = ui.p, l2 = ui.p.l2 === l1 ? l1 + 0.01 : ui.p.l2, V = (l, u) => m === 'own' ? u : m === 'sea' ? Math.sqrt(9.8 * l / 2 / PI) : m === 'light' ? 6 : 54 / l, v1 = V(l1, ui.p.v1), v2 = V(l2, ui.p.v2), k1 = 2 * PI / l1, k2 = 2 * PI / l2, w1 = k1 * v1, w2 = k2 * v2, vg = (w1 - w2) / (k1 - k2), vp = (w1 + w2) / (k1 + k2), P = 2 * PI / Math.abs(k1 - k2);
+      const { m, l1, t } = ui.p, l2 = ui.p.l2 === l1 ? l1 + 0.01 : ui.p.l2, V = (l, u) => m === 'own' ? u : m === 'light' ? 6 : 54 / l, v1 = V(l1, ui.p.v1), v2 = V(l2, ui.p.v2), k1 = 2 * PI / l1, k2 = 2 * PI / l2, w1 = k1 * v1, w2 = k2 * v2, vg = (w1 - w2) / (k1 - k2), vp = (w1 + w2) / (k1 + k2), P = 2 * PI / Math.abs(k1 - k2);
       const f1 = x => Math.cos(k1 * x - w1 * t), f2_ = x => Math.cos(k2 * x - w2 * t), A = graph(24, 30, 361, 50, -50, 48, -1.1, 1.1), B = graph(24, 92, 361, 50, -50, 48, -1.1, 1.1), G = graph(24, 175, 552, 165, -50, 100, -1.1, 1.1), env = x => Math.cos((k1 - k2) / 2 * x - (w1 - w2) / 2 * t); let g = '';
       g += A.path(f1, SKY, 1.6, undefined, undefined, '', 700) + B.path(f2_, GREEN, 1.6, undefined, undefined, '', 700) + txt(28, 24, `λ₁ = ${l1}, v₁ = ${f2(v1)}`, SKY, 12, 'start') + txt(28, 90, `λ₂ = ${f2(l2, 1)}, v₂ = ${f2(v2)}`, GREEN, 12, 'start');
       g += G.path(env, VIO, 1.8, undefined, undefined, '', 500) + G.path(x => -env(x), VIO, 1.8, undefined, undefined, '', 500) + G.path(x => (f1(x) + f2_(x)) / 2, INK, 2, undefined, undefined, '', 900) + ln(24, G.py(0), 576, G.py(0), FAINT, 1) + ticks(G, 340, [-50, -25, 0, 25, 50, 75, 100]) + ln(G.px(0), 165, G.px(0), 340, FAINT, 1, DASH) + txt(576, 380, 'x →', DIM, 12, 'end');
@@ -198,8 +198,8 @@
   /* ---------- 10. Random single results, regular averages ---------- */
   window.mountChance = function (el, preset = {}) {
     const { ui } = setup(el, 'Try it: one result is random, many are not',
-      'Atom: the distance of the electron from the nucleus is measured once in each of N hydrogen atoms, all prepared in the same way. The results differ, yet the bars approach the violet curve of quantum theory. Coin: nobody can say what the next toss gives, but the share of heads settles near one half. Change the run number for a fresh set of results.',
-      [{ type: 'select', key: 'm', label: 'Experiment', value: preset.m || 'atom', options: [['atom', 'Position of the electron in identical atoms'], ['coin', 'Tossing a coin']] }, { key: 'lg', label: 'Number of measurements: 10 to the power', min: 0, max: 4, step: 0.05, value: 1.5 }, { key: 's', label: 'Run number', min: 1, max: 30, step: 1, value: 1 }], 2, 0, 0);
+      'Atom: the distance of the electron from the nucleus is measured once in each of N hydrogen atoms, all prepared in the same way. The results differ, yet the bars approach the violet curve of quantum theory. Mirror: a half-silvered mirror lets each photon through or reflects it. Nobody can say what the next photon will do, but the share that goes through settles near one half. Change the run number for a fresh set of results.',
+      [{ type: 'select', key: 'm', label: 'Experiment', value: preset.m || 'atom', options: [['atom', 'Position of the electron in identical atoms'], ['mirror', 'Photons at a half-silvered mirror']] }, { key: 'lg', label: 'Number of measurements: 10 to the power', min: 0, max: 4, step: 0.05, value: 1.5 }, { key: 's', label: 'Run number', min: 1, max: 30, step: 1, value: 1 }], 2, 0, 0);
     const paint = () => {
       const { m, lg, s } = ui.p, N = Math.round(10 ** lg), r = rng(s + 100); let g = '';
       if (m === 'atom') {
@@ -209,8 +209,8 @@
         RO(ui, [['Atoms measured', N], ['Last result', f2(last) + ' a₀'], ['Average of all', f2(S / N) + ' a₀'], ['Predicted average', '1.50 a₀'], ['Next single result', 'cannot be predicted']]);
       } else {
         let H = 0; const G = graph(50, 60, 520, 270, 0, 4, 0, 1), p = []; for (let i = 1; i <= N; i++) { if (r() < 0.5) H++; if (i < 60 || i % Math.ceil(i / 60) === 0 || i === N) p.push(G.px(Math.log10(i)).toFixed(1) + ',' + G.py(H / i).toFixed(1)); }
-        g += G.fill(x => 0.5 + 0.5 / Math.sqrt(10 ** x), 'rgba(167,139,250,.14)', 0, 4, 0) + G.fill(x => Math.max(0, 0.5 - 0.5 / Math.sqrt(10 ** x)), '#0b1022', 0, 4, 0) + ln(50, G.py(0.5), 570, G.py(0.5), GOLD, 1.4, DASH) + `<polyline points="${p.join(' ')}" fill="none" stroke="${SKY}" stroke-width="2.4"/>` + G.frame('number of tosses →', 'share of heads') + ticks(G, 330, [0, 1, 2, 3, 4], v => String(10 ** v)) + [0, 0.5, 1].map(v => txt(44, G.py(v) + 4, v, DIM, 11, 'end')).join('') + dot(G.px(Math.log10(N)), G.py(H / N), GOLD, 7) + txt(560, 84, 'band: 0.5 ± 0.5/√N', VIO, 12, 'end');
-        RO(ui, [['Tosses N', N], ['Heads', H], ['Share of heads', f2(H / N, 3)], ['Usual spread 0.5/√N', f2(0.5 / Math.sqrt(N), 3)], ['Next toss', 'cannot be predicted']]);
+        g += G.fill(x => 0.5 + 0.5 / Math.sqrt(10 ** x), 'rgba(167,139,250,.14)', 0, 4, 0) + G.fill(x => Math.max(0, 0.5 - 0.5 / Math.sqrt(10 ** x)), '#0b1022', 0, 4, 0) + ln(50, G.py(0.5), 570, G.py(0.5), GOLD, 1.4, DASH) + `<polyline points="${p.join(' ')}" fill="none" stroke="${SKY}" stroke-width="2.4"/>` + G.frame('number of photons →', 'share that goes through') + ticks(G, 330, [0, 1, 2, 3, 4], v => String(10 ** v)) + [0, 0.5, 1].map(v => txt(44, G.py(v) + 4, v, DIM, 11, 'end')).join('') + dot(G.px(Math.log10(N)), G.py(H / N), GOLD, 7) + txt(560, 84, 'band: 0.5 ± 0.5/√N', VIO, 12, 'end');
+        RO(ui, [['Photons sent N', N], ['Went through', H], ['Share that went through', f2(H / N, 3)], ['Usual spread 0.5/√N', f2(0.5 / Math.sqrt(N), 3)], ['Next photon', 'cannot be predicted']]);
       }
       ui.svg.innerHTML = SB(g);
     };
