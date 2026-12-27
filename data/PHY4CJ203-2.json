@@ -299,7 +299,8 @@
    "solution": [
     "B = μ₀nI = (4π × 10⁻⁷)(1000)(2)",
     "≈ 2.51 × 10⁻³ T"
-   ]
+   ],
+   "topic": 8
   },
   {
    "id": "ms6",
@@ -314,7 +315,8 @@
    "answer": 1,
    "solution": [
     "Zero divergence everywhere means no point sources or sinks of B: no isolated north or south poles"
-   ]
+   ],
+   "topic": 7
   },
   {
    "id": "ms7",
@@ -346,7 +348,8 @@
    "solution": [
     "B⊥ is continuous (from ∇ · B = 0)",
     "B∥ jumps by μ₀K"
-   ]
+   ],
+   "topic": 11
   },
   {
    "id": "x1",
@@ -396,7 +399,8 @@
    "solution": [
     "B = μ₀NI/(2πs) = 4π × 10⁻⁷ × 500 × 2 / (2π × 0.1)",
     "= 2 × 10⁻³ T"
-   ]
+   ],
+   "topic": 8
   },
   {
    "id": "x4",
@@ -1213,6 +1217,966 @@
    "answer": 0,
    "solution": [
     "4 segments, each (μ₀I/4πR)(2 sin 45°) (Prob. 5.8a)."
+   ]
+  },
+  {
+   "id": "m3t6q1",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "For a circle of radius s centred on a long wire carrying I, ∮B · dl =",
+   "options": [
+    "μ₀I/(2πs)",
+    "μ₀I",
+    "μ₀I s",
+    "2πμ₀I"
+   ],
+   "answer": 1,
+   "solution": [
+    "B(2πs) = (μ₀I/2πs)(2πs) = μ₀I."
+   ]
+  },
+  {
+   "id": "m3t6q2",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "Why is ∮B · dl round a wire independent of the radius s?",
+   "options": [
+    "B falls as 1/s while the path length grows as s",
+    "B grows with s",
+    "The current changes with s",
+    "B is constant everywhere"
+   ],
+   "answer": 0,
+   "solution": [
+    "The two factors cancel."
+   ]
+  },
+  {
+   "id": "m3t6q3",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "A loop that does not enclose a long wire gives ∮B · dl =",
+   "options": [
+    "μ₀I/2",
+    "μ₀I",
+    "−μ₀I",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "φ goes from φ₁ to φ₂ and back: ∮dφ = 0 (Fig. 5.28)."
+   ]
+  },
+  {
+   "id": "m3t6q4",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "A loop that winds twice round a wire carrying I gives ∮B · dl =",
+   "options": [
+    "0",
+    "μ₀I",
+    "2μ₀I",
+    "μ₀I/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "φ runs from 0 to 4π."
+   ]
+  },
+  {
+   "id": "m3t6q5",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "Wires carrying 5 A and −3 A pass through a loop; a 7 A wire lies outside. ∮B · dl =",
+   "options": [
+    "9μ₀",
+    "2μ₀",
+    "15μ₀",
+    "8μ₀"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the enclosed currents count: I_enc = 2 A."
+   ]
+  },
+  {
+   "id": "m3t6q6",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "The current outside an Amperian loop",
+   "options": [
+    "changes B on the loop but adds nothing to ∮B · dl",
+    "has no effect on B on the loop",
+    "doubles ∮B · dl",
+    "adds to ∮B · dl"
+   ],
+   "answer": 0,
+   "solution": [
+    "Its field is there, but its line integral round the loop is zero."
+   ]
+  },
+  {
+   "id": "m3t6q7",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "The magnetic field of a long straight wire has",
+   "options": [
+    "non-zero divergence",
+    "zero magnitude",
+    "zero curl",
+    "non-zero curl"
+   ],
+   "answer": 3,
+   "solution": [
+    "It circles the wire (Fig. 5.27)."
+   ]
+  },
+  {
+   "id": "m3t6q8",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "With a volume current J, the enclosed current is",
+   "options": [
+    "∫J dτ",
+    "J × area of the loop",
+    "∫J · da over a surface bounded by the loop",
+    "∮J · dl"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 5.45."
+   ]
+  },
+  {
+   "id": "m3t6q9",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "Applying Stokes' theorem to ∮B · dl = μ₀I_enc gives",
+   "options": [
+    "∇ · B = μ₀J",
+    "∇ × B = μ₀J",
+    "∇ × B = 0",
+    "∇ · B = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 5.46."
+   ]
+  },
+  {
+   "id": "m3t6q10",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "The sign of I_enc is fixed by",
+   "options": [
+    "the right-hand rule: fingers along the loop, thumb along positive current",
+    "the left-hand rule",
+    "the direction of B",
+    "Lenz's law"
+   ],
+   "answer": 0,
+   "solution": [
+    "As in Stokes' theorem."
+   ]
+  },
+  {
+   "id": "m3t7q1",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "∇ · B =",
+   "options": [
+    "μ₀ρ",
+    "μ₀J",
+    "ρ/ε₀",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 5.50."
+   ]
+  },
+  {
+   "id": "m3t7q2",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "In the Biot–Savart integral, the divergence acts on",
+   "options": [
+    "neither",
+    "the source coordinates (x′, y′, z′)",
+    "the field coordinates (x, y, z)",
+    "both"
+   ],
+   "answer": 2,
+   "solution": [
+    "The integration is over primed coordinates."
+   ]
+  },
+  {
+   "id": "m3t7q3",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "Why is ∇ × J = 0 in the derivation of ∇ · B = 0?",
+   "options": [
+    "J is uniform",
+    "J depends only on the primed coordinates",
+    "J is zero",
+    "J is steady"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇ differentiates the unprimed coordinates."
+   ]
+  },
+  {
+   "id": "m3t7q4",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The derivation of ∇ · B = 0 also uses",
+   "options": [
+    "∇ × (𝓇̂/𝓇²) = 0",
+    "∇ · (𝓇̂/𝓇²) = 0",
+    "∇²(1/𝓇) = 0",
+    "∇ × J ≠ 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "Prob. 1.63."
+   ]
+  },
+  {
+   "id": "m3t7q5",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "∮B · da over any closed surface is",
+   "options": [
+    "Q/ε₀",
+    "μ₀Q",
+    "μ₀I",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Divergence theorem with ∇ · B = 0."
+   ]
+  },
+  {
+   "id": "m3t7q6",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "∇ · B = 0 means that",
+   "options": [
+    "B has no curl",
+    "B is uniform",
+    "there are no magnetic monopoles: B lines never start or end",
+    "B is zero inside conductors"
+   ],
+   "answer": 2,
+   "solution": [
+    "Field lines form closed loops."
+   ]
+  },
+  {
+   "id": "m3t7q7",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "Which of these could be a magnetic field?",
+   "options": [
+    "k(x x̂ + y ŷ)",
+    "k(y x̂ − x ŷ)",
+    "k x x̂",
+    "k r r̂"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇ · [k(y x̂ − x ŷ)] = 0."
+   ]
+  },
+  {
+   "id": "m3t7q8",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "For B = k(x x̂ + y ŷ + z ẑ), ∇ · B =",
+   "options": [
+    "3k",
+    "2k",
+    "0",
+    "k"
+   ],
+   "answer": 0,
+   "solution": [
+    "Not divergence-free: impossible as a magnetic field."
+   ]
+  },
+  {
+   "id": "m3t7q9",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "Which product rule gives ∇ · (J × 𝓇̂/𝓇²)?",
+   "options": [
+    "∇ × (A × B) = …",
+    "∇(A · B) = …",
+    "∇ · (fA) = f∇ · A + A · ∇f",
+    "∇ · (A × B) = B · (∇ × A) − A · (∇ × B)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Product rule (6)."
+   ]
+  },
+  {
+   "id": "m3t7q10",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "A box sits beside a long wire. The flux of B into the box equals",
+   "options": [
+    "twice the flux out",
+    "zero",
+    "the flux out of the box",
+    "μ₀I"
+   ],
+   "answer": 2,
+   "solution": [
+    "Net flux is zero."
+   ]
+  },
+  {
+   "id": "m3t8q1",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Ampère's law in integral form is",
+   "options": [
+    "∮B · dl = 0",
+    "∮B · dl = μ₀I_enc",
+    "∮B · da = μ₀I",
+    "∮E · dl = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 5.57."
+   ]
+  },
+  {
+   "id": "m3t8q2",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Ampère's law plays the role in magnetostatics that ___ plays in electrostatics.",
+   "options": [
+    "Gauss's law",
+    "Ohm's law",
+    "Faraday's law",
+    "Coulomb's law"
+   ],
+   "answer": 0,
+   "solution": [
+    "Coulomb → Gauss; Biot–Savart → Ampère."
+   ]
+  },
+  {
+   "id": "m3t8q3",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "The field of an infinite sheet with surface current K is",
+   "options": [
+    "μ₀K/(2πs)",
+    "zero",
+    "μ₀K",
+    "μ₀K/2, independent of distance"
+   ],
+   "answer": 3,
+   "solution": [
+    "Ex. 5.8."
+   ]
+  },
+  {
+   "id": "m3t8q4",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "B inside a long solenoid with n turns per metre and current I is",
+   "options": [
+    "μ₀I/(2πs)",
+    "zero",
+    "μ₀nI, uniform",
+    "μ₀nI/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 5.59."
+   ]
+  },
+  {
+   "id": "m3t8q5",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "A solenoid has 1000 turns/m and 2 A. B inside is about",
+   "options": [
+    "2.5 T",
+    "2.5 mT",
+    "25 mT",
+    "0.25 mT"
+   ],
+   "answer": 1,
+   "solution": [
+    "(4π × 10⁻⁷)(1000)(2)."
+   ]
+  },
+  {
+   "id": "m3t8q6",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "B outside an ideal long solenoid is",
+   "options": [
+    "zero",
+    "μ₀I/(2πs)",
+    "μ₀nI",
+    "μ₀nI/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "Loop 1 shows B is the same at all distances outside; it must vanish far away."
+   ]
+  },
+  {
+   "id": "m3t8q7",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "B inside a toroid of N turns at radius s is",
+   "options": [
+    "μ₀NI",
+    "μ₀NI/s",
+    "zero",
+    "μ₀NI/(2πs)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 5.60."
+   ]
+  },
+  {
+   "id": "m3t8q8",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "A current I is spread uniformly over a wire of radius a. B at s < a is",
+   "options": [
+    "μ₀I/(2πa)",
+    "μ₀I/(2πs)",
+    "μ₀Is/(2πa²)",
+    "zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "I_enc = I s²/a²."
+   ]
+  },
+  {
+   "id": "m3t8q9",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "A slab −a < z < a carries uniform J along x. Inside, B is",
+   "options": [
+    "μ₀J a",
+    "μ₀J z",
+    "zero",
+    "μ₀J/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "Loop from −z to z: 2Bl = μ₀J(2z)l (Prob. 5.15)."
+   ]
+  },
+  {
+   "id": "m3t8q10",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Ampère's law is not useful for finding B of a finite segment because",
+   "options": [
+    "symmetry does not let you pull B out of the integral",
+    "the current is not steady",
+    "B is zero",
+    "it is false there"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is always true, but not always useful."
+   ]
+  },
+  {
+   "id": "m3t9q1",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "The divergence and curl of the electrostatic field are",
+   "options": [
+    "∇ · E = 0, ∇ × E = μ₀J",
+    "∇ · E = 0, ∇ × E = 0",
+    "∇ · E = ρ/ε₀, ∇ × E = μ₀J",
+    "∇ · E = ρ/ε₀, ∇ × E = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Maxwell's equations for electrostatics."
+   ]
+  },
+  {
+   "id": "m3t9q2",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "The divergence and curl of the magnetostatic field are",
+   "options": [
+    "∇ · B = ρ/ε₀, ∇ × B = 0",
+    "both zero",
+    "∇ · B = 0, ∇ × B = μ₀J",
+    "∇ · B = μ₀J, ∇ × B = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Maxwell's equations for magnetostatics."
+   ]
+  },
+  {
+   "id": "m3t9q3",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "Electric field lines",
+   "options": [
+    "form closed loops",
+    "start on positive charges and end on negative ones",
+    "never begin or end",
+    "circle currents"
+   ],
+   "answer": 1,
+   "solution": [
+    "Fig. 5.44a."
+   ]
+  },
+  {
+   "id": "m3t9q4",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "Magnetic field lines of a steady current",
+   "options": [
+    "have no beginning or end",
+    "point away from the wire",
+    "start on north poles",
+    "end on currents"
+   ],
+   "answer": 0,
+   "solution": [
+    "∇ · B = 0."
+   ]
+  },
+  {
+   "id": "m3t9q5",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "Who first suggested that all magnetism comes from moving charges?",
+   "options": [
+    "Gauss",
+    "Biot",
+    "Coulomb",
+    "Ampère"
+   ],
+   "answer": 3,
+   "solution": [
+    "Sect. 5.3.4."
+   ]
+  },
+  {
+   "id": "m3t9q6",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "For two charges moving side by side at speed v, F_mag/F_elec =",
+   "options": [
+    "1",
+    "v/c",
+    "v²/c²",
+    "c²/v²"
+   ],
+   "answer": 2,
+   "solution": [
+    "μ₀ε₀ = 1/c²."
+   ]
+  },
+  {
+   "id": "m3t9q7",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "μ₀ε₀ equals",
+   "options": [
+    "c²",
+    "1/c²",
+    "c",
+    "1/c"
+   ],
+   "answer": 1,
+   "solution": [
+    "c = 1/√(μ₀ε₀)."
+   ]
+  },
+  {
+   "id": "m3t9q8",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "We notice magnetic forces between wires because",
+   "options": [
+    "the wires are neutral, so the large electric forces cancel",
+    "magnetic forces are stronger than electric ones",
+    "the wires are magnetised",
+    "electrons move near light speed"
+   ],
+   "answer": 0,
+   "solution": [
+    "A huge current with no net charge."
+   ]
+  },
+  {
+   "id": "m3t9q9",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "The drift speed of electrons in a 1 mm copper wire carrying 1 A is about",
+   "options": [
+    "1 m/s",
+    "10³ m/s",
+    "10⁸ m/s",
+    "10⁻⁴ m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = I/(nAe) ≈ 9 × 10⁻⁵ m/s (Prob. 5.20)."
+   ]
+  },
+  {
+   "id": "m3t9q10",
+   "unit": "Unit 12",
+   "topic": 9,
+   "question": "Together with Maxwell's equations, which law completes electrostatics and magnetostatics?",
+   "options": [
+    "Kirchhoff's law",
+    "Ohm's law",
+    "F = Q(E + v × B)",
+    "Lenz's law"
+   ],
+   "answer": 2,
+   "solution": [
+    "The Lorentz force law."
+   ]
+  },
+  {
+   "id": "m3t10q1",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The vector potential is defined by",
+   "options": [
+    "A = ∇ × B",
+    "B = ∇ × A",
+    "B = −∇A",
+    "B = ∇ · A"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 5.61."
+   ]
+  },
+  {
+   "id": "m3t10q2",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "A vector potential exists for B because",
+   "options": [
+    "∇ · B = 0",
+    "B is uniform",
+    "J = 0",
+    "∇ × B = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "A divergence-free field is a curl (Theorem 2)."
+   ]
+  },
+  {
+   "id": "m3t10q3",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "Adding ∇λ to A",
+   "options": [
+    "doubles B",
+    "makes ∇ · A = 0 always",
+    "changes B",
+    "leaves B unchanged"
+   ],
+   "answer": 3,
+   "solution": [
+    "∇ × ∇λ = 0."
+   ]
+  },
+  {
+   "id": "m3t10q4",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "In the Coulomb gauge ∇ · A = 0, Ampère's law becomes",
+   "options": [
+    "∇ · A = μ₀J",
+    "∇ × A = μ₀J",
+    "∇²A = −μ₀J",
+    "∇²A = μ₀J"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 5.64."
+   ]
+  },
+  {
+   "id": "m3t10q5",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "For a localised current, A =",
+   "options": [
+    "(1/4πε₀)∫J/𝓇 dτ′",
+    "(μ₀/4π)∫J/𝓇 dτ′",
+    "(μ₀/4π)∫J × 𝓇̂/𝓇² dτ′",
+    "μ₀∫J dτ′"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 5.65."
+   ]
+  },
+  {
+   "id": "m3t10q6",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The direction of A usually follows",
+   "options": [
+    "the current",
+    "E",
+    "the gradient of V",
+    "B"
+   ],
+   "answer": 0,
+   "solution": [
+    "Sect. 5.4.1."
+   ]
+  },
+  {
+   "id": "m3t10q7",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "∮A · dl round a loop equals",
+   "options": [
+    "zero",
+    "the current",
+    "μ₀I_enc",
+    "the magnetic flux through the loop"
+   ],
+   "answer": 3,
+   "solution": [
+    "Stokes' theorem: Eq. 5.71."
+   ]
+  },
+  {
+   "id": "m3t10q8",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "Inside a long solenoid (B = μ₀nI), A at distance s from the axis is",
+   "options": [
+    "μ₀nIs",
+    "zero",
+    "μ₀nIs/2",
+    "μ₀nI/(2s)"
+   ],
+   "answer": 2,
+   "solution": [
+    "A(2πs) = B(πs²) (Ex. 5.12)."
+   ]
+  },
+  {
+   "id": "m3t10q9",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "Outside a long solenoid, B = 0 but A is",
+   "options": [
+    "also zero",
+    "μ₀nIR²/(2s)",
+    "μ₀nIs/2",
+    "infinite"
+   ],
+   "answer": 1,
+   "solution": [
+    "The flux through any circle outside is BπR²."
+   ]
+  },
+  {
+   "id": "m3t10q10",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "Inside a spinning uniformly charged shell, B is",
+   "options": [
+    "uniform: (2/3)μ₀σRω",
+    "∝ r",
+    "∝ 1/r²",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "Eq. 5.70."
+   ]
+  },
+  {
+   "id": "m3t11q1",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "At a surface current, the normal component of B is",
+   "options": [
+    "discontinuous by μ₀K",
+    "zero",
+    "doubled",
+    "continuous"
+   ],
+   "answer": 3,
+   "solution": [
+    "Pillbox: Eq. 5.74."
+   ]
+  },
+  {
+   "id": "m3t11q2",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "The tangential component of B perpendicular to K jumps by",
+   "options": [
+    "K/μ₀",
+    "zero",
+    "μ₀K",
+    "μ₀K/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 5.75."
+   ]
+  },
+  {
+   "id": "m3t11q3",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "The component of B parallel to K is",
+   "options": [
+    "discontinuous by μ₀K",
+    "continuous",
+    "zero",
+    "reversed"
+   ],
+   "answer": 1,
+   "solution": [
+    "A loop along the current encloses none."
+   ]
+  },
+  {
+   "id": "m3t11q4",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "The general boundary condition is B_above − B_below =",
+   "options": [
+    "μ₀(K × n̂)",
+    "μ₀(n̂ × K)",
+    "μ₀K n̂",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "Eq. 5.76."
+   ]
+  },
+  {
+   "id": "m3t11q5",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "The vector potential across a surface current is",
+   "options": [
+    "discontinuous by μ₀K",
+    "zero",
+    "infinite",
+    "continuous"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 5.77."
+   ]
+  },
+  {
+   "id": "m3t11q6",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "The normal derivative of A jumps by",
+   "options": [
+    "μ₀K/2",
+    "μ₀K",
+    "−μ₀K",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 5.78."
+   ]
+  },
+  {
+   "id": "m3t11q7",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "For the sheet of Ex. 5.8, A = −(μ₀K/2)|z| x̂. The graph of A_x against z",
+   "options": [
+    "is smooth",
+    "has a kink at z = 0",
+    "jumps at z = 0",
+    "is constant"
+   ],
+   "answer": 1,
+   "solution": [
+    "Continuous, slope jumps."
+   ]
+  },
+  {
+   "id": "m3t11q8",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "K = 1000 A/m. The jump in tangential B is about",
+   "options": [
+    "1.26 mT",
+    "0.63 mT",
+    "12.6 mT",
+    "1.26 T"
+   ],
+   "answer": 0,
+   "solution": [
+    "μ₀K = 4π × 10⁻⁴ T."
+   ]
+  },
+  {
+   "id": "m3t11q9",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "Crossing a solenoid winding from inside to outside, B changes by",
+   "options": [
+    "μ₀nI/2",
+    "0",
+    "2μ₀nI",
+    "μ₀nI"
+   ],
+   "answer": 3,
+   "solution": [
+    "K = nI and B∥ jumps by μ₀K (Prob. 5.32a)."
+   ]
+  },
+  {
+   "id": "m3t11q10",
+   "unit": "Unit 13",
+   "topic": 11,
+   "question": "Which law gives B⊥ continuous?",
+   "options": [
+    "Coulomb's law",
+    "∮B · dl = μ₀I_enc",
+    "∮B · da = 0",
+    "Faraday's law"
+   ],
+   "answer": 2,
+   "solution": [
+    "Pillbox."
    ]
   }
  ]

@@ -1024,7 +1024,77 @@
       else { const al = v.k * Math.PI / 180; B = MU0 * I * al / (4 * Math.PI * s); st.push('Every piece of the arc is at distance R and perpendicular to 𝓇: dB = μ₀I dl/(4πR²), and ∫dl = Rα.', `B = μ₀Iα/(4πR) = ${n(B)} T.`); }
       return { steps: st, results: [['B', `${n(B)} T = ${n(B * 1e6)} μT`]] };
     } };
-  Object.entries({ wireforce: [1, 5], lorentzsolve: [2], cyclo: [2], hangloop: [3], currdens: [3], contin: [4], bsav: [5], bsource: [5, 8] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
+  S.amperecount = { title: 'Ampère’s law: count the enclosed current (Eq. 5.44)', unit: 'Unit 12', intro: 'List the currents (A) that pierce the loop, with + for currents along your thumb when your fingers follow the loop, and those outside it.',
+    inputs: [['inn', 'Currents through the loop (A, commas)', '5, -3, 2', 'text'], ['out', 'Currents outside the loop (A, commas)', '7', 'text'], ['k', 'Times the loop goes round', 1], ['s', 'If one wire at the centre of a circle: radius s (cm)', 5]],
+    solve(v) {
+      const list = t => String(t || '').split(/[,\s]+/).filter(Boolean).map(Number); const a = list(v.inn), b = list(v.out);
+      if (a.some(isNaN) || b.some(isNaN)) throw new Error('Type the currents as numbers separated by commas.');
+      const Ie = a.reduce((x, y) => x + y, 0), k = Math.round(v.k) || 1, L = MU0 * Ie * k, s = v.s / 100;
+      const st = [`Each wire through the loop adds μ₀I; wires outside add nothing (dφ goes out and back, ∫dφ = 0): ${b.length ? b.join(', ') + ' A ignored.' : 'none.'}`,
+        `I_enc = ${a.join(' + ').replace(/\+ -/g, '− ')} = ${n(Ie)} A.`, k !== 1 ? `The loop goes round ${k} times, so φ runs over ${k} × 2π: multiply by ${k}.` : 'The loop goes round once.', `∮B · dl = ${k !== 1 ? k + ' ' : ''}μ₀I_enc = ${n(L)} T m.`];
+      if (a.length === 1 && s > 0) st.push(`For a single wire at the centre of a circle, B is the same all round: B = μ₀I/(2πs) = ${n(MU0 * Math.abs(a[0]) / (2 * Math.PI * s))} T.`);
+      return { steps: st, results: [['I_enc', n(Ie) + ' A'], ['∮B · dl', n(L) + ' T m']] };
+    } };
+  S.divBcheck = { title: 'Is this a possible magnetic field? (∇ · B = 0, J = ∇ × B/μ₀)', unit: 'Unit 12', intro: 'Type each component of B as a polynomial in x, y, z (any units).',
+    inputs: [['Bx', 'Bₓ =', 'y', 'text'], ['By', 'B_y =', '-x', 'text'], ['Bz', 'B_z =', '0', 'text']],
+    solve(v) {
+      const B = [parsePoly(v.Bx), parsePoly(v.By), parsePoly(v.Bz)], div = add(d(B[0], 'x'), d(B[1], 'y'), d(B[2], 'z')), ok = !tidy(div).length;
+      const cu = [add(d(B[2], 'y'), neg(d(B[1], 'z'))), add(d(B[0], 'z'), neg(d(B[2], 'x'))), add(d(B[1], 'x'), neg(d(B[0], 'y')))];
+      return { steps: [`∇ · B = ∂Bₓ/∂x + ∂B_y/∂y + ∂B_z/∂z = ${show(div)}`, ok ? 'The divergence is zero everywhere: B lines neither start nor end, so this can be a magnetic field (Eq. 5.50).' : 'The divergence is not zero: this would need magnetic charge (monopoles), so it cannot be a magnetostatic field.',
+        `∇ × B = (${show(cu[0])}, ${show(cu[1])}, ${show(cu[2])})`, ok ? `Ampère: J = (∇ × B)/μ₀ = (${show(cu[0])}, ${show(cu[1])}, ${show(cu[2])})/μ₀. ${cu.every(c => !tidy(c).length) ? 'No current is needed here.' : ''}` : 'No current can produce it.'],
+        results: [['∇ · B', show(div)], ['Possible B?', ok ? 'yes' : 'no'], ['μ₀J = ∇ × B', `(${show(cu[0])}, ${show(cu[1])}, ${show(cu[2])})`]] };
+    } };
+  S.ampsolve = { title: 'Ampère’s law: B for symmetric currents (Ex. 5.7–5.10, Probs. 5.14–5.16)', unit: 'Unit 12', intro: 'Current in A, lengths in cm, n in turns per cm.',
+    inputs: [['g', 'Current shape', 'sol', 'select', [['wire', 'Long straight wire'], ['thick', 'Thick wire of radius a, uniform J'], ['ks', 'Thick wire of radius a, J ∝ s (Prob. 5.14b)'], ['surf', 'Thick wire, current on the surface (Prob. 5.14a)'], ['sheet', 'Infinite sheet, K = nI'], ['slab', 'Slab of half-thickness a, K = nI spread through it (Prob. 5.15)'], ['sol', 'Long solenoid, n turns per cm'], ['coax', 'Coaxial solenoids, opposite currents (Prob. 5.16)'], ['tor', 'Toroid with N turns']]],
+      ['I', 'I (A)', 2], ['nn', 'n (turns per cm) or N (toroid) ', 10], ['n2', 'Outer solenoid n₂ (turns per cm)', 5], ['a', 'a or R (cm)', 2], ['b', 'Outer radius b (cm)', 4], ['s', 'Your point: s or z (cm)', 1]],
+    show: { nn: v => ['sheet', 'slab', 'sol', 'coax', 'tor'].includes(v.g), n2: v => v.g === 'coax', a: v => v.g !== 'wire' && v.g !== 'sheet' && v.g !== 'tor', b: v => v.g === 'coax' },
+    solve(v) {
+      const I = v.I, s = Math.abs(v.s / 100), a = v.a / 100, b = v.b / 100, nn = v.nn * 100, n2 = v.n2 * 100, st = []; let B, dir = 'φ̂ (round the axis)';
+      if (['wire', 'thick', 'ks', 'surf'].includes(v.g)) {
+        if (!(s > 0)) throw new Error('s must be positive.');
+        let Ie = I; if (s < a) Ie = v.g === 'thick' ? I * s * s / (a * a) : v.g === 'ks' ? I * s ** 3 / a ** 3 : v.g === 'surf' ? 0 : I;
+        st.push('Symmetry: B circles the axis and has the same size all round a circle of radius s.', 'Amperian loop: that circle. ∮B · dl = B · 2πs.');
+        if (v.g !== 'wire' && s < a) st.push(v.g === 'thick' ? `Inside, I_enc = I(s²/a²) = ${n(Ie)} A.` : v.g === 'ks' ? `J = ks with ∫₀ᵃ ks 2πs ds = I, so k = 3I/(2πa³); I_enc = I(s³/a³) = ${n(Ie)} A.` : 'Inside, the loop encloses no current: I_enc = 0.'); else st.push(`I_enc = I = ${n(I)} A.`);
+        B = MU0 * Ie / (2 * Math.PI * s); st.push(`B = μ₀I_enc/(2πs) = ${n(B)} T.`);
+      } else if (v.g === 'sheet') { const K = nn * I; B = MU0 * K / 2; dir = 'parallel to the sheet, ⟂ to K; opposite above and below'; st.push(`K = nI = ${n(K)} A/m.`, 'Rectangular loop through the sheet: 2Bl = μ₀Kl.', `B = μ₀K/2 = ${n(B)} T, the same at every height.`); }
+      else if (v.g === 'slab') { const K = nn * I, J = K / (2 * a); B = s < a ? MU0 * J * s : MU0 * J * a; dir = 'parallel to the slab, ⟂ to J; opposite above and below'; st.push(`J = K/(2a) = ${n(J)} A/m².`, 'Rectangular loop from −z to +z: 2Bl = μ₀ J l (2z) inside, μ₀ J l (2a) outside.', `B = ${s < a ? 'μ₀Jz' : 'μ₀Ja'} = ${n(B)} T.`); }
+      else if (v.g === 'sol') { B = s < a ? MU0 * nn * I : 0; dir = 'along the axis'; st.push('B runs along the axis and is zero far away; loop 1 (outside) shows B = 0 outside.', `Loop 2: BL = μ₀nIL, so B = μ₀nI = ${n(MU0 * nn * I)} T inside.`, `At s = ${n(s * 100)} cm: B = ${n(B)} T.`); }
+      else if (v.g === 'coax') { if (!(a < b)) throw new Error('Need a < b.'); B = s < a ? MU0 * I * (nn - n2) : s < b ? MU0 * n2 * I : 0; dir = 'along the axis'; st.push('Each solenoid alone: μ₀nI inside, 0 outside. Add them with signs (opposite currents).', `s < a: μ₀I(n₁ − n₂) = ${n(MU0 * I * (nn - n2))} T; a < s < b: μ₀n₂I = ${n(MU0 * n2 * I)} T (the sign gives the direction); s > b: 0.`, `At your point: B = ${n(B)} T.`); }
+      else { if (!(s > 0)) throw new Error('s must be positive.'); const N = v.nn; B = MU0 * N * I / (2 * Math.PI * s); st.push('B is circumferential inside the coil (the symmetry proof of Ex. 5.10).', `Circle of radius s inside the coil: B · 2πs = μ₀NI, so B = μ₀NI/(2πs) = ${n(B)} T. Outside the coil, I_enc = 0 and B = 0.`); }
+      return { steps: st, results: [['B', `${n(B)} T = ${n(B * 1e3)} mT`], ['Direction', dir]] };
+    } };
+  S.emratio = { title: 'Electric against magnetic force (Probs. 5.13, 5.20)', unit: 'Unit 12', intro: 'Two parallel lines of charge, or two copper wires.',
+    inputs: [['g', 'Case', 'lines', 'select', [['lines', 'Two line charges λ moving side by side at speed v'], ['cu', 'Two copper wires carrying I (Prob. 5.20)']]],
+      ['lam', 'λ (nC/m)', 10], ['v', 'v (fraction of c)', 0.1], ['d', 'Separation d (cm)', 1], ['I', 'I (A)', 1], ['D', 'Wire diameter (mm)', 1]],
+    show: { lam: v => v.g === 'lines', v: v => v.g === 'lines', I: v => v.g === 'cu', D: v => v.g === 'cu' },
+    solve(v) {
+      const d = v.d / 100, c = 2.998e8; if (!(d > 0)) throw new Error('d must be positive.');
+      if (v.g === 'lines') { const l = v.lam * 1e-9, u = v.v * c, Fe = l * l / (2 * Math.PI * EPS0 * d), Fm = MU0 * l * l * u * u / (2 * Math.PI * d);
+        return { steps: [`Electric: E = λ/(2πε₀d), so f_e = λ²/(2πε₀d) = ${n(Fe)} N/m (repulsive).`, `Magnetic: I = λv, B = μ₀λv/(2πd), so f_m = μ₀λ²v²/(2πd) = ${n(Fm)} N/m (attractive).`, `Ratio f_m/f_e = μ₀ε₀v² = v²/c² = ${n(Fm / Fe)}.`], results: [['f_e', n(Fe) + ' N/m'], ['f_m', n(Fm) + ' N/m'], ['f_m / f_e', n(Fm / Fe)]] }; }
+      const r = v.D / 2000, rho = 8.5e28 * QE, lam = rho * Math.PI * r * r, u = v.I / lam, Fm = MU0 * v.I * v.I / (2 * Math.PI * d), Fe = lam * lam / (2 * Math.PI * EPS0 * d);
+      return { steps: [`Copper: about 8.5 × 10²⁸ free electrons per m³, so ρ = ${n(rho)} C/m³.`, `λ = ρπr² = ${n(lam)} C/m; drift speed v = I/λ = ${n(u)} m/s (a snail’s pace).`, `Magnetic attraction: f_m = μ₀I²/(2πd) = ${n(Fm)} N/m.`, `If the positive charges were removed: f_e = λ²/(2πε₀d) = ${n(Fe)} N/m, ${n(Fe / Fm)} times larger.`],
+        results: [['Drift speed', n(u) + ' m/s'], ['f_m', n(Fm) + ' N/m'], ['f_e / f_m', n(Fe / Fm)]] };
+    } };
+  S.Asolve = { title: 'Vector potential A (Ex. 5.11, 5.12, Probs. 5.25–5.27)', unit: 'Unit 13', intro: 'Lengths in cm.',
+    inputs: [['g', 'Source', 'sol', 'select', [['sol', 'Long solenoid: n turns per cm, current I'], ['shell', 'Spinning charged shell: σ, ω'], ['uni', 'Uniform field B: A = ½ B × r'], ['sheet', 'Infinite sheet current K: A = −(μ₀K/2)|z|']]],
+      ['I', 'I (A), σ (μC/m²), B (mT) or K (A/m)', 2], ['nn', 'n (turns per cm) or ω (rad/s)', 10], ['R', 'R (cm)', 3], ['s', 'Distance s, r or z (cm)', 5], ['th', 'θ (°), shell only', 90]],
+    show: { nn: v => v.g === 'sol' || v.g === 'shell', R: v => v.g === 'sol' || v.g === 'shell', th: v => v.g === 'shell' },
+    solve(v) {
+      const R = v.R / 100, s = Math.abs(v.s / 100), st = []; let A, dir = 'φ̂';
+      if (v.g === 'sol') { const B = MU0 * v.nn * 100 * v.I; A = s <= R ? B * s / 2 : B * R * R / (2 * s); st.push(`B = μ₀nI = ${n(B)} T inside, 0 outside.`, '∮A · dl = Φ: on a circle of radius s, A · 2πs = flux through the circle.', s <= R ? `Inside: A(2πs) = B(πs²), so A = Bs/2 = ${n(A)} T m.` : `Outside: A(2πs) = B(πR²), so A = BR²/(2s) = ${n(A)} T m.`); }
+      else if (v.g === 'shell') { const sig = v.I * 1e-6, w = v.nn, t = v.th * Math.PI / 180; A = (s <= R ? MU0 * R * w * sig * s / 3 : MU0 * R ** 4 * w * sig / (3 * s * s)) * Math.sin(t); st.push('Eq. 5.69: A = (μ₀Rωσ/3) r sin θ inside, (μ₀R⁴ωσ/3) sin θ / r² outside, along φ̂.', `A = ${n(A)} T m.`, `Inside, B = (2/3)μ₀σRω = ${n(2 / 3 * MU0 * sig * R * w)} T, uniform and along ω.`); }
+      else if (v.g === 'uni') { const B = v.I * 1e-3; A = B * s / 2; st.push('A = −½ r × B = ½ B × r. Check: ∇ · A = 0 and ∇ × A = B.', `At distance s from the axis: A = Bs/2 = ${n(A)} T m, circling the field.`); }
+      else { const K = v.I; A = -MU0 * K * s / 2; dir = 'x̂ (along K)'; st.push('Prob. 5.27: A = −(μ₀K/2)|z| x̂ above and below. Then B = ∇ × A = ∓(μ₀K/2) ŷ, as in Ex. 5.8.', `At |z| = ${n(s * 100)} cm: A = ${n(A)} T m (the constant is free to choose).`); }
+      return { steps: st, results: [['A', n(A) + ' T m'], ['Direction', dir]] };
+    } };
+  S.bcB = { title: 'Boundary conditions: B across a surface current (Eqs. 5.74–5.76)', unit: 'Unit 13', intro: 'Sheet in the xy plane, n̂ = ẑ upward. K along x (A/m). B in mT.',
+    inputs: [['K', 'K (A/m, along x)', 1000], ['bx', 'B below: Bₓ (mT)', 0.5], ['by', 'B below: B_y (mT)', 0.8], ['bz', 'B below: B_z (mT)', 1]],
+    solve(v) {
+      const K = v.K, j = MU0 * K * 1e3, Ba = [v.bx, v.by - j, v.bz];
+      return { steps: ['Pillbox (∮B · da = 0): B⊥ is continuous, so B_z above = B_z below.', 'Thin Amperian loop ⟂ to K: B∥ above − B∥ below = μ₀K for the component ⟂ to K.', `In vector form B_above − B_below = μ₀(K × n̂) = μ₀K(x̂ × ẑ) = −μ₀K ŷ = (0, ${n(-j)}, 0) mT.`, 'The component along K (here x) is continuous.'],
+        results: [['B above (mT)', `(${n(Ba[0])}, ${n(Ba[1])}, ${n(Ba[2])})`], ['Jump μ₀K', n(j) + ' mT']] };
+    } };
+  Object.entries({ wireforce: [1, 5], lorentzsolve: [2], cyclo: [2], hangloop: [3], currdens: [3], contin: [4], bsav: [5], bsource: [5, 8], amperecount: [6], divBcheck: [7], ampsolve: [8], emratio: [9], Asolve: [10], vecpot: [10], bcB: [11] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
   window.SOLVERS = S;
   const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {
