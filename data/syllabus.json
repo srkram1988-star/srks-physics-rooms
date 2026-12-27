@@ -1075,5 +1075,234 @@
     "units": []
    }
   ]
+ },
+ {
+  "code": "PHY5EJ301",
+  "title": "Properties of Solids",
+  "semester": "V",
+  "elective": true,
+  "group": "Materials Science",
+  "modules": [
+   {
+    "module": "Crystal Structure",
+    "units": [
+     "1. Crystal lattice and translation vectors, unit cell, basis",
+     "2. Symmetry operations, point groups and space groups",
+     "3. Types of lattices, lattice directions and planes, interplanar spacing",
+     "4. Simple crystal structures with examples",
+     "5. X-ray diffraction and reciprocal lattice; Brillouin zones"
+    ]
+   },
+   {
+    "module": "Theory of Solids",
+    "units": [
+     "6. Drude–Lorentz classical theory",
+     "7. Sommerfeld’s quantum theory: free electron gas in one dimension",
+     "8. Fermi energy, total energy, density of states, filling of energy levels",
+     "9. Applications of the free electron gas model",
+     "10. Band theory of solids: Bloch theorem, Kronig–Penney model, velocity and effective mass of electron",
+     "11. Distinction between metals, insulators and semiconductors"
+    ]
+   },
+   {
+    "module": "Semiconductor Properties",
+    "units": [
+     "12. Semiconductors: intrinsic and extrinsic",
+     "13. Drift velocity",
+     "14. Mobility and conductivity of intrinsic semiconductors",
+     "15. Carrier concentration, Fermi level",
+     "16. Conductivity of intrinsic and extrinsic semiconductors"
+    ]
+   },
+   {
+    "module": "Dielectric and Magnetic Properties of Solids",
+    "units": [
+     "17. Types of magnetism: origin of permanent magnetic moment",
+     "18. Diamagnetism and paramagnetism (classical theory), ferromagnetism (Weiss theory)",
+     "19. Antiferromagnetism and ferrimagnetism (qualitative ideas only)",
+     "20. Polarisation, susceptibility, local field",
+     "21. Dielectric constant and polarizability and its sources",
+     "22. Ferro- and piezoelectricity (qualitative ideas only)"
+    ]
+   },
+   {
+    "module": "Open-Ended Module: Crystal Bonding and Defects in Crystals",
+    "units": []
+   }
+  ]
+ },
+ {
+  "code": "PHY5EJ302",
+  "title": "Materials Science",
+  "semester": "V",
+  "elective": true,
+  "group": "Materials Science",
+  "modules": [
+   {
+    "module": "Materials, Interatomic Forces and Bonding in Solids",
+    "units": [
+     "1. What is materials science and the need for it (elementary ideas only)",
+     "2. Classification of materials: metals, ceramics, polymers, composites, advanced materials",
+     "3. Bonding forces and energies, primary interatomic bonds",
+     "4. Ionic, covalent, metallic and van der Waals bonding",
+     "5. Examples: anomalous volume expansion of water"
+    ]
+   },
+   {
+    "module": "Crystal Structure and Imperfections in Solids",
+    "units": [
+     "6. Single crystals, polycrystalline materials, anisotropy, nanocrystalline solids",
+     "7. Imperfections: vacancies and self-interstitials",
+     "8. Impurities in solids, specification of composition; dislocations (linear defects), interfacial and volume defects",
+     "9. Atomic vibrations, microstructure, grain size determination"
+    ]
+   },
+   {
+    "module": "Types of Materials",
+    "units": [
+     "10. Conductors, insulators and dielectrics: thermal conductivity and electrical resistivity",
+     "11. The origins and manipulation of electrical properties",
+     "12. Magnetic materials: the physics and manipulation of magnetic properties",
+     "13. Materials selection for magnetic design",
+     "14. Materials for optical devices: interaction of materials and radiation",
+     "15. Durability of materials: oxidation, corrosion and degradation"
+    ]
+   },
+   {
+    "module": "Characterization Studies and Techniques",
+    "units": [
+     "16. Electrical and electronic measurements",
+     "17. Hall effect in semiconductors",
+     "18. Magnetism and magnetic measurement",
+     "19. Electrochemical techniques",
+     "20. Cyclic voltammetry",
+     "21. Optical microscopy, photoluminescence spectroscopy",
+     "22. Raman spectroscopy of solids"
+    ]
+   },
+   {
+    "module": "Open-Ended Module: Synthesis and Thin Films",
+    "units": [
+     "Synthesis of gold / silver nanoparticles and introductory soft lithography using PDMS",
+     "Thin film deposition by spin coating, dip coating or spray pyrolysis (metal oxides)",
+     "Solid state reaction of powder ceramics"
+    ]
+   }
+  ]
+ },
+ {
+  "code": "PHY6EJ301",
+  "title": "Nanoscience and Technology",
+  "semester": "VI",
+  "elective": true,
+  "group": "Materials Science",
+  "modules": [
+   {
+    "module": "Introduction to Nanoscale Science",
+    "units": [
+     "1. Introduction to the nanoscale, size effects in small systems, quantum behaviour of the nanometric world",
+     "2. Schrödinger equation applications: infinite well, potential step, box; nanodot (3D), nanosheet (2D), nanowire, nanorod, nanobelt (1D)",
+     "3. Quantum confinement effect in nanomaterials; electron confinement",
+     "4. Density of states for a zero-dimensional (0D) solid",
+     "5. Density of states in a two-dimensional (2D) potential box",
+     "6. Thin films; density of states for a particle in a three-dimensional box"
+    ]
+   },
+   {
+    "module": "Nanostructures",
+    "units": [
+     "7. Zero-, one-, two- and three-dimensional nanostructures",
+     "8. Carbon nanomaterials: fullerenes, carbon nanotubes (types), graphene",
+     "9. Metal–organic frameworks, core–shell particles, metamaterials, bioinspired materials"
+    ]
+   },
+   {
+    "module": "Synthesis of Nanomaterials",
+    "units": [
+     "10. Mechanical methods: high-energy ball milling",
+     "11. Physical vapour deposition with consolidation, laser vaporization (ablation)",
+     "12. Chemical vapour deposition, ion beam techniques (ion implantation, molecular beam epitaxy)",
+     "13. Chemical methods: sol–gel, hydrothermal synthesis",
+     "14. Sonochemical and microwave synthesis",
+     "15. Self-assembly: basic mechanism; self-assembly of nanoparticles using organic molecules"
+    ]
+   },
+   {
+    "module": "Analysis Techniques",
+    "units": [
+     "16. Optical microscope: confocal microscope",
+     "17. Scanning electron microscope",
+     "18. Transmission electron microscope",
+     "19. Scanning probe microscopes, atomic force microscope",
+     "20. XRD and diffraction from different types of samples",
+     "21. Diffraction from nanoparticles",
+     "22. X-ray and ultraviolet photoelectron spectroscopies"
+    ]
+   },
+   {
+    "module": "Open-Ended Module: Applications of Nanomaterials",
+    "units": [
+     "Organic photovoltaic cells, fuel cells, hydrogen generation and storage, photoelectrochemical and hybrid energy cells",
+     "Uses in automobiles, textiles, sports, cosmetics, medicine, space and defence",
+     "Synthesis of nanoparticles and analysis using XRD, SEM, TEM and optical methods"
+    ]
+   }
+  ],
+  "prereq": "PHY5EJ302 Materials Science"
+ },
+ {
+  "code": "PHY6EJ302",
+  "title": "Optoelectronics and Semiconductor Devices",
+  "semester": "VI",
+  "elective": true,
+  "group": "Materials Science",
+  "modules": [
+   {
+    "module": "An Introduction to Optoelectronics",
+    "units": [
+     "1. Emission and absorption processes, photon statistics",
+     "2. Behaviour of electrons; optical properties of some common materials",
+     "3. Electrons in a periodic lattice; metals, insulators and semiconductors",
+     "4. Refraction, absorption and emission, fluorescence, scattering",
+     "5. Absorption and emission of light by semiconductors"
+    ]
+   },
+   {
+    "module": "Semiconductor Science and Light-Emitting Diodes",
+    "units": [
+     "6. Semiconductor science and LEDs; energy band diagrams",
+     "7. Density of states, Fermi–Dirac function and metals; n-type and p-type semiconductors",
+     "8. Compensation doping, nondegenerate and degenerate semiconductors, band diagrams in an applied field (basic ideas)",
+     "9. Direct and indirect band gap semiconductors: E–k diagrams; pn junction principles (basic ideas)",
+     "10. Open circuit, forward and reverse biased pn junction (basic ideas)"
+    ]
+   },
+   {
+    "module": "Optoelectronic Semiconductor Devices I",
+    "units": [
+     "11. Visible LEDs: physics of LEDs, optical properties",
+     "12. Radiative and non-radiative recombination, electrical properties",
+     "13. Current–voltage characteristics, efficiencies, high-efficiency LEDs and new technologies"
+    ]
+   },
+   {
+    "module": "Optoelectronic Semiconductor Devices II",
+    "units": [
+     "19. Stimulated emission devices: stimulated emission and population inversion",
+     "20. Photon amplification and laser principles; Einstein coefficients",
+     "21. Principle of the laser diode; heterostructure laser diodes",
+     "22. Photovoltaic devices: solar cell principles, operating current and voltage, fill factor"
+    ]
+   },
+   {
+    "module": "Open-Ended Module: Interferometers, Thin Films and Solar Cells",
+    "units": [
+     "Interferometers; thin film optics: multiple reflections in thin films",
+     "LED electronics",
+     "Equivalent circuit of a solar cell; structures and efficiencies; solar cell driving a load; open-circuit voltage and short-circuit current"
+    ]
+   }
+  ],
+  "prereq": "PHY5EJ302 Materials Science"
  }
 ]
