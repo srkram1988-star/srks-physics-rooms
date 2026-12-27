@@ -775,7 +775,7 @@
     let score = { right: 0, tried: 0 }, chat = null;
 
     const unitNo = u => { const x = /(\d+)/.exec(String(u || '')); return x ? +x[1] : 99; };
-    const unitName = u => { if (u === 99) return 'Other'; const f = m.units.find(x => new RegExp('^\\s*' + u + '\\.').test(x)) || m.units[u - 1] || ''; return String(f).replace(/^\s*\d+\.\s*/, ''); };
+    const unitName = u => { if (u === 99) return 'Other'; if (ch && ch.unitNames && ch.unitNames[u]) return ch.unitNames[u]; const f = m.units.find(x => new RegExp('^\\s*' + u + '\\.').test(x)) || m.units[u - 1] || ''; return String(f).replace(/^\s*\d+\.\s*/, ''); };
     const TOPIC = (meta, title, body) => `<details class="lesson notefold"><summary><div><div class="unit">${esc(meta)}</div><h2>${esc(title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${body}</div></details>`;
     const byUnit = (items, uOf, render, noun) => [...new Set(items.map(uOf))].sort((a, b) => a - b).map(u => {
       const list = items.filter(x => uOf(x) === u);

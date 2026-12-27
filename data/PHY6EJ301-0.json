@@ -3,6 +3,14 @@
  "moduleIndex": 0,
  "title": "Introduction to Nanoscale Science",
  "summary": "Size effects and the quantum world, wells, barriers and boxes, nanodots, nanosheets and nanowires, quantum confinement, and the density of states in 0D, 2D and 3D.",
+ "unitNames": {
+  "1": "The Nanoscale and Quantum Behaviour",
+  "2": "Wells, Barriers and Nanostructures",
+  "3": "Quantum Confinement Effect",
+  "4": "Density of States: 0D Solid",
+  "5": "Density of States: 2D Box",
+  "6": "Thin Films and Density of States: 3D Box"
+ },
  "lessons": [
   {
    "unit": "Unit 1",
