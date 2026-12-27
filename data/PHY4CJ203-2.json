@@ -232,7 +232,8 @@
    "solution": [
     "B = μ₀I/(2πs) = (2 × 10⁻⁷)(10)/0.05",
     "= 4 × 10⁻⁵ T"
-   ]
+   ],
+   "topic": 5
   },
   {
    "id": "ms2",
@@ -248,7 +249,8 @@
    "solution": [
     "r = mv/(qB) = (1.67 × 10⁻²⁷)(10⁶)/((1.6 × 10⁻¹⁹)(0.1))",
     "≈ 0.104 m ≈ 10 cm"
-   ]
+   ],
+   "topic": 2
   },
   {
    "id": "ms3",
@@ -263,7 +265,8 @@
    "answer": 3,
    "solution": [
     "F = qv × B is always perpendicular to v, so F · v = 0 and no work is done"
-   ]
+   ],
+   "topic": 2
   },
   {
    "id": "ms4",
@@ -279,7 +282,8 @@
    "solution": [
     "B = μ₀I/(2R) = (4π × 10⁻⁷)(1)/(0.2)",
     "≈ 6.3 × 10⁻⁶ T"
-   ]
+   ],
+   "topic": 5
   },
   {
    "id": "ms5",
@@ -325,7 +329,8 @@
    "answer": 0,
    "solution": [
     "Each wire sits in the other's field; F = IL × B points towards the other wire"
-   ]
+   ],
+   "topic": 5
   },
   {
    "id": "ms8",
@@ -357,7 +362,8 @@
    "solution": [
     "r = mv/(eB) = 9.11 × 10⁻³¹ × 10⁶ / (1.6 × 10⁻¹⁹ × 10⁻³)",
     "= 5.7 × 10⁻³ m = 5.7 mm"
-   ]
+   ],
+   "topic": 2
   },
   {
    "id": "x2",
@@ -373,7 +379,8 @@
    "solution": [
     "T = 2πm/(qB), with no v in it.",
     "A faster particle moves on a proportionally bigger circle and takes the same time."
-   ]
+   ],
+   "topic": 2
   },
   {
    "id": "x3",
@@ -405,6 +412,807 @@
    "solution": [
     "F/L = μ₀I₁I₂/(2πd) = 2 × 10⁻⁷ × 10 × 10 / 0.1 = 2 × 10⁻⁴ N/m",
     "Parallel currents attract."
+   ],
+   "topic": 5
+  },
+  {
+   "id": "m3t1q1",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Two parallel wires carry currents in the same direction. They",
+   "options": [
+    "repel",
+    "attract",
+    "feel no force",
+    "twist"
+   ],
+   "answer": 1,
+   "solution": [
+    "Parallel currents attract; antiparallel currents repel (Fig. 5.2)."
+   ]
+  },
+  {
+   "id": "m3t1q2",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A current-carrying wire is electrically neutral. A test charge at rest beside it feels",
+   "options": [
+    "no force",
+    "a magnetic force",
+    "a force along the wire",
+    "a large electric force"
+   ],
+   "answer": 0,
+   "solution": [
+    "Neutral wire: no E; a charge at rest feels no magnetic force either."
+   ]
+  },
+  {
+   "id": "m3t1q3",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The magnetic field lines of a long straight current are",
+   "options": [
+    "parallel to the wire",
+    "spirals into the wire",
+    "radial lines from the wire",
+    "circles round the wire"
+   ],
+   "answer": 3,
+   "solution": [
+    "The compass needle circles the wire (Fig. 5.3)."
+   ]
+  },
+  {
+   "id": "m3t1q4",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The direction of B round a wire is given by",
+   "options": [
+    "Coulomb's law",
+    "the left-hand rule",
+    "the right-hand rule: thumb along I, fingers along B",
+    "Lenz's law"
+   ],
+   "answer": 2,
+   "solution": [
+    "Grab the wire with your right hand, thumb along the current."
+   ]
+  },
+  {
+   "id": "m3t1q5",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A moving charge produces",
+   "options": [
+    "only B",
+    "E and B",
+    "neither",
+    "only E"
+   ],
+   "answer": 1,
+   "solution": [
+    "A moving charge makes a magnetic field in addition to its electric field."
+   ]
+  },
+  {
+   "id": "m3t1q6",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Why is the force between two current-carrying wires not electrostatic?",
+   "options": [
+    "The wires are neutral",
+    "The currents are too small",
+    "Electric forces do not act on metals",
+    "Charges cannot move in metals"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each segment has as many fixed + charges as moving − charges."
+   ]
+  },
+  {
+   "id": "m3t1q7",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "At wire 2, the field of wire 1 points into the page and the current in wire 2 is upward. The force on wire 2 is",
+   "options": [
+    "zero",
+    "into the page",
+    "upward",
+    "sideways (towards wire 1)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Force ⟂ to both I and B: a cross product (Fig. 5.4)."
+   ]
+  },
+  {
+   "id": "m3t1q8",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A compass needle placed near a wire carrying current points",
+   "options": [
+    "towards the wire",
+    "away from the wire",
+    "tangent to a circle round the wire",
+    "along the wire"
+   ],
+   "answer": 2,
+   "solution": [
+    "B circles the wire."
+   ]
+  },
+  {
+   "id": "m3t1q9",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The earth's magnetic field is about",
+   "options": [
+    "50 nT",
+    "50 μT",
+    "5 T",
+    "0.5 mT"
+   ],
+   "answer": 1,
+   "solution": [
+    "About half a gauss = 5 × 10⁻⁵ T."
+   ]
+  },
+  {
+   "id": "m3t1q10",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "If the current in one of two parallel wires is reversed, the force between them",
+   "options": [
+    "reverses (attraction becomes repulsion)",
+    "vanishes",
+    "stays the same",
+    "doubles"
+   ],
+   "answer": 0,
+   "solution": [
+    "f ∝ I₁I₂: changing the sign of one current reverses the force."
+   ]
+  },
+  {
+   "id": "m3t2q1",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The Lorentz force law is",
+   "options": [
+    "F = Q(E × B)",
+    "F = Qv · B",
+    "F = QE + vB",
+    "F = Q(E + v × B)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 5.2."
+   ]
+  },
+  {
+   "id": "m3t2q2",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The magnetic force on a moving charge is always",
+   "options": [
+    "along v",
+    "along B",
+    "perpendicular to both v and B",
+    "zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "F = Qv × B."
+   ]
+  },
+  {
+   "id": "m3t2q3",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The work done by a static magnetic field on a moving charge is",
+   "options": [
+    "QvB per metre",
+    "zero",
+    "positive",
+    "negative"
+   ],
+   "answer": 1,
+   "solution": [
+    "F ⟂ v, so F · dl = 0 (Eq. 5.11)."
+   ]
+  },
+  {
+   "id": "m3t2q4",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "A proton (m = 1.67 × 10⁻²⁷ kg) moves at 10⁶ m/s perpendicular to a 0.1 T field. The radius of its path is about",
+   "options": [
+    "10 cm",
+    "1 cm",
+    "1 m",
+    "0.1 mm"
+   ],
+   "answer": 0,
+   "solution": [
+    "R = mv/(qB) = (1.67 × 10⁻²¹)/(1.6 × 10⁻²⁰) ≈ 0.104 m."
+   ]
+  },
+  {
+   "id": "m3t2q5",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The cyclotron frequency ω = qB/m",
+   "options": [
+    "falls with speed",
+    "depends on the radius",
+    "grows with speed",
+    "is independent of speed"
+   ],
+   "answer": 3,
+   "solution": [
+    "Faster particles go round bigger circles in the same time."
+   ]
+  },
+  {
+   "id": "m3t2q6",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "Doubling the speed of a charge circling in a uniform B",
+   "options": [
+    "doubles the period",
+    "leaves the radius unchanged",
+    "doubles the radius, period unchanged",
+    "halves the radius"
+   ],
+   "answer": 2,
+   "solution": [
+    "R = mv/(qB); T = 2πm/(qB)."
+   ]
+  },
+  {
+   "id": "m3t2q7",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "If v has a component along B, the path is a",
+   "options": [
+    "straight line",
+    "helix",
+    "parabola",
+    "circle"
+   ],
+   "answer": 1,
+   "solution": [
+    "v∥ is unaffected; v⊥ goes round: a helix."
+   ]
+  },
+  {
+   "id": "m3t2q8",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "A charge released at rest in crossed E (along z) and B (along x) drifts on average along",
+   "options": [
+    "y, at speed E/B",
+    "−z",
+    "z",
+    "x"
+   ],
+   "answer": 0,
+   "solution": [
+    "Cycloid motion with guiding-centre speed u = E/B (Ex. 5.2)."
+   ]
+  },
+  {
+   "id": "m3t2q9",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "In a velocity selector (E ⟂ B ⟂ v), particles pass undeflected when v =",
+   "options": [
+    "B/E",
+    "EB",
+    "√(E/B)",
+    "E/B"
+   ],
+   "answer": 3,
+   "solution": [
+    "qE = qvB."
+   ]
+  },
+  {
+   "id": "m3t2q10",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The momentum of a charged particle in a uniform B can be found from",
+   "options": [
+    "p = QB/R",
+    "p = R/QB",
+    "p = QBR",
+    "p = QE/B"
+   ],
+   "answer": 2,
+   "solution": [
+    "Cyclotron formula, Eq. 5.3."
+   ]
+  },
+  {
+   "id": "m3t3q1",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "1 ampere equals",
+   "options": [
+    "1 V/Ω²",
+    "1 C/s",
+    "1 C·s",
+    "1 J/C"
+   ],
+   "answer": 1,
+   "solution": [
+    "Current is charge per unit time."
+   ]
+  },
+  {
+   "id": "m3t3q2",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "A line charge λ moving at speed v constitutes a current",
+   "options": [
+    "λv",
+    "λv²",
+    "v/λ",
+    "λ/v"
+   ],
+   "answer": 0,
+   "solution": [
+    "I = λv (Eq. 5.13)."
+   ]
+  },
+  {
+   "id": "m3t3q3",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The surface current density K is",
+   "options": [
+    "charge per unit area",
+    "current per unit length along the flow",
+    "current per unit area",
+    "current per unit width perpendicular to the flow"
+   ],
+   "answer": 3,
+   "solution": [
+    "K = dI/dl⊥ = σv; units A/m."
+   ]
+  },
+  {
+   "id": "m3t3q4",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The volume current density J has units",
+   "options": [
+    "C/m²",
+    "A/m",
+    "A/m²",
+    "A/m³"
+   ],
+   "answer": 2,
+   "solution": [
+    "J = dI/da⊥ = ρv."
+   ]
+  },
+  {
+   "id": "m3t3q5",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The magnetic force on a wire carrying a constant current I is",
+   "options": [
+    "zero",
+    "I∫(dl × B)",
+    "I∫(B × dl)",
+    "∫I B dl (scalar)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 5.17."
+   ]
+  },
+  {
+   "id": "m3t3q6",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The continuity equation is",
+   "options": [
+    "∇ · J = −∂ρ/∂t",
+    "∇ × J = ∂ρ/∂t",
+    "∇ · J = ρ",
+    "∇ · J = ∂ρ/∂t"
+   ],
+   "answer": 0,
+   "solution": [
+    "Local charge conservation, Eq. 5.29."
+   ]
+  },
+  {
+   "id": "m3t3q7",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "A current I is spread uniformly over a wire of radius a. J =",
+   "options": [
+    "I/(2πa)",
+    "Ia²",
+    "I/a",
+    "I/(πa²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Ex. 5.4(a)."
+   ]
+  },
+  {
+   "id": "m3t3q8",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "For J = ks in a wire of radius a, the total current is",
+   "options": [
+    "ka",
+    "2πka²",
+    "2πka³/3",
+    "πka²"
+   ],
+   "answer": 2,
+   "solution": [
+    "∫₀ᵃ ks · 2πs ds (Ex. 5.4b)."
+   ]
+  },
+  {
+   "id": "m3t3q9",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "A rectangular loop of width a hangs with its lower edge in field B, supporting mass m. The current needed is",
+   "options": [
+    "mg/B",
+    "mg/(Ba)",
+    "mgBa",
+    "Ba/(mg)"
+   ],
+   "answer": 1,
+   "solution": [
+    "IBa = mg (Ex. 5.3)."
+   ]
+  },
+  {
+   "id": "m3t3q10",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "When the loop of Ex. 5.3 rises, the work that lifts the weight is done by",
+   "options": [
+    "the battery (the magnetic force only redirects it)",
+    "gravity",
+    "nobody",
+    "the magnetic force"
+   ],
+   "answer": 0,
+   "solution": [
+    "Magnetic forces do no work; the battery pushes the charges against the backward component."
+   ]
+  },
+  {
+   "id": "m3t4q1",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Magnetostatics is the study of",
+   "options": [
+    "changing currents",
+    "radiating charges",
+    "stationary charges",
+    "steady currents"
+   ],
+   "answer": 3,
+   "solution": [
+    "Steady currents give constant magnetic fields."
+   ]
+  },
+  {
+   "id": "m3t4q2",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "For a steady current,",
+   "options": [
+    "J = 0",
+    "ρ = 0",
+    "∇ · J = 0",
+    "∇ × J = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "∂ρ/∂t = 0 in the continuity equation."
+   ]
+  },
+  {
+   "id": "m3t4q3",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "A moving point charge",
+   "options": [
+    "is a steady current",
+    "is not a steady current",
+    "produces no magnetic field",
+    "has J = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is here one instant and gone the next."
+   ]
+  },
+  {
+   "id": "m3t4q4",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "In a wire carrying a steady current, the current",
+   "options": [
+    "is the same everywhere along the wire",
+    "is largest at the battery",
+    "depends on the length",
+    "decreases along the wire"
+   ],
+   "answer": 0,
+   "solution": [
+    "Otherwise charge would pile up."
+   ]
+  },
+  {
+   "id": "m3t4q5",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "At a junction of steady currents,",
+   "options": [
+    "current in > current out",
+    "charge accumulates",
+    "the current vanishes",
+    "current in = current out"
+   ],
+   "answer": 3,
+   "solution": [
+    "∇ · J = 0: Kirchhoff's junction rule."
+   ]
+  },
+  {
+   "id": "m3t4q6",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "A wire carrying 5 A splits into two branches; one carries 3 A. The other carries",
+   "options": [
+    "5 A",
+    "8 A",
+    "2 A",
+    "3 A"
+   ],
+   "answer": 2,
+   "solution": [
+    "5 = 3 + 2."
+   ]
+  },
+  {
+   "id": "m3t4q7",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Is J = k(x x̂ − y ŷ) a possible steady current?",
+   "options": [
+    "Only if k = 0",
+    "Yes, ∇ · J = 0",
+    "No, ∇ · J = 2k",
+    "No, ∇ × J ≠ 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "∂(kx)/∂x + ∂(−ky)/∂y = 0."
+   ]
+  },
+  {
+   "id": "m3t4q8",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "For J = k(x x̂ + y ŷ), ∂ρ/∂t is",
+   "options": [
+    "−2k",
+    "2k",
+    "k",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "∂ρ/∂t = −∇ · J = −2k."
+   ]
+  },
+  {
+   "id": "m3t4q9",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Magnetostatics requires",
+   "options": [
+    "only ρ = 0",
+    "only J = 0",
+    "∂B/∂t ≠ 0",
+    "∂ρ/∂t = 0 and ∂J/∂t = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 5.32."
+   ]
+  },
+  {
+   "id": "m3t4q10",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Why does Griffiths not build magnetostatics from a single moving point charge?",
+   "options": [
+    "It violates Coulomb's law",
+    "It has no charge",
+    "It does not produce a static field",
+    "Its field is zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "A moving point charge is not a steady current."
+   ]
+  },
+  {
+   "id": "m3t5q1",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The Biot–Savart law for a line current is B =",
+   "options": [
+    "μ₀I/(2π𝓇)",
+    "(μ₀I/4π)∫(dl′ × 𝓇̂)/𝓇²",
+    "(μ₀I/4π)∫(𝓇̂ × dl′)/𝓇",
+    "(μ₀/4π)∫I dl′/𝓇²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 5.34."
+   ]
+  },
+  {
+   "id": "m3t5q2",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "μ₀ =",
+   "options": [
+    "4π × 10⁻⁷ N/A²",
+    "8.85 × 10⁻¹² C²/(N m²)",
+    "9 × 10⁹ N m²/C²",
+    "1.26 × 10⁻⁵ N/A²"
+   ],
+   "answer": 0,
+   "solution": [
+    "Eq. 5.35."
+   ]
+  },
+  {
+   "id": "m3t5q3",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The field a distance s from a long straight wire is",
+   "options": [
+    "μ₀I/(4πs²)",
+    "μ₀I/(2s)",
+    "μ₀Is/2π",
+    "μ₀I/(2πs)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 5.38."
+   ]
+  },
+  {
+   "id": "m3t5q4",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The field 5 cm from a long wire carrying 10 A is",
+   "options": [
+    "400 μT",
+    "4 mT",
+    "40 μT",
+    "4 μT"
+   ],
+   "answer": 2,
+   "solution": [
+    "(4π × 10⁻⁷)(10)/(2π × 0.05) = 4 × 10⁻⁵ T."
+   ]
+  },
+  {
+   "id": "m3t5q5",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The field at the centre of a circular loop of radius R with current I is",
+   "options": [
+    "μ₀I/(4R)",
+    "μ₀I/(2R)",
+    "μ₀I/(2πR)",
+    "μ₀IR"
+   ],
+   "answer": 1,
+   "solution": [
+    "Put z = 0 in Eq. 5.41."
+   ]
+  },
+  {
+   "id": "m3t5q6",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "A loop of radius 10 cm carries 1 A. B at its centre is about",
+   "options": [
+    "6.3 μT",
+    "63 μT",
+    "0.63 μT",
+    "2 μT"
+   ],
+   "answer": 0,
+   "solution": [
+    "μ₀I/(2R) = 6.28 × 10⁻⁶ T."
+   ]
+  },
+  {
+   "id": "m3t5q7",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "Two parallel wires 10 cm apart each carry 10 A. The force per metre is",
+   "options": [
+    "2 × 10⁻⁵ N",
+    "10⁻³ N",
+    "2 × 10⁻³ N",
+    "2 × 10⁻⁴ N"
+   ],
+   "answer": 3,
+   "solution": [
+    "μ₀I₁I₂/(2πd) = (2 × 10⁻⁷)(100)/0.1."
+   ]
+  },
+  {
+   "id": "m3t5q8",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "On the axis of a loop, the horizontal parts of dB",
+   "options": [
+    "point along the axis",
+    "add up",
+    "cancel",
+    "are zero for each piece"
+   ],
+   "answer": 2,
+   "solution": [
+    "They sweep out a cone and cancel in pairs."
+   ]
+  },
+  {
+   "id": "m3t5q9",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The field of a straight segment at distance s, with end angles θ₁, θ₂, is",
+   "options": [
+    "(μ₀I/4πs)(θ₂ − θ₁)",
+    "(μ₀I/4πs)(sin θ₂ − sin θ₁)",
+    "(μ₀I/2πs)(cos θ₂ − cos θ₁)",
+    "μ₀I/(2πs)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 5.37."
+   ]
+  },
+  {
+   "id": "m3t5q10",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The field at the centre of a square loop (centre-to-side distance R) is",
+   "options": [
+    "√2 μ₀I/(πR)",
+    "μ₀I/(2R)",
+    "2μ₀I/(πR)",
+    "μ₀I/(πR)"
+   ],
+   "answer": 0,
+   "solution": [
+    "4 segments, each (μ₀I/4πR)(2 sin 45°) (Prob. 5.8a)."
    ]
   }
  ]

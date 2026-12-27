@@ -966,6 +966,65 @@
       return { steps: [`Q = CV: Q = ${n(Q)} C, V = ${n(V)} V.`, 'Charging: moving dq at voltage q/C costs (q/C) dq; integrating from 0 to Q gives Q²/2C.', `W = ½CV² = Q²/2C = ½QV = ${n(W)} J.`], results: [['Q', `${n(Q)} C`], ['V', `${n(V)} V`], ['Stored energy', `${n(W)} J`]] };
     } };
   Object.entries({ condsurf: [17, 19], shellcav: [18], hemiforce: [19], capacitor: [20], capenergy: [20] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
+  /* ---- Griffiths 5.1, 5.2: Lorentz force, currents, Biot–Savart ---- */
+  S.wireforce = { title: 'Field of a long wire and the force between two wires (Eq. 5.40)', unit: 'Unit 10', intro: 'Currents in amperes (negative = opposite direction), distance in cm.',
+    inputs: [['I1', 'I₁ (A)', 10], ['I2', 'I₂ (A)', 10], ['d', 'Separation d (cm)', 10], ['L', 'Length of wire 2 (m)', 1]],
+    solve(v) {
+      const d = v.d / 100; if (!(d > 0)) throw new Error('d must be positive.'); const B = MU0 * v.I1 / (2 * Math.PI * d), f = MU0 * v.I1 * v.I2 / (2 * Math.PI * d);
+      return { steps: [`Field of wire 1 at wire 2: B = μ₀I₁/(2πd) = ${n(Math.abs(B))} T, circling wire 1.`, `Force per length: f = μ₀I₁I₂/(2πd) = ${n(Math.abs(f))} N/m.`, f > 0 ? 'Same direction: the wires attract.' : f < 0 ? 'Opposite directions: the wires repel.' : 'No force.'],
+        results: [['B at wire 2', `${n(Math.abs(B))} T`], ['Force on wire 2', `${n(Math.abs(f) * v.L)} N, ${f > 0 ? 'attractive' : f < 0 ? 'repulsive' : '—'}`]] };
+    } };
+  S.cyclo = { title: 'Cyclotron, helix, cycloid and velocity selector (Ex. 5.1, 5.2, Prob. 5.3)', unit: 'Unit 10', intro: 'For a particle of charge q (in units of e) and mass m (in units of the proton mass).',
+    inputs: [['g', 'Find', 'circle', 'select', [['circle', 'Radius, frequency and period in B'], ['helix', 'Helix: radius and pitch'], ['cycloid', 'Cycloid in crossed E and B (from rest)'], ['thomson', 'Thomson: q/m from E, B and R']]],
+      ['q', 'q (units of e)', 1], ['m', 'm (proton masses; electron = 0.000544)', 1], ['B', 'B (T)', 0.1], ['v', 'Speed v (m/s)', 500000], ['a', 'Angle between v and B (°)', 60], ['E', 'E (V/m)', 50000], ['R', 'Measured radius R (cm), Thomson', 5]],
+    show: { a: v => v.g === 'helix', E: v => v.g === 'cycloid' || v.g === 'thomson', R: v => v.g === 'thomson', v: v => v.g === 'circle' || v.g === 'helix', q: v => v.g !== 'thomson', m: v => v.g !== 'thomson' },
+    solve(v) {
+      const q = v.q * QE, m = v.m * MP, B = v.B; if (!(B > 0)) throw new Error('B must be positive.');
+      if (v.g === 'thomson') { const u = v.E / B, qm = u / (B * v.R / 100); return { steps: [`No deflection with both fields: qE = quB, so u = E/B = ${n(u)} m/s.`, `With B alone: R = mu/(qB), so q/m = u/(BR) = E/(B²R) = ${n(qm)} C/kg.`, `(For the electron, e/m = 1.76 × 10¹¹ C/kg.)`], results: [['Speed', `${n(u)} m/s`], ['q/m', `${n(qm)} C/kg`]] }; }
+      const w = Math.abs(q) * B / m;
+      if (v.g === 'cycloid') { const R = v.E / (w * B); return { steps: [`ω = qB/m = ${n(w)} rad/s.`, `The guiding centre drifts at u = E/B = ${n(v.E / B)} m/s, perpendicular to E.`, `Wheel radius R = E/(ωB) = ${n(R)} m; the particle rises to 2R and comes to rest at cusps a distance 2πR apart.`], results: [['Drift speed', `${n(v.E / B)} m/s`], ['R', `${n(R)} m`], ['Cusp spacing', `${n(2 * Math.PI * R)} m`]] }; }
+      const a = v.g === 'helix' ? v.a * Math.PI / 180 : Math.PI / 2, vp = v.v * Math.sin(a), vl = v.v * Math.cos(a), R = m * vp / (Math.abs(q) * B), T = 2 * Math.PI / w;
+      return { steps: [`v⊥ = ${n(vp)} m/s${v.g === 'helix' ? `, v∥ = ${n(vl)} m/s` : ''}.`, `qv⊥B = mv⊥²/R ⇒ R = mv⊥/(qB) = ${n(R)} m.`, `ω = qB/m = ${n(w)} rad/s, period T = ${n(T)} s (independent of speed).`, ...(v.g === 'helix' ? [`Pitch = v∥T = ${n(vl * T)} m.`] : []), 'The speed never changes: the magnetic force does no work.'],
+        results: [['Radius', `${n(R)} m`], ['Period', `${n(T)} s`], ...(v.g === 'helix' ? [['Pitch', `${n(vl * T)} m`]] : [['Momentum p = qBR', `${n(Math.abs(q) * B * R)} kg m/s`]])] };
+    } };
+  S.hangloop = { title: 'The floating loop (Ex. 5.3)', unit: 'Unit 10', intro: 'A loop of width a hangs with its lower edge in a field B and holds a mass m.',
+    inputs: [['m', 'Mass m (g)', 10], ['B', 'B (T)', 0.5], ['a', 'Width a (cm)', 10], ['h', 'Height risen h (cm), if I is raised', 5]],
+    solve(v) {
+      const m = v.m / 1000, a = v.a / 100; if (!(v.B > 0 && a > 0)) throw new Error('B and a must be positive.'); const I = m * 9.8 / (v.B * a);
+      return { steps: ['The forces on the vertical sides cancel; the lower edge feels IBa upwards (current clockwise).', `Balance: IBa = mg ⇒ I = mg/(Ba) = ${n(I)} A.`, `If the loop rises h, the work done (by the battery, not by B) is IBah = mgh = ${n(m * 9.8 * v.h / 100)} J.`], results: [['Current needed', `${n(I)} A`], ['Work to lift h', `${n(m * 9.8 * v.h / 100)} J (supplied by the battery)`]] };
+    } };
+  S.currdens = { title: 'Current densities (Ex. 5.4, Probs. 5.5, 5.6, 5.20)', unit: 'Unit 10', intro: 'SI units unless stated.',
+    inputs: [['g', 'Problem', 'uni', 'select', [['uni', 'Uniform J in a wire of radius a'], ['ks', 'J = ks: total current'], ['disc', 'Spinning disc, σ and ω: K at radius r'], ['drift', 'Drift speed of electrons in copper']]],
+      ['I', 'Current I (A), or k (A/m³), or σ (C/m²)', 1], ['a', 'Radius a or r (mm), or diameter (mm)', 1], ['w', 'ω (rad/s), disc only', 100]],
+    show: { w: v => v.g === 'disc' },
+    solve(v) {
+      const a = v.a / 1000;
+      if (v.g === 'uni') { const J = v.I / (Math.PI * a * a); return { steps: [`J = I/(πa²) = ${n(J)} A/m².`], results: [['J', `${n(J)} A/m²`]] }; }
+      if (v.g === 'ks') { const I = 2 * Math.PI * v.I * a ** 3 / 3; return { steps: ['I = ∫J da = ∫₀ᵃ (ks)(2πs ds) = 2πka³/3.', `I = ${n(I)} A.`], results: [['I', `${n(I)} A`]] }; }
+      if (v.g === 'disc') { const K = v.I * v.w * a; return { steps: ['The charge at radius r moves at v = ωr, so K = σv = σωr.', `K = ${n(K)} A/m.`], results: [['K', `${n(K)} A/m`]] }; }
+      const nE = 8.5e28, A = Math.PI * (a / 2) ** 2, vd = v.I / (nE * QE * A);
+      return { steps: ['Copper: about 8.5 × 10²⁸ free electrons per m³, so ρ = ne = 1.4 × 10¹⁰ C/m³.', `J = I/A = ${n(v.I / A)} A/m²; v = J/ρ = ${n(vd)} m/s.`, 'A snail’s pace: the signal travels fast, the electrons do not.'], results: [['Drift speed', `${n(vd)} m/s`]] };
+    } };
+  S.contin = { title: 'Continuity: is this a steady current? (∇ · J)', unit: 'Unit 11', intro: 'Type each component of J as a polynomial in x, y, z.',
+    inputs: [['Jx', 'Jₓ =', 'x', 'text'], ['Jy', 'J_y =', '-y', 'text'], ['Jz', 'J_z =', '0', 'text']],
+    solve(v) {
+      const J = [parsePoly(v.Jx), parsePoly(v.Jy), parsePoly(v.Jz)], div = add(d(J[0], 'x'), d(J[1], 'y'), d(J[2], 'z')), ok = !tidy(div).length;
+      return { steps: [`∇ · J = ∂Jₓ/∂x + ∂J_y/∂y + ∂J_z/∂z = ${show(div)}`, `Continuity: ∂ρ/∂t = −∇ · J = ${ok ? '0' : show(neg(div))}.`, ok ? 'No charge piles up anywhere: this can be a steady current (magnetostatics).' : 'Charge builds up or drains away, so this is not a steady current.'],
+        results: [['∇ · J', show(div)], ['Steady?', ok ? 'yes' : 'no']] };
+    } };
+  S.bsav = { title: 'Biot–Savart: segment, loop, polygon (Ex. 5.5, 5.6, Prob. 5.8)', unit: 'Unit 11', intro: 'Current in A, lengths in cm.',
+    inputs: [['g', 'Current', 'seg', 'select', [['seg', 'Straight segment: angles θ₁, θ₂ from the perpendicular'], ['loop', 'Circular loop: point on the axis at height z'], ['poly', 'Regular n-gon: field at the centre'], ['arc', 'Circular arc of angle α: field at the centre']]],
+      ['I', 'I (A)', 10], ['s', 's, z or R (cm)', 5], ['R', 'Loop radius R (cm)', 10], ['t1', 'θ₁ (°)', -45], ['t2', 'θ₂ (°)', 45], ['k', 'n sides, or arc angle α (°)', 4]],
+    show: { R: v => v.g === 'loop', t1: v => v.g === 'seg', t2: v => v.g === 'seg', k: v => v.g === 'poly' || v.g === 'arc' },
+    solve(v) {
+      const I = v.I, s = v.s / 100; let B; const st = [];
+      if (v.g === 'seg') { if (!(s > 0)) throw new Error('s must be positive.'); const a = v.t1 * Math.PI / 180, b = v.t2 * Math.PI / 180; B = MU0 * I / (4 * Math.PI * s) * (Math.sin(b) - Math.sin(a)); st.push('dl′ × 𝓇̂ has size dl′ cos θ; with l′ = s tan θ and 𝓇 = s/cos θ the integral becomes ∫cos θ dθ.', `B = (μ₀I/4πs)(sin θ₂ − sin θ₁) = ${n(B)} T.`); }
+      else if (v.g === 'loop') { const R = v.R / 100, z = s; B = MU0 * I * R * R / (2 * (R * R + z * z) ** 1.5); st.push('Horizontal parts cancel; each piece adds (μ₀I/4π)(dl′/𝓇²)cos θ along the axis.', `B = μ₀IR²/[2(R² + z²)^{3/2}] = ${n(B)} T.`); }
+      else if (v.g === 'poly') { const k = Math.round(v.k); if (k < 3) throw new Error('n must be at least 3.'); B = MU0 * I * k * Math.sin(Math.PI / k) / (2 * Math.PI * s); st.push(`Each of the ${k} sides is a segment at distance R from the centre, running from θ = −π/n to +π/n: it gives (μ₀I/4πR) · 2 sin(π/n).`, `Add the n sides: B = nμ₀I sin(π/n)/(2πR) = ${n(B)} T (circle limit: μ₀I/2R = ${n(MU0 * I / (2 * s))} T).`); }
+      else { const al = v.k * Math.PI / 180; B = MU0 * I * al / (4 * Math.PI * s); st.push('Every piece of the arc is at distance R and perpendicular to 𝓇: dB = μ₀I dl/(4πR²), and ∫dl = Rα.', `B = μ₀Iα/(4πR) = ${n(B)} T.`); }
+      return { steps: st, results: [['B', `${n(B)} T = ${n(B * 1e6)} μT`]] };
+    } };
+  Object.entries({ wireforce: [1, 5], lorentzsolve: [2], cyclo: [2], hangloop: [3], currdens: [3], contin: [4], bsav: [5], bsource: [5, 8] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
   window.SOLVERS = S;
   const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {
