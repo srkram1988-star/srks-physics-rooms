@@ -929,6 +929,43 @@
       return { steps: st, results: [['Total W', `${n(W)} J`], ['Inside radius a', `${n(Wa)} J`]] };
     } };
   Object.entries({ workq: [13], assemble4: [14], stringcut: [14], fieldenergy: [15, 16] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
+  /* ---- Griffiths 2.5: conductors ---- */
+  S.condsurf = { title: 'Conductor surface: σ, E just outside and pressure', unit: 'Unit 9', intro: 'Inside the metal E = 0, so just outside E = σ/ε₀ (normal) and the outward pressure is σ²/2ε₀.',
+    inputs: [['g', 'Given', 's', 'select', [['s', 'Surface charge σ (μC/m²)'], ['E', 'Field just outside E (V/m)'], ['slab', 'A neutral slab in a field E₀ (V/m): induced σ']]], ['x', 'Value', 10]],
+    solve(v) {
+      let s; const st = [];
+      if (v.g === 's') { s = v.x * 1e-6; st.push(`E just outside = σ/ε₀ = ${n(s / EPS0)} V/m, along the outward normal${s < 0 ? ' (pointing into the surface, since σ < 0)' : ''}.`); }
+      else if (v.g === 'E') { s = EPS0 * v.x; st.push(`σ = ε₀E = ${n(s)} C/m².`); }
+      else { s = EPS0 * v.x; st.push('The induced charges must cancel E₀ inside: the two faces carry ±σ with σ/ε₀ = E₀.', `σ = ε₀E₀ = ${n(s)} C/m² on the far face, −${n(s)} C/m² on the near face.`); }
+      const f = s * s / (2 * EPS0); st.push(`Force per area f = σ²/(2ε₀) = ε₀E²/2 = ${n(f)} N/m², always outwards.`);
+      return { steps: st, results: [['σ', `${n(s)} C/m²`], ['E just outside', `${n(s / EPS0)} V/m`], ['Outward pressure', `${n(f)} Pa`]] };
+    } };
+  S.shellcav = { title: 'Sphere inside a thick metal shell (Prob. 2.38)', unit: 'Unit 9', intro: 'Charge q on a metal sphere of radius R, inside a neutral metal shell (inner radius a, outer b). Charge in nC, radii in cm.',
+    inputs: [['q', 'q (nC)', 2], ['R', 'R (cm)', 5], ['a', 'a (cm)', 10], ['b', 'b (cm)', 12], ['gr', 'Outer surface grounded?', 'no', 'select', [['no', 'No'], ['yes', 'Yes']]]],
+    solve(v) {
+      const q = v.q * 1e-9, R = v.R / 100, a = v.a / 100, b = v.b / 100; if (!(R > 0 && a > R && b > a)) throw new Error('Need 0 < R < a < b.');
+      const g = v.gr === 'yes', sR = q / (4 * Math.PI * R * R), sa = -q / (4 * Math.PI * a * a), sb = g ? 0 : q / (4 * Math.PI * b * b);
+      const V0 = K * q * ((g ? 0 : 1 / b) + 1 / R - 1 / a);
+      return { steps: ['Charge on a conductor lives on its surface: q on the sphere.', 'A Gaussian surface inside the shell metal has E = 0, so the inner face holds −q.', g ? 'Grounded: the +q on the outer face drains away, σ_b = 0, and V = 0 at the shell.' : 'The shell is neutral, so +q appears on the outer face.',
+        `V(0) = −∫ E dr from ∞: kq(${g ? '' : '1/b + '}1/R − 1/a) = ${n(V0)} V (E = 0 inside the metal and inside the sphere).`],
+        results: [['σ_R, σ_a, σ_b', `${n(sR)}, ${n(sa)}, ${n(sb)} C/m²`], ['V at the centre', `${n(V0)} V`]] };
+    } };
+  S.hemiforce = { title: 'Force between hemispheres, or between charged plates (Probs. 2.41, 2.42)', unit: 'Unit 9', intro: 'Charge in nC; R in cm; plate area in cm².',
+    inputs: [['g', 'Problem', 'hemi', 'select', [['hemi', 'Metal sphere, charge Q: force between the two halves'], ['plates', 'Two plates, each with charge Q: pressure on each']]], ['Q', 'Q (nC)', 10], ['R', 'R (cm), or plate area A (cm²)', 10]],
+    solve(v) {
+      const Q = v.Q * 1e-9;
+      if (v.g === 'hemi') { const R = v.R / 100, s = Q / (4 * Math.PI * R * R), f = s * s / (2 * EPS0), F = Math.PI * R * R * f; return { steps: [`σ = Q/(4πR²) = ${n(s)} C/m²; pressure f = σ²/2ε₀ = ${n(f)} Pa.`, 'Add the z components over the northern half: ∫ f cos θ da = f × πR² (the shadow of the hemisphere).', `F = Q²/(32πε₀R²) = ${n(F)} N.`], results: [['Force between the halves', `${n(F)} N`]] }; }
+      const A = v.R * 1e-4, E = Q / (EPS0 * A), P = EPS0 * E * E / 2;
+      return { steps: ['Between the plates the two fields cancel; each charge Q sits on the outer face, σ = Q/A.', `E outside = Q/(ε₀A) = ${n(E)} V/m.`, `P = ε₀E²/2 = Q²/(2ε₀A²) = ${n(P)} Pa, pushing the plates apart.`], results: [['Pressure on each plate', `${n(P)} Pa`], ['Force on each plate', `${n(P * A)} N`]] };
+    } };
+  S.capenergy = { title: 'Charge and energy of a capacitor (W = ½CV²)', unit: 'Unit 9', intro: 'Given C and V, or C and Q.',
+    inputs: [['g', 'Given', 'cv', 'select', [['cv', 'C and V'], ['cq', 'C and Q']]], ['C', 'C (μF)', 10], ['V', 'V (volts)', 100], ['Q', 'Q (μC)', 1000]],
+    show: { V: v => v.g === 'cv', Q: v => v.g === 'cq' },
+    solve(v) {
+      const Cc = v.C * 1e-6; if (!(Cc > 0)) throw new Error('C must be positive.'); const Q = v.g === 'cv' ? Cc * v.V : v.Q * 1e-6, V = Q / Cc, W = Q * Q / (2 * Cc);
+      return { steps: [`Q = CV: Q = ${n(Q)} C, V = ${n(V)} V.`, 'Charging: moving dq at voltage q/C costs (q/C) dq; integrating from 0 to Q gives Q²/2C.', `W = ½CV² = Q²/2C = ½QV = ${n(W)} J.`], results: [['Q', `${n(Q)} C`], ['V', `${n(V)} V`], ['Stored energy', `${n(W)} J`]] };
+    } };
+  Object.entries({ condsurf: [17, 19], shellcav: [18], hemiforce: [19], capacitor: [20], capenergy: [20] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
   window.SOLVERS = S;
   const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {

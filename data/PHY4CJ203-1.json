@@ -346,7 +346,7 @@
   },
   {
    "id": "es6",
-   "unit": "Unit 8",
+   "unit": "Unit 9",
    "question": "How much energy is stored in a 10 μF capacitor charged to 100 V?",
    "options": [
     "0.005 J",
@@ -357,7 +357,8 @@
    "answer": 1,
    "solution": [
     "W = ½CV² = 0.5 × 10⁻⁵ × 10⁴ = 0.05 J"
-   ]
+   ],
+   "topic": 20
   },
   {
    "id": "es7",
@@ -372,7 +373,8 @@
    "answer": 2,
    "solution": [
     "Free charges move until the force on them vanishes, so E = 0 everywhere inside"
-   ]
+   ],
+   "topic": 17
   },
   {
    "id": "es8",
@@ -456,7 +458,8 @@
    "solution": [
     "C = ε₀A/d = 8.85 × 10⁻¹² × 0.01 / 0.001",
     "= 8.85 × 10⁻¹¹ F = 88.5 pF"
-   ]
+   ],
+   "topic": 20
   },
   {
    "id": "m2t1q1",
@@ -3018,6 +3021,646 @@
    "answer": 2,
    "solution": [
     "Griffiths: useful in radiation (Ch. 11), essential in general relativity."
+   ]
+  },
+  {
+   "id": "m2t17q1",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "In electrostatic equilibrium, the electric field inside a conductor is",
+   "options": [
+    "σ/ε₀",
+    "zero",
+    "E₀",
+    "infinite"
+   ],
+   "answer": 1,
+   "solution": [
+    "Free charges move until their field cancels any field inside."
+   ]
+  },
+  {
+   "id": "m2t17q2",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "The net charge density inside a conductor in equilibrium is zero because",
+   "options": [
+    "∇ · E = ρ/ε₀ and E = 0",
+    "the conductor is grounded",
+    "charges cancel by magnetism",
+    "there are no charges in metals"
+   ],
+   "answer": 0,
+   "solution": [
+    "Gauss's law with E = 0 gives ρ = 0."
+   ]
+  },
+  {
+   "id": "m2t17q3",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "Any net charge on an isolated conductor resides",
+   "options": [
+    "at its centre",
+    "at its sharpest point only, inside",
+    "uniformly through its volume",
+    "on its surface"
+   ],
+   "answer": 3,
+   "solution": [
+    "ρ = 0 inside, so the surface is the only place left."
+   ]
+  },
+  {
+   "id": "m2t17q4",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "A conductor in electrostatic equilibrium is",
+   "options": [
+    "at a potential proportional to its volume",
+    "a region of uniform field",
+    "an equipotential",
+    "always at zero potential"
+   ],
+   "answer": 2,
+   "solution": [
+    "V(b) − V(a) = −∫E · dl = 0 inside."
+   ]
+  },
+  {
+   "id": "m2t17q5",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "Just outside the surface of a conductor in equilibrium, E is",
+   "options": [
+    "tangential to the surface",
+    "perpendicular to the surface",
+    "zero",
+    "at 45° to the surface"
+   ],
+   "answer": 1,
+   "solution": [
+    "A tangential part would drive surface charge until it vanished."
+   ]
+  },
+  {
+   "id": "m2t17q6",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "Charge spread over the surface of a ball of radius R has energy q²/(8πε₀R); spread through the volume it has",
+   "options": [
+    "more energy, 3q²/(20πε₀R)",
+    "infinite energy",
+    "the same energy",
+    "less energy"
+   ],
+   "answer": 0,
+   "solution": [
+    "The surface arrangement has the lowest energy, as free charges prefer."
+   ]
+  },
+  {
+   "id": "m2t17q7",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "A neutral metal slab is placed in a uniform field E₀ normal to its faces. The induced surface charge density is",
+   "options": [
+    "2ε₀E₀",
+    "ε₀E₀/2",
+    "zero",
+    "ε₀E₀ (± on the two faces)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The two faces must produce σ/ε₀ = E₀ inside, opposite to E₀."
+   ]
+  },
+  {
+   "id": "m2t17q8",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "In a metal the charges that actually move are mainly",
+   "options": [
+    "positive ions",
+    "protons",
+    "electrons",
+    "neutrons"
+   ],
+   "answer": 2,
+   "solution": [
+    "Electrons move; the departure leaves positive ions behind."
+   ]
+  },
+  {
+   "id": "m2t17q9",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "How long does a good conductor take to reach electrostatic equilibrium?",
+   "options": [
+    "seconds",
+    "practically instantly",
+    "it never does",
+    "hours"
+   ],
+   "answer": 1,
+   "solution": [
+    "The redistribution is practically instantaneous."
+   ]
+  },
+  {
+   "id": "m2t17q10",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "Outside a conductor placed in an external field, the total field is",
+   "options": [
+    "not zero in general",
+    "exactly E₀",
+    "always perpendicular to E₀",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "Inside E₀ and E₁ cancel; outside they do not."
+   ]
+  },
+  {
+   "id": "m2t18q1",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "A point charge q is placed inside a cavity of a neutral conductor. The charge induced on the cavity wall is",
+   "options": [
+    "0",
+    "−q/2",
+    "+q",
+    "−q"
+   ],
+   "answer": 3,
+   "solution": [
+    "A Gaussian surface in the metal has E = 0, so Q_enc = q + q_ind = 0."
+   ]
+  },
+  {
+   "id": "m2t18q2",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "In that case, the charge on the outer surface of the (neutral) conductor is",
+   "options": [
+    "2q",
+    "−q",
+    "+q",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Total charge is zero, so +q goes to the outer surface."
+   ]
+  },
+  {
+   "id": "m2t18q3",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "For a neutral metal sphere with an irregular cavity containing q, the field outside is",
+   "options": [
+    "that of a dipole",
+    "kq/r², radial, whatever the cavity shape and charge position",
+    "depends on where q is",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Example 2.10: the outer +q spreads uniformly."
+   ]
+  },
+  {
+   "id": "m2t18q4",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "The field inside an empty cavity in a conductor is",
+   "options": [
+    "zero",
+    "equal to the outside field",
+    "non-uniform",
+    "σ/ε₀"
+   ],
+   "answer": 0,
+   "solution": [
+    "A field line there would make ∮E · dl ≠ 0 through the metal."
+   ]
+  },
+  {
+   "id": "m2t18q5",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "Shielding of sensitive instruments by a metal enclosure is called",
+   "options": [
+    "a dielectric",
+    "a capacitor",
+    "a Van de Graaff",
+    "a Faraday cage"
+   ],
+   "answer": 3,
+   "solution": [
+    "An empty cavity in a conductor is field free."
+   ]
+  },
+  {
+   "id": "m2t18q6",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "A charge +q near a neutral metal sphere is",
+   "options": [
+    "attracted only if the sphere is grounded",
+    "repelled",
+    "attracted",
+    "not affected"
+   ],
+   "answer": 2,
+   "solution": [
+    "Induced negative charge is closer than the induced positive charge."
+   ]
+  },
+  {
+   "id": "m2t18q7",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "Charge q at the centre of a metal sphere R inside a neutral shell (a, b). With V(∞) = 0, V at the centre is",
+   "options": [
+    "kq(1/R − 1/a)",
+    "kq(1/b + 1/R − 1/a)",
+    "kq/R",
+    "kq/b"
+   ],
+   "answer": 1,
+   "solution": [
+    "Problem 2.38(b): add the contributions of the regions where E ≠ 0."
+   ]
+  },
+  {
+   "id": "m2t18q8",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "In the same arrangement, the outer surface is grounded. The charge on the outer surface becomes",
+   "options": [
+    "0",
+    "−q",
+    "2q",
+    "+q"
+   ],
+   "answer": 0,
+   "solution": [
+    "Grounding drains the +q; σ_b = 0 (Prob. 2.38c)."
+   ]
+  },
+  {
+   "id": "m2t18q9",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "Two cavities in a neutral metal sphere hold charges q_a and q_b at their centres. The force on q_a is",
+   "options": [
+    "attractive towards q_b",
+    "repulsive from the outer surface",
+    "kq_aq_b/d²",
+    "zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each charge sits at the centre of its own uniformly charged cavity wall (Prob. 2.39)."
+   ]
+  },
+  {
+   "id": "m2t18q10",
+   "unit": "Unit 9",
+   "topic": 18,
+   "question": "The uniqueness of the induced charge distribution is guaranteed by",
+   "options": [
+    "the superposition of energies",
+    "Coulomb's law",
+    "the uniqueness theorems (Chapter 3)",
+    "Faraday's law"
+   ],
+   "answer": 2,
+   "solution": [
+    "There is exactly one way to make E = 0 in the metal."
+   ]
+  },
+  {
+   "id": "m2t19q1",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "The field just outside a conductor with surface charge σ is",
+   "options": [
+    "σ/(2ε₀) n̂",
+    "(σ/ε₀) n̂",
+    "σ n̂",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "E_inside = 0 and the jump is σ/ε₀."
+   ]
+  },
+  {
+   "id": "m2t19q2",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "The surface charge on a conductor in terms of V is",
+   "options": [
+    "σ = −ε₀ ∂V/∂n",
+    "σ = ε₀V",
+    "σ = −∂V/∂n",
+    "σ = ε₀∇²V"
+   ],
+   "answer": 0,
+   "solution": [
+    "From E = −∇V and E = (σ/ε₀)n̂ (Eq. 2.49)."
+   ]
+  },
+  {
+   "id": "m2t19q3",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "The force per unit area on a surface charge uses",
+   "options": [
+    "E above minus E below",
+    "E above",
+    "E below",
+    "the average of E above and E below"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only the field of everything else acts; the patch cannot push itself."
+   ]
+  },
+  {
+   "id": "m2t19q4",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "The electrostatic pressure on a conductor is",
+   "options": [
+    "2σ²/ε₀",
+    "σ²/ε₀",
+    "σ²/(2ε₀)",
+    "σ/(2ε₀)"
+   ],
+   "answer": 2,
+   "solution": [
+    "f = σE_average = σ(σ/2ε₀)."
+   ]
+  },
+  {
+   "id": "m2t19q5",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "The electrostatic pressure on a negatively charged conductor points",
+   "options": [
+    "inwards",
+    "outwards",
+    "along the surface",
+    "it is zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "σ² > 0 whatever the sign: the pull is always outwards."
+   ]
+  },
+  {
+   "id": "m2t19q6",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "In terms of the field just outside, the pressure is",
+   "options": [
+    "ε₀E²/2",
+    "E²/(2ε₀)",
+    "2ε₀E²",
+    "ε₀E"
+   ],
+   "answer": 0,
+   "solution": [
+    "P = (ε₀/2)E² (Eq. 2.52)."
+   ]
+  },
+  {
+   "id": "m2t19q7",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "A metal sphere of radius R has charge Q. The force between its two hemispheres is",
+   "options": [
+    "Q²/(16πε₀R²)",
+    "Q²/(4πε₀R²)",
+    "zero",
+    "Q²/(32πε₀R²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "F = (σ²/2ε₀)πR² with σ = Q/(4πR²) (Prob. 2.42)."
+   ]
+  },
+  {
+   "id": "m2t19q8",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "The field of a small flat patch of surface charge σ, just above and just below it, is",
+   "options": [
+    "σ/ε₀ above, 0 below",
+    "σ/ε₀ on both sides, same direction",
+    "σ/(2ε₀), pointing away on both sides",
+    "zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is a tiny plane: ±σ/2ε₀."
+   ]
+  },
+  {
+   "id": "m2t19q9",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "Just outside a conductor E = 2 × 10⁶ V/m. The outward pressure is about",
+   "options": [
+    "2 × 10⁶ N/m²",
+    "17.7 N/m²",
+    "8.85 N/m²",
+    "35 N/m²"
+   ],
+   "answer": 1,
+   "solution": [
+    "P = ½(8.85 × 10⁻¹²)(4 × 10¹²) ≈ 17.7 Pa."
+   ]
+  },
+  {
+   "id": "m2t19q10",
+   "unit": "Unit 9",
+   "topic": 19,
+   "question": "Two large plates of area A, each with charge +Q, a small distance apart. The pressure on each plate is",
+   "options": [
+    "Q²/(2ε₀A²), pushing them apart",
+    "zero",
+    "Q²/(ε₀A²), pulling them together",
+    "Q/(ε₀A)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each Q sits on the outer face; E = Q/(ε₀A) outside (Prob. 2.41)."
+   ]
+  },
+  {
+   "id": "m2t20q1",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "Capacitance is defined as",
+   "options": [
+    "C = QV",
+    "C = Q²/V",
+    "C = V/Q",
+    "C = Q/V"
+   ],
+   "answer": 3,
+   "solution": [
+    "C ≡ Q/V (Eq. 2.53)."
+   ]
+  },
+  {
+   "id": "m2t20q2",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "The capacitance of a parallel-plate capacitor is",
+   "options": [
+    "A/(ε₀d)",
+    "ε₀Ad",
+    "ε₀A/d",
+    "ε₀d/A"
+   ],
+   "answer": 2,
+   "solution": [
+    "E = Q/(ε₀A), V = Ed (Example 2.11)."
+   ]
+  },
+  {
+   "id": "m2t20q3",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "Capacitance depends on",
+   "options": [
+    "the potential difference V",
+    "only the geometry (sizes, shapes, separation)",
+    "the energy stored",
+    "the charge Q"
+   ],
+   "answer": 1,
+   "solution": [
+    "Since V ∝ Q, their ratio depends only on geometry."
+   ]
+  },
+  {
+   "id": "m2t20q4",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "The capacitance of concentric spherical shells a < b is",
+   "options": [
+    "4πε₀ab/(b − a)",
+    "4πε₀(b − a)/ab",
+    "4πε₀a",
+    "2πε₀/ln(b/a)"
+   ],
+   "answer": 0,
+   "solution": [
+    "V = (Q/4πε₀)(1/a − 1/b) (Example 2.12)."
+   ]
+  },
+  {
+   "id": "m2t20q5",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "The capacitance per unit length of coaxial cylinders a < b is",
+   "options": [
+    "2πε₀ ln(b/a)",
+    "4πε₀ab/(b − a)",
+    "ε₀/(b − a)",
+    "2πε₀/ln(b/a)"
+   ],
+   "answer": 3,
+   "solution": [
+    "V = (λ/2πε₀) ln(b/a) (Prob. 2.43)."
+   ]
+  },
+  {
+   "id": "m2t20q6",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "The capacitance of an isolated sphere of radius R is",
+   "options": [
+    "4πε₀R²",
+    "∞",
+    "4πε₀R",
+    "ε₀R"
+   ],
+   "answer": 2,
+   "solution": [
+    "Let b → ∞ in 4πε₀ab/(b − a)."
+   ]
+  },
+  {
+   "id": "m2t20q7",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "The energy stored in a capacitor is",
+   "options": [
+    "CV",
+    "½CV²",
+    "Q²/C",
+    "½QV²"
+   ],
+   "answer": 1,
+   "solution": [
+    "W = ∫(q/C)dq = Q²/2C = ½CV² (Eq. 2.55)."
+   ]
+  },
+  {
+   "id": "m2t20q8",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "Halving the gap of a parallel-plate capacitor (fixed area)",
+   "options": [
+    "doubles C",
+    "leaves C unchanged",
+    "quadruples C",
+    "halves C"
+   ],
+   "answer": 0,
+   "solution": [
+    "C ∝ 1/d."
+   ]
+  },
+  {
+   "id": "m2t20q9",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "Square plates of side 1 cm, 1 mm apart, have a capacitance of about",
+   "options": [
+    "9 × 10⁻¹¹ F",
+    "9 × 10⁻⁹ F",
+    "1 μF",
+    "9 × 10⁻¹³ F"
+   ],
+   "answer": 3,
+   "solution": [
+    "ε₀A/d = (8.85 × 10⁻¹²)(10⁻⁴)/10⁻³ ≈ 9 × 10⁻¹³ F."
+   ]
+  },
+  {
+   "id": "m2t20q10",
+   "unit": "Unit 9",
+   "topic": 20,
+   "question": "With charge Q held fixed, the plates of a capacitor move together slightly. The field energy",
+   "options": [
+    "becomes zero",
+    "increases",
+    "decreases, by the work done by the attraction",
+    "stays the same"
+   ],
+   "answer": 2,
+   "solution": [
+    "E is unchanged but the field volume shrinks; energy lost = (ε₀E²/2)Aε (Prob. 2.44)."
    ]
   }
  ]
