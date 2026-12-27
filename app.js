@@ -25,6 +25,10 @@
   const splitKey = k => { const m = /^(.+)-(\d+)$/.exec(k); return m ? { code: m[1], idx: +m[2] } : null; };
   const modOf = k => { const s = splitKey(k); const c = s && courses.find(x => x.code === s.code); return c && c.modules[s.idx] ? { c, m: c.modules[s.idx], idx: s.idx } : null; };
   const DATA_V = ((document.currentScript && /[?&]v=(\d+)/.exec(document.currentScript.src)) || [, Date.now()])[1];
+  let uqCache = null;
+  const getUQ = async () => uqCache || (uqCache = await fetch(`data/univq.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const UQEMPTY = `<div class="glass pad empty"><h3>University questions for this module are coming</h3><p class="meta">Questions from University of Calicut examinations will appear here, grouped by syllabus unit, each with its exam, year and marks.</p></div>`;
+  const UQCARD = q => `<div class="problem uq"><div class="unit"><span class="pyq">${esc(q.exam)}</span>${q.marks ? ` · ${esc(q.marks)} mark${+q.marks === 1 ? '' : 's'}` : ''}${q.section ? ` · ${esc(q.section)}` : ''}</div><p>${esc(q.question)}</p>${q.hint ? `<details class="uqhint"><summary>Hint</summary><p>${esc(q.hint)}</p></details>` : ''}</div>`;
   const getChapter = async k => chapterCache[k] || (chapterCache[k] = await fetch(`data/${k}.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.json()));
 
   /* ---------- simulation lab ---------- */
@@ -522,7 +526,7 @@
       <section class="hero"><div class="wrap"><div>
         <span class="badge">BSc Physics Honours · Calicut University syllabus</span>
         <h1>Every concept, <span class="grad">made visible.</span></h1>
-        <p>Study materials, SRK's notes, interactive simulators and an AI doubt-clearer for every core course, all in one place.</p>
+        <p>Study materials, SRK's notes, interactive simulators, practice questions and university questions for every core course, all in one place.</p>
         ${searchForm()}
         <div class="chips">${['Harmonic motion', 'Photoelectric effect', 'Wheatstone bridge', 'Kepler'].map(t => `<a class="chip" href="#search=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>
       </div>${ATOM}</div></section>
@@ -539,11 +543,10 @@
 
       <section class="band"><div class="wrap two">
         <div><div class="kicker">From SRK</div><h2>Latest notes</h2><div class="glass notelist" id="latest"><p class="meta pad">Loading notes…</p></div></div>
-        <div><div class="kicker">Doubt clearer</div><h2>Ask a doubt</h2><div id="homechat"></div></div>
+        <div><div class="kicker">Exam practice</div><h2>Univ. Questions</h2><div class="glass pad"><p class="meta">University of Calicut exam questions for each module, grouped by syllabus unit, with the exam and year of each question.</p><a class="btn" href="#uq">Open Univ. Questions</a></div></div>
       </div></section>`;
     wireSearch();
     wireShelves();
-    chatBox(document.getElementById('homechat'), null, { noFocus: true });
     loadNotes().then(({ notes, failed }) => {
       const el = document.getElementById('latest'); if (!el) return;
       el.innerHTML = notes.length ? notes.slice(0, 4).map(noteRow).join('') + `<a class="note more-row" href="#notes">All SRK's notes</a>`
@@ -556,7 +559,7 @@
     const total = courses.reduce((a, c) => a + c.modules.length, 0);
     view.innerHTML = `<div class="wrap">
       <div class="page-head"><div class="kicker">Study materials</div><h1 class="page-title">The library</h1>
-        <p class="sub">${courses.length} core courses, ${total} modules. Each module has its syllabus, SRK's notes and an AI tutor; ${CHAPTERS.length} also have full concept lessons, simulators and JRF practice.</p>${searchForm()}</div>
+        <p class="sub">${courses.length} core courses, ${total} modules. Each module has its syllabus, SRK's notes and a University Questions section; ${CHAPTERS.length} also have full concept lessons, simulators and JRF practice.</p>${searchForm()}</div>
       <section class="band"><h2>Semester ${esc(mySem)}</h2><br><div class="grid">${bySem(mySem).map(courseCard).join('')}</div></section>
       <section class="band"><h2>All courses</h2><br>
         <div class="years">${years.map(([y, sems]) => `<div class="year glass"><h3>${y}</h3>${sems.map(s => `<h4>Semester ${s}</h4>${bySem(s).map(c => `<a href="#c-${esc(c.code)}"><small>${esc(c.code)}</small>${esc(c.title)}</a>`).join('')}`).join('')}</div>`).join('')}</div>
@@ -587,11 +590,21 @@
         <aside>
           <div class="glass pad"><h3>Things to try</h3><ol>${s.tries.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
             <a class="btn ghost" href="#l-${s.k}/concepts">Read the concept</a></div>
-          <div id="simchat"></div>
         </aside>
       </div></div>`;
     mountSims(view);
-    chatBox(document.getElementById('simchat'), topicFor(s.k), { noFocus: true });
+  }
+
+  async function uqPage() {
+    view.innerHTML = '<p class="loading">Loading…</p>';
+    const UQ = await getUQ();
+    const rows = courses.map(c => ({ c, mods: c.modules.map((m, i) => ({ m, i, k: key(c.code, i), n: (UQ[key(c.code, i)] || []).length })) }));
+    const total = rows.reduce((a, r) => a + r.mods.reduce((b, x) => b + x.n, 0), 0);
+    const sem = rows.filter(r => r.c.semester === mySem);
+    view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">Exam practice</div><h1 class="page-title">Univ. Questions</h1>
+      <p class="sub">Questions from University of Calicut BSc Physics examinations, arranged course by course and module by module. Open a module to see its questions grouped by syllabus unit.${total ? '' : ' Questions are being added.'}</p></div>
+      ${[['Semester ' + mySem, sem], ['All courses', rows.filter(r => r.c.semester !== mySem)]].map(([h, list]) => `<section class="band"><h2>${esc(h)}</h2><br><div class="grid">${list.map(({ c, mods }) => `<div class="glass pad"><div class="code">${esc(c.code)}</div><h3>${esc(c.title)}</h3>${mods.map(x => `<a class="uqmod" href="#l-${x.k}/uq">Module ${x.i + 1}: ${esc(x.m.module)}<span>${x.n ? x.n + ' question' + (x.n > 1 ? 's' : '') : 'coming'}</span></a>`).join('')}</div>`).join('')}</div></section>`).join('')}
+    </div>`;
   }
 
   async function notesPage() {
@@ -683,10 +696,11 @@
     const { c, m, idx } = mo;
     const has = CHAPTERS.includes(k);
     view.innerHTML = '<p class="loading">Loading module…</p>';
-    const [ch, { notes: all }] = await Promise.all([has ? getChapter(k) : null, loadNotes()]);
+    const [ch, { notes: all }, UQ] = await Promise.all([has ? getChapter(k) : null, loadNotes(), getUQ()]);
+    const uqs = UQ[k] || [];
     if (location.hash.slice(1).split('/')[0] !== 'l-' + k) return;
     const notes = all.filter(n => n.k === k), sims = SIMS.filter(s => s.k === k).sort((a, b) => a.lesson - b.lesson), solvers = SOLVER_SETS[k] || [], topic = topicFor(k);
-    const tabs = [['notes', `SRK's Notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `JRF Practice (${ch.problems.length})`]] : []), ['ask', 'Ask a doubt']];
+    const tabs = [['notes', `SRK's Notes${notes.length ? ` (${notes.length})` : ''}`], ['concepts', 'Concepts'], ...(sims.length ? [['sim', sims.length > 1 ? `Simulators (${sims.length})` : 'Simulator']] : []), ...(solvers.length ? [['solve', `Problem solvers (${solvers.length})`]] : []), ...(ch ? [['practice', `JRF Practice (${ch.problems.length})`]] : []), ['uq', `Univ. Questions${uqs.length ? ` (${uqs.length})` : ''}`]];
     let tab = tabs.some(t => t[0] === wantTab) ? wantTab : notes.length ? 'notes' : 'concepts';
     let score = { right: 0, tried: 0 }, chat = null;
 
@@ -727,11 +741,11 @@
     const panel = () => {
       if (tab === 'notes') return notes.length
         ? (notes.some(n => n.unit) ? byUnit(notes, n => +n.unit || 99, NOTEFOLD, 'topic') : notes.map(NOTEFOLD).join(''))
-        : `<div class="glass pad empty"><h3>No SRK's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or ask the AI tutor.</p>
+        : `<div class="glass pad empty"><h3>No SRK's notes for this module yet</h3><p class="meta">Meanwhile, read the concepts${sims.length ? ', try the simulator' : ''} or the JRF Practice questions.</p>
            </div>`;
       if (tab === 'concepts') {
-        const units = m.units.length ? `<div class="glass pad units"><h3>Syllabus units</h3><p class="meta">Tap a unit to ask the AI tutor about it.</p><div class="unitlist">${m.units.map(u => `<button class="unitbtn" data-unit="${esc(u)}">${esc(u)}<span>Ask</span></button>`).join('')}</div></div>` : '';
-        if (!ch) return `<div class="glass pad empty"><h3>Interactive concept lessons for this module are coming</h3><p class="meta">Until then, use the syllabus units below with the AI tutor${notes.length ? ', and read SRK’s notes' : ''}.</p></div>${units}`;
+        const units = m.units.length ? `<div class="glass pad units"><h3>Syllabus units</h3><div class="unitlist">${m.units.map(u => `<div class="unitbtn">${esc(u)}</div>`).join('')}</div></div>` : '';
+        if (!ch) return `<div class="glass pad empty"><h3>Interactive concept lessons for this module are coming</h3><p class="meta">Until then, use the syllabus units below${notes.length ? ', and read SRK’s notes' : ''}.</p></div>${units}`;
         return `<div class="lesson-layout">
           <nav class="toc">${ch.lessons.map((l, i) => `<a href="#" data-jump="u${i}"><small>${esc(l.unit)}</small>${esc(l.title)}</a>`).join('')}</nav>
           <div>${ch.lessons.map((l, i) => `<article class="lesson" id="u${i}"><div class="unit">${esc(l.unit)}</div><h2>${esc(l.title)}</h2>${l.blocks.map(block).join('')}</article>`).join('')}${units}</div></div>`;
@@ -741,7 +755,7 @@
       if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the JRF Practice questions.</p>${solveByTopic() || byUnit(solvers, id => unitNo(SV(id).unit), id => TOPIC('Problem solver', SV(id).title || id, solverBox(id)), 'solver')}`;
       if (tab === 'practice') return `<div class="score"><span id="score">Score: 0 / 0</span><button class="linkbtn" data-restart>Start over</button></div>
         ${practiceByTopic() || byUnit(ch.problems.map((p, i) => ({ p, i })), x => unitNo(x.p.unit), ({ p, i }) => PROB(p, i, `Q${i + 1} · ${p.unit}`), 'question')}`;
-      return '<div id="modchat" class="askwide"></div>';
+      return uqs.length ? `<p class="meta solve-intro">Questions from University of Calicut examinations, grouped by syllabus unit. Each shows the exam and the marks.</p>${byUnit(uqs, q => unitNo(q.unit), UQCARD, 'question')}` : UQEMPTY;
     };
 
     const render = () => {
@@ -756,10 +770,8 @@
       view.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; score = { right: 0, tried: 0 }; render(); }));
       view.querySelector('[data-done]').addEventListener('click', () => { toggle(k); render(); });
       view.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); }));
-      view.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => { tab = 'ask'; render(); chat && chat.fill(`Explain "${b.dataset.unit.replace(/^\d+\.\s*/, '')}" step by step.`); }));
       mountSims(view);
       mountSolvers(view);
-      const mc = document.getElementById('modchat'); chat = mc ? chatBox(mc, topic) : null;
       const restart = view.querySelector('[data-restart]');
       if (restart) restart.addEventListener('click', () => { score = { right: 0, tried: 0 }; render(); });
       view.querySelectorAll('.problem').forEach(card => {
@@ -795,7 +807,7 @@
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 40);
     const el = document.getElementById('res'); if (!el) return;
     el.innerHTML = hits.length ? `<div class="glass notelist">${hits.map(h => `<a class="note" href="${h.href}"><span class="badge2">${esc(h.kind)}</span><div><b>${esc(h.title)}</b><small>${esc(h.sub)}</small></div></a>`).join('')}</div>`
-      : `<div class="glass pad empty"><h3>Nothing found</h3><p class="meta">Try a shorter word, or ask the AI tutor directly.</p><a class="btn" href="#ask">Ask a doubt</a></div>`;
+      : `<div class="glass pad empty"><h3>Nothing found</h3><p class="meta">Try a shorter word.</p></div>`;
   }
 
   function notFound() { view.innerHTML = `<div class="wrap"><p class="loading">Page not found. <a href="#">Back to the home page</a></p></div>`; }
@@ -814,6 +826,7 @@
     else if (head === 'notes') notesPage();
     else if (head === 'notes-help') notesHelp();
     else if (head === 'ask') askPage();
+    else if (head === 'uq') uqPage();
     else home();
     window.scrollTo(0, 0);
   }
