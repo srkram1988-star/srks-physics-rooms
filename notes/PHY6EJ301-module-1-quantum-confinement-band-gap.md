@@ -33,7 +33,19 @@ At small r the 1/r² term wins, and the gap grows.
 
 > **SRK's tip:** Smaller dot → larger gap → shorter wavelength → **bluer** light. Larger dot → **redder** light. The material is the same; only the size changes.
 
-## 2. The measurements
+## 2. Counting confinement and freedom
+
+Section 1.5 of Book 2 (S. K. Kulkarni, *Nanotechnology: Principles and Practices*, 3rd edition) sums up electron confinement in a table that is easy to remember:
+
+| Confined in | Free in | Name | Structure |
+|---|---|---|---|
+| 1 dimension | 2 | 2D, quantum well | thin film, nanosheet |
+| 2 dimensions | 1 | 1D, quantum wire | nanowire |
+| 3 dimensions | 0 | 0D, quantum dot | nanoparticle |
+
+The two numbers always add up to 3. The gap grows most in the dot, because all three directions add confinement energy.
+
+## 3. The measurements
 
 The book's authors made nanoparticles of p-type CuAlO₂ and measured the gap:
 
@@ -49,17 +61,17 @@ The light they give out shifts the same way: 3.56 eV (348.5 nm), then 3.61 eV (3
 
 **CdSe quantum dots** show it best (Fig. 5.6): bottles of the same compound shine from blue to red under one lamp, the smallest dots blue and the largest red.
 
-## 3. How far can we trust the formula?
+## 4. How far can we trust the formula?
 
 - The model puts infinitely high walls round the dot. Real walls are lower and the wave leaks out a little, so for r below about 2 nm the formula gives **too large** a shift.
 - For large r the 1/r term is the larger one, and the formula falls slightly **below** the bulk gap. It is not meant for that range.
 - In the panel the numbers for CdSe, CdS and GaAs use typical values of m* and ε_r from handbooks.
 
-## 4. Uses
+## 5. Uses
 
 Quantum dots in television screens, coloured markers for cells in biology, solar cells tuned to part of the spectrum, and small lasers. All use one idea: **choose the size and you choose the colour**.
 
-## 5. Worked examples
+## 6. Worked examples
 
 ### Example A: a CdSe dot of radius 2.5 nm
 
@@ -75,6 +87,6 @@ Gap = 1.74 + 0.597 − 0.108 − 0.004 = **2.22 eV**, so λ = 1240/2.22 = **557 
 
 If r is halved the confinement term becomes 4 times larger and the attraction term only 2 times. That is why confinement wins in small dots.
 
-## 6. Summary
+## 7. Summary
 
 > **Summary:** When a semiconductor crystal is about as small as its exciton, its band gap grows: ΔE = h²/8μr² − 1.8e²/4πε₀ε_r r − 0.248E*_R. The first term, from confinement, is the largest in small dots. Smaller dots absorb and emit bluer light. In CuAlO₂ the gap rises from 3.34 eV in bulk to 3.94 eV at 10 nm.

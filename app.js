@@ -1,6 +1,6 @@
 {
   // Modules with full concept lessons. Add data/<CODE>-<moduleIndex>.json and list it here.
-  const CHAPTERS = ['PHY4CJ203-0', 'PHY4CJ203-1', 'PHY4CJ203-2', 'PHY4CJ203-3', 'PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3', 'PHY4CJ205-0', 'PHY4CJ205-1', 'PHY4CJ205-2', 'PHY4CJ205-3', 'PHY6EJ301-0'];
+  const CHAPTERS = ['PHY4CJ203-0', 'PHY4CJ203-1', 'PHY4CJ203-2', 'PHY4CJ203-3', 'PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3', 'PHY4CJ205-0', 'PHY4CJ205-1', 'PHY4CJ205-2', 'PHY4CJ205-3', 'PHY6EJ301-0', 'PHY6EJ301-1'];
   const SEMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   const CFG = window.PHYSICS_ROOMS || {};
   const REPO = CFG.repo || 'srkram1988-star/srks-physics-rooms', BRANCH = CFG.branch || 'main';
@@ -316,10 +316,34 @@
       blurb: 'The same counting for a 3D box. Drag to turn.', tries: ['Double the radius: the count becomes about 8 times larger.', 'Compare the count with the formula.'] },
     { id: 'filmdos', title: 'Thin film: from steps to the 3D curve', type: 'filmdos', preset: {}, k: 'PHY6EJ301-0', lesson: 5, pic: T.dos,
       blurb: 'The corner of every step touches the 3D curve.', tries: ['Make the film thicker until the steps disappear.', 'Change the electron mass.'] },
+    { id: 'nanodims', title: 'Nanostructures: 0D, 1D, 2D and 3D', type: 'nanodims', preset: {}, k: 'PHY6EJ301-1', lesson: 0, pic: T.dot,
+      blurb: 'Count the long directions to name a nanostructure.', tries: ['Go from 0D to 3D and watch the density of states.', 'Raise d until the quantum effects become weak.'] },
+    { id: 'nanograin', title: 'Surface area and grains', type: 'nanograin', preset: {}, k: 'PHY6EJ301-1', lesson: 0, pic: T.dot,
+      blurb: 'Small grains mean a lot of boundary; small particles mean a lot of surface.', tries: ['Reduce the grain size from 60 nm to 3 nm.', 'Compare a particle, a wire and a sheet of the same width.'] },
+    { id: 'carbonforms', title: 'Five forms of carbon', type: 'carbonforms', preset: {}, k: 'PHY6EJ301-1', lesson: 1, pic: T.dot,
+      blurb: 'Diamond, graphite, graphene, nanotube and C₆₀ in 3D.', tries: ['Count the neighbours of the gold atom in each form.', 'Look along the layers of graphite.'] },
+    { id: 'fullerene', title: 'Fullerene: the C₆₀ cage', type: 'fullerene', preset: {}, k: 'PHY6EJ301-1', lesson: 1, pic: T.dot,
+      blurb: 'Turn the football molecule and count its faces.', tries: ['Find the 12 pentagons.', 'See how the molecules stack in the crystal.'] },
+    { id: 'cntroll', title: 'Roll graphene into a nanotube', type: 'cntroll', preset: {}, k: 'PHY6EJ301-1', lesson: 1, pic: T.orbit,
+      blurb: 'The chiral vector (a, b) decides the tube.', tries: ['Press Play with (6, 3).', 'Set b = 0, then b = a.'] },
+    { id: 'cnttypes', title: 'Armchair, zigzag, helical and multi-wall tubes', type: 'cnttypes', preset: {}, k: 'PHY6EJ301-1', lesson: 1, pic: T.orbit,
+      blurb: 'The edge gives the name, and the type decides metal or semiconductor.', tries: ['Zigzag: go through n = 7, 8, 9, 10.', 'Multi-wall: add walls 0.334 nm apart.'] },
+    { id: 'graphenecone', title: 'Graphene: linear energy bands', type: 'graphenecone', preset: {}, k: 'PHY6EJ301-1', lesson: 1, pic: T.dos,
+      blurb: 'Two cones that touch: no gap, and one speed for every electron.', tries: ['Move the Fermi level through zero.', 'Compare with the ordinary bowl.'] },
+    { id: 'mofcube', title: 'Metal–organic framework', type: 'mofcube', preset: {}, k: 'PHY6EJ301-1', lesson: 2, pic: T.dot,
+      blurb: 'Metal nodes, organic linkers and a lot of empty space.', tries: ['Make the linker longer and watch the density.', 'Fill the holes with gas.'] },
+    { id: 'coreshell', title: 'Core–shell particles', type: 'coreshell', preset: {}, k: 'PHY6EJ301-1', lesson: 2, pic: T.dot,
+      blurb: 'Change the shell and tune the colour.', tries: ['Gold shell: make it thinner.', 'Remove the core to get a hollow particle.'] },
+    { id: 'metaref', title: 'Negative refraction', type: 'metaref', preset: {}, k: 'PHY6EJ301-1', lesson: 2, pic: T.wave,
+      blurb: 'Choose ε and μ, and see the ray bend the wrong way.', tries: ['Make both ε and μ negative.', 'Flat slab: set ε = μ = −1.'] },
+    { id: 'lotus', title: 'Lotus effect: contact angle', type: 'lotus', preset: {}, k: 'PHY6EJ301-1', lesson: 2, pic: T.field,
+      blurb: 'Roughness and trapped air turn wax into a self-cleaning surface.', tries: ['Compare the smooth and the lotus surface.', 'Try a hydrophilic material on a rough surface.'] },
+    { id: 'gecko', title: 'Gecko effect: climbing with tiny forces', type: 'gecko', preset: {}, k: 'PHY6EJ301-1', lesson: 2, pic: T.field,
+      blurb: 'Thousands of weak van der Waals forces hold a gecko.', tries: ['Hang a 1 kg robot.', 'Tilt the hairs past 30°.'] },
   ];
   const MOUNT = () => ({ ...(window.EXTRA_SIMS || {}), vecalg: window.mountVecAlg, lineint: window.mountLineInt, coords3d: window.mountCoords3D, energy: window.mountEnergy, conductor: window.mountConductor, ampere: window.mountAmpere, vecpot: window.mountVecPot, potentiometer: window.mountPotentiometer, thevenin: window.mountThevenin, galvo: window.mountGalvo, vecfield: window.mountVecField, gauss: window.mountGauss, potential: window.mountPotential, lorentz: window.mountLorentz, bwires: window.mountBwires, spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
   // Step-by-step problem solvers (solvers.js), per module.
-  const SOLVER_SETS = { 'PHY4CJ203-0': ['vcomp', 'vectorops', 'resultant', 'scaleadd', 'newton', 'cubediag', 'work', 'distrib', 'torque', 'assoc', 'planenormal', 'triple', 'separation', 'relpos', 'motion1d', 'gradient', 'hill', 'delthree', 'divcurl', 'curlrot', 'prodrule', 'secondd', 'lineint', 'volint', 'ftc', 'gradthm', 'divthm', 'stokesrect', 'ibp', 'sphball', 'coords', 'cylmotion'], 'PHY4CJ203-1': ['superpos', 'polygonq', 'coulomb2', 'elecgrav', 'pairfield', 'linecharge', 'ringdisk', 'fluxsolve', 'gausssym', 'gaussmore', 'lineE', 'curlcheck', 'vgrad', 'vsphere', 'vcont', 'bcsolve', 'workq', 'assemble4', 'stringcut', 'fieldenergy', 'condsurf', 'shellcav', 'hemiforce', 'capacitor', 'capenergy'], 'PHY4CJ203-2': ['wireforce', 'lorentzsolve', 'cyclo', 'hangloop', 'currdens', 'contin', 'bsource', 'bsav', 'amperecount', 'divBcheck', 'ampsolve', 'emratio', 'vecpot', 'Asolve', 'bcB'], 'PHY6EJ301-0': ['nmsurf', 'nmscale', 'nmbohr', 'nmjump', 'nmdb', 'nmunc', 'nmspread', 'nmregion', 'nmmix', 'nmwell', 'nmprob', 'nmstep', 'nmtunnel', 'nmstm', 'nmdot', 'nmdegen', 'nmsheet', 'nmwire', 'nmexc', 'nmbrus', 'nmtune', 'nmfermi', 'nmcount0', 'nmdos2', 'nmcount2', 'nmdos3', 'nmef3', 'nmfilm'] };
+  const SOLVER_SETS = { 'PHY4CJ203-0': ['vcomp', 'vectorops', 'resultant', 'scaleadd', 'newton', 'cubediag', 'work', 'distrib', 'torque', 'assoc', 'planenormal', 'triple', 'separation', 'relpos', 'motion1d', 'gradient', 'hill', 'delthree', 'divcurl', 'curlrot', 'prodrule', 'secondd', 'lineint', 'volint', 'ftc', 'gradthm', 'divthm', 'stokesrect', 'ibp', 'sphball', 'coords', 'cylmotion'], 'PHY4CJ203-1': ['superpos', 'polygonq', 'coulomb2', 'elecgrav', 'pairfield', 'linecharge', 'ringdisk', 'fluxsolve', 'gausssym', 'gaussmore', 'lineE', 'curlcheck', 'vgrad', 'vsphere', 'vcont', 'bcsolve', 'workq', 'assemble4', 'stringcut', 'fieldenergy', 'condsurf', 'shellcav', 'hemiforce', 'capacitor', 'capenergy'], 'PHY4CJ203-2': ['wireforce', 'lorentzsolve', 'cyclo', 'hangloop', 'currdens', 'contin', 'bsource', 'bsav', 'amperecount', 'divBcheck', 'ampsolve', 'emratio', 'vecpot', 'Asolve', 'bcB'], 'PHY6EJ301-0': ['nmsurf', 'nmscale', 'nmbohr', 'nmjump', 'nmdb', 'nmunc', 'nmspread', 'nmregion', 'nmmix', 'nmwell', 'nmprob', 'nmstep', 'nmtunnel', 'nmstm', 'nmdot', 'nmdegen', 'nmsheet', 'nmwire', 'nmexc', 'nmbrus', 'nmtune', 'nmfermi', 'nmcount0', 'nmdos1', 'nmdos2', 'nmcount2', 'nmdos3', 'nmef3', 'nmfilm'], 'PHY6EJ301-1': ['nsconf', 'nsclass', 'nsssa', 'nsgrain', 'nsdens', 'nslayer', 'nseuler', 'nsfcc', 'nscnt', 'nsfind', 'nsmulti', 'nspull', 'nsgraph', 'nssheet', 'nslandau', 'nsmof', 'nsgas', 'nscore', 'nsshell', 'nsneg', 'nslens', 'nssrr', 'nsyoung', 'nscassie', 'nsgecko', 'nsvdw'] };
   const solverBox = id => `<div class="solverbox" data-solver="${esc(id)}"></div>`;
   const lazySkip = el => { if (el.dataset.m || el.closest('details:not([open])')) return true; el.dataset.m = 1; return false; };
   const mountSolvers = root => root.querySelectorAll('[data-solver]').forEach(el => !lazySkip(el) && window.mountSolver && window.mountSolver(el, el.dataset.solver));

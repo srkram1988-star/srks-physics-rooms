@@ -1,0 +1,2579 @@
+{
+ "courseCode": "PHY6EJ301",
+ "moduleIndex": 1,
+ "title": "Nanostructures",
+ "summary": "Nanostructures of zero to three dimensions, fullerenes, carbon nanotubes, graphene, metal–organic frameworks, core–shell particles, metamaterials and bioinspired materials.",
+ "unitNames": {
+  "7": "Nanostructures: 0D, 1D, 2D and 3D",
+  "8": "Fullerenes, Nanotubes and Graphene",
+  "9": "MOF, Core–Shell, Meta and Bioinspired"
+ },
+ "lessons": [
+  {
+   "unit": "Unit 7",
+   "title": "Zero, one, two and three-dimensional nanostructures",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Count the long directions of a nanostructure. A dot has none (0D), a wire has one (1D) and a sheet has two (2D). A 3D nanostructure is a large solid built from nanosized units."
+    },
+    {
+     "kind": "formula",
+     "text": "E_min = c h²/8m*d²",
+     "note": "c = number of nanosized directions: sheet 1, wire 2, dot 3"
+    },
+    {
+     "kind": "sim",
+     "type": "nanodims",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Count the directions in which the electron is free, not the ones in which it is trapped."
+    },
+    {
+     "kind": "solver",
+     "id": "nsclass"
+    },
+    {
+     "kind": "text",
+     "text": "Small units mean a lot of surface. In a solid made of small grains, a large part of the atoms lies in the boundaries between grains. These boundaries stop dislocations and make a metal stronger."
+    },
+    {
+     "kind": "formula",
+     "text": "area of 1 gram = 6/ρd, 4/ρd, 2/ρd  (particle, wire, sheet)"
+    },
+    {
+     "kind": "formula",
+     "text": "σ_y = σ₀ + k/√d",
+     "note": "Hall–Petch relation, down to about 10 to 20 nm"
+    },
+    {
+     "kind": "sim",
+     "type": "nanograin",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nsssa"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 8",
+   "title": "Fullerenes, nanotubes and graphene",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "With four neighbours (sp³) carbon forms diamond, a hard insulator. With three (sp²) it forms sheets, tubes and cages, and the fourth electron can conduct."
+    },
+    {
+     "kind": "sim",
+     "type": "carbonforms",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "C₆₀ is a cage of 12 pentagons and 20 hexagons, 0.7 nm across. Every closed carbon cage has exactly 12 pentagons."
+    },
+    {
+     "kind": "formula",
+     "text": "p = 12,   h = V/2 − 10",
+     "note": "From Euler’s rule V − E + F = 2"
+    },
+    {
+     "kind": "sim",
+     "type": "fullerene",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nseuler"
+    },
+    {
+     "kind": "text",
+     "text": "A nanotube is a rolled sheet. Two whole numbers (a, b) fix the chiral vector, which becomes the circumference."
+    },
+    {
+     "kind": "formula",
+     "text": "D = (√3 d/π) √(a² + ab + b²)     cos θ = (2a + b)/2√(a² + ab + b²)"
+    },
+    {
+     "kind": "sim",
+     "type": "cntroll",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nscnt"
+    },
+    {
+     "kind": "text",
+     "text": "Zigzag tubes are (a, 0), armchair tubes are (a, a), and the rest are helical. A tube is metallic if a − b is a multiple of 3."
+    },
+    {
+     "kind": "sim",
+     "type": "cnttypes",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "In graphene the energy is proportional to k, so all electrons near the Fermi level move at the same speed, as if they had no mass."
+    },
+    {
+     "kind": "formula",
+     "text": "E = ±ħv_F k     ρ(E) = 2|E|/πħ²v_F²"
+    },
+    {
+     "kind": "sim",
+     "type": "graphenecone",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "In 2D a parabolic band gives a constant ρ(E), but a linear band gives ρ ∝ |E|."
+    },
+    {
+     "kind": "solver",
+     "id": "nsgraph"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 9",
+   "title": "MOFs, core–shell particles, metamaterials and bioinspired materials",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A metal–organic framework is a scaffold of metal nodes and organic linkers. It is mostly empty, with an inner area of up to 6000 m² per gram, so it can hold a lot of gas."
+    },
+    {
+     "kind": "sim",
+     "type": "mofcube",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nsmof"
+    },
+    {
+     "kind": "text",
+     "text": "A core–shell particle joins two materials. The shell can protect the core, make it brighter, or change its colour."
+    },
+    {
+     "kind": "formula",
+     "text": "shell share = 1 − (r/(r + t))³"
+    },
+    {
+     "kind": "sim",
+     "type": "coreshell",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nscore"
+    },
+    {
+     "kind": "text",
+     "text": "A metamaterial is built from units smaller than the wavelength. If both ε and μ are negative, the refractive index is negative and light bends to the same side of the normal."
+    },
+    {
+     "kind": "formula",
+     "text": "n = −√(ε_r μ_r)     sin θ₁ = n sin θ₂"
+    },
+    {
+     "kind": "sim",
+     "type": "metaref",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "One negative is a wall, two negatives are a window."
+    },
+    {
+     "kind": "solver",
+     "id": "nsneg"
+    },
+    {
+     "kind": "text",
+     "text": "On a lotus leaf, wax and tiny bumps keep air under the drop. It stays round, rolls off and carries the dust away."
+    },
+    {
+     "kind": "formula",
+     "text": "cos θ* = f(cos θ + 1) − 1",
+     "note": "Drop resting on tips with air between them"
+    },
+    {
+     "kind": "sim",
+     "type": "lotus",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nscassie"
+    },
+    {
+     "kind": "text",
+     "text": "A gecko holds a wall with millions of hairs. Each has only a weak van der Waals force, but the sum is larger than its weight."
+    },
+    {
+     "kind": "formula",
+     "text": "F = N F_hair"
+    },
+    {
+     "kind": "sim",
+     "type": "gecko",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nsgecko"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "n2t1q1",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "A quantum dot is called zero-dimensional because",
+   "options": [
+    "no direction is free for the electron",
+    "it contains no atoms",
+    "it has no volume",
+    "its energy is zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "All three directions are nanosized, so the electron cannot run freely along any of them."
+   ]
+  },
+  {
+   "id": "n2t1q2",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "A nanowire is an example of a",
+   "options": [
+    "3D nanostructure",
+    "1D nanostructure",
+    "2D nanostructure",
+    "0D nanostructure"
+   ],
+   "answer": 1,
+   "solution": [
+    "Two directions are nanosized and one is long."
+   ]
+  },
+  {
+   "id": "n2t1q3",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "How many nanosized directions does a nanosheet have?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the thickness is nanosized. The other two directions are long."
+   ]
+  },
+  {
+   "id": "n2t1q4",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "A structure measures 20 nm × 20 nm × 10 μm. It is",
+   "options": [
+    "3D",
+    "2D",
+    "0D",
+    "1D"
+   ],
+   "answer": 3,
+   "solution": [
+    "One side (10 μm) is long, and two are nanosized."
+   ]
+  },
+  {
+   "id": "n2t1q5",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "For the same width d and mass, the lowest confinement energies of a dot and a sheet are in the ratio",
+   "options": [
+    "1 : 3",
+    "3 : 1",
+    "9 : 1",
+    "2 : 1"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each nanosized direction adds h²/8m*d². The dot has three and the sheet one."
+   ]
+  },
+  {
+   "id": "n2t1q6",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "Which carbon structure is two-dimensional?",
+   "options": [
+    "Diamond",
+    "C₆₀",
+    "Carbon nanotube",
+    "Graphene"
+   ],
+   "answer": 3,
+   "solution": [
+    "Graphene is a sheet one atom thick."
+   ]
+  },
+  {
+   "id": "n2t1q7",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "A solid pressed from nanoparticles, 1 cm in every direction, is",
+   "options": [
+    "a 3D nanostructure",
+    "a 2D nanostructure",
+    "a 0D nanostructure",
+    "not related to nanoscience"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is large in all directions but built from nanosized units."
+   ]
+  },
+  {
+   "id": "n2t1q8",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "The width of a quantum dot is halved. Its confinement energy becomes",
+   "options": [
+    "8 times larger",
+    "2 times larger",
+    "4 times larger",
+    "4 times smaller"
+   ],
+   "answer": 2,
+   "solution": [
+    "E ∝ 1/d²."
+   ]
+  },
+  {
+   "id": "n2t1q9",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "The density of states shows sharp steps. The structure is",
+   "options": [
+    "1D",
+    "2D",
+    "0D",
+    "3D"
+   ],
+   "answer": 1,
+   "solution": [
+    "0D gives lines, 1D spikes, 2D steps and 3D a √E curve."
+   ]
+  },
+  {
+   "id": "n2t1q10",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "An electron (m* = 0.067 m₀) is in a wire of square cross-section 5 nm × 5 nm. Its lowest confinement energy is about (h²/8m₀ = 0.376 eV nm²)",
+   "options": [
+    "0.22 eV",
+    "0.045 eV",
+    "0.45 eV",
+    "0.67 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each direction gives 0.376/(0.067 × 25) = 0.224 eV. Two directions give 0.449 eV."
+   ]
+  },
+  {
+   "id": "n2t1q11",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "Which list is in the order 0D, 1D, 2D?",
+   "options": [
+    "graphene, fullerene, nanotube",
+    "graphene, nanotube, fullerene",
+    "nanotube, fullerene, graphene",
+    "fullerene, nanotube, graphene"
+   ],
+   "answer": 3,
+   "solution": [
+    "Ball, tube, sheet."
+   ]
+  },
+  {
+   "id": "n2t1q12",
+   "unit": "Unit 7",
+   "topic": 1,
+   "question": "In which structure is ρ(E) ∝ (E − E_i)^(−1/2) at each sub-band?",
+   "options": [
+    "Nanowire",
+    "Nanosheet",
+    "Quantum dot",
+    "Bulk crystal"
+   ],
+   "answer": 0,
+   "solution": [
+    "With d free directions ρ ∝ E^(d/2 − 1), and d = 1 gives E^(−1/2)."
+   ]
+  },
+  {
+   "id": "n2t2q1",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "The specific surface area of spherical particles of diameter d and density ρ is",
+   "options": [
+    "3/ρd",
+    "ρd/6",
+    "4/ρd",
+    "6/ρd"
+   ],
+   "answer": 3,
+   "solution": [
+    "Area/volume = πd²/(πd³/6) = 6/d. Divide by ρ."
+   ]
+  },
+  {
+   "id": "n2t2q2",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "At equal width d, the area per gram of particles, long wires and large sheets is in the ratio",
+   "options": [
+    "3 : 2 : 1",
+    "1 : 1 : 1",
+    "1 : 2 : 3",
+    "9 : 4 : 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "6/d : 4/d : 2/d."
+   ]
+  },
+  {
+   "id": "n2t2q3",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "Particles of density 4 g/cm³ have an area of 150 m² per gram. Their diameter is",
+   "options": [
+    "1 nm",
+    "10 nm",
+    "100 nm",
+    "15 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "d = 6/(ρS) = 6/(4 × 10⁶ × 150) m = 10⁻⁸ m."
+   ]
+  },
+  {
+   "id": "n2t2q4",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "The part of a nanocrystalline solid that lies in grain boundaries grows, for grain size d much larger than the boundary, as",
+   "options": [
+    "√d",
+    "1/d²",
+    "1/d",
+    "d"
+   ],
+   "answer": 2,
+   "solution": [
+    "f ≈ 3δ/d."
+   ]
+  },
+  {
+   "id": "n2t2q5",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "Grains of 10 nm are separated by boundaries 1 nm thick. In the cube model the boundary part is about",
+   "options": [
+    "50 %",
+    "27 %",
+    "10 %",
+    "3 %"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 − (9/10)³ = 0.271."
+   ]
+  },
+  {
+   "id": "n2t2q6",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "According to the Hall–Petch relation the yield stress of a metal varies with grain size as",
+   "options": [
+    "σ₀ + k d^(1/2)",
+    "σ₀ − k d^(−1/2)",
+    "σ₀ + k d",
+    "σ₀ + k d^(−1/2)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Smaller grains give a stronger metal."
+   ]
+  },
+  {
+   "id": "n2t2q7",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "Why do small grains make a metal stronger?",
+   "options": [
+    "Grain boundaries stop moving dislocations",
+    "The density becomes much larger",
+    "The bonds inside each grain disappear",
+    "The atoms become heavier"
+   ],
+   "answer": 0,
+   "solution": [
+    "A metal bends by the sliding of dislocations. Boundaries block them."
+   ]
+  },
+  {
+   "id": "n2t2q8",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "In a Hall–Petch metal the grain size is reduced from 100 μm to 1 μm. The term k/√d becomes",
+   "options": [
+    "10 times smaller",
+    "100 times larger",
+    "10 times larger",
+    "2 times larger"
+   ],
+   "answer": 2,
+   "solution": [
+    "√100 = 10."
+   ]
+  },
+  {
+   "id": "n2t2q9",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "The Hall–Petch relation fails for grains smaller than about",
+   "options": [
+    "1 mm",
+    "0.01 nm",
+    "10 to 20 μm",
+    "10 to 20 nm"
+   ],
+   "answer": 3,
+   "solution": [
+    "Such small grains slide over each other."
+   ]
+  },
+  {
+   "id": "n2t2q10",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "A powder is ground until its particle diameter is five times smaller. The surface of one gram becomes",
+   "options": [
+    "5 times smaller",
+    "25 times larger",
+    "5 times larger",
+    "125 times larger"
+   ],
+   "answer": 2,
+   "solution": [
+    "S = 6/ρd."
+   ]
+  },
+  {
+   "id": "n2t2q11",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "Which use does NOT depend on a large specific surface area?",
+   "options": [
+    "A heavy base that keeps a machine steady",
+    "A gas sensor",
+    "A catalyst",
+    "Storage of gas on a surface"
+   ],
+   "answer": 0,
+   "solution": [
+    "The base needs only weight. The others work at the surface."
+   ]
+  },
+  {
+   "id": "n2t2q12",
+   "unit": "Unit 7",
+   "topic": 2,
+   "question": "Equal discs are packed in a plane in the closest (triangular) arrangement. The part of the area they cover is",
+   "options": [
+    "π/4",
+    "π/(2√3)",
+    "π/6",
+    "π/(3√2)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The cell is a rhombus of side 2R and area 2√3 R², with one disc of area πR².",
+    "πR²/2√3R² = 0.907."
+   ],
+   "pyq": "CSIR-NET June 2018"
+  },
+  {
+   "id": "n2t3q1",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "In diamond each carbon atom is bonded to",
+   "options": [
+    "6 atoms, sp³",
+    "2 atoms, sp",
+    "3 atoms, sp²",
+    "4 atoms, sp³"
+   ],
+   "answer": 3,
+   "solution": [
+    "Tetrahedral bonds at 109.5°."
+   ]
+  },
+  {
+   "id": "n2t3q2",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "In graphite the bonding inside a layer is",
+   "options": [
+    "ionic",
+    "sp²",
+    "van der Waals",
+    "sp³"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each atom has three neighbours at 120°."
+   ]
+  },
+  {
+   "id": "n2t3q3",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "Neighbouring layers of graphite are held together by",
+   "options": [
+    "van der Waals forces",
+    "ionic bonds",
+    "hydrogen bonds",
+    "sp³ covalent bonds"
+   ],
+   "answer": 0,
+   "solution": [
+    "They are weak, so the layers slide."
+   ]
+  },
+  {
+   "id": "n2t3q4",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "Why does graphite conduct while diamond does not?",
+   "options": [
+    "Graphite has more protons",
+    "Diamond has no electrons",
+    "One electron of each atom is free to move over the layer",
+    "Graphite contains metal atoms"
+   ],
+   "answer": 2,
+   "solution": [
+    "In sp² bonding the fourth electron is in a π orbital spread over the sheet. In diamond all four are in fixed bonds."
+   ]
+  },
+  {
+   "id": "n2t3q5",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "The distance between layers of graphite is about",
+   "options": [
+    "3.35 nm",
+    "0.142 nm",
+    "0.335 nm",
+    "0.154 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.142 nm is the bond length in the layer. 0.154 nm is the bond length in diamond."
+   ]
+  },
+  {
+   "id": "n2t3q6",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "Which form of carbon is the oldest known among these?",
+   "options": [
+    "Graphite",
+    "Carbon nanotube",
+    "Fullerene",
+    "Graphene as a separate sheet"
+   ],
+   "answer": 0,
+   "solution": [
+    "Fullerene 1985, nanotube 1991, graphene 2004."
+   ]
+  },
+  {
+   "id": "n2t3q7",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "The cubic cell of diamond (a = 0.357 nm) contains 8 atoms. Its density is about",
+   "options": [
+    "2.3 g/cm³",
+    "3.5 g/cm³",
+    "1.7 g/cm³",
+    "7.0 g/cm³"
+   ],
+   "answer": 1,
+   "solution": [
+    "8 × 12 × 1.66 × 10⁻²⁴ g/(3.57 × 10⁻⁸ cm)³ = 3.50 g/cm³."
+   ]
+  },
+  {
+   "id": "n2t3q8",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "The bond angle in diamond is",
+   "options": [
+    "108°",
+    "90°",
+    "120°",
+    "109.5°"
+   ],
+   "answer": 3,
+   "solution": [
+    "cos θ = −1/3."
+   ]
+  },
+  {
+   "id": "n2t3q9",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "Different structures of the same element are called",
+   "options": [
+    "isotopes",
+    "allotropes",
+    "isobars",
+    "polymers"
+   ],
+   "answer": 1,
+   "solution": [
+    "Diamond, graphite and fullerene are allotropes of carbon."
+   ]
+  },
+  {
+   "id": "n2t3q10",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "Which pair is correct?",
+   "options": [
+    "Fullerene: stacked graphene",
+    "Diamond: a flat sheet",
+    "Nanotube: rolled graphene",
+    "Graphite: rolled graphene"
+   ],
+   "answer": 2,
+   "solution": [
+    "Graphite is stacked graphene, and fullerene is a closed cage."
+   ]
+  },
+  {
+   "id": "n2t3q11",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "In graphene each hexagon of the lattice contains, on average,",
+   "options": [
+    "2 atoms",
+    "3 atoms",
+    "1 atom",
+    "6 atoms"
+   ],
+   "answer": 0,
+   "solution": [
+    "6 corners, each shared by 3 hexagons: 6/3 = 2."
+   ]
+  },
+  {
+   "id": "n2t3q12",
+   "unit": "Unit 8",
+   "topic": 3,
+   "question": "A flake of graphite is 3.35 nm thick. It has about",
+   "options": [
+    "3 layers",
+    "100 layers",
+    "24 layers",
+    "10 layers"
+   ],
+   "answer": 3,
+   "solution": [
+    "3.35/0.335 = 10."
+   ]
+  },
+  {
+   "id": "n2t4q1",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "A C₆₀ molecule has",
+   "options": [
+    "32 hexagons",
+    "12 pentagons and 20 hexagons",
+    "20 pentagons and 12 hexagons",
+    "12 hexagons and 12 pentagons"
+   ],
+   "answer": 1,
+   "solution": [
+    "Euler: p = 12, h = 60/2 − 10 = 20."
+   ]
+  },
+  {
+   "id": "n2t4q2",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "The number of hexagons in C₇₀ is",
+   "options": [
+    "20",
+    "30",
+    "25",
+    "35"
+   ],
+   "answer": 2,
+   "solution": [
+    "h = 70/2 − 10 = 25."
+   ]
+  },
+  {
+   "id": "n2t4q3",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "The number of carbon–carbon bonds in C₆₀ is",
+   "options": [
+    "60",
+    "180",
+    "120",
+    "90"
+   ],
+   "answer": 3,
+   "solution": [
+    "Three bonds at each atom, each shared by two: 3 × 60/2 = 90."
+   ]
+  },
+  {
+   "id": "n2t4q4",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "C₆₀ is more stable than smaller cages because",
+   "options": [
+    "no two of its pentagons touch",
+    "all its bonds are sp³",
+    "it is filled with helium",
+    "it has no pentagons"
+   ],
+   "answer": 0,
+   "solution": [
+    "Touching pentagons bend the bonds strongly."
+   ]
+  },
+  {
+   "id": "n2t4q5",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "The diameter of C₆₀ is about",
+   "options": [
+    "7 nm",
+    "0.7 nm",
+    "0.07 nm",
+    "70 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.71 nm, so it is a 0D nanomaterial."
+   ]
+  },
+  {
+   "id": "n2t4q6",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "At room temperature C₆₀ molecules form a crystal that is",
+   "options": [
+    "simple cubic",
+    "body centred cubic",
+    "face centred cubic",
+    "diamond cubic"
+   ],
+   "answer": 2,
+   "solution": [
+    "Balls packed closely, with 4 molecules in each cell."
+   ]
+  },
+  {
+   "id": "n2t4q7",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "The forces between C₆₀ molecules in the crystal are",
+   "options": [
+    "ionic bonds",
+    "metallic bonds",
+    "covalent bonds",
+    "van der Waals forces"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is a molecular crystal, and therefore soft."
+   ]
+  },
+  {
+   "id": "n2t4q8",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "The Nobel Prize for the discovery of fullerenes (1996) was given to",
+   "options": [
+    "Kroto, Smalley and Curl",
+    "Iijima",
+    "Geim and Novoselov",
+    "Binnig and Rohrer"
+   ],
+   "answer": 0,
+   "solution": [
+    "Geim and Novoselov received it for work on graphene. Binnig and Rohrer received it for the scanning tunnelling microscope."
+   ]
+  },
+  {
+   "id": "n2t4q9",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "A closed cage of carbon atoms, each with three bonds, is made only of pentagons and hexagons. The number of pentagons",
+   "options": [
+    "depends on the number of atoms",
+    "is always 12",
+    "can be zero",
+    "is always 20"
+   ],
+   "answer": 1,
+   "solution": [
+    "From V − E + F = 2 and 3V = 2E."
+   ]
+  },
+  {
+   "id": "n2t4q10",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "The FCC cell of C₆₀ has side 1.42 nm. The distance between nearest molecules, centre to centre, is",
+   "options": [
+    "0.71 nm",
+    "1.42 nm",
+    "1.00 nm",
+    "2.01 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "a/√2 = 1.42/1.414."
+   ]
+  },
+  {
+   "id": "n2t4q11",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "The density of the C₆₀ crystal (a = 1.42 nm) is about",
+   "options": [
+    "1.7 g/cm³",
+    "0.42 g/cm³",
+    "2.3 g/cm³",
+    "3.5 g/cm³"
+   ],
+   "answer": 0,
+   "solution": [
+    "4 × 720 × 1.66 × 10⁻²⁴ g/(1.42 × 10⁻⁷ cm)³ = 1.67 g/cm³."
+   ]
+  },
+  {
+   "id": "n2t4q12",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "The fullerene with no hexagon at all has",
+   "options": [
+    "12 atoms",
+    "24 atoms",
+    "60 atoms",
+    "20 atoms"
+   ],
+   "answer": 3,
+   "solution": [
+    "h = V/2 − 10 = 0 gives V = 20, a dodecahedron."
+   ]
+  },
+  {
+   "id": "n2t4q13",
+   "unit": "Unit 8",
+   "topic": 4,
+   "question": "Fullerenes were first noticed in",
+   "options": [
+    "an STM picture of graphite",
+    "a mass spectrum of laser-evaporated graphite",
+    "a chemical reaction of methane",
+    "an X-ray photograph of diamond"
+   ],
+   "answer": 1,
+   "solution": [
+    "The strongest signal was the cluster of 60 atoms."
+   ]
+  },
+  {
+   "id": "n2t5q1",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "The chiral vector of a nanotube gives its",
+   "options": [
+    "length",
+    "wall thickness",
+    "circumference",
+    "axis direction"
+   ],
+   "answer": 2,
+   "solution": [
+    "The tube is made by joining the start and the end of R, so |R| = πD."
+   ]
+  },
+  {
+   "id": "n2t5q2",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "With d the carbon–carbon distance, the length of each lattice vector x and y of graphene is",
+   "options": [
+    "d",
+    "√3 d",
+    "3d",
+    "2d"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is the distance between second neighbours: 2d cos 30° = √3 d."
+   ]
+  },
+  {
+   "id": "n2t5q3",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "The diameter of an (a, b) nanotube is",
+   "options": [
+    "(√3 d/π)√(a² + b²)",
+    "(d/π)(a + b)",
+    "√3 d √(a² − ab + b²)",
+    "(√3 d/π)√(a² + ab + b²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "|R|² = 3d²(a² + ab + b²), because x·y = 3d²/2."
+   ]
+  },
+  {
+   "id": "n2t5q4",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "The diameter of a (10, 10) tube is about (d = 0.142 nm)",
+   "options": [
+    "1.36 nm",
+    "4.26 nm",
+    "0.78 nm",
+    "2.72 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "0.0783 × √300 = 1.36 nm."
+   ]
+  },
+  {
+   "id": "n2t5q5",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "The chiral angle of the (a, b) tube satisfies cos θ =",
+   "options": [
+    "a/√(a² + b²)",
+    "(2a + b)/2√(a² + ab + b²)",
+    "(a + b)/√(a² + ab + b²)",
+    "(a + 2b)/2√(a² + ab + b²)"
+   ],
+   "answer": 1,
+   "solution": [
+    "R·x = 3d²(a + b/2). Divide by |R||x|."
+   ]
+  },
+  {
+   "id": "n2t5q6",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "The distance between the walls of a multi-wall nanotube is about",
+   "options": [
+    "1.42 nm",
+    "0.142 nm",
+    "0.334 nm",
+    "3.34 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is nearly the same as the layer distance in graphite."
+   ]
+  },
+  {
+   "id": "n2t5q7",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "Carbon nanotubes were observed in 1991 by",
+   "options": [
+    "A. Geim",
+    "R. Smalley",
+    "R. Feynman",
+    "S. Iijima"
+   ],
+   "answer": 3,
+   "solution": [
+    "He saw them in an electron microscope, in arc-discharge soot."
+   ]
+  },
+  {
+   "id": "n2t5q8",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "Each end cap of a closed nanotube contains",
+   "options": [
+    "6 pentagons",
+    "3 pentagons",
+    "no pentagons",
+    "12 pentagons"
+   ],
+   "answer": 0,
+   "solution": [
+    "A cap is half a fullerene, and a fullerene has 12."
+   ]
+  },
+  {
+   "id": "n2t5q9",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "A multi-wall tube has inner diameter 2.0 nm and 4 walls. Its outer diameter is about",
+   "options": [
+    "3.3 nm",
+    "4.7 nm",
+    "4.0 nm",
+    "3.0 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "2.0 + 3 × 2 × 0.334 = 4.0 nm."
+   ]
+  },
+  {
+   "id": "n2t5q10",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "The typical diameter of a single-wall nanotube is",
+   "options": [
+    "1 to 2 nm",
+    "20 to 50 nm",
+    "100 nm",
+    "0.1 to 0.2 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "Multi-wall tubes have outer diameters of 2 to 25 nm."
+   ]
+  },
+  {
+   "id": "n2t5q11",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "Two tubes (6, 0) and (12, 0) have diameters in the ratio",
+   "options": [
+    "1 : √2",
+    "1 : 2",
+    "1 : 4",
+    "1 : 3"
+   ],
+   "answer": 1,
+   "solution": [
+    "For b = 0, D ∝ a."
+   ]
+  },
+  {
+   "id": "n2t5q12",
+   "unit": "Unit 8",
+   "topic": 5,
+   "question": "The stress in a nanotube (Y = 1 TPa) stretched by 1 % is",
+   "options": [
+    "0.1 GPa",
+    "100 GPa",
+    "1 GPa",
+    "10 GPa"
+   ],
+   "answer": 3,
+   "solution": [
+    "Stress = Y × strain = 10¹² × 0.01 Pa."
+   ]
+  },
+  {
+   "id": "n2t6q1",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "A (9, 0) nanotube is",
+   "options": [
+    "zigzag",
+    "helical",
+    "armchair",
+    "multi-wall"
+   ],
+   "answer": 0,
+   "solution": [
+    "b = 0 means zigzag, with θ = 0°."
+   ]
+  },
+  {
+   "id": "n2t6q2",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "An armchair nanotube has chiral angle",
+   "options": [
+    "45°",
+    "60°",
+    "30°",
+    "0°"
+   ],
+   "answer": 2,
+   "solution": [
+    "For a = b, cos θ = 3a/(2√3 a) = √3/2."
+   ]
+  },
+  {
+   "id": "n2t6q3",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "Which tube is chiral?",
+   "options": [
+    "(8, 8)",
+    "(5, 5)",
+    "(8, 0)",
+    "(8, 3)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only tubes with b ≠ 0 and b ≠ a differ from their mirror images."
+   ]
+  },
+  {
+   "id": "n2t6q4",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "Which of these tubes is a semiconductor?",
+   "options": [
+    "(9, 0)",
+    "(10, 0)",
+    "(7, 4)",
+    "(10, 10)"
+   ],
+   "answer": 1,
+   "solution": [
+    "a − b = 10 is not a multiple of 3. The others have a − b = 0, 9 and 3."
+   ]
+  },
+  {
+   "id": "n2t6q5",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "All armchair nanotubes are",
+   "options": [
+    "chiral",
+    "semiconducting",
+    "metallic",
+    "insulating"
+   ],
+   "answer": 2,
+   "solution": [
+    "a − b = 0 is a multiple of 3 for every (a, a), and no gap is opened by the bending."
+   ]
+  },
+  {
+   "id": "n2t6q6",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "If every (a, b) is equally likely, the part of single-wall tubes that is metallic is about",
+   "options": [
+    "1/2",
+    "all",
+    "2/3",
+    "1/3"
+   ],
+   "answer": 3,
+   "solution": [
+    "a − b is a multiple of 3 in one case out of three."
+   ]
+  },
+  {
+   "id": "n2t6q7",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "The band gap of a semiconducting nanotube varies with its diameter D as",
+   "options": [
+    "1/D²",
+    "1/D",
+    "independent of D",
+    "D"
+   ],
+   "answer": 1,
+   "solution": [
+    "E_g ≈ 2γd/D. The linear band of graphene gives 1/D, not the 1/D² of a parabolic band."
+   ]
+  },
+  {
+   "id": "n2t6q8",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "The band gap of a semiconducting tube of diameter 1.6 nm is about",
+   "options": [
+    "0.5 eV",
+    "0.05 eV",
+    "1.3 eV",
+    "5 eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "0.8/1.6 = 0.5 eV."
+   ]
+  },
+  {
+   "id": "n2t6q9",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "The cross-section of an armchair tube shows the pattern called",
+   "options": [
+    "cis",
+    "trans",
+    "a mixture of cis and trans",
+    "sp³"
+   ],
+   "answer": 0,
+   "solution": [
+    "Zigzag is trans, armchair is cis, and helical is a mixture."
+   ]
+  },
+  {
+   "id": "n2t6q10",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "A tube that looks exactly like its mirror image is called",
+   "options": [
+    "turbostratic",
+    "helical",
+    "achiral",
+    "chiral"
+   ],
+   "answer": 2,
+   "solution": [
+    "Zigzag and armchair tubes are achiral."
+   ]
+  },
+  {
+   "id": "n2t6q11",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "An armchair nanotube is obtained when the tube axis, compared with one set of C–C bonds, is",
+   "options": [
+    "at any angle to them",
+    "at 45° to them",
+    "parallel to them",
+    "perpendicular to them"
+   ],
+   "answer": 3,
+   "solution": [
+    "In a zigzag tube one set of bonds is parallel to the axis. In an armchair tube one set is perpendicular to it."
+   ],
+   "pyq": "TANCET 2024"
+  },
+  {
+   "id": "n2t6q12",
+   "unit": "Unit 8",
+   "topic": 6,
+   "question": "The diameters of a (5, 5) tube and a (9, 0) tube are in the ratio",
+   "options": [
+    "5 : 9",
+    "√75 : 9",
+    "10 : 9",
+    "25 : 81"
+   ],
+   "answer": 1,
+   "solution": [
+    "D ∝ √(a² + ab + b²): √75 = 8.66 and √81 = 9."
+   ]
+  },
+  {
+   "id": "n2t7q1",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "Graphene is",
+   "options": [
+    "a cage of 60 atoms",
+    "a form of diamond",
+    "a single layer of graphite",
+    "a rolled sheet of graphite"
+   ],
+   "answer": 2,
+   "solution": [
+    "One atom thick, with a honeycomb structure."
+   ]
+  },
+  {
+   "id": "n2t7q2",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "Graphene was first isolated in 2004 by",
+   "options": [
+    "peeling graphite with adhesive tape",
+    "laser evaporation of graphite",
+    "heating diamond",
+    "ball milling"
+   ],
+   "answer": 0,
+   "solution": [
+    "Geim and Novoselov, Nobel Prize in Physics 2010."
+   ]
+  },
+  {
+   "id": "n2t7q3",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "Near the points where its bands touch, the energy of an electron in graphene varies as",
+   "options": [
+    "k²",
+    "k",
+    "√k",
+    "1/k"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = ±ħv_F k, as for massless particles."
+   ]
+  },
+  {
+   "id": "n2t7q4",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "The energy of an electron in graphene is doubled (measured from the touching point). Its speed",
+   "options": [
+    "doubles",
+    "becomes √2 times",
+    "becomes half",
+    "stays the same"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = (1/ħ)dE/dk = v_F, a constant."
+   ]
+  },
+  {
+   "id": "n2t7q5",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "The carbon–carbon distance in graphene is d. The area of its primitive cell is",
+   "options": [
+    "(3√3/2)d²",
+    "6d²",
+    "3√3 d²",
+    "(√3/2)d²"
+   ],
+   "answer": 0,
+   "solution": [
+    "The lattice vectors have length √3 d at 60°. Area = 3d² sin 60° = (3√3/2)d²."
+   ],
+   "pyq": "CSIR-NET June 2011"
+  },
+  {
+   "id": "n2t7q6",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "The lattice of graphene is",
+   "options": [
+    "square, with two atoms in each cell",
+    "hexagonal, with a basis of two atoms",
+    "hexagonal, with one atom in each cell",
+    "centred rectangular, with one atom in each cell"
+   ],
+   "answer": 1,
+   "solution": [
+    "The honeycomb itself is not a Bravais lattice, because neighbouring atoms have different surroundings."
+   ]
+  },
+  {
+   "id": "n2t7q7",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "The carbon–carbon distance in graphene is a. The area of its first Brillouin zone is",
+   "options": [
+    "4π²/(√3 a²)",
+    "4π²/(3√3 a²)",
+    "8π²/(3√3 a²)",
+    "8π²/(√3 a²)"
+   ],
+   "answer": 2,
+   "solution": [
+    "(2π)² divided by the cell area (3√3/2)a²."
+   ],
+   "pyq": "GATE 2023"
+  },
+  {
+   "id": "n2t7q8",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "Electrons in two dimensions have E = v|p| and density ρ per unit area. At T = 0 their energy per unit area varies as",
+   "options": [
+    "ρ^(1/3)",
+    "ρ",
+    "ρ²",
+    "ρ^(3/2)"
+   ],
+   "answer": 3,
+   "solution": [
+    "ρ ∝ k_F² and energy ∝ ∫k · k dk ∝ k_F³, so it goes as ρ^(3/2)."
+   ],
+   "pyq": "CSIR-NET December 2016"
+  },
+  {
+   "id": "n2t7q9",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "Graphene with hydrogen attached to its carbon atoms is called",
+   "options": [
+    "graphite",
+    "fullerite",
+    "diamond",
+    "graphane"
+   ],
+   "answer": 3,
+   "solution": [
+    "The hydrogen changes the bonding from sp² to sp³, and the sheet becomes an insulator."
+   ]
+  },
+  {
+   "id": "n2t7q10",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "The main difficulty in using graphene as a switch in transistors is that it",
+   "options": [
+    "has no band gap",
+    "does not carry holes",
+    "has very low mobility",
+    "is not stable in air"
+   ],
+   "answer": 0,
+   "solution": [
+    "Without a gap the current cannot be turned off completely."
+   ]
+  },
+  {
+   "id": "n2t7q11",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "The Fermi energy of graphene with 10¹² electrons per cm² is about (ħv_F = 0.66 eV nm)",
+   "options": [
+    "0.012 eV",
+    "0.66 eV",
+    "0.12 eV",
+    "1.2 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "k_F = √(π × 0.01) = 0.177 nm⁻¹ and E_F = 0.66 × 0.177 = 0.117 eV."
+   ]
+  },
+  {
+   "id": "n2t7q12",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "In a magnetic field B the Nth level of graphene varies as",
+   "options": [
+    "(N + ½)B",
+    "√(NB)",
+    "N²B",
+    "NB"
+   ],
+   "answer": 1,
+   "solution": [
+    "E_N = v_F √(2eħBN). For an ordinary sheet it is (N + ½)ħeB/m*."
+   ]
+  },
+  {
+   "id": "n2t7q13",
+   "unit": "Unit 8",
+   "topic": 7,
+   "question": "The quantum Hall effect in graphene",
+   "options": [
+    "can be seen at room temperature",
+    "needs no magnetic field",
+    "does not exist",
+    "is seen only below 1 K"
+   ],
+   "answer": 0,
+   "solution": [
+    "The gap between its first two levels is much larger than k_BT in a strong field."
+   ]
+  },
+  {
+   "id": "n2t8q1",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "A metal–organic framework is made of",
+   "options": [
+    "metal ions or clusters joined by organic molecules",
+    "alternate layers of two metals",
+    "aluminium, silicon and oxygen only",
+    "carbon atoms only"
+   ],
+   "answer": 0,
+   "solution": [
+    "Nodes and linkers. Aluminium, silicon and oxygen make zeolites."
+   ]
+  },
+  {
+   "id": "n2t8q2",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "The property of MOFs that makes them good for storing gas is their",
+   "options": [
+    "high melting point",
+    "very large internal surface area",
+    "magnetism",
+    "high density"
+   ],
+   "answer": 1,
+   "solution": [
+    "Up to about 6000 m²/g."
+   ]
+  },
+  {
+   "id": "n2t8q3",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "The internal surface area of a good MOF is of the order of",
+   "options": [
+    "1 cm²/g",
+    "10⁻¹ m²/g",
+    "10³ m²/g",
+    "10⁶ m²/g"
+   ],
+   "answer": 2,
+   "solution": [
+    "Up to about 6000 m²/g."
+   ]
+  },
+  {
+   "id": "n2t8q4",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "Zeolites are mainly",
+   "options": [
+    "metal carbides",
+    "coordination polymers",
+    "polymers of carbon",
+    "aluminosilicates"
+   ],
+   "answer": 3,
+   "solution": [
+    "They are made of aluminium, silicon and oxygen."
+   ]
+  },
+  {
+   "id": "n2t8q5",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "Heating the starting chemicals in water in a closed vessel at high pressure is called",
+   "options": [
+    "laser ablation",
+    "mechanochemical synthesis",
+    "sputtering",
+    "hydrothermal synthesis"
+   ],
+   "answer": 3,
+   "solution": [
+    "With another solvent it is called solvothermal."
+   ]
+  },
+  {
+   "id": "n2t8q6",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "In mechanochemical synthesis of a MOF the materials are",
+   "options": [
+    "dissolved in an autoclave",
+    "evaporated by a laser",
+    "ground together in a ball mill",
+    "bombarded with ions"
+   ],
+   "answer": 2,
+   "solution": [
+    "Metal acetates are mixed with organic molecules and ground."
+   ]
+  },
+  {
+   "id": "n2t8q7",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "The pore size of a MOF is changed most directly by",
+   "options": [
+    "choosing a longer or shorter linker",
+    "applying a magnetic field",
+    "changing its colour",
+    "cooling the crystal"
+   ],
+   "answer": 0,
+   "solution": [
+    "The linker sets the distance between nodes."
+   ]
+  },
+  {
+   "id": "n2t8q8",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "In a cubic framework the node distance is doubled and the mass in each cube becomes 1.6 times. The density becomes",
+   "options": [
+    "0.8 times",
+    "one fifth",
+    "one eighth",
+    "one half"
+   ],
+   "answer": 1,
+   "solution": [
+    "1.6/2³ = 0.2."
+   ]
+  },
+  {
+   "id": "n2t8q9",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "Which is commonly used as an organic linker or starting acid for a MOF?",
+   "options": [
+    "Hydrochloric acid",
+    "Nitric acid",
+    "Oxalic acid",
+    "Hydrofluoric acid"
+   ],
+   "answer": 2,
+   "solution": [
+    "It has two COOH groups, so it can join two metal ions. The others are not organic."
+   ]
+  },
+  {
+   "id": "n2t8q10",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "A linker must have at least",
+   "options": [
+    "two groups that can bind a metal",
+    "one metal atom",
+    "sixty carbon atoms",
+    "one magnetic ion"
+   ],
+   "answer": 0,
+   "solution": [
+    "With only one binding group it could not join two nodes."
+   ]
+  },
+  {
+   "id": "n2t8q11",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "One cube of MOF-5 has side 1.29 nm and mass 770 u. The density is about (1 u = 1.66 × 10⁻²⁴ g)",
+   "options": [
+    "6 g/cm³",
+    "0.6 g/cm³",
+    "0.06 g/cm³",
+    "2 g/cm³"
+   ],
+   "answer": 1,
+   "solution": [
+    "770 × 1.66 × 10⁻²⁴/(2.15 × 10⁻²¹) = 0.60 g/cm³."
+   ]
+  },
+  {
+   "id": "n2t8q12",
+   "unit": "Unit 9",
+   "topic": 8,
+   "question": "Which is NOT a common use of MOFs?",
+   "options": [
+    "Catalysis",
+    "Hydrogen storage",
+    "Drug delivery",
+    "Making heavy flywheels"
+   ],
+   "answer": 3,
+   "solution": [
+    "A flywheel needs mass and strength. MOFs are light and porous."
+   ]
+  },
+  {
+   "id": "n2t9q1",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "A CdSe dot is coated with ZnS, which has a larger band gap. Its luminescence",
+   "options": [
+    "disappears",
+    "turns into sound",
+    "becomes stronger",
+    "is not affected"
+   ],
+   "answer": 2,
+   "solution": [
+    "The electron and hole are kept in the core, away from defects on the surface."
+   ]
+  },
+  {
+   "id": "n2t9q2",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "For core radius r and shell thickness t the shell takes the volume fraction",
+   "options": [
+    "(t/r)³",
+    "(r/(r + t))³",
+    "t/(r + t)",
+    "1 − (r/(r + t))³"
+   ],
+   "answer": 3,
+   "solution": [
+    "Whole volume ∝ (r + t)³ and core volume ∝ r³."
+   ]
+  },
+  {
+   "id": "n2t9q3",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "The shell thickness is equal to the core radius. The shell is what part of the volume?",
+   "options": [
+    "1/8",
+    "7/8",
+    "1/2",
+    "3/4"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 − (1/2)³ = 7/8."
+   ]
+  },
+  {
+   "id": "n2t9q4",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "The Stöber method is used to make",
+   "options": [
+    "silica particles",
+    "graphene",
+    "zeolites",
+    "carbon nanotubes"
+   ],
+   "answer": 0,
+   "solution": [
+    "TEOS is hydrolysed in alcohol with ammonia as catalyst."
+   ]
+  },
+  {
+   "id": "n2t9q5",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "In the Stöber method ammonium hydroxide acts as",
+   "options": [
+    "the solvent",
+    "the shell",
+    "a catalyst",
+    "the source of silicon"
+   ],
+   "answer": 2,
+   "solution": [
+    "The source of silicon is TEOS, and the solvent is alcohol."
+   ]
+  },
+  {
+   "id": "n2t9q6",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "A hollow particle left after removing the core is called in the book a",
+   "options": [
+    "quantum wire",
+    "quantum well",
+    "zeolite",
+    "quantum bubble"
+   ],
+   "answer": 3,
+   "solution": [
+    "The core is dissolved or burnt out."
+   ]
+  },
+  {
+   "id": "n2t9q7",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "A silica core can be removed from its shell by",
+   "options": [
+    "dissolving it in HF",
+    "cooling",
+    "washing with water",
+    "a magnet"
+   ],
+   "answer": 0,
+   "solution": [
+    "HF dissolves silica. A polymer core can be dissolved in toluene or burnt out."
+   ]
+  },
+  {
+   "id": "n2t9q8",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "In a silica particle with a gold shell, the shell is made thinner while the core stays the same. The plasmon resonance moves",
+   "options": [
+    "to shorter wavelength",
+    "to longer wavelength",
+    "nowhere",
+    "to X-rays"
+   ],
+   "answer": 1,
+   "solution": [
+    "The inner and outer faces couple more strongly and the frequency falls: a red shift."
+   ]
+  },
+  {
+   "id": "n2t9q9",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "Molecules such as APS are used in core–shell synthesis to",
+   "options": [
+    "dissolve the shell",
+    "link shell particles to the core",
+    "raise the temperature",
+    "make the core magnetic"
+   ],
+   "answer": 1,
+   "solution": [
+    "One end binds to silica, and the amine end holds the particle."
+   ]
+  },
+  {
+   "id": "n2t9q10",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "For the shell to grow on the core and not as separate particles, the two materials should have",
+   "options": [
+    "equal colours",
+    "equal masses",
+    "very different surface energies",
+    "similar surface energies"
+   ],
+   "answer": 3,
+   "solution": [
+    "Then nucleation on the core is easier than nucleation in the liquid."
+   ]
+  },
+  {
+   "id": "n2t9q11",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "An iron oxide core with a silica shell containing dye is",
+   "options": [
+    "neither",
+    "only magnetic",
+    "magnetic and luminescent",
+    "only luminescent"
+   ],
+   "answer": 2,
+   "solution": [
+    "The core gives the magnetism and the shell gives the light."
+   ]
+  },
+  {
+   "id": "n2t9q12",
+   "unit": "Unit 9",
+   "topic": 9,
+   "question": "Which is NOT a reason for adding a silica shell?",
+   "options": [
+    "To make the particle conduct electricity",
+    "To protect the core chemically",
+    "To keep the coating transparent",
+    "To stop particles from clumping"
+   ],
+   "answer": 0,
+   "solution": [
+    "Silica is an insulator."
+   ]
+  },
+  {
+   "id": "n2t10q1",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "A metamaterial with both ε and μ negative has",
+   "options": [
+    "an imaginary refractive index",
+    "a refractive index of zero",
+    "a refractive index larger than 10",
+    "a negative refractive index"
+   ],
+   "answer": 3,
+   "solution": [
+    "n = −√(ε_r μ_r)."
+   ]
+  },
+  {
+   "id": "n2t10q2",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "In negative refraction the refracted ray lies",
+   "options": [
+    "on the same side of the normal as the incident ray",
+    "along the surface always",
+    "along the normal always",
+    "on the other side of the normal"
+   ],
+   "answer": 0,
+   "solution": [
+    "sin θ₂ = sin θ₁/n is negative."
+   ]
+  },
+  {
+   "id": "n2t10q3",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "The idea of simultaneously negative ε and μ was worked out in 1967 by",
+   "options": [
+    "J. B. Pendry",
+    "V. Veselago",
+    "C. V. Raman",
+    "S. Iijima"
+   ],
+   "answer": 1,
+   "solution": [
+    "Pendry later proposed the superlens."
+   ]
+  },
+  {
+   "id": "n2t10q4",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "Light enters a medium with ε_r = −4 and μ_r = −1 at 30°. The size of the angle of refraction is",
+   "options": [
+    "no refraction",
+    "30°, on the same side",
+    "14.5°, on the same side of the normal",
+    "14.5°, on the other side"
+   ],
+   "answer": 2,
+   "solution": [
+    "n = −2, and sin θ₂ = 0.5/(−2) = −0.25."
+   ]
+  },
+  {
+   "id": "n2t10q5",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "A thick material has ε < 0 and μ > 0. A wave falling on it",
+   "options": [
+    "travels through with n > 0",
+    "dies away inside",
+    "travels through with n < 0",
+    "gains energy"
+   ],
+   "answer": 1,
+   "solution": [
+    "n² < 0, so n is imaginary."
+   ]
+  },
+  {
+   "id": "n2t10q6",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "Split-ring resonators are used to obtain",
+   "options": [
+    "negative mass",
+    "negative charge",
+    "negative permeability",
+    "negative temperature"
+   ],
+   "answer": 2,
+   "solution": [
+    "Just above resonance the ring currents oppose the magnetic field."
+   ]
+  },
+  {
+   "id": "n2t10q7",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "The units of a metamaterial must be",
+   "options": [
+    "smaller than the wavelength",
+    "exactly one wavelength",
+    "larger than the wavelength",
+    "arranged at random"
+   ],
+   "answer": 0,
+   "solution": [
+    "Then the wave sees an average material."
+   ]
+  },
+  {
+   "id": "n2t10q8",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "The resonance frequency of a split ring is 1/(2π√(LC)). If all its lengths are made 10 times smaller, L and C each fall 10 times and f₀ becomes",
+   "options": [
+    "10 times smaller",
+    "unchanged",
+    "100 times larger",
+    "10 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "√(LC) falls 10 times."
+   ]
+  },
+  {
+   "id": "n2t10q9",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "Metamaterials with n < 0 are called left-handed because",
+   "options": [
+    "they are made by left-handed people",
+    "light turns left in them",
+    "E, H and k form a left-handed set",
+    "their crystals are chiral"
+   ],
+   "answer": 2,
+   "solution": [
+    "In ordinary matter E, H and k follow the right-hand rule."
+   ]
+  },
+  {
+   "id": "n2t10q10",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "A slab with n = −1 is 10 cm thick, and an object is 3 cm in front of it. The image behind the slab is at",
+   "options": [
+    "13 cm",
+    "3 cm",
+    "10 cm",
+    "7 cm"
+   ],
+   "answer": 3,
+   "solution": [
+    "Object distance + image distance = thickness."
+   ]
+  },
+  {
+   "id": "n2t10q11",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "A cloak makes an object invisible by",
+   "options": [
+    "guiding the waves round it",
+    "reflecting the waves to the source",
+    "absorbing all the waves",
+    "painting it black"
+   ],
+   "answer": 0,
+   "solution": [
+    "Behind the object the waves go on as if nothing were there."
+   ]
+  },
+  {
+   "id": "n2t10q12",
+   "unit": "Unit 9",
+   "topic": 10,
+   "question": "A material with only μ negative is called",
+   "options": [
+    "MOF",
+    "MNG",
+    "ENG",
+    "DNG"
+   ],
+   "answer": 1,
+   "solution": [
+    "Mu negative. DNG means double negative."
+   ]
+  },
+  {
+   "id": "n2t11q1",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "A surface with water contact angle 160° is",
+   "options": [
+    "superhydrophobic",
+    "completely wetted",
+    "hydrophilic",
+    "superhydrophilic"
+   ],
+   "answer": 0,
+   "solution": [
+    "More than 150°."
+   ]
+  },
+  {
+   "id": "n2t11q2",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "A hydrophilic surface has a contact angle",
+   "options": [
+    "equal to 180°",
+    "less than 90°",
+    "more than 150°",
+    "more than 90°"
+   ],
+   "answer": 1,
+   "solution": [
+    "Water spreads on it."
+   ]
+  },
+  {
+   "id": "n2t11q3",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "The lotus leaf cleans itself because",
+   "options": [
+    "sunlight burns the dust",
+    "it gives out soap",
+    "dust is repelled by electric charge",
+    "drops roll off and carry the dirt with them"
+   ],
+   "answer": 3,
+   "solution": [
+    "Wax and micro–nano roughness keep the drops round and mobile."
+   ]
+  },
+  {
+   "id": "n2t11q4",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "The surface of the lotus leaf has",
+   "options": [
+    "holes 1 mm wide",
+    "metal particles",
+    "micrometre bumps with nanometre structures on them",
+    "a perfectly smooth glass layer"
+   ],
+   "answer": 2,
+   "solution": [
+    "This double roughness traps air."
+   ]
+  },
+  {
+   "id": "n2t11q5",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "On a smooth surface with contact angle θ, Young’s equation is",
+   "options": [
+    "γ = γ_SA γ_SL",
+    "γ sin θ = γ_SA − γ_SL",
+    "γ cos θ = γ_SA − γ_SL",
+    "γ cos θ = γ_SA + γ_SL"
+   ],
+   "answer": 2,
+   "solution": [
+    "Balance of the pulls along the surface at the edge of the drop."
+   ]
+  },
+  {
+   "id": "n2t11q6",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "A smooth material has θ = 120°. A drop rests on tips made of it and touches solid on 10 % of its base. cos θ* is",
+   "options": [
+    "−0.95",
+    "−0.60",
+    "−0.50",
+    "−0.05"
+   ],
+   "answer": 0,
+   "solution": [
+    "0.1 × (−0.5 + 1) − 1 = −0.95, so θ* = 162°."
+   ]
+  },
+  {
+   "id": "n2t11q7",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "A hydrophilic surface is made rough, and the water fills the gaps. Its contact angle",
+   "options": [
+    "becomes larger",
+    "becomes 90°",
+    "does not change",
+    "becomes smaller"
+   ],
+   "answer": 3,
+   "solution": [
+    "cos θ* = r cos θ with r > 1 and cos θ > 0."
+   ]
+  },
+  {
+   "id": "n2t11q8",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "In the petal effect the drop",
+   "options": [
+    "spreads into a film",
+    "is nearly round but sticks to the surface",
+    "rolls off at once",
+    "evaporates at once"
+   ],
+   "answer": 1,
+   "solution": [
+    "It hangs even when the flower is upside down."
+   ]
+  },
+  {
+   "id": "n2t11q9",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "A smooth surface has θ = 100° (cos θ = −0.174) and roughness r = 2 is added, with water filling the gaps. The new angle is about",
+   "options": [
+    "110°",
+    "80°",
+    "100°",
+    "160°"
+   ],
+   "answer": 0,
+   "solution": [
+    "cos θ* = −0.347, θ* = 110°."
+   ]
+  },
+  {
+   "id": "n2t11q10",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "The contact angle is measured",
+   "options": [
+    "through the air",
+    "inside the solid",
+    "between two drops",
+    "through the liquid, between the solid and the liquid surface"
+   ],
+   "answer": 3,
+   "solution": [
+    "Inside the drop, at its edge."
+   ]
+  },
+  {
+   "id": "n2t11q11",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "If γ_SA = γ_SL, the contact angle is",
+   "options": [
+    "0°",
+    "90°",
+    "180°",
+    "45°"
+   ],
+   "answer": 1,
+   "solution": [
+    "cos θ = 0."
+   ]
+  },
+  {
+   "id": "n2t11q12",
+   "unit": "Unit 9",
+   "topic": 11,
+   "question": "Which product uses the lotus effect?",
+   "options": [
+    "Split-ring resonator",
+    "Hydrogen tank",
+    "Self-cleaning window glass",
+    "Climbing robot"
+   ],
+   "answer": 2,
+   "solution": [
+    "Rain drops carry the dust away."
+   ]
+  },
+  {
+   "id": "n2t12q1",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "The force that holds a gecko on a wall is mainly",
+   "options": [
+    "a chemical glue",
+    "the van der Waals force",
+    "magnetism",
+    "suction"
+   ],
+   "answer": 1,
+   "solution": [
+    "It acts between the nanosized tips of the hairs and the wall."
+   ]
+  },
+  {
+   "id": "n2t12q2",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "The weak force of one hair is enough for the gecko because",
+   "options": [
+    "the gecko has no weight",
+    "the wall is sticky",
+    "the hairs are made of metal",
+    "there are millions of hairs"
+   ],
+   "answer": 3,
+   "solution": [
+    "The forces add: F = N F_hair."
+   ]
+  },
+  {
+   "id": "n2t12q3",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "A gecko of mass 100 g hangs from hairs that hold 200 μN each. The least number of hairs is about (g = 9.8 m/s²)",
+   "options": [
+    "49 000",
+    "490",
+    "4900",
+    "200"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.98 N/(2 × 10⁻⁴ N) = 4900."
+   ]
+  },
+  {
+   "id": "n2t12q4",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "One round contact is replaced by 100 smaller ones with the same total area. The total pull-off force becomes",
+   "options": [
+    "10 times larger",
+    "unchanged",
+    "100 times larger",
+    "10 times smaller"
+   ],
+   "answer": 0,
+   "solution": [
+    "F ∝ radius. n tips of radius R/√n give √n F."
+   ]
+  },
+  {
+   "id": "n2t12q5",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "A gecko lifts its foot by",
+   "options": [
+    "cutting the hairs",
+    "dissolving a glue",
+    "changing the angle of the hairs so that they peel off",
+    "heating the wall"
+   ],
+   "answer": 2,
+   "solution": [
+    "At about 30° the hairs come off easily."
+   ]
+  },
+  {
+   "id": "n2t12q6",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "Which device is inspired by the gecko?",
+   "options": [
+    "Fuel cell",
+    "Superlens",
+    "Self-cleaning glass",
+    "Reusable adhesive tape"
+   ],
+   "answer": 3,
+   "solution": [
+    "Also robots that climb walls."
+   ]
+  },
+  {
+   "id": "n2t12q7",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "All lengths of an animal are made 10 times larger. Its weight divided by its foot area becomes",
+   "options": [
+    "10 times larger",
+    "unchanged",
+    "100 times larger",
+    "1000 times larger"
+   ],
+   "answer": 0,
+   "solution": [
+    "L³/L² = L. This is why large climbers need finer hairs."
+   ]
+  },
+  {
+   "id": "n2t12q8",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "The hairs work well even on a rough wall because their tips",
+   "options": [
+    "are very hard",
+    "are small and flexible, so they come very close to it",
+    "are wet with oil",
+    "are electrically charged by a battery"
+   ],
+   "answer": 1,
+   "solution": [
+    "The van der Waals force is strong only within about a nanometre."
+   ]
+  },
+  {
+   "id": "n2t12q9",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "The pull-off force of a small round tip of radius R and adhesion energy W is",
+   "options": [
+    "(3/2)πRW",
+    "W/R",
+    "4πR³W",
+    "πR²W"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is proportional to R, not to the area."
+   ]
+  },
+  {
+   "id": "n2t12q10",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "A robot of mass 1 kg uses tape that holds 10 N per cm². With a safety factor of 4, the tape area needed is about",
+   "options": [
+    "39 cm²",
+    "3.9 cm²",
+    "0.98 cm²",
+    "9.8 cm²"
+   ],
+   "answer": 1,
+   "solution": [
+    "4 × 9.8/10 = 3.9 cm²."
+   ]
+  },
+  {
+   "id": "n2t12q11",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "The ends of the hairs of a gecko are about",
+   "options": [
+    "200 μm wide",
+    "2 mm wide",
+    "200 nm wide",
+    "0.02 nm wide"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each hair splits into hundreds of tips called spatulae."
+   ]
+  },
+  {
+   "id": "n2t12q12",
+   "unit": "Unit 9",
+   "topic": 12,
+   "question": "A gecko can use its feet again and again because",
+   "options": [
+    "the wall gives it glue",
+    "it grows new feet each day",
+    "its hairs are magnets",
+    "the grip uses no glue that could dry or be used up"
+   ],
+   "answer": 3,
+   "solution": [
+    "Van der Waals attraction needs only close contact."
+   ]
+  }
+ ]
+}
