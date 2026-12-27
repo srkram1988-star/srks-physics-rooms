@@ -20,7 +20,7 @@
   const isDone = k => !!done[k];
   const toggle = k => { if (done[k]) delete done[k]; else done[k] = true; store.set('bscphys-progress', done); };
   const courseDone = c => c.modules.filter((_, i) => isDone(key(c.code, i))).length;
-  const bySem = s => courses.filter(c => c.semester === s && !c.elective);
+  const bySem = s => courses.filter(c => c.semester === s).sort((a, b) => !!a.elective - !!b.elective);
   const electives = () => courses.filter(c => c.elective);
   const bar = f => `<div class="bar"><i style="width:${Math.round(f * 100)}%"></i></div>`;
   const splitKey = k => { const m = /^(.+)-(\d+)$/.exec(k); return m ? { code: m[1], idx: +m[2] } : null; };
@@ -465,7 +465,7 @@
 
   function courseCard(c) {
     const n = courseDone(c), lessons = c.modules.filter((_, i) => CHAPTERS.includes(key(c.code, i))).length;
-    return `<a class="card" href="#c-${esc(c.code)}"><div class="code">${esc(c.code)}${c.elective ? ' · Elective' : ''}</div><h3>${esc(c.title)}</h3>
+    return `<a class="card" href="#c-${esc(c.code)}"><div class="code">${esc(c.code)}${c.elective ? ` · Elective: ${esc(c.group)}` : ''}</div><h3>${esc(c.title)}</h3>
       <div class="meta">${n} of ${c.modules.length} modules studied</div>${bar(n / c.modules.length)}
       ${lessons ? `<span class="tag">${lessons} interactive module${lessons > 1 ? 's' : ''}</span>` : ''}</a>`;
   }
@@ -529,7 +529,7 @@
     const [desc, art, h] = COURSE_INFO[c.code] || ['', 'atom', 210];
     const n = courseDone(c), lessons = c.modules.filter((_, i) => CHAPTERS.includes(key(c.code, i))).length;
     return `<a class="poster" href="#c-${esc(c.code)}" style="--h:${h}">
-      <div class="art">${posterArt(art, h)}<span class="sem">Sem ${esc(c.semester)}${c.elective ? ' · Elective' : ''}</span>${lessons ? '<span class="live">Interactive</span>' : ''}</div>
+      <div class="art">${posterArt(art, h)}<span class="sem">Sem ${esc(c.semester)}</span>${c.elective ? `<span class="live elec">Elective: ${esc(c.group)}</span>` : ''}${lessons ? '<span class="live">Interactive</span>' : ''}</div>
       <div class="pbody"><div class="code">${esc(c.code)}</div><h3>${esc(c.title)}</h3><p>${esc(desc)}</p>
       <div class="pfoot"><span>${c.modules.length} modules${n ? ` · ${n} studied` : ''}</span><span class="go">Open course →</span></div></div></a>`;
   }
@@ -561,7 +561,6 @@
       <div class="shelves">
         ${shelf(`Semester ${mySem}: your courses`, 'Change your semester from the menu at the top.', semCs, 'rail-mine')}
         ${[['Year 1', ['I', 'II']], ['Year 2', ['III', 'IV']], ['Year 3', ['V', 'VI']], ['Year 4', ['VII', 'VIII']]].map(([y, ss], i) => shelf(y, `Semesters ${ss.join(' and ')}`, ss.flatMap(bySem), 'rail-' + i)).join('')}
-        ${electives().length ? shelf('Electives in Major: Materials Science', 'Specialisation group (1), Semesters V and VI', electives(), 'rail-el') : ''}
       </div>
 
       <section class="band"><div class="wrap">
@@ -590,9 +589,8 @@
       <div class="page-head"><div class="kicker">Study materials</div><h1 class="page-title">The library</h1>
         <p class="sub">${courses.length - electives().length} core courses and ${electives().length} electives, ${total} modules. Each module has its syllabus, SRK's notes and a University Questions section; ${CHAPTERS.length} also have full concept lessons, simulators and JRF practice.</p>${searchForm()}</div>
       <section class="band"><h2>Semester ${esc(mySem)}</h2><br><div class="grid">${bySem(mySem).map(courseCard).join('')}</div></section>
-      ${electives().length ? `<section class="band"><h2>Electives in Major: Materials Science</h2><p class="sub">Specialisation group (1). Nanoscience and Optoelectronics need Materials Science (PHY5EJ302) first.</p><br><div class="grid">${electives().map(courseCard).join('')}</div></section>` : ''}
-      <section class="band"><h2>All core courses</h2><br>
-        <div class="years">${years.map(([y, sems]) => `<div class="year glass"><h3>${y}</h3>${sems.map(s => `<h4>Semester ${s}</h4>${bySem(s).map(c => `<a href="#c-${esc(c.code)}"><small>${esc(c.code)}</small>${esc(c.title)}</a>`).join('')}`).join('')}</div>`).join('')}</div>
+      <section class="band"><h2>All courses</h2><br>
+        <div class="years">${years.map(([y, sems]) => `<div class="year glass"><h3>${y}</h3>${sems.map(s => `<h4>Semester ${s}</h4>${bySem(s).map(c => `<a href="#c-${esc(c.code)}"${c.elective ? ' class="elec"' : ''}><small>${esc(c.code)}${c.elective ? ` · Elective: ${esc(c.group)}` : ''}</small>${esc(c.title)}</a>`).join('')}`).join('')}</div>`).join('')}</div>
       </section></div>`;
     wireSearch();
   }
