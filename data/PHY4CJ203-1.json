@@ -439,7 +439,8 @@
    "solution": [
     "W = kq₁q₂/r = 9 × 10⁹ × 10⁻⁶ × 10⁻⁶ / 0.1",
     "= 0.09 J"
-   ]
+   ],
+   "topic": 14
   },
   {
    "id": "x4",
@@ -2377,6 +2378,646 @@
    "answer": 0,
    "solution": [
     "Combining both conditions: E_above − E_below = (σ/ε₀) n̂, with n̂ from below to above."
+   ]
+  },
+  {
+   "id": "m2t13q1",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "To move a test charge Q slowly from a to b in an electrostatic field, the work you do is",
+   "options": [
+    "Q[V(a) − V(b)]",
+    "Q[V(b) − V(a)]",
+    "Q∫E · dl",
+    "zero always"
+   ],
+   "answer": 1,
+   "solution": [
+    "W = −Q∫ₐᵇ E · dl = Q[V(b) − V(a)]."
+   ]
+  },
+  {
+   "id": "m2t13q2",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "The work done in carrying a charge round a closed loop in an electrostatic field is",
+   "options": [
+    "zero",
+    "path dependent",
+    "positive",
+    "negative"
+   ],
+   "answer": 0,
+   "solution": [
+    "∮E · dl = 0, so no net work is done on any closed path."
+   ]
+  },
+  {
+   "id": "m2t13q3",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "Why must we push with −QE rather than a larger force?",
+   "options": [
+    "−QE is the only force allowed",
+    "The field would vanish",
+    "A larger force is impossible",
+    "Any extra force speeds Q up and goes into kinetic energy"
+   ],
+   "answer": 3,
+   "solution": [
+    "We want the minimum work, with no gain in kinetic energy, like lifting a brick at steady speed."
+   ]
+  },
+  {
+   "id": "m2t13q4",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "The potential difference between two points equals",
+   "options": [
+    "the field times the charge",
+    "the force per unit charge",
+    "the work per unit charge to carry a charge between them",
+    "the charge per unit work"
+   ],
+   "answer": 2,
+   "solution": [
+    "V(b) − V(a) = W/Q (Eq. 2.38)."
+   ]
+  },
+  {
+   "id": "m2t13q5",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "With V(∞) = 0, the work to bring Q from infinity to a point r is",
+   "options": [
+    "zero",
+    "Q V(r)",
+    "V(r)/Q",
+    "Q E(r)"
+   ],
+   "answer": 1,
+   "solution": [
+    "W = Q[V(r) − V(∞)] = QV(r) (Eq. 2.39)."
+   ]
+  },
+  {
+   "id": "m2t13q6",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "A 2 nC charge is moved from a point at 50 V to a point at 150 V. The work you do is",
+   "options": [
+    "+2 × 10⁻⁷ J",
+    "−2 × 10⁻⁷ J",
+    "+3 × 10⁻⁷ J",
+    "+1 × 10⁻⁷ J"
+   ],
+   "answer": 0,
+   "solution": [
+    "W = QΔV = (2 × 10⁻⁹)(100) = 2 × 10⁻⁷ J."
+   ]
+  },
+  {
+   "id": "m2t13q7",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "An electron is accelerated from rest through a potential difference of 1000 V. Its kinetic energy is",
+   "options": [
+    "1.6 × 10⁻¹⁹ J",
+    "1 eV",
+    "1000 J",
+    "1000 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "KE = eΔV = 1000 eV = 1.6 × 10⁻¹⁶ J."
+   ]
+  },
+  {
+   "id": "m2t13q8",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "The electrostatic force is called conservative because",
+   "options": [
+    "it falls as 1/r²",
+    "it conserves charge",
+    "the work it does depends only on the end points",
+    "it is always attractive"
+   ],
+   "answer": 2,
+   "solution": [
+    "Path-independent work is the mechanical definition of a conservative force."
+   ]
+  },
+  {
+   "id": "m2t13q9",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "q = 3 nC at the origin. The work to move Q = 1 nC from r = 2 m to r = 0.8 m is about",
+   "options": [
+    "3.4 × 10⁻⁸ J",
+    "2.0 × 10⁻⁸ J",
+    "−2.0 × 10⁻⁸ J",
+    "1.35 × 10⁻⁸ J"
+   ],
+   "answer": 1,
+   "solution": [
+    "W = kqQ(1/0.8 − 1/2) = (2.7 × 10⁻⁸)(0.75) ≈ 2.0 × 10⁻⁸ J."
+   ]
+  },
+  {
+   "id": "m2t13q10",
+   "unit": "Unit 8",
+   "topic": 13,
+   "question": "A proton moves on an equipotential surface from one point to another. The work done by the field is",
+   "options": [
+    "zero",
+    "depends on the path",
+    "positive",
+    "negative"
+   ],
+   "answer": 0,
+   "solution": [
+    "ΔV = 0, so W = QΔV = 0."
+   ]
+  },
+  {
+   "id": "m2t14q1",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The work needed to bring the first charge into an empty region is",
+   "options": [
+    "kq²/r",
+    "q V(0)",
+    "infinite",
+    "zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "There is no field yet to push against."
+   ]
+  },
+  {
+   "id": "m2t14q2",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The energy of a system of point charges is W =",
+   "options": [
+    "(1/4πε₀) Σ_{i,j} qᵢqⱼ/𝓇ᵢⱼ including i = j",
+    "Σ qᵢV(rᵢ) without the ½",
+    "(1/4πε₀) Σ_{j>i} qᵢqⱼ/𝓇ᵢⱼ",
+    "(1/4πε₀) Σᵢ qᵢ²/𝓇ᵢ"
+   ],
+   "answer": 2,
+   "solution": [
+    "Add qᵢqⱼ/𝓇ᵢⱼ over each pair once (Eq. 2.40)."
+   ]
+  },
+  {
+   "id": "m2t14q3",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "In W = ½ Σ qᵢV(rᵢ), the potential V(rᵢ) is due to",
+   "options": [
+    "all charges including qᵢ",
+    "all the other charges",
+    "only the charges brought in before qᵢ",
+    "only the nearest charge"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is the potential at rᵢ of all the other charges (Eq. 2.42)."
+   ]
+  },
+  {
+   "id": "m2t14q4",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The factor ½ in W = ½ Σ qᵢV(rᵢ) is there because",
+   "options": [
+    "each pair would otherwise be counted twice",
+    "of the 4π in Coulomb's law",
+    "the charges are moving",
+    "energy is ½mv²"
+   ],
+   "answer": 0,
+   "solution": [
+    "The double sum counts each pair twice; the ½ fixes that."
+   ]
+  },
+  {
+   "id": "m2t14q5",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The energy of a configuration of point charges",
+   "options": [
+    "depends on the path of each charge",
+    "is always positive",
+    "depends on the order of assembly",
+    "does not depend on the order of assembly"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every pair appears once in the sum, whatever the order."
+   ]
+  },
+  {
+   "id": "m2t14q6",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "Two 1 μC charges are brought from far apart to 1 m apart. The work needed is about",
+   "options": [
+    "9 × 10³ J",
+    "1 J",
+    "9 × 10⁻³ J",
+    "9 × 10⁻⁶ J"
+   ],
+   "answer": 2,
+   "solution": [
+    "W = kq²/r = (9 × 10⁹)(10⁻¹²)/1 = 9 × 10⁻³ J."
+   ]
+  },
+  {
+   "id": "m2t14q7",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "Three equal charges q sit at the corners of an equilateral triangle of side a. The energy is",
+   "options": [
+    "√3 kq²/a",
+    "3kq²/a",
+    "kq²/a",
+    "3kq²/(2a)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Three pairs, each kq²/a: W = 3kq²/a."
+   ]
+  },
+  {
+   "id": "m2t14q8",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "For −q, +q, −q, +q at the corners of a square of side a (adjacent charges opposite), W in units of kq²/a is",
+   "options": [
+    "−4 + √2",
+    "4 + √2",
+    "−2 + 1/√2",
+    "−4 − √2"
+   ],
+   "answer": 0,
+   "solution": [
+    "Four unlike neighbour pairs (−4) and two like diagonals (+2/√2 = √2): W = (−4 + √2)kq²/a (Prob. 2.31b)."
+   ]
+  },
+  {
+   "id": "m2t14q9",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "A negative total energy of assembly means",
+   "options": [
+    "the charges cannot exist",
+    "energy is not conserved",
+    "the charges must be pushed together",
+    "the configuration releases energy as it forms; it is bound"
+   ],
+   "answer": 3,
+   "solution": [
+    "Unlike charges attract; energy is released when they come together."
+   ]
+  },
+  {
+   "id": "m2t14q10",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "Two positive charges held by a string are released when it is cut. Far apart, their total kinetic energy is",
+   "options": [
+    "kq_Aq_B/(2a)",
+    "zero",
+    "kq_Aq_B/a",
+    "2kq_Aq_B/a"
+   ],
+   "answer": 2,
+   "solution": [
+    "The stored energy kq_Aq_B/a becomes kinetic energy (Prob. 2.32)."
+   ]
+  },
+  {
+   "id": "m2t15q1",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "For a continuous charge distribution the energy is",
+   "options": [
+    "∫ρ² dτ",
+    "½∫ρV dτ",
+    "∫ρV dτ",
+    "½∫ρE dτ"
+   ],
+   "answer": 1,
+   "solution": [
+    "The sum ½ΣqᵢVᵢ becomes ½∫ρV dτ (Eq. 2.43)."
+   ]
+  },
+  {
+   "id": "m2t15q2",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "In terms of the field alone, the electrostatic energy is",
+   "options": [
+    "(ε₀/2)∫E² dτ over all space",
+    "ε₀∫E dτ",
+    "(1/2ε₀)∫E² dτ",
+    "(ε₀/2)∫E² dτ over the charge only"
+   ],
+   "answer": 0,
+   "solution": [
+    "W = (ε₀/2)∫E² dτ over all space (Eq. 2.45)."
+   ]
+  },
+  {
+   "id": "m2t15q3",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The step from ½∫ρV dτ to the E² form uses",
+   "options": [
+    "the curl of E",
+    "Coulomb's law only",
+    "Stokes' theorem",
+    "Gauss's law and integration by parts"
+   ],
+   "answer": 3,
+   "solution": [
+    "ρ = ε₀∇ · E, then move the derivative onto V by parts and use ∇V = −E."
+   ]
+  },
+  {
+   "id": "m2t15q4",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "When the volume of integration in W = (ε₀/2)(∫E² dτ + ∮VE · da) grows to infinity, the surface term",
+   "options": [
+    "becomes negative infinity",
+    "grows",
+    "vanishes",
+    "stays constant"
+   ],
+   "answer": 2,
+   "solution": [
+    "V ~ 1/r, E ~ 1/r², area ~ r²: the surface term falls like 1/r."
+   ]
+  },
+  {
+   "id": "m2t15q5",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The energy of a uniformly charged spherical shell (charge q, radius R) is",
+   "options": [
+    "q²/(16πε₀R)",
+    "q²/(8πε₀R)",
+    "q²/(4πε₀R)",
+    "3q²/(20πε₀R)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Example 2.9: W = q²/(8πε₀R)."
+   ]
+  },
+  {
+   "id": "m2t15q6",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The energy of a uniformly charged solid sphere (charge q, radius R) is",
+   "options": [
+    "(3/5) q²/(4πε₀R)",
+    "(1/2) q²/(4πε₀R)",
+    "q²/(4πε₀R)",
+    "(2/5) q²/(4πε₀R)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Problem 2.34: W = 3q²/(20πε₀R) = (3/5)q²/(4πε₀R)."
+   ]
+  },
+  {
+   "id": "m2t15q7",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The SI unit of (ε₀/2)E² is",
+   "options": [
+    "N/C",
+    "V/m",
+    "J",
+    "J/m³"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is an energy per unit volume."
+   ]
+  },
+  {
+   "id": "m2t15q8",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "For a charged shell, what fraction of the field energy lies between R and 2R?",
+   "options": [
+    "all of it",
+    "1/4",
+    "1/2",
+    "3/4"
+   ],
+   "answer": 2,
+   "solution": [
+    "Energy outside radius r is q²/(8πε₀r); between R and 2R it is half of q²/(8πε₀R)."
+   ]
+  },
+  {
+   "id": "m2t15q9",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "A field of 10⁶ V/m (near breakdown of air) has an energy density of about",
+   "options": [
+    "0.44 J/m³",
+    "4.4 J/m³",
+    "8.9 J/m³",
+    "10⁶ J/m³"
+   ],
+   "answer": 1,
+   "solution": [
+    "u = ½ε₀E² = ½(8.85 × 10⁻¹²)(10¹²) ≈ 4.4 J/m³."
+   ]
+  },
+  {
+   "id": "m2t15q10",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "For a uniform ball, compared with a shell of the same q and R, the energy is",
+   "options": [
+    "larger, by a factor 6/5",
+    "the same",
+    "larger, by a factor 2",
+    "smaller"
+   ],
+   "answer": 0,
+   "solution": [
+    "(3/5)/(1/2) = 6/5: the ball also has field energy inside."
+   ]
+  },
+  {
+   "id": "m2t16q1",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "For +q and −q a distance r apart, ½Σ qᵢVᵢ gives −kq²/r, yet (ε₀/2)∫E² dτ ≥ 0. The resolution is",
+   "options": [
+    "E² can be negative",
+    "the charges must touch",
+    "one formula is wrong",
+    "½ΣqᵢVᵢ leaves out the self-energy of the point charges"
+   ],
+   "answer": 3,
+   "solution": [
+    "(ε₀/2)∫E² includes the (infinite) self-energy of each point charge; the sum does not."
+   ]
+  },
+  {
+   "id": "m2t16q2",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "The self-energy of a point charge, from (ε₀/2)∫E² dτ, is",
+   "options": [
+    "zero",
+    "q²/(8πε₀)",
+    "infinite",
+    "negative"
+   ],
+   "answer": 2,
+   "solution": [
+    "∫₀^∞ dr/r² diverges at r → 0."
+   ]
+  },
+  {
+   "id": "m2t16q3",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "For point charges, the appropriate energy formula is",
+   "options": [
+    "(ε₀/2)∫E² dτ",
+    "½ Σ qᵢV(rᵢ) with V from the other charges",
+    "∫ρV dτ",
+    "Σ qᵢ²/𝓇ᵢ"
+   ],
+   "answer": 1,
+   "solution": [
+    "Point charges come ready-made; we leave out their self-energy."
+   ]
+  },
+  {
+   "id": "m2t16q4",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "In electrostatics, the question 'is the energy stored in the charge or in the field?'",
+   "options": [
+    "cannot be settled; both give the same total",
+    "has no meaning in any theory",
+    "is answered by ½∫ρV dτ",
+    "is answered by (ε₀/2)∫E² dτ"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only the total is measurable here; in radiation theory the field picture becomes essential."
+   ]
+  },
+  {
+   "id": "m2t16q5",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "Electrostatic energy does not obey superposition because",
+   "options": [
+    "fields do not add",
+    "ε₀ changes",
+    "charges do not add",
+    "energy is quadratic in E"
+   ],
+   "answer": 3,
+   "solution": [
+    "(E₁ + E₂)² = E₁² + E₂² + 2E₁ · E₂: a cross term appears."
+   ]
+  },
+  {
+   "id": "m2t16q6",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "If every charge in a system is doubled, the energy becomes",
+   "options": [
+    "halved",
+    "doubled",
+    "four times larger",
+    "unchanged"
+   ],
+   "answer": 2,
+   "solution": [
+    "W ∝ E² ∝ q²."
+   ]
+  },
+  {
+   "id": "m2t16q7",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "The interaction energy ε₀∫E₁ · E₂ dτ of two point charges q₁, q₂ a distance a apart equals",
+   "options": [
+    "infinite",
+    "q₁q₂/(4πε₀a)",
+    "q₁q₂/(8πε₀a)",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Problem 2.37: it equals the familiar pair energy."
+   ]
+  },
+  {
+   "id": "m2t16q8",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "Shells of radius a (+q) and b > a (−q). The energy is",
+   "options": [
+    "(q²/8πε₀)(1/a − 1/b)",
+    "(q²/8πε₀)(1/a + 1/b)",
+    "q²/(8πε₀a)",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "E exists only between the shells (Prob. 2.36)."
+   ]
+  },
+  {
+   "id": "m2t16q9",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "The difference between Eq. 2.42 (sum) and Eq. 2.43 (integral) arises because in the integral V is",
+   "options": [
+    "zero",
+    "the average potential",
+    "the potential of the other charges",
+    "the full potential, including the charge at that point"
+   ],
+   "answer": 3,
+   "solution": [
+    "For a smooth ρ the difference is zero; for point charges it is infinite."
+   ]
+  },
+  {
+   "id": "m2t16q10",
+   "unit": "Unit 8",
+   "topic": 16,
+   "question": "Energy density u = (ε₀/2)E² as a property of the field becomes essential in",
+   "options": [
+    "Gauss's law",
+    "electrostatics of conductors",
+    "radiation theory and general relativity",
+    "Coulomb's law"
+   ],
+   "answer": 2,
+   "solution": [
+    "Griffiths: useful in radiation (Ch. 11), essential in general relativity."
    ]
   }
  ]

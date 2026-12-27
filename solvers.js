@@ -882,6 +882,53 @@
       return { steps: st, results: [['σ', `${n(s)} C/m² = ${n(s * 1e9)} nC/m²`]] };
     } };
   Object.entries({ superpos: [1, 3, 11], vgrad: [8, 10], vsphere: [9], vcont: [11], bcsolve: [12] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
+  /* ---- Griffiths 2.4: work and energy ---- */
+  S.workq = { title: 'Work to move a test charge (W = Q ΔV)', unit: 'Unit 8', intro: 'Charges in nC, distances in metres. The source is a point charge q at the origin.',
+    inputs: [['g', 'Given', 'radii', 'select', [['radii', 'Source q; Q moves from distance a to distance b'], ['inf', 'Source q; Q comes in from infinity to distance b'], ['dv', 'Q moves through a potential difference V(b) − V(a)']]],
+      ['q', 'Source charge q (nC)', 3], ['Q', 'Moving charge Q (nC); use −0.00000016 for an electron', 1], ['a', 'Start distance a (m)', 2], ['b', 'End distance b (m)', 0.8], ['dv', 'V(b) − V(a) (V)', 100]],
+    show: { q: v => v.g !== 'dv', a: v => v.g === 'radii', b: v => v.g !== 'dv', dv: v => v.g === 'dv' },
+    solve(v) {
+      const Q = v.Q * 1e-9, st = []; let dV;
+      if (v.g === 'dv') { dV = v.dv; st.push(`Given V(b) − V(a) = ${n(dV)} V.`); }
+      else { if (v.b <= 0 || (v.g === 'radii' && v.a <= 0)) throw new Error('Distances must be positive.'); const q = v.q * 1e-9, Vb = K * q / v.b, Va = v.g === 'inf' ? 0 : K * q / v.a; dV = Vb - Va; st.push(`V = kq/r: V(b) = ${n(Vb)} V, V(a) = ${v.g === 'inf' ? '0 (at infinity)' : n(Va) + ' V'}.`); }
+      const W = Q * dV; st.push(`W = Q[V(b) − V(a)] = (${n(Q)})(${n(dV)}) = ${n(W)} J, whatever the path.`);
+      st.push(W > 0 ? 'Positive: you must push; the energy is stored in the system.' : W < 0 ? 'Negative: the field does the work; let go and Q gains this much kinetic energy.' : 'Zero work.');
+      return { steps: st, results: [['Work W', `${n(W)} J = ${n(W / QE)} eV`], ['ΔV', `${n(dV)} V`]] };
+    } };
+  S.assemble4 = { title: 'Energy to assemble point charges (Prob. 2.31)', unit: 'Unit 8', intro: 'Up to four charges in the xy plane. Charges in nC, positions in metres. Leave a charge at 0 to drop it.',
+    inputs: [['q1', 'q₁ (nC)', -1], ['p1', 'q₁ at (x, y)', '0, 1', 'text'], ['q2', 'q₂ (nC)', 1], ['p2', 'q₂ at (x, y)', '1, 1', 'text'], ['q3', 'q₃ (nC)', -1], ['p3', 'q₃ at (x, y)', '1, 0', 'text'], ['q4', 'q₄ (nC)', 1], ['p4', 'q₄ at (x, y)', '0, 0', 'text']],
+    solve(v) {
+      const C = [1, 2, 3, 4].map(i => ({ i, q: v['q' + i] * 1e-9, p: String(v['p' + i]).split(',').map(num) })).filter(c => c.q !== 0);
+      C.forEach(c => { if (c.p.length !== 2 || c.p.some(x => !isFinite(x))) throw new Error(`Write the position of q${c.i} as x, y.`); });
+      const st = []; let W = 0, last = 0;
+      C.forEach((c, j) => { let w = 0; for (let k = 0; k < j; k++) { const d = Math.hypot(c.p[0] - C[k].p[0], c.p[1] - C[k].p[1]); if (d === 0) throw new Error('Two charges are at the same point.'); w += K * c.q * C[k].q / d; } st.push(j === 0 ? `Bring in q${c.i}: no field yet, W = 0.` : `Bring in q${c.i}: W = q${c.i} × (potential of the charges already there) = ${n(w)} J.`); W += w; last = w; });
+      let half = 0; C.forEach(c => { let Vi = 0; C.forEach(o => { if (o !== c) Vi += K * o.q / Math.hypot(c.p[0] - o.p[0], c.p[1] - o.p[1]); }); half += 0.5 * c.q * Vi; });
+      st.push(`Total W = Σ over pairs kqᵢqⱼ/𝓇ᵢⱼ = ${n(W)} J.`, `Check: ½ Σ qᵢV(rᵢ) = ${n(half)} J (the same).`);
+      return { steps: st, results: [['Work to bring in the last charge', `${n(last)} J`], ['Total energy of the configuration', `${n(W)} J`]] };
+    } };
+  S.stringcut = { title: 'Two charges fly apart when the string is cut (Prob. 2.32)', unit: 'Unit 8', intro: 'Charges in μC, masses in grams, string length in metres.',
+    inputs: [['qa', 'q_A (μC)', 2], ['qb', 'q_B (μC)', 3], ['ma', 'm_A (g)', 1], ['mb', 'm_B (g)', 2], ['a', 'String length a (m)', 0.1]],
+    solve(v) {
+      const qa = v.qa * 1e-6, qb = v.qb * 1e-6, ma = v.ma * 1e-3, mb = v.mb * 1e-3; if (ma <= 0 || mb <= 0 || v.a <= 0) throw new Error('Masses and length must be positive.'); const W = K * qa * qb / v.a;
+      if (W <= 0) throw new Error('With unlike charges the particles attract and do not fly apart.');
+      const va = Math.sqrt(2 * mb * W / (ma * (ma + mb))), vb = ma * va / mb;
+      return { steps: [`Stored energy W = kq_Aq_B/a = ${n(W)} J.`, 'Energy: ½m_Av_A² + ½m_Bv_B² = W. Momentum (they start at rest): m_Av_A = m_Bv_B.', `v_A = √[2m_B W/(m_A(m_A + m_B))] = ${n(va)} m/s, v_B = (m_A/m_B)v_A = ${n(vb)} m/s.`],
+        results: [['v_A', `${n(va)} m/s`], ['v_B', `${n(vb)} m/s`]] };
+    } };
+  S.fieldenergy = { title: 'Energy stored in the field (Ex. 2.9, Probs. 2.34, 2.36)', unit: 'Unit 8', intro: 'Charge in nC, radii in metres. W = (ε₀/2)∫E² dτ over all space.',
+    inputs: [['g', 'Charge distribution', 'shell', 'select', [['shell', 'Spherical shell, radius R (Ex. 2.9)'], ['ball', 'Uniform solid sphere, radius R (Prob. 2.34)'], ['two', 'Shells: +q at R, −q at R₂ (Prob. 2.36)'], ['scale', 'Shell: what if every charge is multiplied by λ?']]],
+      ['q', 'q (nC)', 2], ['R', 'R (m)', 0.5], ['R2', 'R₂ (m), or λ', 1], ['a', 'Energy inside radius a (m)', 1]],
+    show: { R2: v => v.g === 'two' || v.g === 'scale', a: v => v.g !== 'scale' },
+    solve(v) {
+      const q = v.q * 1e-9, R = v.R, kq2 = K * q * q, a = v.a, st = []; if (R <= 0) throw new Error('R must be positive.'); let W, Wa;
+      if (v.g === 'shell') { W = kq2 / (2 * R); Wa = a <= R ? 0 : kq2 / 2 * (1 / R - 1 / a); st.push('E = 0 inside, kq/r² outside. W = (ε₀/2)∫_R^∞ (kq/r²)² 4πr² dr = kq²/(2R).', `Check with ½∫σV da = ½ q V(R) = kq²/(2R) = ${n(W)} J.`); }
+      else if (v.g === 'ball') { W = 3 * kq2 / (5 * R); Wa = a <= R ? kq2 * a ** 5 / (10 * R ** 6) : kq2 / (10 * R) + kq2 / 2 * (1 / R - 1 / a); st.push('Inside E = kqr/R³ gives kq²/(10R); outside gives kq²/(2R).', `Total W = (3/5)kq²/R = ${n(W)} J.`); }
+      else if (v.g === 'two') { const b = v.R2; if (b <= R) throw new Error('R₂ must be larger than R.'); W = kq2 / 2 * (1 / R - 1 / b); Wa = a <= R ? 0 : kq2 / 2 * (1 / R - 1 / Math.min(a, b)); st.push('E = kq/r² only between the shells; zero inside R and outside R₂.', `W = (kq²/2)(1/R − 1/R₂) = ${n(W)} J.`, 'Superposition check: W₁ + W₂ + cross term = kq²/2R + kq²/2R₂ − kq²/R₂. ✓'); }
+      else { const L = v.R2, W1 = kq2 / (2 * R); return { steps: [`Original shell: W = kq²/(2R) = ${n(W1)} J.`, `Charge × ${n(L)} → field × ${n(L)} → energy × ${n(L * L)} (energy is quadratic in E).`], results: [['New energy', `${n(W1 * L * L)} J`], ['Ratio', `${n(L * L)}`]] }; }
+      st.push(`Energy inside radius a = ${n(a)} m: ${n(Wa)} J, which is ${n(100 * Wa / W)} % of the total.`);
+      return { steps: st, results: [['Total W', `${n(W)} J`], ['Inside radius a', `${n(Wa)} J`]] };
+    } };
+  Object.entries({ workq: [13], assemble4: [14], stringcut: [14], fieldenergy: [15, 16] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
   window.SOLVERS = S;
   const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {
