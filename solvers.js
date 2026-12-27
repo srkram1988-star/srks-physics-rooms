@@ -771,6 +771,71 @@
       return { steps: st, results: [['|E|', `${n(Math.abs(E))} N/C`], ['Direction', v.g === 'ring' || v.g === 'disk' ? (q >= 0 ? 'along +ẑ (away from the charge)' : 'along −ẑ') : (q >= 0 ? 'radially outward' : 'radially inward')]] };
     } };
   Object.entries({ superpos: [1, 3], polygonq: [1, 2], coulomb2: [2], elecgrav: [2], pairfield: [3], linecharge: [4], ringdisk: [4] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
+  /* ---- Griffiths 2.2: Gauss's law and the curl of E ---- */
+  S.fluxsolve = { title: 'Flux through a closed surface (Probs. 2.9, 2.10)', unit: 'Unit 6', intro: 'Pick a situation. Charges in nC.',
+    inputs: [['g', 'Situation', 'cubec', 'select', [['cubec', 'Charge q at the centre of a cube: flux through one face'], ['corner', 'Charge q at a corner of a cube: flux through a far face (Prob. 2.10)'], ['any', 'Charges inside and outside any closed surface'], ['field', 'Field E = k rⁿ r̂ given: find ρ and the charge inside radius R (Prob. 2.9)']]],
+      ['q', 'q (nC), or the charge inside for "any"', 5], ['qo', 'Charge outside the surface (nC)', 3], ['k', 'k (SI units)', 2], ['nn', 'Power n', 3], ['R', 'Radius R (m)', 0.5]],
+    show: { qo: v => v.g === 'any', k: v => v.g === 'field', nn: v => v.g === 'field', R: v => v.g === 'field', q: v => v.g !== 'field' },
+    solve(v) {
+      const q = v.q * 1e-9, st = [];
+      if (v.g === 'cubec') { const F = q / (6 * EPS0); st.push('Gauss: the whole cube has flux q/ε₀.', 'By symmetry the six faces share it equally.', `One face: q/(6ε₀) = ${n(F)} N m²/C`); return { steps: st, results: [['Flux through one face', `${n(F)} N m²/C`], ['Through the whole cube', `${n(q / EPS0)} N m²/C`]] }; }
+      if (v.g === 'corner') { const F = q / (24 * EPS0); st.push('Place 8 cubes round the corner to make a big cube with q at its centre. Its flux is q/ε₀.', 'The big cube has 24 outer faces (3 from each small cube), all equivalent: each gets q/(24ε₀).', 'The three faces of the small cube that touch the corner get nothing: E lies in them.', `Far face: q/(24ε₀) = ${n(F)} N m²/C`); return { steps: st, results: [['Flux through one far face', `${n(F)} N m²/C`], ['Through the whole small cube', `${n(q / (8 * EPS0))} N m²/C (q/8ε₀)`]] }; }
+      if (v.g === 'any') { const F = q / EPS0; st.push(`Only the enclosed charge counts: Q_enc = ${n(q)} C.`, `The ${n(v.qo)} nC outside sends as many lines in as out, so it adds nothing.`, `Φ = Q_enc/ε₀ = ${n(F)} N m²/C, whatever the shape of the surface.`); return { steps: st, results: [['Flux Φ', `${n(F)} N m²/C`]] }; }
+      const k = v.k, p = v.nn, R = v.R; if (R <= 0) throw new Error('R must be positive.'); if (p <= -2) throw new Error('Choose n > −2 so the charge near the centre is finite.');
+      const coef = EPS0 * k * (p + 2), Q = 4 * Math.PI * EPS0 * k * R ** (p + 2);
+      st.push(`ρ = ε₀ ∇ · E = ε₀ (1/r²) d/dr (r² · k rⁿ) = ε₀ k (n + 2) r^(n−1) = ${n(coef)} r^${n(p - 1)} C/m³`);
+      st.push(`Way 1: Q = ∫ ρ 4πr² dr from 0 to R = 4πε₀ k R^(n+2) = ${n(Q)} C`);
+      st.push(`Way 2 (Gauss): Q = ε₀ E(R) · 4πR² = ε₀ (k R^${n(p)}) (4πR²) = ${n(Q)} C. They agree.`);
+      return { steps: st, results: [['ρ(r)', `${n(coef)} r^${n(p - 1)} C/m³`], ['Charge inside R', `${n(Q)} C`]] };
+    } };
+  S.gaussmore = { title: "Gauss's law for less simple charges (Ex. 2.4, 2.6, Probs. 2.14 – 2.17)", unit: 'Unit 6', intro: 'Pick a distribution. SI units; k is the constant in the density.',
+    inputs: [['g', 'Distribution', 'cylks', 'select', [['cylks', 'Long cylinder, ρ = ks, radius a (Ex. 2.4)'], ['sphkr', 'Sphere, ρ = kr, radius a (Prob. 2.14)'], ['thick', 'Thick shell, ρ = k/r², a ≤ r ≤ b (Prob. 2.15)'], ['coax', 'Coaxial cable: inner ρ (radius a), neutral outer shell (radius b) (Prob. 2.16)'], ['slab', 'Slab of thickness 2a, uniform ρ (Prob. 2.17)'], ['plates', 'Two planes ±σ a distance a apart (Ex. 2.6)']]],
+      ['k', 'k, or ρ, or σ (SI)', 1e-6], ['a', 'a (m)', 0.1], ['b', 'b (m)', 0.2], ['r', 'Point: distance r, s or height y from the centre (m)', 0.05]],
+    show: { b: v => v.g === 'thick' || v.g === 'coax' },
+    solve(v) {
+      const k = v.k, a = v.a, b = v.b, r = v.r, st = []; if (a <= 0 || r < 0) throw new Error('a must be positive and r not negative.');
+      let E, dir = 'radially outward';
+      if (v.g === 'cylks') {
+        st.push('Gaussian cylinder of radius s, length l. Q_enc = ∫ks′ · s′ ds′ dφ dz = (2/3)πkl s³ (for s < a), or (2/3)πkl a³ outside.');
+        E = r < a ? k * r * r / (3 * EPS0) : k * a ** 3 / (3 * EPS0 * r); st.push(`E · 2πsl = Q_enc/ε₀ ⇒ E = ${r < a ? 'ks²/(3ε₀)' : 'ka³/(3ε₀s)'} = ${n(E)} N/C`);
+      } else if (v.g === 'sphkr') {
+        st.push('Gaussian sphere of radius r. Q_enc = ∫kr′ · 4πr′² dr′ = πk r⁴ (r < a), or πk a⁴ outside.');
+        E = r < a ? k * r * r / (4 * EPS0) : k * a ** 4 / (4 * EPS0 * r * r); st.push(`E · 4πr² = Q_enc/ε₀ ⇒ E = ${r < a ? 'kr²/(4ε₀)' : 'ka⁴/(4ε₀r²)'} = ${n(E)} N/C`);
+      } else if (v.g === 'thick') {
+        if (b <= a) throw new Error('Need b > a.');
+        const enc = r < a ? 0 : 4 * Math.PI * k * (Math.min(r, b) - a); st.push(`Q_enc = ∫ₐ^r (k/r′²) 4πr′² dr′ = 4πk(r − a) between the radii; 0 for r < a; 4πk(b − a) beyond b. Here Q_enc = ${n(enc)} C.`);
+        E = r ? enc / (4 * Math.PI * EPS0 * r * r) : 0; st.push(`E = Q_enc/(4πε₀r²) = ${n(E)} N/C`);
+      } else if (v.g === 'coax') {
+        if (b <= a) throw new Error('Need b > a.');
+        st.push('Gaussian cylinder radius s, length l. Inside: Q_enc = ρπs²l. Between: ρπa²l. Outside: the cable is neutral, Q_enc = 0.');
+        E = r < a ? k * r / (2 * EPS0) : r < b ? k * a * a / (2 * EPS0 * r) : 0; st.push(`E · 2πsl = Q_enc/ε₀ ⇒ E = ${r < a ? 'ρs/(2ε₀)' : r < b ? 'ρa²/(2ε₀s)' : '0'} = ${n(E)} N/C`);
+      } else if (v.g === 'slab') {
+        st.push('Pillbox from −y to +y (symmetric about the centre plane). By symmetry E points away from the centre plane, E(−y) = −E(y).');
+        E = Math.abs(r) < a ? k * r / EPS0 : k * a / EPS0; dir = 'away from the centre plane'; st.push(`2EA = Q_enc/ε₀ with Q_enc = ρA · 2${Math.abs(r) < a ? 'y' : 'a'} ⇒ E = ${Math.abs(r) < a ? 'ρy/ε₀' : 'ρa/ε₀'} = ${n(E)} N/C`);
+      } else {
+        dir = 'from +σ towards −σ'; st.push('Each plane alone gives σ/(2ε₀). Between the planes the two fields point the same way and add; outside they cancel.');
+        E = r < a ? k / EPS0 : 0; st.push(`Here y = ${n(r)} m is ${r < a ? 'between the planes: E = σ/ε₀' : 'outside: E = 0'} = ${n(E)} N/C`);
+        if (r >= a) dir = 'no field';
+      }
+      return { steps: st, results: [['|E|', `${n(Math.abs(E))} N/C`], ['Direction', E ? dir : 'no field']] };
+    } };
+  S.lineE = { title: 'Line integral of E for a point charge', unit: 'Unit 6', intro: 'Charge q (nC) at the origin; points a and b in metres. The path does not matter.',
+    inputs: [['q', 'q (nC)', 3], ['ax', 'a: x', 0.8], ['ay', 'a: y', 0], ['az', 'a: z', 0.3], ['bx', 'b: x', -1], ['by', 'b: y', 1.6], ['bz', 'b: z', 0.8]],
+    solve(v) {
+      const q = v.q * 1e-9, ra = Math.hypot(v.ax, v.ay, v.az), rb = Math.hypot(v.bx, v.by, v.bz); if (!ra || !rb) throw new Error('a and b must not be at the charge.');
+      const I = K * q * (1 / ra - 1 / rb);
+      return { steps: [`r_a = ${n(ra)} m, r_b = ${n(rb)} m.`, 'E · dl = (q/4πε₀r²) dr: steps round the charge (dθ, dφ) give nothing.', `∫ₐᵇ E · dl = (q/4πε₀)(1/r_a − 1/r_b) = ${n(I)} V, for every path.`, `Work done by the field on a test charge Q: W = Q × ${n(I)} J.`], results: [['∫ₐᵇ E · dl', `${n(I)} V`], ['∮ round any closed loop', '0']] };
+    } };
+  S.curlcheck = { title: 'Is this a possible electrostatic field? (Prob. 2.20)', unit: 'Unit 6', intro: 'Type each component of E as a polynomial in x, y, z (the constant k is left out).',
+    inputs: [['Fx', 'Eₓ =', 'y^2', 'text'], ['Fy', 'E_y =', '2xy + z^2', 'text'], ['Fz', 'E_z =', '2yz', 'text']],
+    solve(v) {
+      const F = [parsePoly(v.Fx), parsePoly(v.Fy), parsePoly(v.Fz)];
+      const cu = [add(d(F[2], 'y'), neg(d(F[1], 'z'))), add(d(F[0], 'z'), neg(d(F[2], 'x'))), add(d(F[1], 'x'), neg(d(F[0], 'y')))], div = add(d(F[0], 'x'), d(F[1], 'y'), d(F[2], 'z'));
+      const ok = cu.every(c => !tidy(c).length);
+      return { steps: [`(∇ × E)ₓ = ∂E_z/∂y − ∂E_y/∂z = ${show(cu[0])}`, `(∇ × E)_y = ∂Eₓ/∂z − ∂E_z/∂x = ${show(cu[1])}`, `(∇ × E)_z = ∂E_y/∂x − ∂Eₓ/∂y = ${show(cu[2])}`, ok ? 'The curl is zero everywhere, so this can be an electrostatic field.' : 'The curl is not zero, so this cannot be an electrostatic field.', ok ? `Its charge density: ρ = ε₀ ∇ · E = ε₀k(${show(div)})` : 'No charge distribution at rest can produce it.'],
+        results: [['∇ × E', cu.map((c, i) => `(${show(c)}) ${['x̂', 'ŷ', 'ẑ'][i]}`).join(' + ')], ['Verdict', ok ? 'possible electrostatic field' : 'impossible'], ...(ok ? [['ρ', `ε₀k(${show(div)})`]] : [])] };
+    } };
+  Object.entries({ fluxsolve: [5], gausssym: [6], gaussmore: [6], lineE: [7], curlcheck: [7] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
   window.SOLVERS = S;
   const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {

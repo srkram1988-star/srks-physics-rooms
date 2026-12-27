@@ -195,5 +195,6 @@
     if (!still) loop(el, dt => { const k0 = Math.floor(t * 1.6); t += dt; if (Math.floor(t * 1.6) !== k0) paint(); });
   };
 
+  window.Sims12Kit = { K, sub, norm, sci, sn, cs, SCS, SCH, RO, HINT, ball, plane, setup };
   window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { superpose: window.mountSuperpose, coulomb: window.mountCoulomb, efield: window.mountEField, contcharge: window.mountContCharge });
 }

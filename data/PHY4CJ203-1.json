@@ -292,7 +292,8 @@
    "solution": [
     "Gauss pillbox through the plane: 2EA = σA/ε₀",
     "E = σ/(2ε₀), the same at any distance"
-   ]
+   ],
+   "topic": 6
   },
   {
    "id": "es3",
@@ -308,7 +309,8 @@
    "solution": [
     "Inside: Q_enc ∝ r³, so E = kQr/R³, linear in r",
     "At r = R/2: E = E₀/2"
-   ]
+   ],
+   "topic": 6
   },
   {
    "id": "es4",
@@ -400,7 +402,8 @@
    "solution": [
     "Total flux through the closed cube is q/ε₀ (Gauss's law).",
     "By symmetry all six faces get the same share: q/(6ε₀)."
-   ]
+   ],
+   "topic": 5
   },
   {
    "id": "x2",
@@ -416,7 +419,8 @@
    "solution": [
     "E = λ/(2πε₀s) = 2kλ/s",
     "= 2 × 9 × 10⁹ × 10⁻⁶ / 0.02 = 9.0 × 10⁵ N/C"
-   ]
+   ],
+   "topic": 6
   },
   {
    "id": "x3",
@@ -1090,6 +1094,486 @@
    "answer": 2,
    "solution": [
     "All the charge is on one side, so the sideways parts do not cancel. E_x = −kλ[1/z − 1/√(z² + L²)] with the segment along +x: it points away from the segment (Problem 2.3)."
+   ]
+  },
+  {
+   "id": "m2t5q1",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "The flux of E through a closed surface depends on",
+   "options": [
+    "the shape and size of the surface",
+    "only the charge enclosed by the surface",
+    "all charges, inside and outside",
+    "the charge on the surface only"
+   ],
+   "answer": 1,
+   "solution": [
+    "Gauss's law: ∮E · da = Q_enc/ε₀. Charges outside send in as many lines as they send out."
+   ]
+  },
+  {
+   "id": "m2t5q2",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "A point charge q is at the centre of a sphere of radius R. If R is doubled, the flux through the sphere",
+   "options": [
+    "stays the same",
+    "doubles",
+    "halves",
+    "becomes four times"
+   ],
+   "answer": 0,
+   "solution": [
+    "E falls as 1/R² while the area grows as R²; the product, q/ε₀, is fixed."
+   ]
+  },
+  {
+   "id": "m2t5q3",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "Gauss's law in differential form is",
+   "options": [
+    "∇ · E = 0 everywhere",
+    "∇²E = ρ/ε₀",
+    "∇ × E = ρ/ε₀",
+    "∇ · E = ρ/ε₀"
+   ],
+   "answer": 3,
+   "solution": [
+    "Apply the divergence theorem to ∮E · da = (1/ε₀)∫ρ dτ for every volume: ∇ · E = ρ/ε₀."
+   ]
+  },
+  {
+   "id": "m2t5q4",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "Gauss's law would NOT hold in its usual form if the force between charges varied as",
+   "options": [
+    "it holds for every force law",
+    "1/r²",
+    "1/r³",
+    "any inverse power"
+   ],
+   "answer": 2,
+   "solution": [
+    "The cancellation of r² (area) against 1/r² (field) is what makes the flux independent of the surface. Only a 1/r² law does this."
+   ]
+  },
+  {
+   "id": "m2t5q5",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "A charge q sits at one corner of a cube. The flux through each of the three faces NOT touching that corner is",
+   "options": [
+    "q/(8ε₀)",
+    "q/(24ε₀)",
+    "zero",
+    "q/(6ε₀)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eight cubes round the corner make a big cube of flux q/ε₀ with 24 equivalent outer faces: q/(24ε₀) each (Griffiths Problem 2.10)."
+   ]
+  },
+  {
+   "id": "m2t5q6",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "In some region E = k r³ r̂. The charge density there is",
+   "options": [
+    "5ε₀kr²",
+    "ε₀kr³",
+    "5ε₀kr",
+    "3ε₀kr²"
+   ],
+   "answer": 0,
+   "solution": [
+    "ρ = ε₀(1/r²) d/dr(r² · kr³) = ε₀(1/r²)(5kr⁴) = 5ε₀kr² (Griffiths Problem 2.9)."
+   ]
+  },
+  {
+   "id": "m2t5q7",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "Which statement about field lines is FALSE?",
+   "options": [
+    "They can go off to infinity",
+    "They begin on positive and end on negative charges",
+    "Their density measures the field strength",
+    "They can cross where two fields meet"
+   ],
+   "answer": 3,
+   "solution": [
+    "At a crossing E would have two directions at once, which is impossible."
+   ]
+  },
+  {
+   "id": "m2t5q8",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "A charge +2q and a charge −q are enclosed by a surface. A charge +5q is outside it. The flux through the surface is",
+   "options": [
+    "7q/ε₀",
+    "6q/ε₀",
+    "q/ε₀",
+    "−q/ε₀"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the enclosed charge counts: (2q − q)/ε₀ = q/ε₀."
+   ]
+  },
+  {
+   "id": "m2t5q9",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "The field E = c(x x̂ + y ŷ) (c constant) is produced by a charge density",
+   "options": [
+    "ρ = ε₀c(x + y)",
+    "ρ = 2ε₀c",
+    "ρ = 3ε₀c",
+    "ρ = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇ · E = c + c + 0 = 2c, so ρ = 2ε₀c, uniform."
+   ]
+  },
+  {
+   "id": "m2t5q10",
+   "unit": "Unit 6",
+   "topic": 5,
+   "question": "Gravity also obeys a Gauss's law because",
+   "options": [
+    "Newton's law of gravitation is also inverse-square",
+    "gravity is a conservative force",
+    "the gravitational constant is small",
+    "masses can be negative"
+   ],
+   "answer": 0,
+   "solution": [
+    "Any 1/r² central force gives a flux depending only on the enclosed source: ∮g · da = −4πG M_enc."
+   ]
+  },
+  {
+   "id": "m2t6q1",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "Gauss's law can be used directly to find E only for charge distributions with",
+   "options": [
+    "no net charge",
+    "uniform density",
+    "any symmetry",
+    "spherical, cylindrical or plane symmetry"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only these three symmetries give a surface on which E is constant and perpendicular, so it can be taken out of the integral."
+   ]
+  },
+  {
+   "id": "m2t6q2",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "The field inside a uniformly charged solid sphere (radius R, charge q) at distance r from the centre is",
+   "options": [
+    "zero",
+    "q/(4πε₀r²)",
+    "qr/(4πε₀R³)",
+    "q/(4πε₀R²)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Q_enc = q(r/R)³, so E·4πr² = q r³/(ε₀R³) and E = qr/(4πε₀R³)."
+   ]
+  },
+  {
+   "id": "m2t6q3",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "The field of an infinite plane with uniform σ at distance z is",
+   "options": [
+    "σ/ε₀, falling as 1/z",
+    "σ/(2ε₀), independent of z",
+    "σ/(2ε₀z)",
+    "σ/(4πε₀z²)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Pillbox: 2AE = σA/ε₀. As you move away, more of the plane comes into view and compensates."
+   ]
+  },
+  {
+   "id": "m2t6q4",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "Two infinite parallel planes carry +σ and −σ. The field between them and outside them is",
+   "options": [
+    "σ/ε₀ between, 0 outside",
+    "σ/(2ε₀) everywhere",
+    "0 between, σ/ε₀ outside",
+    "σ/(2ε₀) between, σ/(2ε₀) outside"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each gives σ/(2ε₀). Between, the fields point the same way and add; outside they cancel (Griffiths Example 2.6)."
+   ]
+  },
+  {
+   "id": "m2t6q5",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "A long cylinder has ρ = ks. Inside it the field is",
+   "options": [
+    "ks²/(2ε₀)",
+    "ks³/(3ε₀)",
+    "ks/(2ε₀)",
+    "ks²/(3ε₀)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Q_enc = (2/3)πkls³ and E·2πsl = Q_enc/ε₀, so E = ks²/(3ε₀) (Griffiths Example 2.4)."
+   ]
+  },
+  {
+   "id": "m2t6q6",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "For an infinite line charge λ, Gauss's law gives E at distance s as",
+   "options": [
+    "λ/(2ε₀)",
+    "λ/(πε₀s)",
+    "λ/(2πε₀s)",
+    "λ/(4πε₀s²)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Coaxial cylinder: E·2πsl = λl/ε₀, so E = λ/(2πε₀s), as in Eq. 2.9."
+   ]
+  },
+  {
+   "id": "m2t6q7",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "A sphere has ρ = kr (k constant) out to radius a. The field inside at radius r is",
+   "options": [
+    "kr/(3ε₀)",
+    "kr²/(4ε₀)",
+    "kr²/(3ε₀)",
+    "ka⁴/(4ε₀r²)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Q_enc = ∫kr′ 4πr′² dr′ = πkr⁴. E·4πr² = πkr⁴/ε₀ ⇒ E = kr²/(4ε₀) (Problem 2.14)."
+   ]
+  },
+  {
+   "id": "m2t6q8",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "A thick shell has ρ = k/r² for a ≤ r ≤ b. The field in the hollow (r < a) is",
+   "options": [
+    "zero",
+    "k(b − a)/(ε₀r²)",
+    "k/ε₀",
+    "k/(ε₀a)"
+   ],
+   "answer": 0,
+   "solution": [
+    "No charge is enclosed by a sphere of radius r < a, and the symmetry is spherical, so E = 0 (Problem 2.15)."
+   ]
+  },
+  {
+   "id": "m2t6q9",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "A coaxial cable is overall neutral. The field outside it is",
+   "options": [
+    "λ/(2πε₀s)",
+    "constant",
+    "the same as inside the inner conductor",
+    "zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "A Gaussian cylinder outside encloses zero net charge, and by symmetry E is radial, so E = 0 (Problem 2.16)."
+   ]
+  },
+  {
+   "id": "m2t6q10",
+   "unit": "Unit 6",
+   "topic": 6,
+   "question": "Two overlapping spheres carry uniform +ρ and −ρ; d is the vector from the + centre to the − centre. In the overlap region the field is",
+   "options": [
+    "ρ/(3ε₀d²)",
+    "zero",
+    "ρd/(3ε₀), uniform",
+    "ρr/(3ε₀), radial"
+   ],
+   "answer": 2,
+   "solution": [
+    "Inside a uniform sphere E = ρr/(3ε₀). Adding ρr₊/(3ε₀) and −ρr₋/(3ε₀) with r₊ − r₋ = d gives a uniform field ρd/(3ε₀) (Problem 2.18)."
+   ]
+  },
+  {
+   "id": "m2t7q1",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "For any static charge distribution, the curl of E is",
+   "options": [
+    "ρ/ε₀",
+    "zero",
+    "−∂B/∂t",
+    "ε₀E"
+   ],
+   "answer": 1,
+   "solution": [
+    "For a point charge ∮E · dl = 0 for every loop, so ∇ × E = 0; superposition extends this to any static distribution."
+   ]
+  },
+  {
+   "id": "m2t7q2",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "For a point charge q at the origin, ∫ₐᵇ E · dl equals",
+   "options": [
+    "(q/4πε₀)(1/r_a − 1/r_b)",
+    "(q/4πε₀)(r_b − r_a)",
+    "zero for every a and b",
+    "(q/4πε₀)(1/r_b − 1/r_a)"
+   ],
+   "answer": 0,
+   "solution": [
+    "E · dl = (q/4πε₀r²) dr, so the integral is −(q/4πε₀)[1/r] from r_a to r_b = (q/4πε₀)(1/r_a − 1/r_b)."
+   ]
+  },
+  {
+   "id": "m2t7q3",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "In E · dl for a point charge, which part of dl contributes?",
+   "options": [
+    "Only the θ̂ part",
+    "Only the φ̂ part",
+    "All three equally",
+    "Only the r̂ part, dr"
+   ],
+   "answer": 3,
+   "solution": [
+    "E has only an r̂ component, so E · dl = E dr. Moving round the charge costs nothing."
+   ]
+  },
+  {
+   "id": "m2t7q4",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "The statement ∮E · dl = 0 for every closed loop means the electrostatic force is",
+   "options": [
+    "always attractive",
+    "dissipative",
+    "conservative",
+    "velocity dependent"
+   ],
+   "answer": 2,
+   "solution": [
+    "Path-independent work around closed loops is the definition of a conservative force, like gravity."
+   ]
+  },
+  {
+   "id": "m2t7q5",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "Which of these can be an electrostatic field (k constant)?",
+   "options": [
+    "k(xy x̂ + 2yz ŷ + 3xz ẑ)",
+    "k(y² x̂ + (2xy + z²) ŷ + 2yz ẑ)",
+    "k(−y x̂ + x ŷ)",
+    "k(z x̂ + x ŷ + y ẑ)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the second has zero curl: (2z − 2z, 0 − 0, 2y − 2y) = 0. The others have non-zero curl (Problem 2.20)."
+   ]
+  },
+  {
+   "id": "m2t7q6",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "The field k(−y x̂ + x ŷ) cannot be electrostatic because",
+   "options": [
+    "its curl is 2k ẑ, not zero",
+    "it is not defined at the origin",
+    "it is uniform",
+    "its divergence is not zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "∇ × E = (∂E_y/∂x − ∂E_x/∂y) ẑ = (k + k) ẑ = 2k ẑ. It swirls round the z axis."
+   ]
+  },
+  {
+   "id": "m2t7q7",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "q = 3 nC at the origin. The line integral of E from r = 0.5 m to r = 1.5 m (along any path) is about",
+   "options": [
+    "54 V",
+    "18 V",
+    "0 V",
+    "36 V"
+   ],
+   "answer": 3,
+   "solution": [
+    "kq(1/0.5 − 1/1.5) = (8.99 × 10⁹)(3 × 10⁻⁹)(2 − 0.667) = 26.97 × 1.333 ≈ 36 V."
+   ]
+  },
+  {
+   "id": "m2t7q8",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "The curl of E is NOT zero when",
+   "options": [
+    "there is a conductor nearby",
+    "charges are at rest",
+    "magnetic fields change with time",
+    "the charge distribution is not symmetric"
+   ],
+   "answer": 2,
+   "solution": [
+    "Faraday's law: ∇ × E = −∂B/∂t. Electrostatics assumes no time variation."
+   ]
+  },
+  {
+   "id": "m2t7q9",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "Electrostatic field lines can never",
+   "options": [
+    "start on a positive charge",
+    "form closed loops",
+    "extend to infinity",
+    "bend near a charge"
+   ],
+   "answer": 1,
+   "solution": [
+    "A closed field line would give ∮E · dl ≠ 0 round it, contradicting ∇ × E = 0."
+   ]
+  },
+  {
+   "id": "m2t7q10",
+   "unit": "Unit 6",
+   "topic": 7,
+   "question": "By Stokes' theorem, ∮E · dl = 0 for all loops implies",
+   "options": [
+    "∇ × E = 0",
+    "E = 0",
+    "∇²E = 0",
+    "∇ · E = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "∮E · dl = ∫(∇ × E) · da for every surface; if it vanishes for every loop the integrand must vanish."
    ]
   }
  ]
