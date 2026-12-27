@@ -1,0 +1,3527 @@
+{
+ "courseCode": "PHY6EJ301",
+ "moduleIndex": 0,
+ "title": "Introduction to Nanoscale Science",
+ "summary": "Size effects and the quantum world, wells, barriers and boxes, nanodots, nanosheets and nanowires, quantum confinement, and the density of states in 0D, 2D and 3D.",
+ "lessons": [
+  {
+   "unit": "Unit 1",
+   "title": "The nanoscale, size effects and the quantum world",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "One nanometre is a billionth of a metre: about four atoms side by side. Nanoscience is about structures between roughly 1 and 100 nm. Two things change there. Many of the atoms are on the surface, and the size becomes comparable with the wavelength of an electron."
+    },
+    {
+     "kind": "formula",
+     "text": "area / volume = 6/d  (cube of side d)",
+     "note": "Ten times smaller means ten times more surface for the same material"
+    },
+    {
+     "kind": "sim",
+     "type": "nanoscale",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "Size matters in ordinary mechanics too. The frequency of a pendulum goes as 1/√L and the time for heat to spread as L². For electrons we need more: they are waves."
+    },
+    {
+     "kind": "formula",
+     "text": "λ = h/p      Δx Δp ≥ ħ/2",
+     "note": "De Broglie wavelength and the uncertainty principle"
+    },
+    {
+     "kind": "sim",
+     "type": "debroglie",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "The wave function ψ obeys the Schrödinger equation, and |ψ|² gives the probability of finding the particle at each place."
+    },
+    {
+     "kind": "formula",
+     "text": "−(ħ²/2m) d²ψ/dx² + Vψ = Eψ"
+    },
+    {
+     "kind": "tip",
+     "text": "Compare the size of the object with λ. If they are similar, use quantum mechanics."
+    },
+    {
+     "kind": "solver",
+     "id": "nmdb"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 2",
+   "title": "Wells, steps, barriers and boxes",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A particle between two walls that it cannot cross must be a standing wave, so only certain energies are allowed. The narrower the well, the higher the energies."
+    },
+    {
+     "kind": "formula",
+     "text": "Eₙ = n²h²/8mL²     n = 1, 2, 3, …"
+    },
+    {
+     "kind": "sim",
+     "type": "nanowell",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "At a potential step part of the wave is reflected even when the particle has enough energy. At a thin barrier part of the wave gets through even when it does not: this is tunnelling."
+    },
+    {
+     "kind": "formula",
+     "text": "T ≈ 16 (E/V₀)(1 − E/V₀) e^{−2αa},    α = √(2m(V₀ − E))/ħ"
+    },
+    {
+     "kind": "sim",
+     "type": "qbarrier",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "Squeeze a crystal in one, two or three directions and you get a nanosheet, a nanowire or a nanodot. Each squeezed direction adds a term n²h²/8mt², and each free direction adds ħ²k²/2m."
+    },
+    {
+     "kind": "sim",
+     "type": "nanodot",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Count the free directions: 2 = sheet, 1 = wire, rod or belt, 0 = dot."
+    },
+    {
+     "kind": "solver",
+     "id": "nmwell"
+    },
+    {
+     "kind": "solver",
+     "id": "nmdot"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 3",
+   "title": "Quantum confinement",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Light can lift an electron out of the valence band and leave a hole. The two attract and form an exciton, which is like a large, weakly bound hydrogen atom inside the crystal."
+    },
+    {
+     "kind": "formula",
+     "text": "a_ex = 0.053 ε_r (m₀/μ) nm      E_b = 13.6 (μ/m₀)/ε_r² eV"
+    },
+    {
+     "kind": "sim",
+     "type": "exciton",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "When the crystal is smaller than the exciton, the walls take over. Electron and hole are both squeezed and the band gap grows, so the light becomes bluer."
+    },
+    {
+     "kind": "formula",
+     "text": "E_g(dot) = E_g + h²/8μr² − 1.8e²/4πε₀ε_r r − 0.248E*_R"
+    },
+    {
+     "kind": "sim",
+     "type": "dotgap",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Smaller dot, larger gap, bluer light."
+    },
+    {
+     "kind": "solver",
+     "id": "nmbrus"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 4",
+   "title": "Density of states of a 0D solid",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The density of states ρ(E) tells how many states there are in each small range of energy. In a quantum dot only separate energies exist, so ρ(E) is a set of sharp lines with nothing between them."
+    },
+    {
+     "kind": "formula",
+     "text": "ρ₀D(E) = Σ 2 δ(E − Eᵢ)",
+     "note": "The 2 is for the two spins"
+    },
+    {
+     "kind": "sim",
+     "type": "dosdim",
+     "preset": {
+      "m": "0"
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "With d free directions, ρ goes as E^(d/2 − 1): √E in 3D, constant in 2D, 1/√E in 1D, and lines in 0D."
+    },
+    {
+     "kind": "solver",
+     "id": "nmcount0"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 5",
+   "title": "Density of states in a 2D box",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Plot each state as a point (nₓ, n_y). The states below energy E fill a quarter circle whose area grows in proportion to E. So the number of states per unit energy is constant."
+    },
+    {
+     "kind": "formula",
+     "text": "ρ₂D = m*/πħ²   per unit area"
+    },
+    {
+     "kind": "sim",
+     "type": "kspace",
+     "preset": {
+      "m": "2"
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A real sheet has sub-bands. Each one adds the same amount when E passes its edge, so the graph is a staircase."
+    },
+    {
+     "kind": "formula",
+     "text": "ρ₂D(E) = (m*/πħ²) Σ H(E − Eᵢ)"
+    },
+    {
+     "kind": "solver",
+     "id": "nmdos2"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 6",
+   "title": "Thin films and density of states in a 3D box",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "In a 3D box the states below E fill one eighth of a sphere, so their number goes as E^(3/2) and the density of states as √E."
+    },
+    {
+     "kind": "formula",
+     "text": "ρ₃D = (1/2π²)(2m*/ħ²)^(3/2) √E   per unit volume"
+    },
+    {
+     "kind": "sim",
+     "type": "kspace",
+     "preset": {
+      "m": "3"
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A thin film lies between 2D and 3D. Divide its staircase by its thickness, and the corner of every step lies exactly on the 3D curve. In a thick film the steps are so small that we see only the curve."
+    },
+    {
+     "kind": "sim",
+     "type": "filmdos",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "A film is thin when the gap between its sub-bands is larger than k_BT."
+    },
+    {
+     "kind": "solver",
+     "id": "nmfilm"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "n1t1q1",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "One nanometre is equal to",
+   "options": [
+    "10⁻¹⁰ m",
+    "10⁻¹² m",
+    "10⁻⁶ m",
+    "10⁻⁹ m"
+   ],
+   "answer": 3,
+   "solution": [
+    "nano means 10⁻⁹, so 1 nm = 10⁻⁹ m = 10 Å."
+   ]
+  },
+  {
+   "id": "n1t1q2",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Nanoscience usually deals with structures that have at least one dimension in the range",
+   "options": [
+    "1 to 100 mm",
+    "1 to 100 nm",
+    "1 to 100 μm",
+    "0.001 to 0.01 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is the usual working definition of the nanoscale."
+   ]
+  },
+  {
+   "id": "n1t1q3",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A sphere is divided into smaller spheres of one tenth of the radius, keeping the total volume the same. The total surface area becomes",
+   "options": [
+    "10 times larger",
+    "1000 times larger",
+    "100 times larger",
+    "10 times smaller"
+   ],
+   "answer": 0,
+   "solution": [
+    "Number of small spheres: 10³ = 1000.",
+    "Each has 1/100 of the original area, so the total is 1000/100 = 10 times."
+   ]
+  },
+  {
+   "id": "n1t1q4",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The surface-to-volume ratio of a sphere of radius r is",
+   "options": [
+    "4πr",
+    "r/3",
+    "3/r",
+    "1/r"
+   ],
+   "answer": 2,
+   "solution": [
+    "4πr² ÷ (4/3)πr³ = 3/r."
+   ]
+  },
+  {
+   "id": "n1t1q5",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The surface-to-volume ratio of a cube of side 5 nm is",
+   "options": [
+    "6 nm⁻¹",
+    "0.2 nm⁻¹",
+    "1.2 nm⁻¹",
+    "0.6 nm⁻¹"
+   ],
+   "answer": 2,
+   "solution": [
+    "6d²/d³ = 6/d = 6/5 = 1.2 nm⁻¹."
+   ]
+  },
+  {
+   "id": "n1t1q6",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A simple cubic crystal is a cube with 10 atoms along each edge. What fraction of its atoms is on the surface?",
+   "options": [
+    "48.8 %",
+    "27.1 %",
+    "10 %",
+    "60 %"
+   ],
+   "answer": 0,
+   "solution": [
+    "All atoms: 10³ = 1000. Inner atoms: 8³ = 512.",
+    "Surface: 488 of 1000 = 48.8 %."
+   ]
+  },
+  {
+   "id": "n1t1q7",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Why can a nanoparticle of gold melt at a lower temperature than bulk gold?",
+   "options": [
+    "Its nuclei are lighter",
+    "A large fraction of its atoms is on the surface and is less strongly bound",
+    "It has no free electrons",
+    "Its atoms are smaller"
+   ],
+   "answer": 1,
+   "solution": [
+    "Surface atoms have fewer neighbours, so less energy is needed to set them free.",
+    "In a very small particle a large part of all atoms is at the surface."
+   ]
+  },
+  {
+   "id": "n1t1q8",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "If the size of a particle is reduced from 100 nm to 10 nm, the fraction of its atoms on the surface increases by a factor of about",
+   "options": [
+    "100",
+    "1000",
+    "2",
+    "10"
+   ],
+   "answer": 3,
+   "solution": [
+    "The surface fraction goes as area/volume ∝ 1/d."
+   ]
+  },
+  {
+   "id": "n1t1q9",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Which statement about nanoscale materials is correct?",
+   "options": [
+    "Only the mass depends on the size, and all other properties are fixed",
+    "Properties such as colour and melting point can depend on the size",
+    "They contain no atoms on the surface",
+    "Newton’s laws describe their electrons completely"
+   ],
+   "answer": 1,
+   "solution": [
+    "When the size is comparable with the electron wavelength or the exciton radius, quantum effects make the properties size-dependent."
+   ]
+  },
+  {
+   "id": "n1t1q10",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "About how many atoms of diameter 0.25 nm fit side by side along 10 nm?",
+   "options": [
+    "400",
+    "25",
+    "40",
+    "4"
+   ],
+   "answer": 2,
+   "solution": [
+    "10/0.25 = 40."
+   ]
+  },
+  {
+   "id": "n1t1q11",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A cube of side 1 cm is cut completely into cubes of side 1 nm. The total surface area is",
+   "options": [
+    "6 m²",
+    "0.6 m²",
+    "6 × 10⁶ m²",
+    "6000 m²"
+   ],
+   "answer": 3,
+   "solution": [
+    "Volume 10⁻⁶ m³, so 10⁻⁶/10⁻²⁷ = 10²¹ cubes.",
+    "Area 10²¹ × 6 × 10⁻¹⁸ m² = 6000 m²."
+   ]
+  },
+  {
+   "id": "n1t2q1",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "The frequency of a simple pendulum depends on its length L as",
+   "options": [
+    "L^(−1)",
+    "L",
+    "L^(1/2)",
+    "L^(−1/2)"
+   ],
+   "answer": 3,
+   "solution": [
+    "f = (1/2π)√(g/L)."
+   ]
+  },
+  {
+   "id": "n1t2q2",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "The frequency of a simple pendulum of length 1 mm is about (g = 9.8 m/s²)",
+   "options": [
+    "1000 Hz",
+    "0.5 Hz",
+    "16 Hz",
+    "100 Hz"
+   ],
+   "answer": 2,
+   "solution": [
+    "f = (1/2π)√(9.8/10⁻³) = 99/6.28 = 15.8 Hz."
+   ]
+  },
+  {
+   "id": "n1t2q3",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "A pendulum is made 10 000 times shorter. Its frequency becomes",
+   "options": [
+    "100 times larger",
+    "100 times smaller",
+    "10 000 times larger",
+    "10 times larger"
+   ],
+   "answer": 0,
+   "solution": [
+    "f ∝ 1/√L, so √10⁴ = 100."
+   ]
+  },
+  {
+   "id": "n1t2q4",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Heat takes time t ≈ L²/D to spread through a length L. If L falls from 1 μm to 10 nm, t becomes smaller by",
+   "options": [
+    "10² times",
+    "10⁴ times",
+    "10⁶ times",
+    "10³ times"
+   ],
+   "answer": 1,
+   "solution": [
+    "L is 100 times smaller, and t ∝ L² is 100² = 10⁴ times smaller."
+   ]
+  },
+  {
+   "id": "n1t2q5",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "When every length of a body is reduced by a factor s, its weight falls by",
+   "options": [
+    "s³",
+    "√s",
+    "s²",
+    "s"
+   ],
+   "answer": 0,
+   "solution": [
+    "Weight ∝ volume ∝ L³."
+   ]
+  },
+  {
+   "id": "n1t2q6",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "The strength of a rod is proportional to its cross-section and its weight to its volume. If all lengths are reduced 100 times, strength/weight becomes",
+   "options": [
+    "10⁴ times larger",
+    "unchanged",
+    "100 times smaller",
+    "100 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "Strength/weight ∝ L²/L³ = 1/L."
+   ]
+  },
+  {
+   "id": "n1t2q7",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Which force becomes unimportant compared with surface forces when objects become very small?",
+   "options": [
+    "Van der Waals force",
+    "Gravity",
+    "Surface tension",
+    "Adhesion"
+   ],
+   "answer": 1,
+   "solution": [
+    "Weight falls as L³, but forces that act on surfaces or lengths fall more slowly."
+   ]
+  },
+  {
+   "id": "n1t2q8",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Classical scaling laws fail for electrons in a crystal a few nanometres wide because",
+   "options": [
+    "electrons have no charge at this scale",
+    "the temperature of the crystal is always zero",
+    "the size is comparable with the de Broglie wavelength of the electron",
+    "the mass of the electron becomes zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "Then the electron must be treated as a wave, and its energy levels are separate."
+   ]
+  },
+  {
+   "id": "n1t2q9",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "The electrical resistance R = ρL/A of a wire, when all its lengths are reduced by a factor s at constant ρ, becomes",
+   "options": [
+    "s times larger",
+    "s² times larger",
+    "s times smaller",
+    "unchanged"
+   ],
+   "answer": 0,
+   "solution": [
+    "L falls by s and A by s², so R rises by s²/s = s."
+   ]
+  },
+  {
+   "id": "n1t2q10",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "A mass on a spring has ω = √(k/m). If a cantilever is scaled down with k ∝ L and m ∝ L³, its frequency varies as",
+   "options": [
+    "L²",
+    "1/L",
+    "1/√L",
+    "L"
+   ],
+   "answer": 1,
+   "solution": [
+    "ω ∝ √(L/L³) = 1/L. Small cantilevers vibrate very fast."
+   ]
+  },
+  {
+   "id": "n1t2q11",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "An electron in a box has E ∝ 1/L². If the box is made 10 times smaller, the spacing of its levels becomes",
+   "options": [
+    "1000 times larger",
+    "100 times smaller",
+    "10 times larger",
+    "100 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "(10)² = 100."
+   ]
+  },
+  {
+   "id": "n1t3q1",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "In Bohr’s model the angular momentum of the electron in orbit n is",
+   "options": [
+    "nh/2π",
+    "nh/4π",
+    "nh",
+    "2πnh"
+   ],
+   "answer": 0,
+   "solution": [
+    "mvr = nħ = nh/2π."
+   ]
+  },
+  {
+   "id": "n1t3q2",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The radius of the n = 3 orbit of hydrogen is (a₀ = 0.053 nm)",
+   "options": [
+    "0.16 nm",
+    "0.053 nm",
+    "0.48 nm",
+    "1.43 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "r = n²a₀ = 9 × 0.053 = 0.477 nm."
+   ]
+  },
+  {
+   "id": "n1t3q3",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The energy needed to remove the electron from the ground state of He⁺ is",
+   "options": [
+    "13.6 eV",
+    "24.6 eV",
+    "27.2 eV",
+    "54.4 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "E = 13.6 Z² = 13.6 × 4 = 54.4 eV for a one-electron ion.",
+    "(24.6 eV is for the neutral helium atom.)"
+   ]
+  },
+  {
+   "id": "n1t3q4",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The speed of the electron in orbit n of a hydrogen atom varies as",
+   "options": [
+    "n",
+    "1/n",
+    "1/n²",
+    "n²"
+   ],
+   "answer": 1,
+   "solution": [
+    "v = 2.19 × 10⁶ Z/n m/s."
+   ]
+  },
+  {
+   "id": "n1t3q5",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The wavelength of the photon given out in the jump n = 3 → n = 2 of hydrogen is about",
+   "options": [
+    "820 nm",
+    "656 nm",
+    "486 nm",
+    "122 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = 13.6(1/4 − 1/9) = 1.89 eV.",
+    "λ = 1240/1.89 = 656 nm."
+   ]
+  },
+  {
+   "id": "n1t3q6",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The number of de Broglie wavelengths in the orbit n = 4 of hydrogen is",
+   "options": [
+    "16",
+    "8",
+    "4",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "mvr = nħ gives 2πr = nh/mv = nλ."
+   ]
+  },
+  {
+   "id": "n1t3q7",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "In a Bohr orbit the kinetic energy K, potential energy U and total energy E satisfy",
+   "options": [
+    "E = −K = U/2",
+    "E = K = −U/2",
+    "E = −U = 2K",
+    "E = K = U"
+   ],
+   "answer": 0,
+   "solution": [
+    "From Ze²/4πε₀r² = mv²/r: U = −2K, so E = K + U = −K = U/2."
+   ]
+  },
+  {
+   "id": "n1t3q8",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The electron of hydrogen is excited to n = 4. How many different spectral lines can a large collection of such atoms give out?",
+   "options": [
+    "3",
+    "10",
+    "4",
+    "6"
+   ],
+   "answer": 3,
+   "solution": [
+    "n(n − 1)/2 = 4 × 3/2 = 6."
+   ]
+  },
+  {
+   "id": "n1t3q9",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The shortest wavelength of the Lyman series of hydrogen is about",
+   "options": [
+    "365 nm",
+    "656 nm",
+    "122 nm",
+    "91 nm"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is the jump from n = ∞ to 1: E = 13.6 eV.",
+    "λ = 1240/13.6 = 91 nm."
+   ]
+  },
+  {
+   "id": "n1t3q10",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Which of the following cannot be explained by Bohr’s model?",
+   "options": [
+    "The spectrum of He⁺",
+    "The spectrum of the neutral helium atom",
+    "The Balmer series of hydrogen",
+    "The stability of the hydrogen atom"
+   ],
+   "answer": 1,
+   "solution": [
+    "The model works only for one-electron systems. Neutral helium has two interacting electrons."
+   ]
+  },
+  {
+   "id": "n1t3q11",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The time for one revolution in orbit n is proportional to",
+   "options": [
+    "n³",
+    "n⁴",
+    "n",
+    "n²"
+   ],
+   "answer": 0,
+   "solution": [
+    "T = 2πr/v ∝ n²/(1/n) = n³."
+   ]
+  },
+  {
+   "id": "n1t4q1",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The de Broglie wavelength of a particle of momentum p is",
+   "options": [
+    "p/h",
+    "hp",
+    "h/2πp",
+    "h/p"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ = h/p."
+   ]
+  },
+  {
+   "id": "n1t4q2",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "An electron is accelerated from rest through 54 V. Its de Broglie wavelength is about",
+   "options": [
+    "0.167 nm",
+    "1.67 nm",
+    "0.54 nm",
+    "0.0167 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = 1.226/√V nm = 1.226/7.35 = 0.167 nm. This is the Davisson–Germer value."
+   ]
+  },
+  {
+   "id": "n1t4q3",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The accelerating voltage of an electron is made 4 times larger. Its wavelength (non-relativistic) becomes",
+   "options": [
+    "one quarter",
+    "four times",
+    "half",
+    "double"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ ∝ 1/√V."
+   ]
+  },
+  {
+   "id": "n1t4q4",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "A proton and an electron have the same kinetic energy (non-relativistic). The ratio λ_e/λ_p is",
+   "options": [
+    "m_p/m_e",
+    "√(m_p/m_e)",
+    "√(m_e/m_p)",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ = h/√(2mK), so λ ∝ 1/√m."
+   ]
+  },
+  {
+   "id": "n1t4q5",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "A proton and an electron have the same de Broglie wavelength. Which quantity is then the same for both?",
+   "options": [
+    "Momentum",
+    "Kinetic energy",
+    "Total energy",
+    "Speed"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = h/p depends only on the momentum."
+   ]
+  },
+  {
+   "id": "n1t4q6",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The de Broglie wavelength of a 0.15 kg cricket ball moving at 40 m/s is about",
+   "options": [
+    "4.4 × 10⁻³³ m",
+    "1.1 × 10⁻²⁴ m",
+    "1.1 × 10⁻³⁴ m",
+    "1.1 × 10⁻³¹ m"
+   ],
+   "answer": 2,
+   "solution": [
+    "p = 6 kg m/s; λ = 6.63 × 10⁻³⁴/6 = 1.1 × 10⁻³⁴ m."
+   ]
+  },
+  {
+   "id": "n1t4q7",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The wave nature of electrons was first shown by the experiment of",
+   "options": [
+    "Millikan",
+    "Stern and Gerlach",
+    "Michelson and Morley",
+    "Davisson and Germer"
+   ],
+   "answer": 3,
+   "solution": [
+    "They found diffraction of 54 eV electrons from a nickel crystal."
+   ]
+  },
+  {
+   "id": "n1t4q8",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The mean de Broglie wavelength of a thermal neutron depends on the absolute temperature T as",
+   "options": [
+    "T^(−1)",
+    "T^(−1/2)",
+    "T",
+    "T^(1/2)"
+   ],
+   "answer": 1,
+   "solution": [
+    "K = (3/2)k_BT, so λ = h/√(3mk_BT)."
+   ]
+  },
+  {
+   "id": "n1t4q9",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "In a semiconductor the electron has effective mass 0.067 m₀. For the same kinetic energy its wavelength, compared with that of a free electron, is",
+   "options": [
+    "15 times longer",
+    "the same",
+    "3.9 times longer",
+    "3.9 times shorter"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ ∝ 1/√m: 1/√0.067 = 3.86."
+   ]
+  },
+  {
+   "id": "n1t4q10",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "An electron has kinetic energy 1 eV. Its de Broglie wavelength is about",
+   "options": [
+    "12.3 nm",
+    "1240 nm",
+    "0.123 nm",
+    "1.23 nm"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ = 1.226/√1 nm. (1240 nm is the wavelength of a 1 eV photon.)"
+   ]
+  },
+  {
+   "id": "n1t4q11",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "For which system is the wave nature most important?",
+   "options": [
+    "An electron in a 5 nm crystal",
+    "A dust grain of 1 μg moving at 1 mm/s",
+    "An electron beam in a television tube 30 cm long",
+    "A cricket ball in flight"
+   ],
+   "answer": 0,
+   "solution": [
+    "The wavelength must be comparable with the size of the system. Only the first case satisfies this."
+   ]
+  },
+  {
+   "id": "n1t5q1",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "Heisenberg’s relation for position and momentum is",
+   "options": [
+    "Δx Δp ≤ ħ/2",
+    "Δx Δp ≥ ħ/2",
+    "Δx Δp = 0",
+    "Δx + Δp ≥ ħ"
+   ],
+   "answer": 1,
+   "solution": [
+    "The product of the two spreads cannot be smaller than ħ/2."
+   ]
+  },
+  {
+   "id": "n1t5q2",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "The velocity of a particle is equal to which velocity of its wave packet?",
+   "options": [
+    "Phase velocity ω/k",
+    "Twice the group velocity",
+    "The velocity of light",
+    "Group velocity dω/dk"
+   ],
+   "answer": 3,
+   "solution": [
+    "For a free particle ω = ħk²/2m, so dω/dk = ħk/m = p/m."
+   ]
+  },
+  {
+   "id": "n1t5q3",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "For a free non-relativistic particle, phase velocity ÷ group velocity is",
+   "options": [
+    "1/2",
+    "4",
+    "2",
+    "1"
+   ],
+   "answer": 0,
+   "solution": [
+    "ω = ħk²/2m: ω/k = ħk/2m and dω/dk = ħk/m."
+   ]
+  },
+  {
+   "id": "n1t5q4",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "An electron is confined to 0.1 nm (= Δx). The least uncertainty in its momentum is about",
+   "options": [
+    "5.3 × 10⁻²⁴ kg m/s",
+    "6.6 × 10⁻²⁴ kg m/s",
+    "5.3 × 10⁻²⁵ kg m/s",
+    "1.1 × 10⁻³⁴ kg m/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "Δp = ħ/2Δx = 1.055 × 10⁻³⁴/(2 × 10⁻¹⁰) = 5.3 × 10⁻²⁵ kg m/s."
+   ]
+  },
+  {
+   "id": "n1t5q5",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "Δx for a trapped particle is made half as large. Its least kinetic energy becomes about",
+   "options": [
+    "unchanged",
+    "4 times larger",
+    "2 times larger",
+    "half"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δp ∝ 1/Δx and K ∝ (Δp)²."
+   ]
+  },
+  {
+   "id": "n1t5q6",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "Which wave function has the smallest possible product Δx Δp?",
+   "options": [
+    "A triangular pulse",
+    "A square pulse",
+    "A Gaussian",
+    "A plane wave"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the Gaussian reaches ħ/2."
+   ]
+  },
+  {
+   "id": "n1t5q7",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "A single plane wave e^{ikx} describes a particle whose",
+   "options": [
+    "momentum and position are both known",
+    "position is known exactly",
+    "energy is completely unknown",
+    "momentum is known exactly and position is completely unknown"
+   ],
+   "answer": 3,
+   "solution": [
+    "|ψ|² is the same everywhere, and p = ħk has one value."
+   ]
+  },
+  {
+   "id": "n1t5q8",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "An excited state lives for 10⁻⁸ s. The least spread of its energy, ΔE ≈ ħ/2Δt, is about",
+   "options": [
+    "3.3 × 10⁻⁸ eV",
+    "6.6 × 10⁻¹⁶ eV",
+    "3.3 eV",
+    "3.3 × 10⁻⁵ eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "ħ = 6.58 × 10⁻¹⁶ eV s; divide by 2 × 10⁻⁸ s: 3.3 × 10⁻⁸ eV."
+   ]
+  },
+  {
+   "id": "n1t5q9",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "A free Gaussian packet has width Δx₀ at t = 0 and spreads as Δx₀√(1 + (t/τ)²). At t = √3 τ its width is",
+   "options": [
+    "4Δx₀",
+    "√3Δx₀",
+    "3Δx₀",
+    "2Δx₀"
+   ],
+   "answer": 3,
+   "solution": [
+    "√(1 + 3) = 2."
+   ]
+  },
+  {
+   "id": "n1t5q10",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "Electrons cannot be permanent parts of an atomic nucleus (size about 10⁻¹⁴ m) because",
+   "options": [
+    "the uncertainty principle would give them kinetic energies of about 10 MeV or more, which is not observed",
+    "they would be heavier than protons",
+    "their charge is negative",
+    "they have no spin"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δp ≈ ħ/2Δx gives pc ≈ 10 MeV for Δx = 10⁻¹⁴ m.",
+    "Electrons from β decay have only a few MeV at most, and no force is known that could bind them there."
+   ]
+  },
+  {
+   "id": "n1t5q11",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "Two waves with wave numbers 10.0 and 10.2 nm⁻¹ are added. The distance between neighbouring zeros of the envelope is",
+   "options": [
+    "0.62 nm",
+    "15.7 nm",
+    "31.4 nm",
+    "5 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "The envelope is cos(Δk x/2); its zeros are 2π/Δk apart.",
+    "2π/0.2 = 31.4 nm."
+   ]
+  },
+  {
+   "id": "n1t6q1",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "The time-independent Schrödinger equation in one dimension is",
+   "options": [
+    "−(ħ²/2m) d²ψ/dx² + Vψ = Eψ",
+    "(ħ²/2m) d²ψ/dx² + Vψ = Eψ",
+    "−(ħ/2m) dψ/dx + Vψ = Eψ",
+    "iħ dψ/dx = Eψ"
+   ],
+   "answer": 0,
+   "solution": [
+    "Kinetic part −(ħ²/2m)d²/dx² plus potential V, acting on ψ, gives Eψ."
+   ]
+  },
+  {
+   "id": "n1t6q2",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "The quantity |ψ|² dx is",
+   "options": [
+    "the charge in dx, always",
+    "the energy of the particle in dx",
+    "the momentum of the particle",
+    "the probability of finding the particle between x and x + dx"
+   ],
+   "answer": 3,
+   "solution": [
+    "This is Born’s interpretation."
+   ]
+  },
+  {
+   "id": "n1t6q3",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "The normalisation condition is",
+   "options": [
+    "∫ψ dx = 0",
+    "|ψ|² = 1 everywhere",
+    "∫|ψ|² dx = 1 over all space",
+    "∫ψ dx = 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "The particle must be found somewhere, so the total probability is 1."
+   ]
+  },
+  {
+   "id": "n1t6q4",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "Which function is an acceptable wave function for all x from −∞ to ∞?",
+   "options": [
+    "e^{x}",
+    "e^{−x²}",
+    "tan x",
+    "x²"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is single-valued, continuous and goes to zero at both ends, so it can be normalised."
+   ]
+  },
+  {
+   "id": "n1t6q5",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "The operator for the x-component of momentum is",
+   "options": [
+    "ħ ∂/∂x",
+    "−ħ² ∂²/∂x²",
+    "−iħ ∂/∂x",
+    "iħ ∂/∂t"
+   ],
+   "answer": 2,
+   "solution": [
+    "Acting on e^{ikx} it gives ħk."
+   ]
+  },
+  {
+   "id": "n1t6q6",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "In a region where V is constant and larger than E, the solution ψ is",
+   "options": [
+    "a rising or falling real exponential",
+    "a travelling wave",
+    "a standing wave",
+    "always exactly zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "d²ψ/dx² = α²ψ with α² = 2m(V − E)/ħ² > 0."
+   ]
+  },
+  {
+   "id": "n1t6q7",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "In a stationary state Ψ = ψ(x)e^{−iEt/ħ}, the probability density",
+   "options": [
+    "grows with time",
+    "does not change with time",
+    "oscillates with frequency E/h",
+    "decays exponentially"
+   ],
+   "answer": 1,
+   "solution": [
+    "|e^{−iEt/ħ}|² = 1."
+   ]
+  },
+  {
+   "id": "n1t6q8",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "ψ = A e^{−|x|/a}. The normalisation constant A is",
+   "options": [
+    "√(2/a)",
+    "1/a",
+    "1/√(2a)",
+    "1/√a"
+   ],
+   "answer": 3,
+   "solution": [
+    "∫|ψ|²dx = 2A² ∫₀^∞ e^{−2x/a}dx = A²a = 1."
+   ]
+  },
+  {
+   "id": "n1t6q9",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "The dimension of ψ(x) in one dimension is",
+   "options": [
+    "(length)^(−1/2)",
+    "(length)^(−3/2)",
+    "(length)^(−1)",
+    "none"
+   ],
+   "answer": 0,
+   "solution": [
+    "|ψ|²dx is a pure number, so |ψ|² is 1/length."
+   ]
+  },
+  {
+   "id": "n1t6q10",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "In the shooting method for a bound state in a well, a trial energy is correct when",
+   "options": [
+    "the solution is largest at the second wall",
+    "the solution grows without limit",
+    "the solution has no maximum",
+    "the solution is zero at the second wall"
+   ],
+   "answer": 3,
+   "solution": [
+    "Start from zero at one wall and integrate across. Only for allowed energies does ψ also reach zero at the other wall."
+   ]
+  },
+  {
+   "id": "n1t6q11",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "A particle is in an equal mixture of two energy states, ψ = (φ₁ + φ₂)/√2, with energies E₁ < E₂. After what shortest time does it become orthogonal to the starting state?",
+   "options": [
+    "ħ/(E₂ − E₁)",
+    "2πħ/(E₂ − E₁)",
+    "πħ/(E₂ − E₁)",
+    "πħ/2(E₂ − E₁)"
+   ],
+   "answer": 2,
+   "solution": [
+    "⟨ψ(0)|ψ(t)⟩ = ½(e^{−iE₁t/ħ} + e^{−iE₂t/ħ}).",
+    "This is zero when (E₂ − E₁)t/ħ = π."
+   ],
+   "pyq": "CSIR-NET December 2011"
+  },
+  {
+   "id": "n1t7q1",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "The energy levels of a particle in an infinite well of width L are",
+   "options": [
+    "n²h²/8mL²",
+    "−n²h²/8mL²",
+    "nh²/8mL²",
+    "n²h²/2mL²"
+   ],
+   "answer": 0,
+   "solution": [
+    "k = nπ/L and E = ħ²k²/2m = n²h²/8mL²."
+   ]
+  },
+  {
+   "id": "n1t7q2",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "The ground state energy of an electron in an infinite well of width 1 nm is about",
+   "options": [
+    "3.76 eV",
+    "0.376 eV",
+    "0.0376 eV",
+    "13.6 eV"
+   ],
+   "answer": 1,
+   "solution": [
+    "h²/8m₀ = 0.376 eV nm²."
+   ]
+  },
+  {
+   "id": "n1t7q3",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "The width of an infinite well is doubled. Its ground state energy becomes",
+   "options": [
+    "double",
+    "half",
+    "four times",
+    "one quarter"
+   ],
+   "answer": 3,
+   "solution": [
+    "E ∝ 1/L²."
+   ]
+  },
+  {
+   "id": "n1t7q4",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "The state n = 4 of an infinite well has how many zeros of ψ inside the well (not counting the walls)?",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "ψₙ has n − 1 nodes inside."
+   ]
+  },
+  {
+   "id": "n1t7q5",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "In the ground state of an infinite well from 0 to L, the probability of finding the particle between L/4 and 3L/4 is",
+   "options": [
+    "0.50",
+    "0.91",
+    "0.82",
+    "0.64"
+   ],
+   "answer": 2,
+   "solution": [
+    "P = 1/2 + 1/π = 0.818."
+   ]
+  },
+  {
+   "id": "n1t7q6",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "In the state n = 2 of a well from 0 to L, the probability density is zero at",
+   "options": [
+    "x = L/2",
+    "no point inside",
+    "x = L/4",
+    "x = 3L/4"
+   ],
+   "answer": 0,
+   "solution": [
+    "ψ₂ ∝ sin(2πx/L) = 0 at x = L/2."
+   ]
+  },
+  {
+   "id": "n1t7q7",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "The ratio of the gap (n = 2 to 3) to the gap (n = 1 to 2) in an infinite well is",
+   "options": [
+    "2 : 1",
+    "9 : 4",
+    "3 : 2",
+    "5 : 3"
+   ],
+   "answer": 3,
+   "solution": [
+    "(9 − 4) : (4 − 1) = 5 : 3."
+   ]
+  },
+  {
+   "id": "n1t7q8",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "The lowest energy of a trapped particle cannot be zero because",
+   "options": [
+    "the walls are hot",
+    "zero energy means zero momentum exactly, which the uncertainty principle does not allow in a finite region",
+    "the potential inside is not zero",
+    "the mass would be infinite"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δx ≤ L, so Δp cannot be zero."
+   ]
+  },
+  {
+   "id": "n1t7q9",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "The average position ⟨x⟩ in any state n of a well from 0 to L is",
+   "options": [
+    "L/2",
+    "L/n",
+    "L/2n",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "|ψₙ|² is symmetric about the middle."
+   ]
+  },
+  {
+   "id": "n1t7q10",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "What is the average momentum ⟨p⟩ in the state n of an infinite well?",
+   "options": [
+    "h/2L",
+    "nh/2L",
+    "nh/L",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "The standing wave is an equal mixture of +ħk and −ħk."
+   ]
+  },
+  {
+   "id": "n1t7q11",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "At an infinitely high wall, the correct conditions on ψ are",
+   "options": [
+    "dψ/dx = 0 only",
+    "ψ is a maximum",
+    "ψ = 0, while dψ/dx may be different from zero",
+    "ψ = 0 and dψ/dx = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "If both were zero, ψ would be zero everywhere.",
+    "For ψ₁ the slope at x = 0 is √(2/L) π/L."
+   ]
+  },
+  {
+   "id": "n1t7q12",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "A particle is in the ground state of an infinite well with walls at x = −a and x = a. The probability of finding it between −a/2 and a/2 is",
+   "options": [
+    "1/π",
+    "1/2 + 1/π",
+    "1/2 − 1/π",
+    "1/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "ψ = (1/√a) cos(πx/2a).",
+    "P = (1/a)∫cos²(πx/2a)dx from −a/2 to a/2 = 1/2 + 1/π."
+   ],
+   "pyq": "CSIR-NET December 2013"
+  },
+  {
+   "id": "n1t7q13",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "A particle in an infinite well of width L is in the state (3/5)φ₁ + (4/5)φ₂. The energy is measured on many identical systems. Which statement is correct?",
+   "options": [
+    "The results are E₁ with probability 3/5 and E₂ with probability 4/5",
+    "Every measurement gives 73π²ħ²/50mL²",
+    "The average is 73π²ħ²/50mL², but each single result is E₁ (probability 9/25) or E₂ (probability 16/25)",
+    "The average is 5π²ħ²/4mL²"
+   ],
+   "answer": 2,
+   "solution": [
+    "E₁ = π²ħ²/2mL² and E₂ = 4E₁.",
+    "⟨E⟩ = (9/25)E₁ + (16/25)(4E₁) = (73/25)E₁ = 73π²ħ²/50mL²."
+   ],
+   "pyq": "CSIR-NET June 2016"
+  },
+  {
+   "id": "n1t7q14",
+   "unit": "Unit 2",
+   "topic": 7,
+   "question": "Three non-interacting identical spin-½ particles are in a one-dimensional box with levels n²ε (n = 1, 2, 3, …). The two lowest total energies are",
+   "options": [
+    "6ε and 9ε",
+    "3ε and 6ε",
+    "3ε and 9ε",
+    "6ε and 11ε"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each level holds two particles. Lowest: 1 + 1 + 4 = 6.",
+    "Next: one particle from n = 1 goes to n = 2: 1 + 4 + 4 = 9. (1 + 1 + 9 = 11 is higher.)"
+   ],
+   "pyq": "CSIR-NET December 2018"
+  },
+  {
+   "id": "n1t8q1",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "A particle of energy E meets a step of height V₀ < E. Which statement is correct?",
+   "options": [
+    "It is always reflected",
+    "It may be reflected, although classically it would always pass",
+    "It is always transmitted",
+    "It is transmitted with a larger kinetic energy"
+   ],
+   "answer": 1,
+   "solution": [
+    "Any sudden change of k reflects part of the wave."
+   ]
+  },
+  {
+   "id": "n1t8q2",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "The reflection probability at a step, with wave numbers k₁ before and k₂ after it, is",
+   "options": [
+    "(k₂/k₁)²",
+    "(k₁ − k₂)/(k₁ + k₂)",
+    "4k₁k₂/(k₁ + k₂)²",
+    "((k₁ − k₂)/(k₁ + k₂))²"
+   ],
+   "answer": 3,
+   "solution": [
+    "It follows from matching ψ and dψ/dx at the step."
+   ]
+  },
+  {
+   "id": "n1t8q3",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "The transmission probability at a step with E > V₀ is",
+   "options": [
+    "2k₁/(k₁ + k₂)",
+    "4k₁²/(k₁ + k₂)²",
+    "4k₁k₂/(k₁ + k₂)²",
+    "((k₁ − k₂)/(k₁ + k₂))²"
+   ],
+   "answer": 2,
+   "solution": [
+    "T = (k₂/k₁)|C/A|² with C/A = 2k₁/(k₁ + k₂), and R + T = 1."
+   ]
+  },
+  {
+   "id": "n1t8q4",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "For E < V₀ at a potential step, the reflection probability is",
+   "options": [
+    "1",
+    "e^{−2αa}",
+    "1 − E/V₀",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "ψ enters a little way but no steady current flows in the step region."
+   ]
+  },
+  {
+   "id": "n1t8q5",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "For E < V₀, inside the step the wave function",
+   "options": [
+    "is a travelling wave",
+    "grows exponentially",
+    "falls exponentially",
+    "is exactly zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "ψ = Ce^{−αx}, α = √(2m(V₀ − E))/ħ."
+   ]
+  },
+  {
+   "id": "n1t8q6",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "A particle has E = (4/3)V₀ at a step. The ratio k₂/k₁ and the value of R are",
+   "options": [
+    "1/2 and 1/9",
+    "1/2 and 1/3",
+    "3/4 and 1/49",
+    "1/4 and 9/25"
+   ],
+   "answer": 0,
+   "solution": [
+    "k₂/k₁ = √((E − V₀)/E) = √(1/4) = 1/2.",
+    "R = ((1 − ½)/(1 + ½))² = 1/9."
+   ]
+  },
+  {
+   "id": "n1t8q7",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "For an electron 1 eV below the top of a step, 1/α is about",
+   "options": [
+    "1.95 nm",
+    "0.195 nm",
+    "0.0381 nm",
+    "5.12 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "α = √(1/0.0381) = 5.12 nm⁻¹, so 1/α = 0.195 nm."
+   ]
+  },
+  {
+   "id": "n1t8q8",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "When E is made much larger than V₀, the reflection at a step",
+   "options": [
+    "tends to 1/2",
+    "tends to one",
+    "does not change",
+    "tends to zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "k₂ → k₁, so R → 0: the classical result returns."
+   ]
+  },
+  {
+   "id": "n1t8q9",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "A particle moves off a downward step (the potential falls by V₀). Quantum mechanics says that",
+   "options": [
+    "part of the wave is still reflected",
+    "all of it is reflected",
+    "there is no reflection",
+    "its energy E increases"
+   ],
+   "answer": 0,
+   "solution": [
+    "R depends only on (k₁ − k₂)², whichever is larger."
+   ]
+  },
+  {
+   "id": "n1t8q10",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "At a finite step, which quantities must be continuous?",
+   "options": [
+    "dψ/dx only",
+    "ψ and dψ/dx",
+    "d²ψ/dx² only",
+    "ψ only"
+   ],
+   "answer": 1,
+   "solution": [
+    "d²ψ/dx² jumps with V, but it stays finite, so dψ/dx and ψ are continuous."
+   ]
+  },
+  {
+   "id": "n1t8q11",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "A beam with E < V₀ meets a step at x = 0. Inside the step ψ ∝ e^{−αx}. At which x is the probability density 1/e of its value at x = 0?",
+   "options": [
+    "2/α",
+    "1/α",
+    "1/(2α)",
+    "1/(4α)"
+   ],
+   "answer": 2,
+   "solution": [
+    "|ψ|² ∝ e^{−2αx} = e^{−1} when x = 1/(2α)."
+   ],
+   "pyq": "GATE 2016"
+  },
+  {
+   "id": "n1t8q12",
+   "unit": "Unit 2",
+   "topic": 8,
+   "question": "A particle of energy 1 eV meets a step of height 0.75 eV. The reflection probability is about",
+   "options": [
+    "0.33",
+    "0.25",
+    "0.75",
+    "0.11"
+   ],
+   "answer": 3,
+   "solution": [
+    "k₂/k₁ = √(0.25/1) = 0.5.",
+    "R = (0.5/1.5)² = 0.11."
+   ],
+   "pyq": "GATE 2017"
+  },
+  {
+   "id": "n1t9q1",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "Tunnelling means that a particle",
+   "options": [
+    "gains energy in the barrier",
+    "passes through a barrier that is higher than its energy",
+    "climbs over a barrier by heating",
+    "breaks the barrier"
+   ],
+   "answer": 1,
+   "solution": [
+    "ψ does not vanish at once inside the barrier, so it reaches the other side."
+   ]
+  },
+  {
+   "id": "n1t9q2",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "For a thick barrier of width a, the transmission probability varies as",
+   "options": [
+    "e^{+2αa}",
+    "e^{−αa²}",
+    "e^{−2αa}",
+    "1/a²"
+   ],
+   "answer": 2,
+   "solution": [
+    "α = √(2m(V₀ − E))/ħ and T ≈ 16(E/V₀)(1 − E/V₀)e^{−2αa}."
+   ]
+  },
+  {
+   "id": "n1t9q3",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "For a thick barrier T = 10⁻⁴. If the width is doubled, T becomes roughly",
+   "options": [
+    "10⁻⁸",
+    "5 × 10⁻⁵",
+    "10⁻⁵",
+    "10⁻¹⁶"
+   ],
+   "answer": 0,
+   "solution": [
+    "T ≈ e^{−2αa}. Doubling a squares the exponential (leaving out the factor in front)."
+   ]
+  },
+  {
+   "id": "n1t9q4",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "Under the same conditions, which particle tunnels most easily?",
+   "options": [
+    "Proton",
+    "α particle",
+    "Neutron",
+    "Electron"
+   ],
+   "answer": 3,
+   "solution": [
+    "α ∝ √m, so the lightest particle has the largest T."
+   ]
+  },
+  {
+   "id": "n1t9q5",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "The energy of a particle after tunnelling through a barrier, compared with its energy before, is",
+   "options": [
+    "smaller by V₀",
+    "larger by V₀",
+    "the same",
+    "half"
+   ],
+   "answer": 2,
+   "solution": [
+    "The potential does not depend on time, so E is conserved. Only the amplitude is smaller."
+   ]
+  },
+  {
+   "id": "n1t9q6",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "For E > V₀ at a rectangular barrier of width a, T = 1 when",
+   "options": [
+    "k₁ = k₂/2",
+    "k₂a = (n + ½)π",
+    "a = 0.1 nm, always",
+    "k₂a = nπ"
+   ],
+   "answer": 3,
+   "solution": [
+    "T = 1/[1 + V₀² sin²(k₂a)/4E(E − V₀)] = 1 when sin k₂a = 0."
+   ]
+  },
+  {
+   "id": "n1t9q7",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "In a scanning tunnelling microscope the image is formed from",
+   "options": [
+    "the tunnelling current between a sharp tip and the surface",
+    "X-rays scattered by the atoms",
+    "light reflected by the surface",
+    "the weight of the atoms"
+   ],
+   "answer": 0,
+   "solution": [
+    "The current falls exponentially with the gap, so it is very sensitive to height."
+   ]
+  },
+  {
+   "id": "n1t9q8",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "With a work function of 4.5 eV, moving the STM tip away by 0.1 nm changes the current by a factor of about",
+   "options": [
+    "1/100",
+    "1/9",
+    "1/2",
+    "9/10"
+   ],
+   "answer": 1,
+   "solution": [
+    "α = √(4.5/0.0381) = 10.9 nm⁻¹; e^{−2 × 10.9 × 0.1} = 0.11."
+   ]
+  },
+  {
+   "id": "n1t9q9",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "Which of the following is not explained by tunnelling?",
+   "options": [
+    "Field emission of electrons",
+    "The photoelectric effect",
+    "The tunnel diode",
+    "α decay"
+   ],
+   "answer": 1,
+   "solution": [
+    "In the photoelectric effect a photon gives the electron enough energy to go over the barrier."
+   ]
+  },
+  {
+   "id": "n1t9q10",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "Inside a barrier with E < V₀, a finite width a, the general solution is",
+   "options": [
+    "zero",
+    "Ce^{−αx} only, exactly",
+    "Ce^{αx} + De^{−αx}",
+    "A sin kx + B cos kx"
+   ],
+   "answer": 2,
+   "solution": [
+    "Because the barrier ends at x = a, both exponentials are allowed."
+   ]
+  },
+  {
+   "id": "n1t9q11",
+   "unit": "Unit 2",
+   "topic": 9,
+   "question": "Two barriers A and B have the same width b. Their heights are V₀ (A) and 2V₀ (B). A particle of energy V₀/100 meets each. T_A/T_B is about",
+   "options": [
+    "exp[(√1.99 − √0.99) √(8mV₀b²/ħ²)]",
+    "exp[(√2.99 − √0.99) √(8mV₀b²/ħ²)]",
+    "exp[(√1.98 − √0.98) √(8mV₀b²/ħ²)]",
+    "exp[(√2.98 − √0.98) √(8mV₀b²/ħ²)]"
+   ],
+   "answer": 0,
+   "solution": [
+    "T ≈ exp[−2b√(2m(V − E))/ħ].",
+    "V − E = 0.99V₀ for A and 1.99V₀ for B, and 2b√(2mV₀)/ħ = √(8mV₀b²/ħ²)."
+   ],
+   "pyq": "CSIR-NET June 2017"
+  },
+  {
+   "id": "n1t10q1",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The ground state energy of a particle in a cubic box of side L is",
+   "options": [
+    "3h²/8mL²",
+    "h²/4mL²",
+    "h²/8mL²",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "nₓ = n_y = n_z = 1 gives 1 + 1 + 1 = 3."
+   ]
+  },
+  {
+   "id": "n1t10q2",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The degeneracy of the first excited level of a cubic box (without spin) is",
+   "options": [
+    "2",
+    "3",
+    "6",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "(2,1,1), (1,2,1), (1,1,2) all have 6h²/8mL²."
+   ]
+  },
+  {
+   "id": "n1t10q3",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The level (1,2,3) of a cubic box has degeneracy",
+   "options": [
+    "8",
+    "3",
+    "1",
+    "6"
+   ],
+   "answer": 3,
+   "solution": [
+    "Three different numbers can be arranged in 3! = 6 ways."
+   ]
+  },
+  {
+   "id": "n1t10q4",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The energy of the first excited level divided by the ground state energy of a cubic box is",
+   "options": [
+    "1.5",
+    "3",
+    "2",
+    "4"
+   ],
+   "answer": 2,
+   "solution": [
+    "6/3 = 2."
+   ]
+  },
+  {
+   "id": "n1t10q5",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "A cubic dot is changed to a box with three unequal sides. The first excited level",
+   "options": [
+    "disappears",
+    "stays threefold degenerate",
+    "splits into three levels",
+    "becomes the ground state"
+   ],
+   "answer": 2,
+   "solution": [
+    "Without the symmetry, (2,1,1), (1,2,1) and (1,1,2) have different energies."
+   ]
+  },
+  {
+   "id": "n1t10q6",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "Quantum dots are called artificial atoms because",
+   "options": [
+    "they contain only one atom",
+    "they have separate energy levels",
+    "they have a nucleus at the centre",
+    "they are radioactive"
+   ],
+   "answer": 1,
+   "solution": [
+    "Confinement in three directions gives sharp levels, as in an atom."
+   ]
+  },
+  {
+   "id": "n1t10q7",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The ground state energy of a GaAs (m* = 0.067 m₀) cube of side 7 nm is about",
+   "options": [
+    "0.11 eV",
+    "0.69 eV",
+    "0.023 eV",
+    "0.34 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "3 × 0.376/(0.067 × 49) = 0.344 eV."
+   ]
+  },
+  {
+   "id": "n1t10q8",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The number of free directions of an electron in a nanodot is",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is confined along x, y and z. That is why it is a zero-dimensional system."
+   ]
+  },
+  {
+   "id": "n1t10q9",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The wave function of the state (1,1,1) in a cube of side L is largest at",
+   "options": [
+    "the edges",
+    "the centre of the cube",
+    "the centre of each face",
+    "the corners"
+   ],
+   "answer": 1,
+   "solution": [
+    "sin(πx/L) is largest at x = L/2, and the same holds for y and z."
+   ]
+  },
+  {
+   "id": "n1t10q10",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The level with nₓ² + n_y² + n_z² = 12 in a cube has degeneracy",
+   "options": [
+    "1",
+    "4",
+    "6",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only (2,2,2) gives 12."
+   ]
+  },
+  {
+   "id": "n1t10q11",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "A particle in a cubic box of side a has energy 14π²ħ²/2ma². Its quantum numbers are some arrangement of",
+   "options": [
+    "(1, 1, 4)",
+    "(1, 3, 3)",
+    "(2, 2, 2)",
+    "(1, 2, 3)"
+   ],
+   "answer": 3,
+   "solution": [
+    "nₓ² + n_y² + n_z² = 14 = 1 + 4 + 9."
+   ],
+   "pyq": "CSIR-NET June 2012"
+  },
+  {
+   "id": "n1t10q12",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "A box has sides L, L and L/2. The ratio of the first excited energy to the ground state energy is",
+   "options": [
+    "4 : 1",
+    "4 : 3",
+    "3 : 2",
+    "2 : 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "E ∝ nₓ² + n_y² + 4n_z². Ground: 1 + 1 + 4 = 6.",
+    "First excited: 4 + 1 + 4 = 9. Ratio 9 : 6 = 3 : 2."
+   ],
+   "pyq": "CSIR-NET June 2015"
+  },
+  {
+   "id": "n1t10q13",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "For a particle in a cubic box, how many states have energy 9 in units of π²ħ²/2mL²?",
+   "options": [
+    "6",
+    "3",
+    "4",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "9 = 4 + 4 + 1: (2,2,1), (2,1,2), (1,2,2)."
+   ],
+   "pyq": "CSIR-NET June 2018"
+  },
+  {
+   "id": "n1t10q14",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The degeneracy of the level 27h²/8mL² of a particle in a cubic box is",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "answer": 2,
+   "solution": [
+    "27 = 9 + 9 + 9 gives 1 state; 27 = 25 + 1 + 1 gives 3 states."
+   ],
+   "pyq": "CSIR-NET December 2019 (Chemical Sciences)"
+  },
+  {
+   "id": "n1t10q15",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "Let ψ_{abc} be the states of a particle in a cubic box. Which combination is an energy eigenfunction?",
+   "options": [
+    "ψ₁₂₃ − ψ₃₁₂",
+    "ψ₂₁₂ − ψ₁₁₃",
+    "ψ₁₂₁ − ψ₁₂₂",
+    "ψ₁₁₁ − ψ₂₂₂"
+   ],
+   "answer": 0,
+   "solution": [
+    "A combination is an eigenfunction only if all its parts have the same energy.",
+    "1 + 4 + 9 = 9 + 1 + 4 = 14. The others mix 3 with 12, 6 with 9, and 9 with 11."
+   ],
+   "pyq": "CSIR-NET September 2022 (Chemical Sciences)"
+  },
+  {
+   "id": "n1t11q1",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "In a nanosheet the electron is free to move in",
+   "options": [
+    "1 direction",
+    "no direction",
+    "2 directions",
+    "3 directions"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is confined only across the thickness."
+   ]
+  },
+  {
+   "id": "n1t11q2",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The energy of an electron in a sheet of thickness t is",
+   "options": [
+    "n²h²/8mt² + ħ²(kₓ² + k_y²)/2m",
+    "ħ²(kₓ² + k_y² + k_z²)/2m",
+    "(nₓ² + n_y²)h²/8mt² + ħ²k_z²/2m",
+    "n²h²/8mt²"
+   ],
+   "answer": 0,
+   "solution": [
+    "One quantised direction and two free ones."
+   ]
+  },
+  {
+   "id": "n1t11q3",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The gap between the edges of the first and second sub-bands of a sheet is",
+   "options": [
+    "2h²/8mt²",
+    "4h²/8mt²",
+    "h²/8mt²",
+    "3h²/8mt²"
+   ],
+   "answer": 3,
+   "solution": [
+    "(4 − 1)E₁ = 3E₁."
+   ]
+  },
+  {
+   "id": "n1t11q4",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The thickness of a nanosheet is made half. Its sub-band gap becomes",
+   "options": [
+    "2 times larger",
+    "4 times larger",
+    "half",
+    "one quarter"
+   ],
+   "answer": 1,
+   "solution": [
+    "Gap ∝ 1/t²."
+   ]
+  },
+  {
+   "id": "n1t11q5",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "For a GaAs sheet (m* = 0.067 m₀) 5 nm thick, E₁ is about",
+   "options": [
+    "0.075 eV",
+    "0.015 eV",
+    "1.1 eV",
+    "0.22 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.376/(0.067 × 25) = 0.224 eV."
+   ]
+  },
+  {
+   "id": "n1t11q6",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "A sheet behaves as truly two-dimensional when",
+   "options": [
+    "3h²/8m*t² is much larger than k_BT",
+    "3h²/8m*t² is much smaller than k_BT",
+    "its area is very small",
+    "its thickness is zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "Then the electrons stay in the lowest sub-band."
+   ]
+  },
+  {
+   "id": "n1t11q7",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "For a fixed n, the energy of an electron in a sheet plotted against k in the plane is",
+   "options": [
+    "an exponential",
+    "a parabola",
+    "a horizontal line",
+    "a straight line"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = Eₙ + ħ²k²/2m."
+   ]
+  },
+  {
+   "id": "n1t11q8",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "At the same thickness, which electron shows the largest sub-band gap?",
+   "options": [
+    "One with a large effective mass",
+    "All show the same gap",
+    "One with a small effective mass",
+    "One with zero charge"
+   ],
+   "answer": 2,
+   "solution": [
+    "Gap ∝ 1/m*."
+   ]
+  },
+  {
+   "id": "n1t11q9",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "Two states of a sheet have the same total energy: one with n = 1 and wave number k, the other with n = 2 and k = 0. Then ħ²k²/2m equals",
+   "options": [
+    "E₁",
+    "3E₁",
+    "2E₁",
+    "4E₁"
+   ],
+   "answer": 1,
+   "solution": [
+    "E₁ + ħ²k²/2m = 4E₁."
+   ]
+  },
+  {
+   "id": "n1t11q10",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "A quantum corral, made of a ring of atoms on a copper surface, shows",
+   "options": [
+    "standing waves of the surface electrons",
+    "nuclear reactions",
+    "the orbits of planets",
+    "bulk sound waves"
+   ],
+   "answer": 0,
+   "solution": [
+    "The ring traps electrons that move in the 2D surface, and the STM shows their standing waves."
+   ]
+  },
+  {
+   "id": "n1t11q11",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The probability density of an electron in the first sub-band of a sheet from z = 0 to z = t is largest at",
+   "options": [
+    "z = t",
+    "z = t/4",
+    "z = t/2",
+    "z = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "|ψ|² ∝ sin²(πz/t)."
+   ]
+  },
+  {
+   "id": "n1t12q1",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "In a nanowire the electron is confined in",
+   "options": [
+    "3 directions",
+    "no direction",
+    "2 directions",
+    "1 direction"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is free only along the wire."
+   ]
+  },
+  {
+   "id": "n1t12q2",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "The lowest energy of an electron in a square wire of side t (with kₓ = 0) is",
+   "options": [
+    "0",
+    "h²/4mt²",
+    "h²/8mt²",
+    "3h²/8mt²"
+   ],
+   "answer": 1,
+   "solution": [
+    "(1 + 1)h²/8mt² = h²/4mt²."
+   ]
+  },
+  {
+   "id": "n1t12q3",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "For a square wire the second sub-band edge has degeneracy",
+   "options": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 3,
+   "solution": [
+    "(1,2) and (2,1) have the same energy 5h²/8mt²."
+   ]
+  },
+  {
+   "id": "n1t12q4",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "For the same small dimension, the lowest energies of sheet, wire and dot are in the ratio",
+   "options": [
+    "1 : 2 : 3",
+    "1 : 1 : 1",
+    "3 : 2 : 1",
+    "1 : 4 : 9"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each confined direction adds h²/8mt²."
+   ]
+  },
+  {
+   "id": "n1t12q5",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "A nanobelt differs from a square nanowire because its cross-section is",
+   "options": [
+    "rectangular with very different sides",
+    "a triangle",
+    "circular",
+    "a hollow ring"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is a flat ribbon."
+   ]
+  },
+  {
+   "id": "n1t12q6",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "If one side of the cross-section of a nanowire is made very large, the wire becomes",
+   "options": [
+    "a bulk crystal",
+    "a nanosheet",
+    "a nanodot",
+    "a nanotube"
+   ],
+   "answer": 1,
+   "solution": [
+    "That direction becomes free, so two directions are free."
+   ]
+  },
+  {
+   "id": "n1t12q7",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "If a nanorod is made very short, it becomes",
+   "options": [
+    "a longer wire",
+    "a nanosheet",
+    "a nanodot",
+    "a bulk crystal"
+   ],
+   "answer": 2,
+   "solution": [
+    "The last free direction is confined too."
+   ]
+  },
+  {
+   "id": "n1t12q8",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "A square GaAs wire (m* = 0.067 m₀) has side 10 nm. The lowest sub-band edge is about",
+   "options": [
+    "11 meV",
+    "56 meV",
+    "168 meV",
+    "112 meV"
+   ],
+   "answer": 3,
+   "solution": [
+    "2 × 0.376/(0.067 × 100) = 0.112 eV."
+   ]
+  },
+  {
+   "id": "n1t12q9",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "In a wire with t_y = 2t_z, the sub-band next above (1,1) is",
+   "options": [
+    "(n_y, n_z) = (3,3)",
+    "(n_y, n_z) = (2,2)",
+    "(n_y, n_z) = (2,1)",
+    "(n_y, n_z) = (1,2)"
+   ],
+   "answer": 2,
+   "solution": [
+    "E ∝ n_y²/4 + n_z². (1,1): 1.25; (2,1): 2; (1,2): 4.25."
+   ]
+  },
+  {
+   "id": "n1t12q10",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "In a wire with t_y = 2t_z, the ratio of the energies of (2,1) and (1,1) at kₓ = 0 is",
+   "options": [
+    "1.25",
+    "4",
+    "2.5",
+    "1.6"
+   ],
+   "answer": 3,
+   "solution": [
+    "(4/4 + 1)/(1/4 + 1) = 2/1.25 = 1.6."
+   ]
+  },
+  {
+   "id": "n1t12q11",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "The group velocity of an electron with wave number kₓ in a sub-band of a wire is",
+   "options": [
+    "h/8m*t",
+    "ħkₓ/m*",
+    "zero",
+    "ħkₓ/2m*"
+   ],
+   "answer": 1,
+   "solution": [
+    "v = (1/ħ)dE/dkₓ, and the sub-band edge does not depend on kₓ."
+   ]
+  },
+  {
+   "id": "n1t13q1",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "An exciton is a bound pair of",
+   "options": [
+    "an electron and a proton",
+    "two electrons",
+    "an electron and a hole",
+    "two holes"
+   ],
+   "answer": 2,
+   "solution": [
+    "The electron and the hole attract like the two charges in hydrogen."
+   ]
+  },
+  {
+   "id": "n1t13q2",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "The reduced mass of an electron (mₑ*) and a hole (m_h*) is",
+   "options": [
+    "mₑ*m_h*/(mₑ* + m_h*)",
+    "(mₑ* + m_h*)/2",
+    "√(mₑ*m_h*)",
+    "mₑ* + m_h*"
+   ],
+   "answer": 0,
+   "solution": [
+    "1/μ = 1/mₑ* + 1/m_h*."
+   ]
+  },
+  {
+   "id": "n1t13q3",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "The exciton radius is related to the Bohr radius a₀ by",
+   "options": [
+    "a₀/ε_r",
+    "a₀ ε_r (m₀/μ)",
+    "a₀ μ/(m₀ε_r)",
+    "a₀ ε_r² (m₀/μ)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Replace m₀ by μ and e² by e²/ε_r in Bohr’s formula."
+   ]
+  },
+  {
+   "id": "n1t13q4",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "The exciton binding energy is related to 13.6 eV by",
+   "options": [
+    "13.6 (m₀/μ)/ε_r²",
+    "13.6 ε_r²(μ/m₀)",
+    "13.6 (μ/m₀)/ε_r",
+    "13.6 (μ/m₀)/ε_r²"
+   ],
+   "answer": 3,
+   "solution": [
+    "E ∝ mass × (charge²)², and e² → e²/ε_r."
+   ]
+  },
+  {
+   "id": "n1t13q5",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "With μ = 0.10 m₀ and ε_r = 10 the exciton radius is about",
+   "options": [
+    "5.3 nm",
+    "0.53 nm",
+    "53 nm",
+    "0.053 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "0.053 × 10/0.10 = 5.3 nm."
+   ]
+  },
+  {
+   "id": "n1t13q6",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "With μ = 0.10 m₀ and ε_r = 10 the binding energy is about",
+   "options": [
+    "1.4 eV",
+    "14 meV",
+    "136 meV",
+    "1.4 meV"
+   ],
+   "answer": 1,
+   "solution": [
+    "13.6 × 0.10/100 = 0.0136 eV."
+   ]
+  },
+  {
+   "id": "n1t13q7",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "A Frenkel exciton, compared with a Mott–Wannier exciton, is",
+   "options": [
+    "larger and more weakly bound",
+    "the same in every way",
+    "larger and more strongly bound",
+    "smaller and more strongly bound"
+   ],
+   "answer": 3,
+   "solution": [
+    "It forms in materials with a small dielectric constant and stays within about one unit cell."
+   ]
+  },
+  {
+   "id": "n1t13q8",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "Strong confinement occurs when the radius R of the nanoparticle is",
+   "options": [
+    "larger than 1 μm",
+    "equal to the wavelength of visible light",
+    "smaller than the exciton radius",
+    "much larger than the exciton radius"
+   ],
+   "answer": 2,
+   "solution": [
+    "Then the walls, not the attraction, decide the motion of electron and hole."
+   ]
+  },
+  {
+   "id": "n1t13q9",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "The photon energy needed to create an exciton in a bulk semiconductor is",
+   "options": [
+    "exactly twice the band gap",
+    "slightly less than the band gap",
+    "slightly more than the band gap",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = E_g − E_b."
+   ]
+  },
+  {
+   "id": "n1t13q10",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "In bulk GaAs (binding energy about 5 meV) excitons are hard to see at room temperature because",
+   "options": [
+    "electrons have no charge in GaAs",
+    "holes do not exist at room temperature",
+    "k_BT is about 26 meV, enough to break them",
+    "GaAs has no band gap"
+   ],
+   "answer": 2,
+   "solution": [
+    "The thermal energy is about five times the binding energy."
+   ]
+  },
+  {
+   "id": "n1t13q11",
+   "unit": "Unit 3",
+   "topic": 13,
+   "question": "CdS has an exciton radius of about 2–3 nm and GaAs about 12 nm. For particles of radius 8 nm",
+   "options": [
+    "neither shows any confinement",
+    "both show strong confinement",
+    "CdS shows strong confinement and GaAs weak confinement",
+    "GaAs shows strong confinement and CdS weak confinement"
+   ],
+   "answer": 3,
+   "solution": [
+    "8 nm is smaller than 12 nm but about three times larger than the CdS exciton."
+   ]
+  },
+  {
+   "id": "n1t14q1",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "When the size of a semiconductor crystal is reduced to a few nanometres, its band gap",
+   "options": [
+    "increases",
+    "stays the same",
+    "decreases",
+    "becomes zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "The confinement energy of electron and hole adds to the gap."
+   ]
+  },
+  {
+   "id": "n1t14q2",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "The confinement term in the band gap of a dot of radius r varies as",
+   "options": [
+    "r²",
+    "1/r²",
+    "1/r³",
+    "1/r"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is h²/8μr², as for a particle in a box."
+   ]
+  },
+  {
+   "id": "n1t14q3",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "The electron–hole attraction term in the band gap of a dot of radius r varies as",
+   "options": [
+    "1/r², and it lowers the gap",
+    "r, and it raises the gap",
+    "1/r, and it lowers the gap",
+    "1/r, and it raises the gap"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is −1.8e²/4πε₀ε_r r."
+   ]
+  },
+  {
+   "id": "n1t14q4",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "Two bottles hold CdSe quantum dots of radius 2 nm and 4 nm under an ultraviolet lamp. Which is correct?",
+   "options": [
+    "The 4 nm dots give out light nearer to blue",
+    "Neither gives out light",
+    "Both give out the same colour",
+    "The 2 nm dots give out light nearer to blue"
+   ],
+   "answer": 3,
+   "solution": [
+    "Smaller dots have a larger gap and so a shorter wavelength."
+   ]
+  },
+  {
+   "id": "n1t14q5",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "The band gap of a dot is 2.48 eV. It gives out light of wavelength about",
+   "options": [
+    "620 nm",
+    "500 nm",
+    "400 nm",
+    "310 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "1240/2.48 = 500 nm."
+   ]
+  },
+  {
+   "id": "n1t14q6",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "In Table 5.2 of the book, the gap of CuAlO₂ particles changes from bulk to 10 nm by",
+   "options": [
+    "+3.94 eV",
+    "−0.60 eV",
+    "+0.60 eV",
+    "+0.06 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "3.94 − 3.34 = 0.60 eV."
+   ]
+  },
+  {
+   "id": "n1t14q7",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "Blue shift of the absorption edge means that",
+   "options": [
+    "absorption starts at a lower energy",
+    "the crystal emits only blue light",
+    "the crystal always looks blue",
+    "absorption starts at a shorter wavelength"
+   ],
+   "answer": 3,
+   "solution": [
+    "A larger gap means higher photon energy, so shorter wavelength."
+   ]
+  },
+  {
+   "id": "n1t14q8",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "The radius of a dot is halved. The confinement term and the attraction term become respectively",
+   "options": [
+    "4 times and 2 times larger",
+    "2 times and 4 times larger",
+    "4 times and 4 times larger",
+    "2 times and 2 times larger"
+   ],
+   "answer": 0,
+   "solution": [
+    "1/r² and 1/r."
+   ]
+  },
+  {
+   "id": "n1t14q9",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "For the same radius, the largest increase of the gap by confinement is expected in a material with",
+   "options": [
+    "a large bulk gap",
+    "a small reduced mass",
+    "a heavy electron and a heavy hole",
+    "a large reduced mass"
+   ],
+   "answer": 1,
+   "solution": [
+    "The term h²/8μr² is large when μ is small."
+   ]
+  },
+  {
+   "id": "n1t14q10",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "The model with infinitely high walls gives, for dots smaller than about 2 nm,",
+   "options": [
+    "too large a gap, because real wave functions leak out",
+    "exactly the measured gap",
+    "a negative gap",
+    "too small a gap, because electrons are heavy"
+   ],
+   "answer": 0,
+   "solution": [
+    "Leaking makes the effective box larger and lowers the confinement energy."
+   ]
+  },
+  {
+   "id": "n1t14q11",
+   "unit": "Unit 3",
+   "topic": 14,
+   "question": "h²/8μr² for μ = 0.10 m₀ and r = 2 nm is about",
+   "options": [
+    "0.094 eV",
+    "0.19 eV",
+    "1.9 eV",
+    "0.94 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.376/(0.10 × 4) = 0.94 eV."
+   ]
+  },
+  {
+   "id": "n1t15q1",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "The density of states ρ(E) is defined so that ρ(E)dE is",
+   "options": [
+    "the number of electrons below E",
+    "the energy of each state",
+    "the probability that a state is full",
+    "the number of states between E and E + dE"
+   ],
+   "answer": 3,
+   "solution": [
+    "Whether the states are occupied is given by f(E), not by ρ(E)."
+   ]
+  },
+  {
+   "id": "n1t15q2",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "The density of states of a zero-dimensional system is",
+   "options": [
+    "proportional to √E",
+    "proportional to 1/√E",
+    "a set of sharp lines (delta functions)",
+    "a constant"
+   ],
+   "answer": 2,
+   "solution": [
+    "All three directions are quantised, so only separate energies exist."
+   ]
+  },
+  {
+   "id": "n1t15q3",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "For free electrons moving in d dimensions, ρ(E) is proportional to",
+   "options": [
+    "E^(1 − d/2)",
+    "E^(d/2 − 1)",
+    "E^(d/2)",
+    "E^(d − 1)"
+   ],
+   "answer": 1,
+   "solution": [
+    "N ∝ k^d ∝ E^(d/2), and ρ = dN/dE."
+   ]
+  },
+  {
+   "id": "n1t15q4",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "The density of states of a one-dimensional free electron system near the bottom of the band varies as",
+   "options": [
+    "E^(−1/2)",
+    "E^(−1)",
+    "E^(1/2)",
+    "E⁰"
+   ],
+   "answer": 0,
+   "solution": [
+    "d = 1 gives E^(1/2 − 1)."
+   ]
+  },
+  {
+   "id": "n1t15q5",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "At any temperature above zero, the Fermi function at E = E_F is",
+   "options": [
+    "1",
+    "1/e",
+    "0",
+    "1/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "1/(1 + e⁰) = 1/2."
+   ]
+  },
+  {
+   "id": "n1t15q6",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "In ρ₀D = Σ 2δ(E − Eᵢ), the factor 2 comes from",
+   "options": [
+    "electrons and holes",
+    "the two walls of the box",
+    "the two spin states",
+    "positive and negative k"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each orbital state holds one electron of each spin."
+   ]
+  },
+  {
+   "id": "n1t15q7",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "The integral of 2δ(E − E₁) over an energy range that contains E₁ is",
+   "options": [
+    "infinite",
+    "2",
+    "0",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "∫δ(E − E₁)dE = 1."
+   ]
+  },
+  {
+   "id": "n1t15q8",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "How many electrons can the first two energy levels of a cubic dot hold?",
+   "options": [
+    "8",
+    "10",
+    "2",
+    "4"
+   ],
+   "answer": 0,
+   "solution": [
+    "(1,1,1) holds 2 and the threefold level holds 6."
+   ]
+  },
+  {
+   "id": "n1t15q9",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "At 300 K (k_BT = 0.0259 eV), the probability that a state 0.10 eV above E_F is occupied is about",
+   "options": [
+    "0.98",
+    "0.5",
+    "0.02",
+    "0.10"
+   ],
+   "answer": 2,
+   "solution": [
+    "1/(1 + e^{3.87}) = 0.020."
+   ]
+  },
+  {
+   "id": "n1t15q10",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "Light from a quantum dot has a narrow range of colour because",
+   "options": [
+    "its density of states is constant",
+    "its density of states is made of sharp lines",
+    "it has a very large surface",
+    "it contains no electrons"
+   ],
+   "answer": 1,
+   "solution": [
+    "The jumps are between separate levels."
+   ]
+  },
+  {
+   "id": "n1t15q11",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "The number of states N(E) up to energy E in a quantum dot, plotted against E, is",
+   "options": [
+    "a parabola",
+    "a straight line",
+    "an exponential",
+    "a staircase"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is the integral of a set of delta functions."
+   ]
+  },
+  {
+   "id": "n1t15q12",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "In d dimensions a system has ε(k) = Ak^s, with A and s positive. Its density of states varies as",
+   "options": [
+    "ε^(d/s − 1)",
+    "ε^(d/s + 1)",
+    "ε^(s/d + 1)",
+    "ε^(s/d − 1)"
+   ],
+   "answer": 0,
+   "solution": [
+    "N ∝ k^d ∝ ε^(d/s), so dN/dε ∝ ε^(d/s − 1).",
+    "Check: d = 3, s = 2 gives √ε."
+   ],
+   "pyq": "CSIR-NET June 2012"
+  },
+  {
+   "id": "n1t15q13",
+   "unit": "Unit 4",
+   "topic": 15,
+   "question": "A one-dimensional crystal has E = E₀ − 2t cos ka. Its density of states is proportional to",
+   "options": [
+    "1/√(4t² − (E − E₀)²)",
+    "a constant",
+    "√(4t² − (E − E₀)²)",
+    "1/(E − E₀)"
+   ],
+   "answer": 0,
+   "solution": [
+    "ρ ∝ 1/|dE/dk| = 1/(2ta|sin ka|).",
+    "2t|sin ka| = √(4t² − (E − E₀)²)."
+   ],
+   "pyq": "CSIR-NET December 2017"
+  },
+  {
+   "id": "n1t16q1",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "For free electrons in two dimensions the density of states is",
+   "options": [
+    "proportional to √E",
+    "proportional to E",
+    "proportional to 1/√E",
+    "independent of energy"
+   ],
+   "answer": 3,
+   "solution": [
+    "N ∝ k² ∝ E, so dN/dE is constant."
+   ]
+  },
+  {
+   "id": "n1t16q2",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "With spin included, the 2D density of states per unit area is",
+   "options": [
+    "m/π²ħ²",
+    "m/πħ²",
+    "m/2πħ²",
+    "2m/πħ"
+   ],
+   "answer": 1,
+   "solution": [
+    "N/L² = 4πmE/h², so ρ = 4πm/h² = m/πħ²."
+   ]
+  },
+  {
+   "id": "n1t16q3",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "In a 2D box with hard walls, the states below energy E lie inside",
+   "options": [
+    "one eighth of a sphere",
+    "a square",
+    "one quarter of a circle",
+    "a full circle"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only positive nₓ and n_y are different states."
+   ]
+  },
+  {
+   "id": "n1t16q4",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "When several sub-bands are included, ρ(E) of a thin sheet is",
+   "options": [
+    "a staircase with equal steps",
+    "a set of delta functions",
+    "a set of 1/√E spikes",
+    "a smooth curve √E"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each sub-band adds m*/πħ² from its edge upward."
+   ]
+  },
+  {
+   "id": "n1t16q5",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "The step edges in the density of states of a sheet of thickness t are at energies in the ratio",
+   "options": [
+    "1 : 3 : 5",
+    "1 : 2 : 3",
+    "1 : 8 : 27",
+    "1 : 4 : 9"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eᵢ = i²h²/8m*t²."
+   ]
+  },
+  {
+   "id": "n1t16q6",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "For electrons in the first sub-band at T = 0, E_F − E₁ depends on the number per unit area n as",
+   "options": [
+    "n²",
+    "n",
+    "n^(2/3)",
+    "n^(1/2)"
+   ],
+   "answer": 1,
+   "solution": [
+    "n = (m*/πħ²)(E_F − E₁)."
+   ]
+  },
+  {
+   "id": "n1t16q7",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "If the effective mass is doubled, the height of each step in the 2D density of states becomes",
+   "options": [
+    "2 times larger",
+    "half",
+    "4 times larger",
+    "2√2 times larger"
+   ],
+   "answer": 0,
+   "solution": [
+    "ρ₂D ∝ m*."
+   ]
+  },
+  {
+   "id": "n1t16q8",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "A GaAs sheet has ρ₂D = 2.8 × 10¹³ eV⁻¹cm⁻² and 2.8 × 10¹¹ electrons per cm² in the first sub-band. E_F − E₁ at T = 0 is",
+   "options": [
+    "1 meV",
+    "28 meV",
+    "10 meV",
+    "100 meV"
+   ],
+   "answer": 2,
+   "solution": [
+    "2.8 × 10¹¹/2.8 × 10¹³ = 0.010 eV."
+   ]
+  },
+  {
+   "id": "n1t16q9",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "The average kinetic energy in the plane of 2D electrons at T = 0 (one sub-band, E_F measured from its edge) is",
+   "options": [
+    "E_F/3",
+    "3E_F/5",
+    "E_F/2",
+    "E_F"
+   ],
+   "answer": 2,
+   "solution": [
+    "With constant ρ: ∫E dE/∫dE = E_F/2."
+   ]
+  },
+  {
+   "id": "n1t16q10",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "In terms of k, the number of states between k and k + dk in a 2D system of area A (with spin) is",
+   "options": [
+    "A k² dk/π²",
+    "A k dk/2π²",
+    "2A dk/π",
+    "A k dk/π"
+   ],
+   "answer": 3,
+   "solution": [
+    "2 × A/(2π)² × 2πk dk = Ak dk/π."
+   ]
+  },
+  {
+   "id": "n1t16q11",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "Particles in two dimensions have E = uk, where u is a constant speed. Their density of states varies as",
+   "options": [
+    "E²",
+    "E",
+    "a constant",
+    "√E"
+   ],
+   "answer": 1,
+   "solution": [
+    "N ∝ k² ∝ E², so ρ ∝ E."
+   ],
+   "pyq": "CSIR-NET June 2013"
+  },
+  {
+   "id": "n1t16q12",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "Near the Dirac point the energy of electrons in graphene is proportional to |k|. Its density of states is",
+   "options": [
+    "proportional to |E|",
+    "proportional to E²",
+    "independent of E",
+    "proportional to √|E|"
+   ],
+   "answer": 0,
+   "solution": [
+    "In 2D, N ∝ k² ∝ E², so ρ ∝ |E|."
+   ],
+   "pyq": "CSIR-NET June 2015"
+  },
+  {
+   "id": "n1t16q13",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "The Fermi energy of graphene (E ∝ |k|, two dimensions) depends on the electron density ρ as",
+   "options": [
+    "ρ²",
+    "ρ",
+    "ρ^(1/2)",
+    "ρ^(2/3)"
+   ],
+   "answer": 2,
+   "solution": [
+    "ρ ∝ k_F², so k_F ∝ ρ^(1/2) and E_F ∝ k_F."
+   ],
+   "pyq": "CSIR-NET June 2016"
+  },
+  {
+   "id": "n1t16q14",
+   "unit": "Unit 5",
+   "topic": 16,
+   "question": "Two-dimensional electrons have ε = v|p| with two spin states and no other degeneracy, and ħ = 1. The number per unit area with energy up to ε_F is",
+   "options": [
+    "ε_F²/πv²",
+    "ε_F/2πv",
+    "ε_F²/4πv²",
+    "ε_F²/2πv²"
+   ],
+   "answer": 3,
+   "solution": [
+    "n = 2 × πk_F²/(2π)² = k_F²/2π, with k_F = ε_F/v."
+   ],
+   "pyq": "CSIR-NET December 2017"
+  },
+  {
+   "id": "n1t17q1",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The density of states of free electrons in three dimensions is proportional to",
+   "options": [
+    "1/√E",
+    "√E",
+    "E",
+    "a constant"
+   ],
+   "answer": 1,
+   "solution": [
+    "N ∝ k³ ∝ E^(3/2), so ρ ∝ E^(1/2)."
+   ]
+  },
+  {
+   "id": "n1t17q2",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "In a 3D box with hard walls, the states below energy E lie inside",
+   "options": [
+    "a full sphere",
+    "half of a sphere",
+    "one quarter of a circle",
+    "one eighth of a sphere"
+   ],
+   "answer": 3,
+   "solution": [
+    "nₓ, n_y and n_z must all be positive."
+   ]
+  },
+  {
+   "id": "n1t17q3",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The 3D density of states depends on the effective mass as",
+   "options": [
+    "m*",
+    "m*^(1/2)",
+    "m*^(3/2)",
+    "m*²"
+   ],
+   "answer": 2,
+   "solution": [
+    "ρ = (1/2π²)(2m*/ħ²)^(3/2) √E."
+   ]
+  },
+  {
+   "id": "n1t17q4",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The 3D density of states at energy 4E, divided by that at E, is",
+   "options": [
+    "2",
+    "8",
+    "4",
+    "1"
+   ],
+   "answer": 0,
+   "solution": [
+    "√4 = 2."
+   ]
+  },
+  {
+   "id": "n1t17q5",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The number of states from 0 to 4E in a 3D box, divided by the number from 0 to E, is",
+   "options": [
+    "16",
+    "4",
+    "8",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "N ∝ E^(3/2): 4^(3/2) = 8."
+   ]
+  },
+  {
+   "id": "n1t17q6",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The Fermi energy of a 3D free electron gas depends on the density n as",
+   "options": [
+    "n",
+    "n^(1/3)",
+    "n^(1/2)",
+    "n^(2/3)"
+   ],
+   "answer": 3,
+   "solution": [
+    "E_F = (ħ²/2m)(3π²n)^(2/3)."
+   ]
+  },
+  {
+   "id": "n1t17q7",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The average energy of the electrons of a 3D metal at T = 0 is",
+   "options": [
+    "E_F/2",
+    "3E_F/5",
+    "E_F/3",
+    "2E_F/3"
+   ],
+   "answer": 1,
+   "solution": [
+    "∫E·√E dE/∫√E dE = (2/5)/(2/3) E_F = 3E_F/5."
+   ]
+  },
+  {
+   "id": "n1t17q8",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The staircase density of states per unit volume of a thin film meets the 3D curve",
+   "options": [
+    "at the corner of every step, E = i²E₁",
+    "only at E = 0",
+    "nowhere",
+    "in the middle of each step"
+   ],
+   "answer": 0,
+   "solution": [
+    "At E = i²E₁ both are equal to im*/(πħ²t)."
+   ]
+  },
+  {
+   "id": "n1t17q9",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "When a thin film is made thicker, its density of states",
+   "options": [
+    "has more and closer steps and approaches the √E curve",
+    "becomes zero",
+    "becomes a set of delta functions",
+    "keeps the same steps"
+   ],
+   "answer": 0,
+   "solution": [
+    "The step edges i²h²/8m*t² move closer together."
+   ]
+  },
+  {
+   "id": "n1t17q10",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "For copper with 8.5 × 10²⁸ free electrons per m³, E_F is about",
+   "options": [
+    "4.7 eV",
+    "0.7 eV",
+    "7.0 eV",
+    "70 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "(0.0381 eV nm²)(3π² × 85 nm⁻³)^(2/3) = 7.05 eV."
+   ]
+  },
+  {
+   "id": "n1t17q11",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The density of states at the Fermi energy of a 3D free electron gas of density n is",
+   "options": [
+    "3n/E_F",
+    "3n/2E_F",
+    "2n/3E_F",
+    "n/E_F"
+   ],
+   "answer": 1,
+   "solution": [
+    "n = (2/3)ρ(E_F)E_F."
+   ]
+  },
+  {
+   "id": "n1t17q12",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The density of a three-dimensional free electron gas is increased 8 times. Its Fermi temperature becomes",
+   "options": [
+    "8 times larger",
+    "16 times larger",
+    "2 times larger",
+    "4 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "T_F ∝ n^(2/3): 8^(2/3) = 4."
+   ],
+   "pyq": "CSIR-NET December 2011"
+  },
+  {
+   "id": "n1t17q13",
+   "unit": "Unit 6",
+   "topic": 17,
+   "question": "The pressure of a three-dimensional non-relativistic Fermi gas at T = 0 depends on its density n as",
+   "options": [
+    "n",
+    "n^(4/3)",
+    "n^(2/3)",
+    "n^(5/3)"
+   ],
+   "answer": 3,
+   "solution": [
+    "P = (2/5)nE_F and E_F ∝ n^(2/3)."
+   ],
+   "pyq": "CSIR-NET June 2014"
+  }
+ ]
+}
