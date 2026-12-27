@@ -836,6 +836,52 @@
         results: [['∇ × E', cu.map((c, i) => `(${show(c)}) ${['x̂', 'ŷ', 'ẑ'][i]}`).join(' + ')], ['Verdict', ok ? 'possible electrostatic field' : 'impossible'], ...(ok ? [['ρ', `ε₀k(${show(div)})`]] : [])] };
     } };
   Object.entries({ fluxsolve: [5], gausssym: [6], gaussmore: [6], lineE: [7], curlcheck: [7] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
+  /* ---- Griffiths 2.3: electric potential ---- */
+  S.vgrad = { title: 'From V to E and ρ (E = −∇V, Poisson)', unit: 'Unit 7', intro: 'Type V as a polynomial in x, y, z (volts, metres).',
+    inputs: [['V', 'V(x, y, z) =', 'x^2 - y^2 + 3z', 'text'], ['x', 'At x =', 1], ['y', 'y =', 2], ['z', 'z =', 0]],
+    solve(v) {
+      const P = parsePoly(v.V), G = ['x', 'y', 'z'].map(c => neg(d(P, c))), lap = add(d(d(P, 'x'), 'x'), d(d(P, 'y'), 'y'), d(d(P, 'z'), 'z'));
+      const at = Q => evalP(Q, v.x, v.y, v.z), E = G.map(at), L = at(lap);
+      return { steps: [`Eₓ = −∂V/∂x = ${show(G[0])}`, `E_y = −∂V/∂y = ${show(G[1])}`, `E_z = −∂V/∂z = ${show(G[2])}`, `At the point: E = ${vec(E, 'V/m')}, V = ${n(at(P))} V`, `∇²V = ${show(lap)}, so ρ = −ε₀∇²V = ${n(-EPS0 * L)} C/m³ at the point.`, tidy(lap).length ? 'ρ ≠ 0 here: V obeys Poisson\'s equation, not Laplace\'s.' : '∇²V = 0: V obeys Laplace\'s equation; the region is free of charge.'],
+        results: [['E', `(${show(G[0])}) x̂ + (${show(G[1])}) ŷ + (${show(G[2])}) ẑ`], ['E at the point', vec(E, 'V/m')], ['ρ at the point', `${n(-EPS0 * L)} C/m³`]] };
+    } };
+  S.vsphere = { title: 'Potential of a shell, ball or long wire (Ex. 2.7, Probs. 2.21, 2.22)', unit: 'Unit 7', intro: 'Charge in nC (λ in nC/m for the wire); distances in metres.',
+    inputs: [['g', 'Charge distribution', 'shell', 'select', [['shell', 'Spherical shell, radius R (Ex. 2.7)'], ['ball', 'Uniform solid ball, radius R (Prob. 2.21)'], ['wire', 'Infinite line λ, reference at distance a (Prob. 2.22)']]],
+      ['q', 'q (nC), or λ (nC/m)', 3], ['R', 'Radius R, or reference distance a (m)', 1], ['r', 'Distance r or s of the point (m)', 0.5]],
+    solve(v) {
+      const q = v.q * 1e-9, R = v.R, r = v.r, st = []; if (R <= 0 || r < 0) throw new Error('Radii must be positive.');
+      let V;
+      if (v.g === 'shell') { st.push('Gauss: E = kq/r² outside, 0 inside. Reference point at infinity.'); V = K * q / Math.max(r, R); st.push(r >= R ? `Outside: V = −∫∞ʳ kq/r′² dr′ = kq/r = ${n(V)} V` : `Inside: V = −∫∞ᴿ kq/r′² dr′ − ∫ᴿʳ 0 dr′ = kq/R = ${n(V)} V. E = 0 here but V is not zero.`); }
+      else if (v.g === 'ball') { st.push('Gauss: E = kq/r² outside, kqr/R³ inside. Reference point at infinity.'); V = r >= R ? K * q / r : K * q * (3 - r * r / (R * R)) / (2 * R); st.push(r >= R ? `Outside: V = kq/r = ${n(V)} V` : `Inside: V = kq/R − ∫ᴿʳ kqr′/R³ dr′ = (kq/2R)(3 − r²/R²) = ${n(V)} V`); st.push(`At the centre V = 3kq/(2R) = ${n(1.5 * K * q / R)} V.`); }
+      else { if (r <= 0) throw new Error('s must be positive for the wire.'); st.push('E = λ/(2πε₀s) ŝ. Infinity cannot be the reference (the charge extends to infinity); use V = 0 at s = a.'); V = -2 * K * q * Math.log(r / R); st.push(`V(s) = −∫ₐˢ λ/(2πε₀s′) ds′ = −(λ/2πε₀) ln(s/a) = ${n(V)} V`); }
+      return { steps: st, results: [['V at the point', `${n(V)} V`]] };
+    } };
+  S.vcont = { title: 'Potential on the axis of a ring, disk or line (Prob. 2.25)', unit: 'Unit 7', intro: 'Total charge q in nC; distances in metres. Then E = −dV/dz on the axis.',
+    inputs: [['g', 'Shape', 'ring', 'select', [['ring', 'Ring of radius R'], ['disk', 'Disk of radius R, uniform σ'], ['line', 'Segment of length 2L, point above its midpoint'], ['pair', 'Two charges +q at x = ±d/2 (Prob. 2.25a), point above the midpoint']]],
+      ['q', 'q (nC)', 2], ['R', 'R, L or d (m)', 1], ['z', 'Height z (m)', 1.2]],
+    solve(v) {
+      const q = v.q * 1e-9, R = v.R, z = v.z, st = []; if (R <= 0 || z < 0) throw new Error('Sizes must be positive.');
+      const h = 1e-6 * Math.max(1, z); let Vf;
+      if (v.g === 'ring') { Vf = Z => K * q / Math.hypot(Z, R); st.push('Every piece of the ring is at 𝓇 = √(z² + R²): V = kq/√(z² + R²).'); }
+      else if (v.g === 'disk') { Vf = Z => 2 * K * q / (R * R) * (Math.hypot(Z, R) - Math.abs(Z)); st.push('σ = q/(πR²). Add rings: V = (σ/2ε₀)(√(z² + R²) − z) = (2kq/R²)(√(z² + R²) − z).'); }
+      else if (v.g === 'line') { if (z === 0) throw new Error('z must be above the line.'); Vf = Z => K * q / (2 * R) * Math.log((R + Math.hypot(Z, R)) / (Math.hypot(Z, R) - R)); st.push('λ = q/(2L). V = (λ/4πε₀) ∫ dx/√(z² + x²) from −L to L = (λ/4πε₀) ln[(L + √(z² + L²))/(√(z² + L²) − L)].'); }
+      else { Vf = Z => 2 * K * q / Math.hypot(Z, R / 2); st.push('Each charge is at 𝓇 = √(z² + d²/4); the potentials simply add: V = 2kq/√(z² + d²/4).'); }
+      const Vz = Vf(z), Ez = -(Vf(z + h) - Vf(Math.max(0, z - h))) / (z - h < 0 ? h : 2 * h);
+      st.push(`V = ${n(Vz)} V. On the axis, symmetry makes E point along z: E_z = −dV/dz = ${n(Ez)} V/m.`);
+      return { steps: st, results: [['V', `${n(Vz)} V`], ['E on the axis', `${n(Ez)} V/m ẑ`]] };
+    } };
+  S.bcsolve = { title: 'Boundary conditions at a surface charge', unit: 'Unit 7', intro: 'The surface is the xy plane; "above" is +z. Fields in V/m, σ in nC/m².',
+    inputs: [['g', 'Find', 'below', 'select', [['below', 'E just below, given E just above and σ'], ['sigma', 'σ, given E just above and just below']]],
+      ['ax', 'E above: x', 450], ['ay', 'E above: y', 0], ['az', 'E above: z', 1101], ['s', 'σ (nC/m²)', 10], ['bx', 'E below: x', 450], ['by', 'E below: y', 0], ['bz', 'E below: z', -28]],
+    show: { s: v => v.g === 'below', bx: v => v.g === 'sigma', by: v => v.g === 'sigma', bz: v => v.g === 'sigma' },
+    solve(v) {
+      const st = [];
+      if (v.g === 'below') { const j = v.s * 1e-9 / EPS0, B = [v.ax, v.ay, v.az - j]; st.push('Tangential parts (x, y) are continuous: they are the same below.', `Normal part jumps by σ/ε₀ = ${n(j)} V/m: E⊥_below = E⊥_above − σ/ε₀ = ${n(v.az)} − ${n(j)} = ${n(B[2])} V/m.`); return { steps: st, results: [['E just below', vec(B, 'V/m')]] }; }
+      const s = EPS0 * (v.az - v.bz); if (Math.abs(v.ax - v.bx) > 1e-9 * Math.max(1, Math.abs(v.ax)) || Math.abs(v.ay - v.by) > 1e-9 * Math.max(1, Math.abs(v.ay))) st.push('Warning: the tangential parts differ, which is impossible for an electrostatic field (∮E · dl = 0 across the surface).');
+      st.push(`σ = ε₀(E⊥_above − E⊥_below) = ε₀(${n(v.az)} − ${n(v.bz)}) = ${n(s)} C/m².`);
+      return { steps: st, results: [['σ', `${n(s)} C/m² = ${n(s * 1e9)} nC/m²`]] };
+    } };
+  Object.entries({ superpos: [1, 3, 11], vgrad: [8, 10], vsphere: [9], vcont: [11], bcsolve: [12] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
   window.SOLVERS = S;
   const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {

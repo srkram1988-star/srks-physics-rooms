@@ -325,7 +325,8 @@
    "answer": 1,
    "solution": [
     "E = −∇V = −dV/dx x̂ = −6x x̂ V/m"
-   ]
+   ],
+   "topic": 8
   },
   {
    "id": "es5",
@@ -340,7 +341,8 @@
    "answer": 1,
    "solution": [
     "V = kq/r = (9 × 10⁹)(10⁻⁹)/0.1 = 90 V"
-   ]
+   ],
+   "topic": 11
   },
   {
    "id": "es6",
@@ -386,7 +388,8 @@
    "solution": [
     "E⊥ jumps by σ/ε₀",
     "E∥ and V are continuous"
-   ]
+   ],
+   "topic": 12
   },
   {
    "id": "x1",
@@ -1574,6 +1577,806 @@
    "answer": 0,
    "solution": [
     "∮E · dl = ∫(∇ × E) · da for every surface; if it vanishes for every loop the integrand must vanish."
+   ]
+  },
+  {
+   "id": "m2t8q1",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "The electric potential is defined as V(r) =",
+   "options": [
+    "the work done per unit mass",
+    "−∫ from O to r of E · dl",
+    "∫ from O to r of E · dl",
+    "−∇ · E"
+   ],
+   "answer": 1,
+   "solution": [
+    "V(r) ≡ −∫_O^r E · dl, which is well defined because ∇ × E = 0 makes the integral path independent."
+   ]
+  },
+  {
+   "id": "m2t8q2",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "A potential can be defined for E because",
+   "options": [
+    "∇ × E = 0, so ∫E · dl is path independent",
+    "E falls as 1/r²",
+    "E is a vector",
+    "∇ · E = ρ/ε₀"
+   ],
+   "answer": 0,
+   "solution": [
+    "Path independence of ∫E · dl (curl-free field) gives a single value of V at each point."
+   ]
+  },
+  {
+   "id": "m2t8q3",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "The relation between E and V is",
+   "options": [
+    "E = −∇ × V",
+    "E = −∇²V",
+    "E = ∇V",
+    "E = −∇V"
+   ],
+   "answer": 3,
+   "solution": [
+    "From V(b) − V(a) = −∫ₐᵇ E · dl and the gradient theorem: E = −∇V."
+   ]
+  },
+  {
+   "id": "m2t8q4",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "V = 3x² volts (x in metres). The field at x = 2 m is",
+   "options": [
+    "3 V/m along +x",
+    "12 V/m along +x",
+    "12 V/m along −x",
+    "6 V/m along −x"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eₓ = −dV/dx = −6x = −12 V/m at x = 2: magnitude 12 V/m pointing along −x."
+   ]
+  },
+  {
+   "id": "m2t8q5",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "Equipotential surfaces and electric field lines meet at",
+   "options": [
+    "45°",
+    "90°",
+    "any angle",
+    "0°"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = −∇V and the gradient is perpendicular to surfaces of constant V."
+   ]
+  },
+  {
+   "id": "m2t8q6",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "A positive charge released at rest in an electrostatic field moves towards",
+   "options": [
+    "lower potential",
+    "a region of zero field",
+    "an equipotential of the same V",
+    "higher potential"
+   ],
+   "answer": 0,
+   "solution": [
+    "The force QE = −Q∇V points downhill in V for Q > 0."
+   ]
+  },
+  {
+   "id": "m2t8q7",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "The potential of the field E = k[y² x̂ + (2xy + z²) ŷ + 2yz ẑ], with V(0) = 0, is",
+   "options": [
+    "k(xy² + yz²)",
+    "−k(x²y + z²y)",
+    "−k(y² + z²)",
+    "−k(xy² + yz²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Integrate along x, then y, then z: 0 + kxy² + kyz²; with the minus sign V = −k(xy² + yz²). Check −∇V = E."
+   ]
+  },
+  {
+   "id": "m2t8q8",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "V(b) − V(a) =",
+   "options": [
+    "−∫ₐᵇ V dl",
+    "E(b) − E(a)",
+    "−∫ₐᵇ E · dl",
+    "∫ₐᵇ E · dl"
+   ],
+   "answer": 2,
+   "solution": [
+    "The reference point cancels: V(b) − V(a) = −∫ₐᵇ E · dl."
+   ]
+  },
+  {
+   "id": "m2t8q9",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "In mechanics, the analogue of E = −∇V is",
+   "options": [
+    "F = ma",
+    "F = −∇U",
+    "p = mv",
+    "W = ∫F dt"
+   ],
+   "answer": 1,
+   "solution": [
+    "A conservative force is minus the gradient of its potential energy; E is minus the gradient of potential (energy per unit charge)."
+   ]
+  },
+  {
+   "id": "m2t8q10",
+   "unit": "Unit 7",
+   "topic": 8,
+   "question": "V = k(x² + y² + z²) (k > 0). The field is",
+   "options": [
+    "radially inward, |E| = 2kr",
+    "radially outward, |E| = 2kr",
+    "uniform",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = −∇V = −2k(x, y, z) = −2k r: towards the origin, size 2kr."
+   ]
+  },
+  {
+   "id": "m2t9q1",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "The volt is equivalent to",
+   "options": [
+    "C/J",
+    "N m²/C",
+    "N/C",
+    "J/C"
+   ],
+   "answer": 3,
+   "solution": [
+    "Potential is energy per unit charge: J/C = V. N/C is a unit of E (= V/m)."
+   ]
+  },
+  {
+   "id": "m2t9q2",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "Changing the reference point of the potential",
+   "options": [
+    "makes V zero everywhere",
+    "changes E everywhere",
+    "adds a constant to V everywhere",
+    "changes potential differences"
+   ],
+   "answer": 2,
+   "solution": [
+    "V′ = V + K. Differences and gradients are unchanged, so E is unchanged."
+   ]
+  },
+  {
+   "id": "m2t9q3",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "Inside a uniformly charged spherical shell (charge q, radius R), with V(∞) = 0,",
+   "options": [
+    "E = 0 and V = 0",
+    "E = 0 and V = q/(4πε₀R)",
+    "E = q/(4πε₀R²) and V constant",
+    "E and V both vary with r"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = 0 inside, so V is constant, equal to its value at the surface, q/(4πε₀R) (Example 2.7)."
+   ]
+  },
+  {
+   "id": "m2t9q4",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "For an infinite line charge, the reference point for V cannot be at infinity because",
+   "options": [
+    "V would come out infinite",
+    "the line has no charge",
+    "E is not conservative",
+    "the field is zero there"
+   ],
+   "answer": 0,
+   "solution": [
+    "V = −(λ/2πε₀) ln(s/a); with a → ∞ this blows up. Choose a finite reference distance."
+   ]
+  },
+  {
+   "id": "m2t9q5",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "Potentials from several charges combine",
+   "options": [
+    "by the product rule",
+    "only if the charges are equal",
+    "as vectors",
+    "as ordinary numbers (scalar sum)"
+   ],
+   "answer": 3,
+   "solution": [
+    "V = V₁ + V₂ + …, a plain sum, because E adds as vectors and V is its line integral."
+   ]
+  },
+  {
+   "id": "m2t9q6",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "For a uniform solid ball (radius R, charge q), the ratio V(centre)/V(surface) is",
+   "options": [
+    "1/2",
+    "1",
+    "3/2",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "V(centre) = 3q/(8πε₀R) and V(surface) = q/(4πε₀R): ratio 3/2 (Problem 2.21)."
+   ]
+  },
+  {
+   "id": "m2t9q7",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "Two concentric shells: radius a carries q_a, radius b > a carries q_b. With V(∞) = 0, V at the centre is",
+   "options": [
+    "k(q_a + q_b)/b",
+    "k(q_a/a + q_b/b)",
+    "k q_a/a",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Inside each shell its potential is constant at kq/R. Superpose: k(q_a/a + q_b/b)."
+   ]
+  },
+  {
+   "id": "m2t9q8",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "\"Potential\" and \"potential energy\" are",
+   "options": [
+    "different: V is energy per unit charge",
+    "different: V is energy per unit mass",
+    "different: V is a vector",
+    "the same thing"
+   ],
+   "answer": 0,
+   "solution": [
+    "Griffiths insists they are different. QV is the potential energy of a charge Q."
+   ]
+  },
+  {
+   "id": "m2t9q9",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "A single scalar V can hold all the information in the three components of E because",
+   "options": [
+    "∇ · E = 0",
+    "V is a vector in disguise",
+    "E is always uniform",
+    "∇ × E = 0 links the components of E"
+   ],
+   "answer": 3,
+   "solution": [
+    "∂Eₓ/∂y = ∂E_y/∂x, etc.: the components are not independent."
+   ]
+  },
+  {
+   "id": "m2t9q10",
+   "unit": "Unit 7",
+   "topic": 9,
+   "question": "The potential of an infinite line λ at distance s, with V = 0 at s = a, is",
+   "options": [
+    "−λ/(4πε₀s)",
+    "(λ/2πε₀) ln(s/a)",
+    "−(λ/2πε₀) ln(s/a)",
+    "λ/(2πε₀s)"
+   ],
+   "answer": 2,
+   "solution": [
+    "V = −∫ₐˢ λ/(2πε₀s′) ds′ = −(λ/2πε₀) ln(s/a) (Problem 2.22)."
+   ]
+  },
+  {
+   "id": "m2t10q1",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "Poisson's equation is",
+   "options": [
+    "∇²V = ρ/ε₀",
+    "∇²V = −ρ/ε₀",
+    "∇ · V = −ρ/ε₀",
+    "∇²E = −ρ/ε₀"
+   ],
+   "answer": 1,
+   "solution": [
+    "Substitute E = −∇V into ∇ · E = ρ/ε₀: −∇²V = ρ/ε₀."
+   ]
+  },
+  {
+   "id": "m2t10q2",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "Laplace's equation ∇²V = 0 holds",
+   "options": [
+    "only where ρ = 0",
+    "only inside conductors",
+    "only on boundaries",
+    "everywhere"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is Poisson's equation in a charge-free region."
+   ]
+  },
+  {
+   "id": "m2t10q3",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "Why is ∇ × E = 0 automatically satisfied when E = −∇V?",
+   "options": [
+    "Because V is constant",
+    "Because ρ = 0",
+    "Because ∇²V = 0",
+    "Because the curl of any gradient is zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "∇ × (∇V) = 0 for every scalar function V."
+   ]
+  },
+  {
+   "id": "m2t10q4",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "A solution of Laplace's equation inside a region",
+   "options": [
+    "must be linear",
+    "can have a local maximum inside",
+    "has its maximum and minimum on the boundary",
+    "must be constant"
+   ],
+   "answer": 2,
+   "solution": [
+    "V equals the average of its surroundings, so it cannot have a peak or a dip inside."
+   ]
+  },
+  {
+   "id": "m2t10q5",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "V = k(x² − y²) in a region. The charge density there is",
+   "options": [
+    "−2ε₀k",
+    "zero",
+    "2ε₀k",
+    "−4ε₀k"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇²V = 2k − 2k = 0, so ρ = −ε₀∇²V = 0."
+   ]
+  },
+  {
+   "id": "m2t10q6",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "V = k(x² + y² + z²). The charge density is",
+   "options": [
+    "−6ε₀k",
+    "0",
+    "−2ε₀k",
+    "6ε₀k"
+   ],
+   "answer": 0,
+   "solution": [
+    "∇²V = 6k, so ρ = −ε₀∇²V = −6ε₀k."
+   ]
+  },
+  {
+   "id": "m2t10q7",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "In one dimension with uniform ρ, the general solution of Poisson's equation is",
+   "options": [
+    "V = A e^x",
+    "V = ρ/(ε₀x)",
+    "V = Ax + B",
+    "V = −ρx²/(2ε₀) + Ax + B"
+   ],
+   "answer": 3,
+   "solution": [
+    "d²V/dx² = −ρ/ε₀ integrates twice to −ρx²/(2ε₀) + Ax + B."
+   ]
+  },
+  {
+   "id": "m2t10q8",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "Which can NOT be a potential in a charge-free region?",
+   "options": [
+    "V = x² − z²",
+    "V = xy",
+    "V = x² + y²",
+    "V = 3x + 2y"
+   ],
+   "answer": 2,
+   "solution": [
+    "∇²(x² + y²) = 4 ≠ 0. The others have zero Laplacian."
+   ]
+  },
+  {
+   "id": "m2t10q9",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "Where there is positive charge, ∇²V is",
+   "options": [
+    "positive",
+    "negative",
+    "zero",
+    "undefined"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇²V = −ρ/ε₀ < 0 for ρ > 0: V is higher than the average of its neighbours, a small peak."
+   ]
+  },
+  {
+   "id": "m2t10q10",
+   "unit": "Unit 7",
+   "topic": 10,
+   "question": "Earnshaw's idea that a charge cannot rest in stable equilibrium in empty space follows from",
+   "options": [
+    "the absence of maxima and minima of V in charge-free regions",
+    "the curl of E",
+    "boundary conditions",
+    "Coulomb's law alone"
+   ],
+   "answer": 0,
+   "solution": [
+    "A stable equilibrium needs a minimum of potential energy QV, which Laplace's equation forbids inside a charge-free region."
+   ]
+  },
+  {
+   "id": "m2t11q1",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "The potential of a point charge q at distance 𝓇 (V(∞) = 0) is",
+   "options": [
+    "q𝓇/(4πε₀)",
+    "q/(2πε₀𝓇)",
+    "q/(4πε₀𝓇²)",
+    "q/(4πε₀𝓇)"
+   ],
+   "answer": 3,
+   "solution": [
+    "V = −∫∞^𝓇 q/(4πε₀r²) dr = q/(4πε₀𝓇)."
+   ]
+  },
+  {
+   "id": "m2t11q2",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "V = (1/4πε₀)∫ ρ/𝓇 dτ′ assumes that",
+   "options": [
+    "the charge is a point",
+    "E = 0",
+    "the charge is localized and V(∞) = 0",
+    "the charge is uniform"
+   ],
+   "answer": 2,
+   "solution": [
+    "The formula takes the reference point at infinity, so the charge must not extend to infinity."
+   ]
+  },
+  {
+   "id": "m2t11q3",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "Compared with E = (1/4πε₀)∫(𝓇̂/𝓇²) dq, finding V = (1/4πε₀)∫ dq/𝓇 is usually easier because",
+   "options": [
+    "it does not depend on 𝓇",
+    "it has no unit vector: contributions add as numbers",
+    "it has no integral",
+    "it is always zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Scalars add without components; then E = −∇V."
+   ]
+  },
+  {
+   "id": "m2t11q4",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "A ring of radius R carries charge q. V at its centre is",
+   "options": [
+    "q/(4πε₀R)",
+    "q/(4πε₀R²)",
+    "q/(2πε₀R)",
+    "0"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every piece is at distance R from the centre: V = q/(4πε₀R), even though E = 0 there."
+   ]
+  },
+  {
+   "id": "m2t11q5",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "The potential on the axis of a uniformly charged disk (radius R, σ) at height z is",
+   "options": [
+    "σ/(2ε₀)",
+    "σR²/(4ε₀z)",
+    "(σ/2ε₀)(√(z² + R²) + z)",
+    "(σ/2ε₀)(√(z² + R²) − z)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Add rings: V = (σ/2ε₀)∫₀ᴿ s′ds′/√(z² + s′²) = (σ/2ε₀)(√(z² + R²) − z)."
+   ]
+  },
+  {
+   "id": "m2t11q6",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "Charges +q and −q at x = ±d/2. The potential at any point of the plane x = 0 is",
+   "options": [
+    "kq/d",
+    "infinite",
+    "zero",
+    "2kq/d"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each point of that plane is equidistant from both charges, so their potentials cancel; E there is not zero, though."
+   ]
+  },
+  {
+   "id": "m2t11q7",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "Four charges +q, +q, −q, −q at the corners of a square of side a. At the centre, V and E are",
+   "options": [
+    "V = 0, E = 0",
+    "V = 0, E ≠ 0 if like charges are adjacent",
+    "V ≠ 0, E = 0",
+    "both non-zero always"
+   ],
+   "answer": 1,
+   "solution": [
+    "All four are at the same distance, so V = k(q + q − q − q)/r = 0. With like charges adjacent, E does not cancel."
+   ]
+  },
+  {
+   "id": "m2t11q8",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "In Example 2.8 (shell by direct integration), the key step is",
+   "options": [
+    "the law of cosines for 𝓇 and taking the positive square root",
+    "using Gauss's law",
+    "assuming V = 0 inside",
+    "using Laplace's equation"
+   ],
+   "answer": 0,
+   "solution": [
+    "𝓇² = R² + z² − 2Rz cos θ′, and √((R − z)²) = |R − z| gives the inside and outside results."
+   ]
+  },
+  {
+   "id": "m2t11q9",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "From V on the axis of a ring, V = kq/√(z² + R²), the field on the axis is",
+   "options": [
+    "kqR/(z² + R²)^{3/2}",
+    "zero",
+    "kq/(z² + R²)",
+    "kqz/(z² + R²)^{3/2}"
+   ],
+   "answer": 3,
+   "solution": [
+    "E_z = −dV/dz = kqz/(z² + R²)^{3/2}, matching Problem 2.5."
+   ]
+  },
+  {
+   "id": "m2t11q10",
+   "unit": "Unit 7",
+   "topic": 11,
+   "question": "Which relation of the 'electrostatics triangle' is WRONG?",
+   "options": [
+    "ρ = −ε₀∇²V",
+    "E = −∇V",
+    "V = ∫E · dl from O to r",
+    "ρ = ε₀∇ · E"
+   ],
+   "answer": 2,
+   "solution": [
+    "V = −∫ from O to r of E · dl; the minus sign is essential."
+   ]
+  },
+  {
+   "id": "m2t12q1",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "Across a surface charge σ, the normal component of E",
+   "options": [
+    "is continuous",
+    "jumps by σ/ε₀",
+    "jumps by σ/(2ε₀)",
+    "is always zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Pillbox: E⊥_above − E⊥_below = σ/ε₀."
+   ]
+  },
+  {
+   "id": "m2t12q2",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "Across any surface charge, the tangential component of E",
+   "options": [
+    "is continuous",
+    "is zero",
+    "reverses",
+    "jumps by σ/ε₀"
+   ],
+   "answer": 0,
+   "solution": [
+    "A thin loop and ∮E · dl = 0 give E∥_above = E∥_below."
+   ]
+  },
+  {
+   "id": "m2t12q3",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "Across a surface charge, the potential V",
+   "options": [
+    "jumps by σ/ε₀",
+    "jumps by σ",
+    "is zero",
+    "is continuous"
+   ],
+   "answer": 3,
+   "solution": [
+    "V(b) − V(a) = −∫E · dl → 0 as the path shrinks across the surface."
+   ]
+  },
+  {
+   "id": "m2t12q4",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The boundary condition for E⊥ comes from",
+   "options": [
+    "the definition of V",
+    "Stokes' theorem",
+    "Gauss's law applied to a thin pillbox",
+    "Laplace's equation"
+   ],
+   "answer": 2,
+   "solution": [
+    "The flux through a pillbox of lid area A is (E⊥_above − E⊥_below)A = σA/ε₀."
+   ]
+  },
+  {
+   "id": "m2t12q5",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The boundary condition for E∥ comes from",
+   "options": [
+    "superposition",
+    "∮E · dl = 0 round a thin rectangular loop",
+    "Gauss's law",
+    "Poisson's equation"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the long sides of the loop contribute; their difference must vanish."
+   ]
+  },
+  {
+   "id": "m2t12q6",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The normal derivative of V across a surface charge satisfies",
+   "options": [
+    "∂V_above/∂n − ∂V_below/∂n = −σ/ε₀",
+    "∂V_above/∂n = ∂V_below/∂n",
+    "∂V/∂n = σ",
+    "V_above − V_below = σ/ε₀"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = −∇V turns the jump in E⊥ into a jump of −σ/ε₀ in ∂V/∂n."
+   ]
+  },
+  {
+   "id": "m2t12q7",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "Just outside a charged shell (σ), E = σ/ε₀; just inside E = 0. This agrees with",
+   "options": [
+    "V continuity only",
+    "nothing; it is an exception",
+    "E∥ continuity",
+    "E⊥_above − E⊥_below = σ/ε₀"
+   ],
+   "answer": 3,
+   "solution": [
+    "The jump σ/ε₀ − 0 = σ/ε₀ is exactly the normal-component condition."
+   ]
+  },
+  {
+   "id": "m2t12q8",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "E just above a sheet in the xy plane is (300, 0, 800) V/m and σ/ε₀ = 500 V/m. E just below is",
+   "options": [
+    "(−300, 0, 300) V/m",
+    "(0, 0, 300) V/m",
+    "(300, 0, 300) V/m",
+    "(300, 0, 1300) V/m"
+   ],
+   "answer": 2,
+   "solution": [
+    "Tangential part unchanged (300, 0); normal part 800 − 500 = 300 V/m."
+   ]
+  },
+  {
+   "id": "m2t12q9",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "Field lines passing through a charged surface (not perpendicular to it) generally",
+   "options": [
+    "go straight through unchanged",
+    "bend, because only the normal component changes",
+    "stop at the surface",
+    "become parallel to the surface"
+   ],
+   "answer": 1,
+   "solution": [
+    "E∥ is the same on both sides while E⊥ changes, so the direction changes."
+   ]
+  },
+  {
+   "id": "m2t12q10",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "E_above − E_below for a surface charge equals",
+   "options": [
+    "(σ/ε₀) n̂",
+    "σ/(2ε₀) n̂",
+    "zero",
+    "σ n̂"
+   ],
+   "answer": 0,
+   "solution": [
+    "Combining both conditions: E_above − E_below = (σ/ε₀) n̂, with n̂ from below to above."
    ]
   }
  ]
