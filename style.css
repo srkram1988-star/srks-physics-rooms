@@ -393,3 +393,6 @@ p .katex,li .katex,td .katex{font-size:1.05em}
 .problem.uq details.uqhint{margin-top:8px}
 .problem.uq details.uqhint summary{cursor:pointer;color:var(--sky);font-size:13px}
 .unitbtn{cursor:default}
+.problem .pyq.model{background:linear-gradient(90deg,rgba(167,139,250,.25),rgba(56,189,248,.2));color:#c4b5fd;border-color:rgba(167,139,250,.5)}
+.uqsec{margin:1.1rem 0 .5rem;font-size:.95rem;color:#7dd3fc;letter-spacing:.02em;border-bottom:1px solid rgba(125,211,252,.25);padding-bottom:.3rem}
+.uqsec:first-child{margin-top:.2rem}

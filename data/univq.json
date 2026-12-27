@@ -1,1 +1,2382 @@
-{}
+{
+ "PHY4CJ203-0": [
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State and explain the fundamental theorem for divergences. Give its geometrical interpretation.",
+   "topic": 18
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Using a suitable example, show that the curl of a vector is a vector quantity.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State and explain Stokes’ theorem. Give its geometrical interpretation.",
+   "topic": 19
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The height of a certain hill in feet is given by h(x, y) = 10(2xy − 3x² − 4y² − 18x + 28y + 12). Find the position of the top of the hill and the height of the hill using the method of differential calculus.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between scalar and vector quantities with two examples from mechanics.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is displacement a vector but distance a scalar? Explain with an example.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A boat heads due north at 4 m/s across a river flowing east at 3 m/s. Find the resultant velocity of the boat (magnitude and direction) and explain why the speeds cannot simply be added.",
+   "topic": 1,
+   "hint": "5 m/s at 36.9° east of north."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "What is a vector? Explain how a vector is represented geometrically and in component form. Discuss, with examples from mechanics, why physical laws are written in vector form.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the commutative and associative laws of vector addition and illustrate them with a diagram.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain the triangle and parallelogram laws of vector addition.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Given A = 2x̂ + 3ŷ − ẑ and B = −x̂ + ŷ + 4ẑ, find A + B and A − B, and the magnitude of each.",
+   "topic": 2,
+   "hint": "A + B = (1, 4, 3), |A + B| = √26; A − B = (3, 2, −5), |A − B| = √38."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain vector addition and subtraction graphically and in components. Show that vector addition is commutative and associative, and find the resultant of several forces acting on a particle.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What happens to a vector when it is multiplied by a negative scalar? Explain.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that multiplication by a scalar is distributive over vector addition.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A force F = (3x̂ − 4ŷ) N acts on a body. Find the unit vector along F and the force of magnitude 15 N in the same direction.",
+   "topic": 3,
+   "hint": "F̂ = (0.6, −0.8); 15F̂ = (9x̂ − 12ŷ) N."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss multiplication of a vector by a scalar. Explain unit vectors and show how any vector can be written as its magnitude times a unit vector. Illustrate with velocity, momentum and force.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define the dot product of two vectors and give its geometrical meaning.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the dot product of two perpendicular vectors is zero.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the angle between A = x̂ + 2ŷ + 2ẑ and B = 2x̂ − ŷ + 2ẑ. Also find the projection of A on B.",
+   "topic": 4,
+   "hint": "A · B = 4, cos θ = 4/9, θ = 63.6°; projection 4/3."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use the dot product to prove the law of cosines, C² = A² + B² − 2AB cos θ.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define the scalar (dot) product. Discuss its properties, its component form and its geometrical interpretation. Explain its use in finding work done by a force and the angle between two vectors.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define the cross product of two vectors. What is its geometrical meaning?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that A × B = −B × A.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find a unit vector perpendicular to both A = x̂ + ŷ and B = ŷ + ẑ, and the area of the parallelogram they span.",
+   "topic": 5,
+   "hint": "A × B = (1, −1, 1); n̂ = (1, −1, 1)/√3; area √3."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define the vector (cross) product. Derive its component form using a determinant, discuss its properties and geometrical interpretation, and explain its use for torque and angular momentum.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the geometrical meaning of the scalar triple product A · (B × C).",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the BAC–CAB rule for the vector triple product.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the volume of the parallelepiped with edges A = x̂ + ŷ, B = ŷ + ẑ and C = x̂ + ẑ. Are the three vectors coplanar?",
+   "topic": 6,
+   "hint": "A · (B × C) = 2; volume 2; not coplanar."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Prove that A × (B × C) = B(A · C) − C(A · B) by writing out the x component.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the scalar triple product and the vector triple product. Show that the scalar triple product gives the volume of a parallelepiped and is unchanged by cyclic permutation. Prove the BAC–CAB rule.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define the position vector and the separation vector.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the separation vector between a source point r′ and a field point r, and give its magnitude.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A source charge is at (2, 8, 7) and the field point is at (4, 6, 8). Find the separation vector, its magnitude and the unit vector along it.",
+   "topic": 7,
+   "hint": "𝓇 = (2, −2, 1), |𝓇| = 3, 𝓇̂ = (2, −2, 1)/3."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the position vector, the infinitesimal displacement vector and the separation vector, with their component forms. Discuss why the separation vector is central to electrodynamics.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the physical meaning of the derivative df/dx?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain how a small change df is related to a small change dx.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A particle moves along x(t) = 4t² − t³ (m). Find its velocity and acceleration at t = 2 s, and the time at which it stops.",
+   "topic": 8,
+   "hint": "v = 8t − 3t² = 4 m/s; a = 8 − 6t = −4 m/s²; stops at t = 8/3 s."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the ordinary derivative and its geometrical meaning as a slope. Show how it leads naturally to the idea of the gradient for functions of several variables, with examples.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the geometrical interpretation of the gradient of a scalar function.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does ∇T = 0 at a point mean?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The height of a hill in metres is h(x, y) = 5(4x + 6y − x² − y²). Find the position of the top of the hill, its height, and the steepest slope at (0, 0).",
+   "topic": 9,
+   "hint": "Top at (2, 3), height 65 m; ∇h(0,0) = (20, 30), slope √1300 ≈ 36."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the gradient of r = √(x² + y² + z²) and of 1/r, and interpret the results.",
+   "topic": 9,
+   "hint": "∇r = r̂; ∇(1/r) = −r̂/r²."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define the gradient of a scalar field. Derive dT = ∇T · dl, and explain why ∇T points in the direction of maximum increase with magnitude equal to the slope. Illustrate with a hill and with temperature.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the del operator? Write it in Cartesian coordinates.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "In how many ways can ∇ act on a function? Name them.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that ∇ is a vector operator by writing ∇T, ∇ · v and ∇ × v in components for v = x²x̂ + 3xz²ŷ − 2xzẑ.",
+   "topic": 10,
+   "hint": "∇ · v = 2x − 2x = 0; ∇ × v = (−6xz, 2z, 3z²)."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the del operator and the three ways it acts: gradient, divergence and curl. Write each in Cartesian components and give the physical meaning of each.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the physical meaning of the divergence of a vector field.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a solenoidal field? Give an example.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the divergence of v = xy x̂ + 2yz ŷ + 3zx ẑ at (1, 1, 1), and say whether the point is a source or a sink.",
+   "topic": 11,
+   "hint": "∇ · v = y + 2z + 3x = 6, a source."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that ∇ · (r̂/r²) = 0 except at the origin, and explain what happens at r = 0.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define the divergence of a vector field. Explain its physical meaning in terms of sources and sinks using a fluid flow, and calculate it for radial, uniform and swirling fields.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the physical meaning of the curl of a vector field.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an irrotational field? Give an example.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the curl of v = −y x̂ + x ŷ and interpret it with a paddle wheel.",
+   "topic": 12,
+   "hint": "∇ × v = 2ẑ, uniform rotation."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the curl of the velocity field v = ω × r of a rigid rotating body is 2ω.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define the curl of a vector field. Explain its physical meaning as rotation, using a paddle wheel in a flowing fluid. Find the curl for uniform, radial and swirling fields and show that the curl is a vector.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the product rule for ∇(fg) and for ∇ · (fA).",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the product rule for ∇ · (A × B).",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Using product rules, prove that ∇ × (fA) = f(∇ × A) − A × ∇f, and check it for f = x, A = ŷ.",
+   "topic": 13,
+   "hint": "∇ × (xŷ) = ẑ on both sides."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and prove the product rules for the gradient, divergence and curl (the six rules). Explain the quotient rules and illustrate with examples.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the curl of a gradient is always zero.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the divergence of a curl is always zero.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the Laplacian of T = x² + 2xy + 3z + 4 and of T = sin x sin y sin z.",
+   "topic": 14,
+   "hint": "∇²T = 2; ∇²T = −3 sin x sin y sin z."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the five second derivatives obtained by applying ∇ twice. Prove that ∇ × (∇T) = 0 and ∇ · (∇ × v) = 0, explain the Laplacian, and give the identity ∇ × (∇ × v) = ∇(∇ · v) − ∇²v.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between line, surface and volume integrals.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by a closed line integral? When is it zero?",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the line integral of v = y² x̂ + 2x(y + 1) ŷ from (1, 1, 0) to (2, 2, 0) along the straight line joining them.",
+   "topic": 15,
+   "hint": "10."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the flux of v = 2xz x̂ + (x + 2) ŷ + y(z² − 3) ẑ through the top face z = 2 of the cube 0 ≤ x, y, z ≤ 2.",
+   "topic": 15,
+   "hint": "4."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain line, surface and volume integrals with their physical meaning (work, flux, total mass). Evaluate a line integral along two different paths and discuss path independence.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the fundamental theorem of calculus.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the geometrical meaning of ∫ₐᵇ (df/dx) dx = f(b) − f(a)?",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A particle's velocity is v(t) = 3t² − 2t (m/s). Use the fundamental theorem of calculus to find its displacement from t = 1 s to t = 3 s.",
+   "topic": 16,
+   "hint": "x(3) − x(1) = (27 − 9) − (1 − 1) = 18 m."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State the fundamental theorem of calculus and explain its meaning. Show how the theorems for gradients, divergences and curls are its generalisations, giving the common structure: the integral of a derivative over a region equals the value on its boundary.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the fundamental theorem for gradients.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the line integral of a gradient round a closed path is zero.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Check the fundamental theorem for gradients for T = x² + 4xy + 2yz³ from (0, 0, 0) to (1, 1, 1) along a straight line.",
+   "topic": 17,
+   "hint": "Both sides give 7."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A force F = −∇U. Show that the work done by F between two points is independent of the path.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and prove the fundamental theorem for gradients. Discuss its two corollaries (path independence and zero closed-loop integral) and their importance for conservative forces in mechanics.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the divergence theorem. Give its physical meaning.",
+   "topic": 18
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does the divergence theorem say about a field with zero divergence?",
+   "topic": 18
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Verify the divergence theorem for v = y² x̂ + (2xy + z²) ŷ + 2yz ẑ over the unit cube 0 ≤ x, y, z ≤ 1.",
+   "topic": 18,
+   "hint": "Both sides give 2."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use the divergence theorem to find the flux of r out of a sphere of radius R.",
+   "topic": 18,
+   "hint": "∇ · r = 3, flux 4πR³."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Prove the divergence theorem by dividing a volume into small cubes and adding the flux out of each. Explain why the flux through the inner faces cancels, and verify the theorem for v = r over a sphere.",
+   "topic": 18
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Stokes' theorem. Give its physical meaning.",
+   "topic": 19
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the surface integral of a curl depend only on the boundary line?",
+   "topic": 19
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Verify Stokes' theorem for v = (2xz + 3y²) ŷ + 4yz² ẑ over the square 0 ≤ y, z ≤ 1 in the plane x = 0.",
+   "topic": 19,
+   "hint": "Both sides give 4/3."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use Stokes' theorem to show that ∮(∇T) · dl = 0.",
+   "topic": 19
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain Stokes' theorem by dividing a surface into small loops and adding the circulation round each. Explain why the inner edges cancel, discuss the right-hand rule for orientation, and show that the result is the same for every surface with the same boundary.",
+   "topic": 19
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is integration by parts? Write the rule for vector calculus.",
+   "topic": 20
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the boundary term usually vanish in integration by parts in electrodynamics?",
+   "topic": 20
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Starting from the product rule ∇ · (fA) = f∇ · A + A · ∇f, derive ∫f(∇ · A) dτ = −∫A · (∇f) dτ + ∮fA · da.",
+   "topic": 20
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain integration by parts in one dimension and generalise it to vector calculus using product rules and the divergence theorem. Discuss when the boundary term may be dropped.",
+   "topic": 20
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the infinitesimal displacement and volume element in spherical coordinates.",
+   "topic": 21
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Express r̂, θ̂ and φ̂ in terms of x̂, ŷ and ẑ.",
+   "topic": 21
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the volume of a sphere of radius R by integrating dτ = r² sin θ dr dθ dφ, and the surface area by integrating r² sin θ dθ dφ.",
+   "topic": 21,
+   "hint": "4πR³/3 and 4πR²."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the divergence of v = r² r̂ in spherical coordinates and verify the divergence theorem for a sphere of radius R.",
+   "topic": 21,
+   "hint": "∇ · v = 4r; both sides 4πR⁴."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain spherical polar coordinates. Derive the line, area and volume elements, and write the gradient, divergence, curl and Laplacian. Explain why the unit vectors change with position.",
+   "topic": 21
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the infinitesimal displacement and volume element in cylindrical coordinates.",
+   "topic": 22
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Express ŝ and φ̂ in terms of x̂ and ŷ.",
+   "topic": 22
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the divergence of v = s(2 + sin²φ) ŝ + s sin φ cos φ φ̂ + 3z ẑ and check the divergence theorem for a quarter cylinder of radius 2 and height 5.",
+   "topic": 22,
+   "hint": "∇ · v = 8; both sides give 40π."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain cylindrical coordinates. Derive the line, area and volume elements, and write the gradient, divergence, curl and Laplacian. Give two problems where cylindrical coordinates are the natural choice.",
+   "topic": 22
+  }
+ ],
+ "PHY4CJ203-1": [
+  {
+   "unit": "Unit 5",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State superposition principle in electrostatics. Why is it valid in electrostatics?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Express Gauss’s theorem in integral form.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define electric potential. How is the electric field related to the electric potential? Express the relation mathematically.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the divergence of an electric field due to a volume charge distribution.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Starting from the expression of the electric field, find the potential inside and outside of a spherical shell of radius R that carries a total charge Q.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Calicut April 2026",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define electric potential. Find the electric potential of a uniformly charged spherical shell; outside the shell, on the surface of the shell, and inside the shell.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the basic problem of electrostatics?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the superposition principle make electrostatics a linear theory?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Three charges q, q and −2q sit at the corners of an equilateral triangle of side a. Using superposition, find the net force on the charge −2q.",
+   "topic": 1,
+   "hint": "2 × kq·2q/a² × cos 30° = 2√3 kq²/a², towards the side joining the two q charges."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the basic problem of electrostatics: source charges and a test charge. State the principle of superposition, explain why it is an experimental fact, and show how it reduces any problem to a sum of two-charge interactions.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Coulomb's law in vector form.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Compare the electric and gravitational forces between two protons.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two charges +3 μC at (0, 0, 0) and −2 μC at (2, 1, 2) m. Find the force on the second charge in vector form.",
+   "topic": 2,
+   "hint": "F = kq₁q₂𝓇̂/𝓇² = −6.0 × 10⁻³ N × (2, 1, 2)/3, attractive."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the Coulomb and gravitational forces between an electron and a proton.",
+   "topic": 2,
+   "hint": "Ratio ≈ 2.3 × 10³⁹."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Coulomb's law and write it in vector form using the separation vector. Discuss its features (inverse square, central, superposition) and compare it with Newton's law of gravitation.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define electric field. What is its unit?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the electric field of a collection of point charges.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the electric field a distance z above the midpoint between two equal charges q a distance d apart.",
+   "topic": 3,
+   "hint": "E = 2kqz/(z² + d²/4)^{3/2} ẑ."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two charges +q and −q are a distance d apart. Find E at a point on the perpendicular bisector at distance z.",
+   "topic": 3,
+   "hint": "E = kqd/(z² + d²/4)^{3/2}, parallel to the dipole axis."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define the electric field. Obtain the field of a system of point charges using superposition, and explain the physical meaning of the field with the analogy of the gravitational field g = F/m.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the electric field of a line, surface and volume charge distribution.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a charge density? Distinguish λ, σ and ρ.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the electric field a distance z above the midpoint of a straight line segment of length 2L carrying uniform charge λ.",
+   "topic": 4,
+   "hint": "E = 2kλL/(z√(z² + L²)) ẑ."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the field on the axis of a uniformly charged ring of radius R at a distance z from its centre.",
+   "topic": 4,
+   "hint": "E = kqz/(R² + z²)^{3/2}."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain continuous charge distributions. Write the electric field due to line, surface and volume charges, and derive the field of a uniformly charged disc on its axis. Discuss the limits z ≫ R and R → ∞.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define electric flux. What is its unit?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Gauss's law in integral form and explain each term.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A point charge q sits at the centre of a cube. Find the flux through one face. If it moves to a corner, what is the flux through the whole cube?",
+   "topic": 5,
+   "hint": "q/(6ε₀); q/(8ε₀)."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Starting from Coulomb's law, show that the flux of E through any closed surface enclosing a point charge q is q/ε₀.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain field lines and electric flux. Derive Gauss's law for a point charge, generalise it using superposition, and write its differential form using the divergence theorem.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When is Gauss's law useful for finding E? Name the three symmetries.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a Gaussian surface?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use Gauss's law to find E inside and outside a uniformly charged solid sphere of radius R and total charge q.",
+   "topic": 6,
+   "hint": "Inside kqr/R³; outside kq/r²."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the field of an infinite plane with uniform surface charge σ using Gauss's law.",
+   "topic": 6,
+   "hint": "σ/(2ε₀), independent of distance."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the applications of Gauss's law. Find E for (a) a long uniformly charged cylinder, (b) an infinite plane sheet and (c) a charged spherical shell, and sketch E against distance in each case.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that ∇ × E = 0 for the field of a point charge.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the physical meaning of ∇ × E = 0?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that ∮E · dl = 0 for the field of a point charge, by calculating the line integral between two points along any path.",
+   "topic": 7,
+   "hint": "∫E · dl = kq(1/rₐ − 1/r_b)."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Prove that the curl of the electrostatic field is zero, starting from a point charge and using superposition. Explain the meaning of this result and its consequence: the existence of a potential.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define electric potential. What is its unit?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the potential difference independent of the path?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the potential at a distance r from a point charge q using V = −∫E · dl, with the reference point at infinity.",
+   "topic": 8,
+   "hint": "V = kq/r."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the potential inside and outside a uniformly charged solid sphere of radius R.",
+   "topic": 8,
+   "hint": "Outside kq/r; inside (kq/2R)(3 − r²/R²)."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define electric potential and show that E = −∇V. Find the potential of (a) a point charge and (b) a uniformly charged solid sphere, inside and outside. Discuss the choice of reference point.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can we add any constant to the potential without changing E?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the potential obeys the superposition principle.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The potential in a region is V = 3x²y − z³ (volts, metres). Find E at (1, 2, 1).",
+   "topic": 9,
+   "hint": "E = −∇V = (−12, −3, 3) V/m."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the properties of the electrostatic potential: the reference point, superposition, units, and why a scalar V carries the same information as the three components of E. Explain the analogy with gravitational potential energy.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write Poisson's and Laplace's equations.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When does Poisson's equation reduce to Laplace's equation?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that V = A(x² − y²) satisfies Laplace's equation, and find E.",
+   "topic": 10,
+   "hint": "∇²V = 2A − 2A = 0; E = (−2Ax, 2Ay, 0)."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In one dimension V depends only on x and ρ = 0. Solve Laplace's equation with V(0) = 0 and V(d) = V₀.",
+   "topic": 10,
+   "hint": "V = V₀x/d."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive Poisson's equation from Gauss's law and E = −∇V. Explain Laplace's equation, solve it in one dimension, and discuss the properties of its solutions (no local maxima or minima, averaging).",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the potential of a continuous charge distribution.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is it usually easier to find V than E?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the potential on the axis of a uniformly charged disc of radius R and charge density σ, a distance z from its centre.",
+   "topic": 11,
+   "hint": "V = (σ/2ε₀)(√(R² + z²) − z)."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the potential a distance z above the centre of a ring of radius R and charge q. Differentiate to get E.",
+   "topic": 11,
+   "hint": "V = kq/√(R² + z²); E = kqz/(R² + z²)^{3/2}."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the expression for the potential of a localised charge distribution. Find the potential of a uniformly charged spherical shell, outside and inside, by direct integration (Ex. 2.8).",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the boundary condition on E across a surface charge.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Which component of E is continuous across a charged surface?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the normal component of E jumps by σ/ε₀ across a surface charge, using a Gaussian pillbox, and check it for an infinite sheet.",
+   "topic": 12,
+   "hint": "E_above − E_below = σ/ε₀ n̂."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the electrostatic boundary conditions: the jump σ/ε₀ in the normal component of E, the continuity of the tangential component, and the continuity of V with a jump in ∂V/∂n. Illustrate with a charged spherical shell.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the work done in moving a test charge from a to b in an electric field.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the work done by an electrostatic field independent of the path?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "How much work is needed to bring a charge of 2 μC from infinity to a point 0.1 m from a charge of 5 μC?",
+   "topic": 13,
+   "hint": "W = kq₁q₂/r = 0.90 J."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the work done in moving a charge in an electrostatic field and show that the potential is the potential energy per unit charge. Discuss the analogy with work against gravity.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the energy of a system of point charges.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is there a factor ½ in W = ½ Σ qᵢVᵢ?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the energy needed to assemble four equal charges q at the corners of a square of side a.",
+   "topic": 14,
+   "hint": "W = (kq²/a)(4 + √2)."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the expression for the energy of a point charge distribution by assembling the charges one by one. Explain the factor ½ and the meaning of Vᵢ.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the energy of a continuous charge distribution in terms of E.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the energy density of an electric field?",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the energy stored in the field of a uniformly charged spherical shell of radius R and total charge q, using W = (ε₀/2)∫E² dτ.",
+   "topic": 15,
+   "hint": "W = q²/(8πε₀R)."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive W = (ε₀/2)∫E² dτ for a continuous charge distribution, starting from W = ½∫ρV dτ. Use it to find the energy of a uniformly charged solid sphere.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the energy formula W = (ε₀/2)∫E² dτ give infinity for a point charge?",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Is electrostatic energy obeying superposition? Explain.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two point charges q₁ and q₂ are separated by d. Show that the total field energy is the self-energies plus the interaction energy kq₁q₂/d.",
+   "topic": 16,
+   "hint": "The cross term ε₀∫E₁ · E₂ dτ = kq₁q₂/d."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the comments on electrostatic energy: the apparent inconsistency between W = ½Σ qᵢVᵢ and (ε₀/2)∫E² dτ, the self-energy of a point charge, where the energy is stored, and why energy does not obey superposition.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the electric field zero inside a conductor?",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a conductor an equipotential?",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A neutral conducting sphere is placed in a uniform field E₀. Explain where induced charges appear and why the field inside is zero.",
+   "topic": 17,
+   "hint": "Charge moves until its field cancels E₀ inside."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and explain the basic properties of conductors: E = 0 inside, ρ = 0 inside, charge on the surface, equipotential, and E perpendicular to the surface just outside.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What happens to a charge q placed inside a cavity in a neutral conductor?",
+   "topic": 18
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the field inside an empty cavity in a conductor zero?",
+   "topic": 18
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A point charge q is at the centre of a neutral conducting shell of inner radius a and outer radius b. Find the induced charges and E in all regions.",
+   "topic": 18,
+   "hint": "−q on r = a, +q on r = b; E = kq/r² for r < a and r > b, 0 inside the metal."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain induced charges on conductors. Discuss a charge inside a cavity in a conductor, the Faraday cage, and the shielding of an empty cavity.",
+   "topic": 18
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the electrostatic pressure on a conductor's surface?",
+   "topic": 19
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the field just outside a conductor in terms of σ.",
+   "topic": 19
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A metal sphere of radius 10 cm carries a charge of 1 μC. Find the electrostatic pressure on its surface.",
+   "topic": 19,
+   "hint": "σ = 7.96 × 10⁻⁶ C/m²; P = σ²/(2ε₀) = 3.6 N/m²."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the force per unit area on a surface charge, f = σE_avg, and show that the outward electrostatic pressure on a conductor is σ²/(2ε₀) = ε₀E²/2.",
+   "topic": 19
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define capacitance. What is its unit?",
+   "topic": 20
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the capacitance depend only on geometry?",
+   "topic": 20
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the capacitance of a parallel-plate capacitor of plate area 100 cm² and separation 1 mm, and the energy stored at 100 V.",
+   "topic": 20,
+   "hint": "C = 88.5 pF; W = 0.44 μJ."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the capacitance of two concentric spherical shells of radii a and b.",
+   "topic": 20,
+   "hint": "C = 4πε₀ab/(b − a)."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain capacitors and capacitance. Find the capacitance of parallel-plate and spherical capacitors, and derive the energy stored in a capacitor, W = ½CV².",
+   "topic": 20
+  }
+ ],
+ "PHY4CJ203-2": [
+  {
+   "unit": "Unit 10",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Magnetic force cannot accelerate a particle. Explain why.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the magnetic field at a perpendicular distance s of an infinitely long straight conductor carrying a steady current I.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the expression for the cyclotron frequency.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the divergence of a magnetic field always vanishes.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Apply Ampere’s law to find the magnetic field outside and inside a current-carrying solenoid.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why do two parallel wires carrying currents in the same direction attract?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does a compass needle placed near a current-carrying wire behave? Explain.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two long parallel wires 5 cm apart carry 10 A and 20 A in the same direction. Find the magnetic field each produces at the other and the force per metre between them.",
+   "topic": 1,
+   "hint": "B at wire 2 = 40 μT; f = 8 × 10⁻⁴ N/m, attractive."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how magnetic fields arise from moving charges. Describe the experiment with two parallel current-carrying wires, explain why the force is not electrostatic, and show with the right-hand rule how B circles a wire.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the Lorentz force law.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that a magnetic force does no work on a moving charge.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A proton moving at 2 × 10⁶ m/s enters a uniform magnetic field of 0.2 T at right angles. Find the radius of its path, the cyclotron frequency and the period.",
+   "topic": 2,
+   "hint": "R = 10.4 cm; ω = 1.92 × 10⁷ rad/s; T = 0.33 μs."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A charged particle is released from rest in crossed fields E = E ẑ and B = B x̂. Describe its motion and find its average drift velocity.",
+   "topic": 2,
+   "hint": "Cycloid; drift speed E/B along y."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State the Lorentz force law. Discuss the motion of a charged particle in a uniform magnetic field (circle, helix), derive the cyclotron formula, and explain cycloid motion in crossed electric and magnetic fields.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define line, surface and volume current density.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the magnetic force on a current-carrying wire.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A current I flows in a wire of radius a with J = ks. Find k in terms of I, and the current in the inner half (s < a/2).",
+   "topic": 3,
+   "hint": "k = 3I/(2πa³); inner current I/8."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A rectangular loop of wire of width a, carrying current I, hangs with its lower edge in a uniform field B. What current is needed to support a mass m?",
+   "topic": 3,
+   "hint": "I = mg/(Ba)."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain line, surface and volume currents and the current densities λv, K = σv and J = ρv. Derive the magnetic force on a current element, and obtain the continuity equation ∇ · J = −∂ρ/∂t.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a steady current?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the condition ∇ · J = 0 and explain its meaning.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Check whether J = k(x² x̂ − 2xy ŷ) is a possible steady current, and find ∂ρ/∂t for J = k(x x̂ + y ŷ + z ẑ).",
+   "topic": 4,
+   "hint": "∇ · J = 2kx − 2kx = 0, steady; ∂ρ/∂t = −3k."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain what is meant by magnetostatics and steady currents. Derive the continuity equation, show that ∇ · J = 0 for steady currents, and explain why a single moving point charge is not a steady current.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the Biot–Savart law for a line current.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the magnetic field at the centre of a circular loop of radius R.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the magnetic field at the centre of a square loop of side 10 cm carrying 5 A.",
+   "topic": 5,
+   "hint": "B = 2√2 μ₀I/(πa) = 56.6 μT."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the magnetic field on the axis of a circular loop of radius R carrying current I, at a distance z from its centre.",
+   "topic": 5,
+   "hint": "B = μ₀IR²/[2(R² + z²)^{3/2}]."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State the Biot–Savart law. Use it to find the magnetic field (a) of a straight segment and of an infinite straight wire, and (b) on the axis of a circular current loop.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that ∮B · dl = μ₀I round a circle centred on a long straight wire.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the value of ∮B · dl round a loop that does not enclose a current?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Five long wires carry 3 A, −2 A, 4 A, 6 A and −5 A. A loop encloses the first three. Find ∮B · dl.",
+   "topic": 6,
+   "hint": "μ₀(3 − 2 + 4) = 5μ₀ = 6.28 × 10⁻⁶ T m."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "For a long straight wire, show that ∮B · dl = μ₀I for any loop enclosing it once, and zero for a loop that does not. Extend the result to a bundle of wires and obtain ∇ × B = μ₀J using Stokes' theorem.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the physical meaning of ∇ · B = 0?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are there no magnetic monopoles in magnetostatics?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Check whether B = k(y x̂ + x ŷ) and B = k(x x̂ − y ŷ + z ẑ) can be magnetic fields.",
+   "topic": 7,
+   "hint": "First: ∇ · B = 0, possible; second: ∇ · B = k, impossible."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Starting from the Biot–Savart law for a volume current, prove that ∇ · B = 0. Explain each step of the derivation, give the integral form ∮B · da = 0, and compare it with Gauss’s law for E.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Ampère's law in integral and differential forms.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are the current configurations for which Ampère's law gives B easily?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use Ampère's law to find B inside and outside a long wire of radius a carrying a uniform current I.",
+   "topic": 8,
+   "hint": "Inside μ₀Is/(2πa²); outside μ₀I/(2πs)."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A toroid of 500 turns has inner and outer radii 10 cm and 12 cm and carries 3 A. Find B at the mean radius.",
+   "topic": 8,
+   "hint": "B = μ₀NI/(2πs) = 2.7 mT at s = 11 cm."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Ampère's law and explain how symmetry is used to apply it. Find the magnetic field of (a) an infinite sheet of current, (b) a long solenoid and (c) a toroid.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write Maxwell's equations of electrostatics and magnetostatics.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the magnetic force between two moving charges much weaker than the electric force?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two line charges λ = 5 nC/m, 2 cm apart, move together at 3 × 10⁷ m/s. Find the electric and magnetic forces per metre between them and their ratio.",
+   "topic": 9,
+   "hint": "f_e = 2.25 × 10⁻⁵ N/m; f_m = 2.25 × 10⁻⁷ N/m; ratio v²/c² = 0.01."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Compare electrostatics and magnetostatics: their divergence and curl equations, field lines, sources and the absence of magnetic monopoles. Explain why magnetic forces are usually much weaker than electric forces, and how we still notice them.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define the magnetic vector potential.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the Coulomb gauge? Why can we choose ∇ · A = 0?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the vector potential inside and outside a long solenoid of radius R with n turns per unit length and current I.",
+   "topic": 10,
+   "hint": "A = μ₀nIs/2 φ̂ inside; μ₀nIR²/(2s) φ̂ outside."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that A = ½(B × r) gives a uniform magnetic field B, and that ∇ · A = 0.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Introduce the magnetic vector potential A. Explain the gauge freedom and the choice ∇ · A = 0, derive ∇²A = −μ₀J and the integral formula for A, and find A for a long solenoid.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the boundary condition on B across a surface current.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Which component of B is continuous across a surface current?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Below a sheet with surface current K = 2000 x̂ A/m in the xy plane, B = (1, 2, 3) mT. Find B just above.",
+   "topic": 11,
+   "hint": "B_above = B_below + μ₀(K × ẑ) = (1, 2 − 2.51, 3) mT = (1, −0.51, 3) mT."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the magnetostatic boundary conditions: the continuity of B⊥, the jump μ₀K in the tangential component, and the vector form B_above − B_below = μ₀(K × n̂). Discuss the boundary conditions on A.",
+   "topic": 11
+  }
+ ],
+ "PHY4CJ203-3": [
+  {
+   "unit": "Unit 14",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State and explain Kirchhoff’s laws."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the expression for the torque acting on a current loop when it is placed in a magnetic field."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Draw a neat diagram of Wheatstone’s bridge. Apply Kirchhoff’s law to deduce Wheatstone’s condition for balancing the bridge."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "State and prove the maximum power transfer theorem."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Calicut April 2026",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss in detail the theory of a moving-coil ballistic galvanometer. Define current sensitivity and voltage sensitivity."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Kirchhoff's current law. On what conservation principle is it based?"
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Kirchhoff's voltage law. On what conservation principle is it based?"
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In a Wheatstone bridge P = 10 Ω, Q = 20 Ω and R = 15 Ω. Find the value of S for balance, and explain why the galvanometer current is zero at balance.",
+   "hint": "S = QR/P = 30 Ω."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Kirchhoff's laws. Apply them to the Wheatstone bridge to derive the balance condition P/Q = R/S, and discuss the sensitivity of the bridge."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the principle of the Carey Foster bridge?"
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the Carey Foster bridge suitable for measuring small differences in resistance?"
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In a Carey Foster bridge, the balance points are at 42.5 cm and 61.3 cm when a 2 Ω resistance and an unknown X are interchanged. The bridge wire has resistance 0.02 Ω/cm. Find X.",
+   "hint": "X − 2 = ρ(l₂ − l₁) = 0.02 × 18.8 = 0.376 Ω; X = 2.376 Ω (taking X as the larger)."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the Carey Foster bridge. Derive the formula for the difference between two nearly equal resistances, and explain how it is used to find the resistance per unit length of the bridge wire and an unknown low resistance."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the principle of a potentiometer?"
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a potentiometer preferred to a voltmeter for measuring emf?"
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A potentiometer wire 10 m long has a potential drop of 2 V across it. A cell balances at 6.4 m. Find its emf. When shunted by a 10 Ω resistance the balance shifts to 5.6 m; find the internal resistance.",
+   "hint": "ε = 1.28 V; r = R(l₁ − l₂)/l₂ = 1.43 Ω."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the principle and working of a potentiometer. Describe how it is used to compare the emfs of two cells and to find the internal resistance of a cell, and discuss the factors that affect its sensitivity."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the superposition theorem."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "For what type of networks is the superposition theorem valid?"
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 12 V source with 2 Ω internal resistance and a 6 V source with 3 Ω internal resistance are connected in parallel across a 6 Ω load. Use superposition to find the current in the load.",
+   "hint": "I = 12/(2 + 3‖6)·(3/(3 + 6)) + 6/(3 + 2‖6)·(2/(2 + 6)) = 1.0 + 0.33 = 1.33 A."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and explain the superposition theorem. Describe the steps for applying it to a network with several sources, and illustrate with a two-source circuit."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Thevenin's theorem."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Norton's theorem. How are Thevenin and Norton equivalents related?"
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 10 V source with internal resistance 4 Ω feeds a network: a 6 Ω resistor across the source terminals and a 2 Ω resistor in series towards the load. Find the Thevenin equivalent seen by the load and the current in a 5 Ω load.",
+   "hint": "V_Th = 6 V, R_Th = 2 + (4‖6) = 4.4 Ω; I = 6/9.4 = 0.64 A."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and prove Thevenin's theorem and Norton's theorem. Explain how to find the Thevenin and Norton equivalents of a network, and show how one is converted into the other."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the maximum power transfer theorem."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the efficiency of a circuit when maximum power is transferred to the load?"
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A source of emf 12 V and internal resistance 3 Ω is connected to a variable load. Find the load that draws maximum power and the maximum power.",
+   "hint": "R_L = 3 Ω; P_max = ε²/(4r) = 12 W."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and prove the maximum power transfer theorem for a DC network. Find the efficiency at maximum power transfer and discuss where the theorem is used in practice."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is Maxwell's loop current (mesh) method?"
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How is the current in a branch shared by two loops found in the loop current method?"
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two loops share a 4 Ω resistor. Loop 1 has a 10 V source and 2 Ω; loop 2 has a 5 V source (opposing) and 3 Ω. Using loop currents, find the current in the shared resistor.",
+   "hint": "6I₁ − 4I₂ = 10 and −4I₁ + 7I₂ = −5 give I₁ = 1.92 A, I₂ = 0.38 A; shared current 1.54 A."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain Maxwell's loop current method. Show how it reduces the number of unknowns compared with Kirchhoff's laws, and apply it to the Wheatstone bridge network."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the torque on a current loop in a uniform magnetic field."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define the magnetic dipole moment of a current loop."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A rectangular coil of 100 turns, 5 cm × 4 cm, carries 2 A in a field of 0.3 T. Find the maximum torque and the torque when the plane of the coil makes 60° with the field.",
+   "hint": "m = NIA = 0.4 A m²; τ_max = 0.12 N m; at 60° between plane and B, τ = mB cos 60° = 0.06 N m."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the expression for the torque on a rectangular current loop in a uniform magnetic field. Show that τ = m × B, define the magnetic moment, and explain the principle of the moving-coil galvanometer."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a ballistic galvanometer? How does it differ from an ordinary galvanometer?"
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define current sensitivity and voltage sensitivity of a galvanometer."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A moving-coil galvanometer has 50 turns of area 2 cm², a field of 0.2 T and a torsion constant 10⁻⁷ N m/rad. Find its current sensitivity. If its resistance is 50 Ω, find its voltage sensitivity.",
+   "hint": "θ/I = NBA/k = 2 × 10⁴ rad/A (20 rad/mA); voltage sensitivity 400 rad/V."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the construction and theory of a moving-coil ballistic galvanometer. Show that the charge passing is proportional to the first throw, explain the damping correction, and define its charge sensitivity."
+  }
+ ]
+}

@@ -28,7 +28,7 @@
   let uqCache = null;
   const getUQ = async () => uqCache || (uqCache = await fetch(`data/univq.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})));
   const UQEMPTY = `<div class="glass pad empty"><h3>University questions for this module are coming</h3><p class="meta">Questions from University of Calicut examinations will appear here, grouped by syllabus unit, each with its exam, year and marks.</p></div>`;
-  const UQCARD = q => `<div class="problem uq"><div class="unit"><span class="pyq">${esc(q.exam)}</span>${q.marks ? ` · ${esc(q.marks)} mark${+q.marks === 1 ? '' : 's'}` : ''}${q.section ? ` · ${esc(q.section)}` : ''}</div><p>${esc(q.question)}</p>${q.hint ? `<details class="uqhint"><summary>Hint</summary><p>${esc(q.hint)}</p></details>` : ''}</div>`;
+  const UQCARD = q => `<div class="problem uq"><div class="unit"><span class="pyq${/^model/i.test(q.exam || '') ? ' model' : ''}">${esc(q.exam)}</span>${q.marks ? ` · ${esc(q.marks)} mark${+q.marks === 1 ? '' : 's'}` : ''}</div><p>${esc(q.question)}</p>${q.hint ? `<details class="uqhint"><summary>Answer</summary><p>${esc(q.hint)}</p></details>` : ''}</div>`;
   const getChapter = async k => chapterCache[k] || (chapterCache[k] = await fetch(`data/${k}.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.json()));
 
   /* ---------- simulation lab ---------- */
@@ -625,7 +625,7 @@
     const total = rows.reduce((a, r) => a + r.mods.reduce((b, x) => b + x.n, 0), 0);
     const sem = rows.filter(r => r.c.semester === mySem);
     view.innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">Exam practice</div><h1 class="page-title">Univ. Questions</h1>
-      <p class="sub">Questions from University of Calicut BSc Physics examinations, arranged course by course and module by module. Open a module to see its questions grouped by syllabus unit.${total ? '' : ' Questions are being added.'}</p></div>
+      <p class="sub">University of Calicut BSc Physics examination questions, with model questions in the same Section A, B and C pattern, arranged course by course and module by module. Open a module to see its questions grouped by unit and topic.${total ? '' : ' Questions are being added.'}</p></div>
       ${[['Semester ' + mySem, sem], ['All courses', rows.filter(r => r.c.semester !== mySem)]].map(([h, list]) => `<section class="band"><h2>${esc(h)}</h2><br><div class="grid">${list.map(({ c, mods }) => `<div class="glass pad"><div class="code">${esc(c.code)}</div><h3>${esc(c.title)}</h3>${mods.map(x => `<a class="uqmod" href="#l-${x.k}/uq">Module ${x.i + 1}: ${esc(x.m.module)}<span>${x.n ? x.n + ' question' + (x.n > 1 ? 's' : '') : 'coming'}</span></a>`).join('')}</div>`).join('')}</div></section>`).join('')}
     </div>`;
   }
@@ -760,6 +760,19 @@
         return `<details class="unitfold"><summary><div class="unithead"><span>Unit ${u}</span><h3>${esc(unitName(u))}</h3><small>${ts.length} topic${ts.length === 1 ? '' : 's'} · ${cnt} questions</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${ts.map(n => TOPIC(`${forT(n).length} questions`, n.title.replace(/:\s*$/, ''), forT(n).map((x, j) => PROB(x.p, x.i, `Q${j + 1} · ${n.title.replace(/:\s*$/, '')}`)).join(''))).join('')}</div></details>`;
       }).join('') + (loose.length ? byUnit(loose, x => unitNo(x.p.unit), ({ p, i }) => PROB(p, i, `Q${i + 1} · ${p.unit}`), 'question') : '');
     };
+    const SECS = [['Section A', 'Section A · Short answer (3 marks)'], ['Section B', 'Section B · Short essay or problem (6 marks)'], ['Section C', 'Section C · Essay (10 marks)']];
+    const secBlocks = list => SECS.map(([sec, head]) => { const l = list.filter(q => q.section === sec).sort((a, b) => !/^model/i.test(a.exam) ? -1 : !/^model/i.test(b.exam) ? 1 : 0); return l.length ? `<h4 class="uqsec">${esc(head)}</h4>${l.map(UQCARD).join('')}` : ''; }).join('') + list.filter(q => !SECS.some(([sc]) => sc === q.section)).map(UQCARD).join('');
+    const UFOLD = (u, small, body) => `<details class="unitfold"><summary><div class="unithead">${u === 99 ? '' : `<span>Unit ${u}</span>`}<h3>${esc(unitName(u))}</h3><small>${small}</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${body}</div></details>`;
+    const uqByTopic = () => {   // unit → topic (SRK's Notes titles) → Section A, B, C
+      const tn = notes.filter(n => n.unit && n.order).sort((a, b) => a.order - b.order), forT = n => uqs.filter(q => +q.topic === +n.order);
+      const inTopic = q => q.topic && tn.some(n => +n.order === +q.topic), loose = uqs.filter(q => !inTopic(q));
+      const units = [...new Set([...tn.filter(n => forT(n).length).map(n => +n.unit), ...loose.map(q => unitNo(q.unit))])].sort((a, b) => a - b);
+      return units.map(u => {
+        const ts = tn.filter(n => +n.unit === u && forT(n).length), lo = loose.filter(q => unitNo(q.unit) === u), cnt = ts.reduce((a, n) => a + forT(n).length, 0) + lo.length;
+        const body = ts.map(n => TOPIC(`${forT(n).length} questions`, n.title.replace(/:\s*$/, ''), secBlocks(forT(n)))).join('') + (lo.length ? (ts.length ? TOPIC(`${lo.length} questions`, 'Other questions in this unit', secBlocks(lo)) : secBlocks(lo)) : '');
+        return UFOLD(u, `${ts.length ? `${ts.length} topic${ts.length === 1 ? '' : 's'} · ` : ''}${cnt} questions`, body);
+      }).join('');
+    };
     const NOTEFOLD = n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`;
     const panel = () => {
       if (tab === 'notes') return notes.length
@@ -778,7 +791,7 @@
       if (tab === 'solve') return `<p class="meta solve-intro">Change any number and the working updates. Use these to check your own answers, then try the JRF Practice questions.</p>${solveByTopic() || byUnit(solvers, id => unitNo(SV(id).unit), id => TOPIC('Problem solver', SV(id).title || id, solverBox(id)), 'solver')}`;
       if (tab === 'practice') return `<div class="score"><span id="score">Score: 0 / 0</span><button class="linkbtn" data-restart>Start over</button></div>
         ${practiceByTopic() || byUnit(ch.problems.map((p, i) => ({ p, i })), x => unitNo(x.p.unit), ({ p, i }) => PROB(p, i, `Q${i + 1} · ${p.unit}`), 'question')}`;
-      return uqs.length ? `<p class="meta solve-intro">Questions from University of Calicut examinations, grouped by syllabus unit. Each shows the exam and the marks.</p>${byUnit(uqs, q => unitNo(q.unit), UQCARD, 'question')}` : UQEMPTY;
+      return uqs.length ? `<p class="meta solve-intro">University of Calicut examination questions (gold badge, with the exam) and model questions in the same pattern (violet badge), grouped by unit and topic. Each topic lists Section A (3 marks), Section B (6 marks) and Section C (10 marks).</p>${uqByTopic()}` : UQEMPTY;
     };
 
     const render = () => {
