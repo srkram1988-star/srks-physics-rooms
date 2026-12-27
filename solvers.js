@@ -4,6 +4,11 @@
   const K = 8.9875517923e9, EPS0 = 8.8541878128e-12, MU0 = 4e-7 * Math.PI, QE = 1.602176634e-19, ME = 9.1093837015e-31, MP = 1.67262192e-27;
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Plain-text formulas: a_b, a_{bc}, x^{…} and x^(…) become real subscripts and superscripts. Input must already be escaped.
+  const subsup = h => h.replace(/<[^>]*>|[^<]+/g, t => t[0] === '<' ? t : t
+    .replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/\^\(([^()]+)\)/g, '<sup>$1</sup>').replace(/\^([½∞]|\p{L}(?![\p{L}\d]))/gu, '<sup>$1</sup>')
+    .replace(/([\p{L}*²∮∫Σ)⊥∥])_(?:\{([^{}]+)\}|(eff_min|eff|Th(?![a-z])|[0-3]D(?![a-z])|[A-Z]?[a-z]{2,}(?![A-Za-z_])|[A-Za-z0-9α-ω]))/gu, (m, a, b, c) => `${a}<sub>${(b || c).replace('_', ' ')}</sub>`));
+  const rich = s => subsup(esc(s));
   function n(v, sig = 4) {   // pretty number: 3.14, 2.50 × 10⁻⁶
     if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '—';
     if (v === 0) return '0';
@@ -1095,13 +1100,13 @@
         results: [['B above (mT)', `(${n(Ba[0])}, ${n(Ba[1])}, ${n(Ba[2])})`], ['Jump μ₀K', n(j) + ' mT']] };
     } };
   Object.entries({ wireforce: [1, 5], lorentzsolve: [2], cyclo: [2], hangloop: [3], currdens: [3], contin: [4], bsav: [5], bsource: [5, 8], amperecount: [6], divBcheck: [7], ampsolve: [8], emratio: [9], Asolve: [10], vecpot: [10], bcB: [11] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
-  window.SOLVERS = S;
+  window.SOLVERS = S; window.SolverKit = { n, subsup };
   const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {
     const sv = S[id]; if (!sv) { el.textContent = 'Unknown solver'; return; }
     const ins = sv.inputs.map(([k, label, val, type, opts]) => ({ k, label, val, type: type || 'num', opts }));
-    el.innerHTML = scrH(`<div class="solver-head"><span class="unit">Problem solver · ${esc(sv.unit)}</span><h3>${esc(sv.title)}</h3><p class="meta">${esc(sv.intro)}</p></div>
-      <form class="solver-in">${ins.map(i => `<label data-f="${i.k}" class="${i.type === 'text' || i.type === 'select' ? 'wide' : ''}">${esc(i.label)}${i.type === 'select'
+    el.innerHTML = scrH(`<div class="solver-head"><span class="unit">Problem solver · ${esc(sv.unit)}</span><h3>${rich(sv.title)}</h3><p class="meta">${rich(sv.intro)}</p></div>
+      <form class="solver-in">${ins.map(i => `<label data-f="${i.k}" class="${i.type === 'text' || i.type === 'select' ? 'wide' : ''}">${rich(i.label)}${i.type === 'select'
         ? `<select name="${i.k}">${i.opts.map(([v, l]) => `<option value="${v}" ${v === i.val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`
         : `<input name="${i.k}" value="${esc(i.val)}" ${i.type === 'num' ? 'inputmode="decimal"' : 'spellcheck="false" autocomplete="off"'}>`}</label>`).join('')}
         <button class="btn">Solve</button></form>
@@ -1116,8 +1121,8 @@
       if (bad) { out.innerHTML = `<div class="solver-err">Check “${esc(bad.label)}”: type a number such as 2.5 or 3e-6.</div>`; return; }
       try {
         const r = sv.solve(v);
-        out.innerHTML = scrH(`<div class="solver-res">${r.results.map(([l, x]) => `<div><span>${esc(l)}</span><b>${esc(x)}</b></div>`).join('')}</div>
-          <details class="solver-steps" open><summary>Working, step by step</summary><ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`);
+        out.innerHTML = scrH(`<div class="solver-res">${r.results.map(([l, x]) => `<div><span>${rich(l)}</span><b>${rich(x)}</b></div>`).join('')}</div>
+          <details class="solver-steps" open><summary>Working, step by step</summary><ol>${r.steps.map(s => `<li>${rich(s)}</li>`).join('')}</ol></details>`);
       } catch (e) { out.innerHTML = `<div class="solver-err">${esc(e.message)}</div>`; }
     };
     form.addEventListener('submit', e => { e.preventDefault(); run(); });

@@ -1,6 +1,6 @@
 {
   // Modules with full concept lessons. Add data/<CODE>-<moduleIndex>.json and list it here.
-  const CHAPTERS = ['PHY4CJ203-0', 'PHY4CJ203-1', 'PHY4CJ203-2', 'PHY4CJ203-3', 'PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3', 'PHY4CJ205-0', 'PHY4CJ205-1', 'PHY4CJ205-2', 'PHY4CJ205-3'];
+  const CHAPTERS = ['PHY4CJ203-0', 'PHY4CJ203-1', 'PHY4CJ203-2', 'PHY4CJ203-3', 'PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3', 'PHY4CJ205-0', 'PHY4CJ205-1', 'PHY4CJ205-2', 'PHY4CJ205-3', 'PHY6EJ301-0'];
   const SEMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   const CFG = window.PHYSICS_ROOMS || {};
   const REPO = CFG.repo || 'srkram1988-star/srks-physics-rooms', BRANCH = CFG.branch || 'main';
@@ -29,7 +29,8 @@
   let uqCache = null;
   const getUQ = async () => uqCache || (uqCache = await fetch(`data/univq.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})));
   const UQEMPTY = `<div class="glass pad empty"><h3>University questions for this module are coming</h3><p class="meta">Questions from University of Calicut examinations will appear here, grouped by syllabus unit, each with its exam, year and marks.</p></div>`;
-  const UQCARD = q => `<div class="problem uq"><div class="unit"><span class="pyq${/^model/i.test(q.exam || '') ? ' model' : ''}">${esc(q.exam)}</span>${q.marks ? ` · ${esc(q.marks)} mark${+q.marks === 1 ? '' : 's'}` : ''}</div><p>${esc(q.question)}</p>${q.hint ? `<details class="uqhint"><summary>Answer</summary><p>${esc(q.hint)}</p></details>` : ''}</div>`;
+  const rich = s => window.SolverKit.subsup(esc(s));   // a_b and x^{…} as real subscripts and superscripts
+  const UQCARD = q => `<div class="problem uq"><div class="unit"><span class="pyq${/^model/i.test(q.exam || '') ? ' model' : ''}">${esc(q.exam)}</span>${q.marks ? ` · ${esc(q.marks)} mark${+q.marks === 1 ? '' : 's'}` : ''}</div><p>${rich(q.question)}</p>${q.hint ? `<details class="uqhint"><summary>Answer</summary><p>${rich(q.hint)}</p></details>` : ''}</div>`;
   const getChapter = async k => chapterCache[k] || (chapterCache[k] = await fetch(`data/${k}.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.json()));
 
   /* ---------- simulation lab ---------- */
@@ -49,6 +50,10 @@
     pot: `<rect width="200" height="110" fill="#050816"/><circle cx="65" cy="55" r="40" fill="rgba(248,113,113,.18)"/><circle cx="135" cy="55" r="34" fill="rgba(56,189,248,.18)"/>${[14,24,34].map(r => `<circle cx="65" cy="55" r="${r}" fill="none" stroke="rgba(232,236,255,.4)"/><circle cx="135" cy="55" r="${r*0.8}" fill="none" stroke="rgba(232,236,255,.4)"/>`).join('')}<line x1="100" y1="5" x2="100" y2="105" stroke="#e8ecff"/><circle cx="65" cy="55" r="7" fill="#f87171"/><circle cx="135" cy="55" r="7" fill="#38bdf8"/>`,
     lorentz: `${[20,50,80,110,140,170].map(x => [20,55,90].map(y => `<circle cx="${x}" cy="${y}" r="1.5" fill="rgba(232,236,255,.3)"/>`).join('')).join('')}<path d="M20 80 C 40 80,50 30,70 30 S 90 80,110 80 S 140 30,160 30 S 185 70,195 78" fill="none" stroke="#38bdf8" stroke-width="2.5"/><circle cx="195" cy="78" r="6" fill="#f87171"/>`,
     wires: `${[14,26,40].map(r => `<circle cx="70" cy="55" r="${r}" fill="none" stroke="rgba(56,189,248,.5)"/><circle cx="130" cy="55" r="${r}" fill="none" stroke="rgba(56,189,248,.5)"/>`).join('')}<circle cx="70" cy="55" r="8" fill="#070b1a" stroke="#fde68a" stroke-width="2"/><circle cx="70" cy="55" r="2.5" fill="#fde68a"/><circle cx="130" cy="55" r="8" fill="#070b1a" stroke="#fde68a" stroke-width="2"/><path d="M125 50L135 60M135 50L125 60" stroke="#fde68a" stroke-width="2"/>`,
+    well: `<path d="M50 10 V95 H150 V10" fill="none" stroke="#9aa4c7" stroke-width="2.5"/><path d="M50 82 Q100 58 150 82" fill="none" stroke="#38bdf8" stroke-width="2.5"/><path d="M50 52 C 67 28,83 28,100 52 S 133 76,150 52" fill="none" stroke="#a78bfa" stroke-width="2.5"/>`,
+    tunnel: `<rect x="90" y="25" width="24" height="65" fill="rgba(167,139,250,.35)" stroke="#a78bfa"/><path d="M8 57 q10 -32 20 0 t20 0 t20 0 t20 0 C 98 40,106 52,116 57 q9 -10 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#38bdf8" stroke-width="2.5"/>`,
+    dot: `<path d="M75 40 L105 28 L130 40 V72 L100 86 L75 72 Z M75 40 L100 53 L130 40 M100 53 V86" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="2"/><circle cx="100" cy="58" r="10" fill="#fde68a" fill-opacity=".8"/>`,
+    dos: `<path d="M25 95 H185 M25 95 V12" stroke="#9aa4c7" stroke-width="2"/><path d="M25 95 Q60 45 180 22" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4"/><path d="M42 95 V73 H84 V50 H150 V28 H180" fill="none" stroke="#38bdf8" stroke-width="2.5"/>`,
   };
   const SIMS = [
     { id: 'damping', title: 'Damped oscillator', type: 'spring', preset: { m: 1, k: 20, b: 1, locked: ['drive'] }, k: 'PHY4CJ204-1', lesson: 2, pic: T.wave,
@@ -273,10 +278,48 @@
       blurb: 'Shine light on a metal. Only frequency, not brightness, decides whether electrons come out.', tries: ['Lower the frequency below the threshold: brightness no longer helps.', 'Switch metals and compare their work functions.'] },
     { id: 'hydrogen', title: 'Hydrogen spectrum (Bohr)', type: 'bohr', preset: { u: 3, l: 2 }, k: 'PHY4CJ205-3', lesson: 2, pic: T.bohr,
       blurb: 'Electron jumps between Bohr levels and the colour of the light they give out.', tries: ['Jump from n = 3 to n = 2: that is the red Hα line at 656 nm.', 'Jumps that end on n = 1 are ultraviolet (the Lyman series).'] },
+    { id: 'nanoscale', title: 'The nanoscale: sizes and surface atoms', type: 'nanoscale', preset: {}, k: 'PHY6EJ301-0', lesson: 0, pic: T.wave,
+      blurb: 'Zoom from a hair to an atom, and see how many atoms of a small cube are on its surface.', tries: ['Move the size down to 10 nm and read what has that size.', 'Switch to surface atoms and find where half of them are outside.'] },
+    { id: 'sizefx', title: 'Size effects: pendulum and heat', type: 'sizefx', preset: {}, k: 'PHY6EJ301-0', lesson: 0, pic: T.drive,
+      blurb: 'How the frequency of a pendulum and the time for cooling change with size.', tries: ['Make the pendulum 100 times shorter: the frequency becomes 10 times larger.', 'Switch to heat and compare 1 cm with 100 nm.'] },
+    { id: 'bohrnano', title: 'Bohr orbits and standing waves', type: 'bohrnano', preset: {}, k: 'PHY6EJ301-0', lesson: 0, pic: T.bohr,
+      blurb: 'A whole number of electron waves must fit round the orbit.', tries: ['Set n = 3 and count the waves.', 'Change Z and watch the orbit shrink.'] },
+    { id: 'debroglie', title: 'De Broglie wavelength and diffraction', type: 'debroglie', preset: {}, k: 'PHY6EJ301-0', lesson: 0, pic: T.wave,
+      blurb: 'The wavelength of electrons, protons, dust and balls, and the Davisson–Germer experiment.', tries: ['Set 54 V: the wavelength is 0.167 nm.', 'Compare an electron with a ball.'] },
+    { id: 'wavepacket', title: 'Wave packets and uncertainty', type: 'wavepacket', preset: {}, k: 'PHY6EJ301-0', lesson: 0, pic: T.wave,
+      blurb: 'A narrow packet needs a wide range of wavelengths, and it spreads with time.', tries: ['Make Δx smaller and watch Δk grow.', 'Let the time run and see the packet spread.'] },
+    { id: 'shoot', title: 'Schrödinger equation: find the energy yourself', type: 'shoot', preset: {}, k: 'PHY6EJ301-0', lesson: 0, pic: T.well,
+      blurb: 'Choose an energy and see whether the wave fits between the walls.', tries: ['Change E until ψ is zero at the right wall.', 'Tilt the floor of the well and search again.'] },
+    { id: 'nanowell', title: 'Infinite potential well', type: 'nanowell', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.well,
+      blurb: 'Energy levels, wave functions and probabilities of a trapped particle.', tries: ['Halve L: the energies become four times larger.', 'Count the zeros of ψ for n = 4.'] },
+    { id: 'qstep', title: 'Potential step', type: 'qstep', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.tunnel,
+      blurb: 'Reflection and transmission at a step, above and below its height.', tries: ['Set E just above V₀: most of the wave is still reflected.', 'Set E below V₀ and see how far ψ reaches in.'] },
+    { id: 'qbarrier', title: 'Tunnelling and the STM', type: 'qbarrier', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.tunnel,
+      blurb: 'A wave passes through a thin barrier that is higher than its energy.', tries: ['Double the width and watch T fall.', 'Switch to the STM and move the tip.'] },
+    { id: 'nanodot', title: 'Nanodot: electron in a 3D box', type: 'nanodot', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.dot,
+      blurb: 'Levels and degeneracy of a trapped electron. Drag to turn the box.', tries: ['Find the three states with the same energy.', 'Make the sides unequal and see the levels split.'] },
+    { id: 'nanosheet', title: 'Nanosheet: electron in a 2D plane', type: 'nanosheet', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.dot,
+      blurb: 'Free in the plane, trapped across the thickness.', tries: ['Make the sheet thinner: the sub-bands move apart.', 'Compare the gap with the thermal energy.'] },
+    { id: 'nanowire', title: 'Nanowire, nanorod and nanobelt', type: 'nanowire', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.dot,
+      blurb: 'Free along the wire, trapped across it.', tries: ['Compare the wire with the belt.', 'Find the pair of sub-bands with equal energy.'] },
+    { id: 'exciton', title: 'Exciton in a crystal', type: 'exciton', preset: {}, k: 'PHY6EJ301-0', lesson: 2, pic: T.orbit,
+      blurb: 'An electron and a hole circle each other, and the walls squeeze them.', tries: ['Compare GaAs with CdS.', 'Make the particle smaller than the exciton.'] },
+    { id: 'dotgap', title: 'Quantum confinement: gap and colour', type: 'dotgap', preset: {}, k: 'PHY6EJ301-0', lesson: 2, pic: T.dot,
+      blurb: 'Smaller dots have a larger band gap and give out bluer light.', tries: ['Move r from 5 nm to 2 nm for CdSe.', 'Choose the measured values of CuAlO₂.'] },
+    { id: 'dosdim', title: 'Density of states in 0D, 1D, 2D and 3D', type: 'dosdim', preset: { m: '0' }, k: 'PHY6EJ301-0', lesson: 3, pic: T.dos,
+      blurb: 'Lines, spikes, steps and a smooth curve: the shape shows the dimension.', tries: ['Go through the four dimensions.', 'Make the dot larger and watch the lines move closer.'] },
+    { id: 'kspace2', title: 'Counting states: quarter circle', type: 'kspace', preset: { m: '2' }, k: 'PHY6EJ301-0', lesson: 4, pic: T.dos,
+      blurb: 'Each state is a point. Count the points inside the quarter circle.', tries: ['Raise the energy: the count grows in proportion.', 'Compare the count with the formula.'] },
+    { id: 'dossheet', title: 'Density of states of a sheet', type: 'dosdim', preset: { m: '2' }, k: 'PHY6EJ301-0', lesson: 4, pic: T.dos,
+      blurb: 'Equal steps, one for each sub-band.', tries: ['Change the thickness and watch the steps move.', 'Compare with the 3D curve.'] },
+    { id: 'kspace3', title: 'Counting states: one eighth of a sphere', type: 'kspace', preset: { m: '3' }, k: 'PHY6EJ301-0', lesson: 5, pic: T.dos,
+      blurb: 'The same counting for a 3D box. Drag to turn.', tries: ['Double the radius: the count becomes about 8 times larger.', 'Compare the count with the formula.'] },
+    { id: 'filmdos', title: 'Thin film: from steps to the 3D curve', type: 'filmdos', preset: {}, k: 'PHY6EJ301-0', lesson: 5, pic: T.dos,
+      blurb: 'The corner of every step touches the 3D curve.', tries: ['Make the film thicker until the steps disappear.', 'Change the electron mass.'] },
   ];
   const MOUNT = () => ({ ...(window.EXTRA_SIMS || {}), vecalg: window.mountVecAlg, lineint: window.mountLineInt, coords3d: window.mountCoords3D, energy: window.mountEnergy, conductor: window.mountConductor, ampere: window.mountAmpere, vecpot: window.mountVecPot, potentiometer: window.mountPotentiometer, thevenin: window.mountThevenin, galvo: window.mountGalvo, vecfield: window.mountVecField, gauss: window.mountGauss, potential: window.mountPotential, lorentz: window.mountLorentz, bwires: window.mountBwires, spring: window.mountOscillator, orbit: window.mountOrbit, wave: window.mountWave, frame: window.mountFrame, field: window.mountField, bridge: window.mountBridge, dilation: window.mountDilation, photo: window.mountPhoto, bohr: window.mountBohr });
   // Step-by-step problem solvers (solvers.js), per module.
-  const SOLVER_SETS = { 'PHY4CJ203-0': ['vcomp', 'vectorops', 'resultant', 'scaleadd', 'newton', 'cubediag', 'work', 'distrib', 'torque', 'assoc', 'planenormal', 'triple', 'separation', 'relpos', 'motion1d', 'gradient', 'hill', 'delthree', 'divcurl', 'curlrot', 'prodrule', 'secondd', 'lineint', 'volint', 'ftc', 'gradthm', 'divthm', 'stokesrect', 'ibp', 'sphball', 'coords', 'cylmotion'], 'PHY4CJ203-1': ['superpos', 'polygonq', 'coulomb2', 'elecgrav', 'pairfield', 'linecharge', 'ringdisk', 'fluxsolve', 'gausssym', 'gaussmore', 'lineE', 'curlcheck', 'vgrad', 'vsphere', 'vcont', 'bcsolve', 'workq', 'assemble4', 'stringcut', 'fieldenergy', 'condsurf', 'shellcav', 'hemiforce', 'capacitor', 'capenergy'], 'PHY4CJ203-2': ['wireforce', 'lorentzsolve', 'cyclo', 'hangloop', 'currdens', 'contin', 'bsource', 'bsav', 'amperecount', 'divBcheck', 'ampsolve', 'emratio', 'vecpot', 'Asolve', 'bcB'] };
+  const SOLVER_SETS = { 'PHY4CJ203-0': ['vcomp', 'vectorops', 'resultant', 'scaleadd', 'newton', 'cubediag', 'work', 'distrib', 'torque', 'assoc', 'planenormal', 'triple', 'separation', 'relpos', 'motion1d', 'gradient', 'hill', 'delthree', 'divcurl', 'curlrot', 'prodrule', 'secondd', 'lineint', 'volint', 'ftc', 'gradthm', 'divthm', 'stokesrect', 'ibp', 'sphball', 'coords', 'cylmotion'], 'PHY4CJ203-1': ['superpos', 'polygonq', 'coulomb2', 'elecgrav', 'pairfield', 'linecharge', 'ringdisk', 'fluxsolve', 'gausssym', 'gaussmore', 'lineE', 'curlcheck', 'vgrad', 'vsphere', 'vcont', 'bcsolve', 'workq', 'assemble4', 'stringcut', 'fieldenergy', 'condsurf', 'shellcav', 'hemiforce', 'capacitor', 'capenergy'], 'PHY4CJ203-2': ['wireforce', 'lorentzsolve', 'cyclo', 'hangloop', 'currdens', 'contin', 'bsource', 'bsav', 'amperecount', 'divBcheck', 'ampsolve', 'emratio', 'vecpot', 'Asolve', 'bcB'], 'PHY6EJ301-0': ['nmsurf', 'nmscale', 'nmbohr', 'nmjump', 'nmdb', 'nmunc', 'nmspread', 'nmregion', 'nmmix', 'nmwell', 'nmprob', 'nmstep', 'nmtunnel', 'nmstm', 'nmdot', 'nmdegen', 'nmsheet', 'nmwire', 'nmexc', 'nmbrus', 'nmtune', 'nmfermi', 'nmcount0', 'nmdos2', 'nmcount2', 'nmdos3', 'nmef3', 'nmfilm'] };
   const solverBox = id => `<div class="solverbox" data-solver="${esc(id)}"></div>`;
   const lazySkip = el => { if (el.dataset.m || el.closest('details:not([open])')) return true; el.dataset.m = 1; return false; };
   const mountSolvers = root => root.querySelectorAll('[data-solver]').forEach(el => !lazySkip(el) && window.mountSolver && window.mountSolver(el, el.dataset.solver));
@@ -298,13 +341,12 @@
     return inline0(s, base).replace(/\u0000(\d+)\u0000/g, (_, i) => keep[+i]);
   }
   function inline0(s, base) {
-    return s
+    return window.SolverKit.subsup(s
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img alt="${a}" src="${safeUrl(u, base)}" loading="lazy">`)
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${safeUrl(u, base)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
-      .replace(/([A-Za-zθφψ)∫∮])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-      .replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
+      .replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>'));
   }
   function safeUrl(u, base) {
     if (/^(https?:|#)/i.test(u)) return u;
@@ -361,7 +403,7 @@
   }
 
   /* ---------- SRK's notes ---------- */
-  const NOTE_RE = /^(PHY\dCJ\d{3})-module-(\d+)(?:-([^.]*))?\.(md|pdf)$/i;
+  const NOTE_RE = /^(PHY\d[CE]J\d{3})-module-(\d+)(?:-([^.]*))?\.(md|pdf)$/i;
   let notesP = null;
   const pretty = s => (s || '').replace(/[-_]+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
   async function listNoteFiles() {
@@ -711,9 +753,9 @@
   }
 
   function block(b) {
-    if (b.kind === 'text') return `<p>${esc(b.text)}</p>`;
-    if (b.kind === 'formula') return `<div class="formula">${esc(b.text)}${b.note ? `<small>${esc(b.note)}</small>` : ''}</div>`;
-    if (b.kind === 'tip') return `<div class="tip">${esc(b.text)}</div>`;
+    if (b.kind === 'text') return `<p>${rich(b.text)}</p>`;
+    if (b.kind === 'formula') return `<div class="formula">${rich(b.text)}${b.note ? `<small>${rich(b.note)}</small>` : ''}</div>`;
+    if (b.kind === 'tip') return `<div class="tip">${rich(b.text)}</div>`;
     if (b.kind === 'sim') return simBox(b.type || 'spring', b.preset);
     if (b.kind === 'solver') return solverBox(b.id);
     return '';
@@ -733,7 +775,7 @@
     let score = { right: 0, tried: 0 }, chat = null;
 
     const unitNo = u => { const x = /(\d+)/.exec(String(u || '')); return x ? +x[1] : 99; };
-    const unitName = u => { if (u === 99) return 'Other'; const f = m.units.find(x => new RegExp('^\\s*' + u + '\\.').test(x)) || m.units[u - 1] || ''; return String(f).replace(/^\s*\d+\.\s*/, ''); };
+    const unitName = u => { if (u === 99) return 'Other'; if (ch && ch.unitNames && ch.unitNames[u]) return ch.unitNames[u]; const f = m.units.find(x => new RegExp('^\\s*' + u + '\\.').test(x)) || m.units[u - 1] || ''; return String(f).replace(/^\s*\d+\.\s*/, ''); };
     const TOPIC = (meta, title, body) => `<details class="lesson notefold"><summary><div><div class="unit">${esc(meta)}</div><h2>${esc(title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${body}</div></details>`;
     const byUnit = (items, uOf, render, noun) => [...new Set(items.map(uOf))].sort((a, b) => a - b).map(u => {
       const list = items.filter(x => uOf(x) === u);
@@ -753,8 +795,8 @@
         return `<details class="unitfold"><summary><div class="unithead"><span>Unit ${u}</span><h3>${esc(unitName(u))}</h3><small>${ts.length} topic${ts.length === 1 ? '' : 's'} · ${cnt} solver${cnt === 1 ? '' : 's'}</small></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${ts.map(n => { const ids = forT(n); return TOPIC(`${ids.length} problem solver${ids.length === 1 ? '' : 's'}`, n.title.replace(/:\s*$/, ''), ids.map(solverBox).join('')); }).join('')}</div></details>`;
       }).join('') + (loose.length ? byUnit(loose, id => unitNo(SV(id).unit), id => TOPIC('Problem solver', SV(id).title || id, solverBox(id)), 'solver') : '');
     };
-    const PROB = (p, i, label) => `<div class="problem" data-p="${i}"><div class="unit">${esc(label)}${p.pyq ? ` <span class="pyq">PYQ · ${esc(p.pyq)}</span>` : ''}</div><p>${esc(p.question)}</p>
-          ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="sol"></div></div>`;
+    const PROB = (p, i, label) => `<div class="problem" data-p="${i}"><div class="unit">${esc(label)}${p.pyq ? ` <span class="pyq">PYQ · ${esc(p.pyq)}</span>` : ''}</div><p>${rich(p.question)}</p>
+          ${p.options.map((o, j) => `<button class="opt" data-o="${j}">${rich(o)}</button>`).join('')}<div class="sol"></div></div>`;
     const practiceByTopic = () => {   // unit → topic (the SRK's Notes titles) → questions
       const tn = notes.filter(n => n.unit && n.order).sort((a, b) => a.order - b.order), ps = ch.problems.map((p, i) => ({ p, i }));
       if (!tn.length || !ps.some(x => x.p.topic)) return '';
@@ -821,7 +863,7 @@
           const j = +btn.dataset.o, ok = j === p.answer;
           card.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (+b.dataset.o === p.answer) b.classList.add('right'); });
           if (!ok) btn.classList.add('wrong');
-          card.querySelector('.sol').innerHTML = `<div class="solution"><b class="${ok ? 'ok' : 'no'}">${ok ? 'Correct!' : 'Not quite. Here is the working:'}</b>${p.solution.map(s => `<p>${esc(s)}</p>`).join('')}</div>`;
+          card.querySelector('.sol').innerHTML = `<div class="solution"><b class="${ok ? 'ok' : 'no'}">${ok ? 'Correct!' : 'Not quite. Here is the working:'}</b>${p.solution.map(s => `<p>${rich(s)}</p>`).join('')}</div>`;
           score.tried++; if (ok) score.right++;
           document.getElementById('score').textContent = `Score: ${score.right} / ${score.tried} answered of ${ch.problems.length}`;
         }));

@@ -2378,5 +2378,722 @@
    "section": "Section C",
    "question": "Describe the construction and theory of a moving-coil ballistic galvanometer. Show that the charge passing is proportional to the first throw, explain the damping correction, and define its charge sensitivity."
   }
+ ],
+ "PHY6EJ301-0": [
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define nanoscience and nanotechnology. What range of sizes is called the nanoscale?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the surface-to-volume ratio of a cube of side d is 6/d. What does this mean for a nanoparticle?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A cubic particle of side 5 nm is made of atoms 0.25 nm apart (simple cubic arrangement). Find the fraction of its atoms on the surface.",
+   "topic": 1,
+   "hint": "N = 20 atoms per edge; 1 − (18/20)³ = 27 %."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Give three examples in which a property of a material changes at the nanoscale, and explain the reason for each.",
+   "topic": 1,
+   "hint": "Melting point, colour, chemical activity, magnetism: surface atoms and quantum confinement."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Why are materials at the nanoscale different from the same materials in bulk? Discuss the part played by the surface and by quantum effects, with examples.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a scaling law? Give one example from mechanics.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the frequency of a simple pendulum change when its length is made 100 times smaller?",
+   "topic": 2,
+   "hint": "It becomes 10 times larger."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the frequency of a simple pendulum of length 1 mm and compare it with one of length 1 m.",
+   "topic": 2,
+   "hint": "15.8 Hz and 0.50 Hz; the ratio is √1000 = 31.6."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The time for heat to spread through a body of size L is about L²/D. Take D = 10⁻⁴ m²/s and find this time for L = 1 cm and L = 100 nm.",
+   "topic": 2,
+   "hint": "1 s and 10⁻¹⁰ s."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss size effects in small systems. Using the pendulum and the flow of heat, show how scaling laws predict the behaviour of small bodies, and explain when these classical laws fail.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the postulates of Bohr’s model of the hydrogen atom.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write two limitations of Bohr’s model.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the expression for the radius of the nth Bohr orbit and find its value for n = 1 and n = 2.",
+   "topic": 3,
+   "hint": "rₙ = n²ε₀h²/πme²; 0.053 nm and 0.212 nm."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the wavelength of the light given out when the electron of hydrogen falls from n = 4 to n = 2.",
+   "topic": 3,
+   "hint": "2.55 eV, 486 nm."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the energy levels of the hydrogen atom from Bohr’s postulates and explain the origin of the spectral series. How does the quantum condition follow from de Broglie’s idea of a wave round the orbit?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State de Broglie’s hypothesis and write the expression for the wavelength.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why do we not notice the wave nature of a moving cricket ball?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the de Broglie wavelength of an electron accelerated through 100 V.",
+   "topic": 4,
+   "hint": "0.123 nm."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the de Broglie wavelength of an electron and of a proton, each of kinetic energy 10 eV, and compare them.",
+   "topic": 4,
+   "hint": "0.388 nm and 0.00905 nm; ratio √(m_p/m_e) = 42.9."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the wave nature of matter. Describe the Davisson–Germer experiment and show that its result agrees with de Broglie’s relation. Why is the wavelength of the electron important in nanoscience?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a wave packet? Why is a single plane wave not enough to describe a particle?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Heisenberg’s uncertainty relation for position and momentum.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the group velocity of a wave packet of a free particle is equal to the velocity of the particle.",
+   "topic": 5,
+   "hint": "ω = ħk²/2m, so dω/dk = ħk/m = p/m."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An electron is confined to a region of 1 nm. Estimate the least uncertainty in its momentum and its velocity.",
+   "topic": 5,
+   "hint": "With Δx = 1 nm: 5.3 × 10⁻²⁶ kg m/s and 5.8 × 10⁴ m/s."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how a localised particle is represented by a wave packet. Distinguish between phase velocity and group velocity, and show how the uncertainty relation follows from the width of the packet in position and in wave number.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the time-independent Schrödinger equation in three dimensions and explain each term.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the conditions that an acceptable wave function must satisfy.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Starting from the time-dependent Schrödinger equation, obtain the time-independent equation by separating the variables.",
+   "topic": 6,
+   "hint": "Put Ψ = ψ(x)f(t); then f = e^{−iEt/ħ}."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Normalise the wave function ψ = A e^{−αx²}.",
+   "topic": 6,
+   "hint": "A = (2α/π)^{1/4}."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Set up the time-dependent Schrödinger equation in one dimension for a particle in a potential V(x). Explain the physical meaning of the wave function, normalisation, and stationary states.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can the energy of a particle in an infinite well not be zero?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Sketch ψ and |ψ|² for the first three states of a particle in an infinite well.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An electron is in an infinite well of width 1 nm. Find its first three energy levels.",
+   "topic": 7,
+   "hint": "0.376, 1.50 and 3.38 eV."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the probability that a particle in the ground state of an infinite well of width L lies between L/4 and 3L/4.",
+   "topic": 7,
+   "hint": "1/2 + 1/π = 0.82."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Solve the Schrödinger equation for a particle in a one-dimensional infinite potential well. Obtain the energy levels and the normalised wave functions, and explain how the levels depend on the width of the well.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a potential step? What happens to a classical particle and to a quantum particle when E > V₀?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain why the wave function is not zero inside a step when E < V₀.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A particle of energy 1.0 eV meets a potential step of height 0.75 eV. Find the reflection and transmission probabilities.",
+   "topic": 8,
+   "hint": "k₂/k₁ = 0.5, R = 0.11, T = 0.89."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "For E < V₀, show that the reflection probability at a step is 1.",
+   "topic": 8,
+   "hint": "B/A = (k − iα)/(k + iα) has magnitude 1."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "A beam of particles of energy E meets a potential step of height V₀. Solve the Schrödinger equation for E > V₀ and for E < V₀, and obtain the reflection and transmission probabilities.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is quantum mechanical tunnelling?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Name three effects or devices in which tunnelling is important.",
+   "topic": 9,
+   "hint": "α decay, field emission, tunnel diode, STM."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An electron of energy 1 eV meets a barrier 2 eV high and 0.5 nm wide. Estimate the transmission probability.",
+   "topic": 9,
+   "hint": "α = 5.12 nm⁻¹; T ≈ 16 × ¼ × e^{−5.12} = 0.024."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the principle of the scanning tunnelling microscope. Why can it show single atoms?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the transmission probability of a particle of energy E < V₀ through a rectangular barrier of width a. Show that for a thick barrier it falls exponentially with a, and discuss one application.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a nanodot? Why is it called an artificial atom?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is degeneracy? Find the degeneracy of the level with energy 6h²/8mL² in a cubic box.",
+   "topic": 10,
+   "hint": "3 without spin."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the lowest three energy levels of an electron in a GaAs nanocube of side 7.0 nm (m* = 0.067 m₀).",
+   "topic": 10,
+   "hint": "0.344, 0.687 and 1.03 eV."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the lowest energy of an electron in a GaAs box with sides 10 nm, 8 nm and 12 nm, and explain why the first excited level is not degenerate.",
+   "topic": 10,
+   "hint": "0.183 eV; unequal sides remove the symmetry."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Solve the Schrödinger equation for a particle in a three-dimensional potential box. Obtain the energy levels and wave functions, discuss degeneracy, and explain how the result applies to a quantum dot.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a nanosheet? In which directions is the electron free?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a sub-band?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the energies of the first two sub-band edges in a GaAs sheet 5 nm thick (m* = 0.067 m₀). Compare the gap with k_BT at 300 K.",
+   "topic": 11,
+   "hint": "0.224 and 0.898 eV; the gap 0.67 eV is about 26 k_BT."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write the wave function and energy of an electron in a nanosheet and explain each term.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the energy of an electron in a two-dimensional nanosheet. Sketch the energy against the wave vector in the plane for the first three sub-bands, and explain when a thin sheet may be treated as two-dimensional.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between a nanowire, a nanorod and a nanobelt.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the energy of an electron in a square nanowire of side t.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the lowest two sub-band edges of a square GaAs nanowire of side 10 nm (m* = 0.067 m₀).",
+   "topic": 12,
+   "hint": "112 meV and 281 meV (the second is twofold)."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the lowest energies of a nanosheet, a nanowire and a nanodot with the same small dimension t.",
+   "topic": 12,
+   "hint": "1 : 2 : 3 in units of h²/8mt²."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the motion of an electron in a one-dimensional nanostructure. Derive its energy levels, explain the sub-bands, and compare the energy expressions for bulk, 2D, 1D and 0D structures.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an exciton?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between Mott–Wannier and Frenkel excitons.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the exciton radius and binding energy in CdSe, given mₑ* = 0.13 m₀, m_h* = 0.45 m₀ and ε_r = 9.5.",
+   "topic": 13,
+   "hint": "μ = 0.101 m₀; 5.0 nm and 15 meV."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Why are excitons more easily seen in nanostructures than in bulk crystals at room temperature?",
+   "topic": 13,
+   "hint": "Confinement holds the pair together and raises the binding energy above k_BT."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Treat an exciton as a hydrogen-like atom and obtain its radius and binding energy. Explain weak and strong confinement of electrons and holes in a nanoparticle.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the quantum confinement effect?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why do CdSe quantum dots of different sizes shine with different colours?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The band gap of bulk CuAlO₂ is 3.34 eV and that of 10 nm particles is 3.94 eV. Find the change in the wavelength of the absorption edge.",
+   "topic": 14,
+   "hint": "371 nm to 315 nm: a blue shift of 56 nm."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Estimate the band gap of a CdSe dot of radius 2.5 nm. (E_g = 1.74 eV, μ = 0.101 m₀, ε_r = 9.5; leave out the small last term.)",
+   "topic": 14,
+   "hint": "1.74 + 0.597 − 0.108 = 2.23 eV."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the quantum confinement effect in semiconductor nanoparticles. Write the expression for the band gap as a function of the particle radius, explain each term, and discuss the experimental evidence and applications.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define density of states.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Sketch the density of states of a zero-dimensional solid and explain its shape.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A cubic GaAs dot has side 10 nm (h²/8m*L² = 56.1 meV). How many electron states, including spin, lie below 0.60 eV?",
+   "topic": 15,
+   "hint": "Levels 3, 6 and 9: 1 + 3 + 3 = 7 orbital states, so 14."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write the Fermi–Dirac function and find its value 0.10 eV above the Fermi energy at 300 K.",
+   "topic": 15,
+   "hint": "0.020."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "What is meant by the density of states? Obtain its form for a zero-dimensional solid and compare it, with sketches, with the density of states of one-, two- and three-dimensional systems.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show by a counting argument that the density of states in two dimensions does not depend on energy.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the density of states of a real thin sheet have steps?",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A GaAs sheet has 5 × 10¹¹ electrons per cm² in its first sub-band. Find E_F − E₁ at T = 0 (m* = 0.067 m₀).",
+   "topic": 16,
+   "hint": "ρ = 2.8 × 10¹³ eV⁻¹cm⁻²; 18 meV."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the average energy of electrons in a 2D system at T = 0 is E_F/2.",
+   "topic": 16,
+   "hint": "Constant ρ: ∫E dE/∫dE."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the density of states for a particle in a two-dimensional potential box. Extend the result to a sheet with several sub-bands and draw the graph of ρ(E).",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a thin film? When does it behave as a two-dimensional system?",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the expression for the density of states in three dimensions and sketch it.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the density of states of free electrons at 3.0 eV.",
+   "topic": 17,
+   "hint": "1.18 × 10²² eV⁻¹cm⁻³."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A silicon piece of size 100 nm × 100 nm × 10 nm has m* = 1.08 m₀. Find the number of states per eV at 100 meV above the band edge.",
+   "topic": 17,
+   "hint": "2.4 × 10⁵ eV⁻¹."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the density of states for a particle in a three-dimensional box. Show how the staircase density of states of a thin film changes into the three-dimensional result as its thickness increases.",
+   "topic": 17
+  }
  ]
 }
