@@ -2964,6 +2964,15 @@
   {
    "unit": "Unit 3",
    "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between confinement in one, two and three dimensions. Name the nanostructure in each case and state in how many directions the electron is free.",
+   "topic": 14,
+   "hint": "Well 1 and 2, wire 2 and 1, dot 3 and 0."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
    "marks": 10,
    "section": "Section C",
    "question": "Explain the quantum confinement effect in semiconductor nanoparticles. Write the expression for the band gap as a function of the particle radius, explain each term, and discuss the experimental evidence and applications.",
@@ -3002,6 +3011,15 @@
    "question": "Write the Fermi–Dirac function and find its value 0.10 eV above the Fermi energy at 300 K.",
    "topic": 15,
    "hint": "0.020."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Starting from the energy levels of a particle in a one-dimensional box, show that the density of states varies as E^(−1/2).",
+   "topic": 15,
+   "hint": "D(E) = dn/dE = (a/h)√(2m/E)."
   },
   {
    "unit": "Unit 4",
@@ -3094,6 +3112,505 @@
    "section": "Section C",
    "question": "Derive the density of states for a particle in a three-dimensional box. Show how the staircase density of states of a thin film changes into the three-dimensional result as its thickness increases.",
    "topic": 17
+  }
+ ],
+ "PHY6EJ301-1": [
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by the dimension of a nanostructure? Give one example each of 0D, 1D and 2D structures.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between a quantum dot and a quantum wire.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the lowest confinement energies of a sheet, a wire and a dot of the same width d. Calculate them for d = 5 nm and m* = 0.067 m₀.",
+   "topic": 1,
+   "hint": "0.224, 0.449 and 0.673 eV; ratio 1 : 2 : 3."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Sketch the density of states against energy for 0D, 1D, 2D and 3D structures and explain the differences.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Classify nanostructures into zero, one, two and three dimensions. Discuss the confinement of electrons and the density of states in each class, with carbon structures as examples.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define specific surface area. Show that it is 6/ρd for spherical particles.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a grain boundary? Why is it important in a nanocrystalline solid?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the surface area of one gram of TiO₂ particles of diameter 10 nm (density 3.9 g/cm³).",
+   "topic": 2,
+   "hint": "154 m²."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "State the Hall–Petch relation. For copper σ₀ = 25 MPa and k = 0.11 MPa m^½. Find the yield stress for grains of 100 nm.",
+   "topic": 2,
+   "hint": "373 MPa."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "What are three-dimensional nanostructures? Discuss the part played by surfaces and grain boundaries in their properties, and explain how the grain size affects the strength of a metal.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are allotropes? Name four allotropes of carbon.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is graphite a good lubricant?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the structure and properties of diamond and graphite.",
+   "topic": 3,
+   "hint": "sp³ and sp²; 4 and 3 neighbours; insulator and conductor."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the density of diamond, given that its cubic cell of side 0.357 nm holds 8 atoms.",
+   "topic": 3,
+   "hint": "3.50 g/cm³."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Give an account of carbon nanomaterials. Explain how sp² and sp³ bonding lead to structures of different dimensions and different properties.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a fullerene? How did it get its name?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How many pentagons and hexagons are there in C₆₀? Why is it very stable?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Using Euler’s rule, show that every closed carbon cage of pentagons and hexagons has exactly 12 pentagons, and find the number of hexagons in C₇₀.",
+   "topic": 4,
+   "hint": "25."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The C₆₀ crystal is FCC with cube side 1.42 nm. Find its density and the distance between nearest molecules.",
+   "topic": 4,
+   "hint": "1.67 g/cm³; 1.00 nm."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the discovery, structure, properties and uses of fullerenes.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a carbon nanotube? Distinguish between single-wall and multi-wall nanotubes.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define the chiral vector of a carbon nanotube.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the expression for the diameter of a carbon nanotube in terms of the chiral numbers a and b.",
+   "topic": 5,
+   "hint": "Use x·y = 3d²/2."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the diameter and the chiral angle of a (6, 5) nanotube (carbon–carbon distance 0.142 nm).",
+   "topic": 5,
+   "hint": "0.747 nm; 27.0°."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how a carbon nanotube can be imagined as a rolled graphite sheet. Define the chiral vector and the chiral angle, and derive the expressions for the diameter and the angle.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are zigzag and armchair nanotubes?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by a chiral nanotube?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare zigzag, armchair and helical carbon nanotubes with the help of a table.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Which of the tubes (9, 0), (10, 0), (7, 7) and (8, 4) are metallic? Give the reason.",
+   "topic": 6,
+   "hint": "(9, 0) and (7, 7): a − b is a multiple of 3."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the types of carbon nanotubes. Explain how the way of rolling decides the structure and the electrical behaviour, and mention the important uses of nanotubes.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is graphene? How was it first isolated?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is graphane?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the density of states of graphene is proportional to the energy.",
+   "topic": 7,
+   "hint": "E = ħv_F k; n = k²/π; ρ = 2E/π(ħv_F)²."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the Fermi energy of graphene with 10¹² electrons per cm² (v_F = 10⁶ m/s).",
+   "topic": 7,
+   "hint": "0.117 eV."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the structure, preparation, electronic properties and uses of graphene. How do its electrons differ from the electrons of an ordinary two-dimensional sheet?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a metal–organic framework?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Name two metal ions and two organic acids used to make MOFs.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare zeolites and metal–organic frameworks.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain why MOFs are suitable for storing hydrogen. Describe one method of preparing them.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write a note on metal–organic frameworks: structure, preparation, properties and applications.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are core–shell particles? Give two examples.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a quantum bubble? How is it made?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain why coating a CdSe nanoparticle with a material of larger band gap increases its luminescence.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A silica ball of radius 50 nm has a gold shell of thickness 5 nm. Find the fraction of the volume taken by gold.",
+   "topic": 9,
+   "hint": "24.9 %."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss core–shell particles: types, the Stöber method for silica cores, ways of adding the shell, and the properties that can be changed by the shell.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are metamaterials? Why are they also called left-handed materials?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a split-ring resonator?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain negative refraction with a ray diagram and state the condition for a negative refractive index.",
+   "topic": 10,
+   "hint": "ε < 0 and μ < 0; n = −√(ε_r μ_r)."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Light falls at 45° on a material with ε_r = −2 and μ_r = −1.125. Find the refractive index and the direction of the refracted ray.",
+   "topic": 10,
+   "hint": "n = −1.5; 28.1° on the same side of the normal."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss metamaterials: the idea of negative refractive index, how negative permittivity and permeability are obtained, and applications such as the superlens and cloaking.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the lotus effect?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define contact angle. How are hydrophilic and hydrophobic surfaces distinguished by it?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the self-cleaning action of a lotus leaf with a diagram.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The contact angle on smooth wax is 105°. Find the angle on a rough wax surface where the drop touches solid on only 5 % of its base.",
+   "topic": 11,
+   "hint": "cos θ* = 0.05(cos θ + 1) − 1; 164°."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "What are bioinspired materials? Discuss the lotus effect and the petal effect, the part played by micro and nano structures, and the uses of such surfaces.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the gecko effect?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Name two applications of gecko-inspired adhesives.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how a gecko can climb a smooth wall and how it lifts its foot.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A gecko of mass 50 g holds a wall with hairs that carry 200 μN each. Find the least number of hairs in contact.",
+   "topic": 12,
+   "hint": "2450."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss bioinspired adhesion. Explain the structure of the gecko foot, the part played by van der Waals forces and why many small contacts hold better than one large contact.",
+   "topic": 12
   }
  ]
 }

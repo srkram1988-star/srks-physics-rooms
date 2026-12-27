@@ -6,7 +6,7 @@
   const { sn, HINT, plane } = window.Sims12Kit;
   // x_y in a label becomes a real subscript: SB for SVG text, SH for HTML
   const SB = g => g.replace(/>([^<>]*_[^<>]*)</g, (_, t) => '>' + t.replace(/([A-Za-z*])_([A-Za-z]+)/g, '$1<tspan dy="3" font-size="75%">$2</tspan><tspan dy="-3">\u200b</tspan>') + '<');
-  const SH = t => String(t).replace(/([A-Za-z*])_([A-Za-z]+)/g, '$1<sub>$2</sub>');
+  const SH = t => String(t).replace(/([A-Za-z*])_(B(?=T)|[A-Za-z]+)/g, '$1<sub>$2</sub>');
   const RO = (ui, items) => window.Sims12Kit.RO(ui, items.map(([a, b]) => [SH(a), SH(b)]));
   const setup = (el, title, note, ctrls, ...r) => window.Sims12Kit.setup(el, title, SH(note), ctrls.map(c => ({ ...c, label: SH(c.label) })), ...r);
   const VIO = C.violet, DIM = '#9aa4c7', INK = '#e2e8f0';

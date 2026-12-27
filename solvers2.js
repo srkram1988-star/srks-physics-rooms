@@ -222,6 +222,12 @@
       ['m', 't', 'E', 'T'].forEach(k => pos(v[k], 'Every value')); const e = E1 / v.m / v.t ** 2, i = Math.floor(Math.sqrt(v.E / e) + 1e-9), D = v.m / (2 * Math.PI * HM) / v.t, b = (v.m / HM) ** 1.5 * Math.sqrt(v.E) / (2 * Math.PI ** 2), kt = KBE * v.T;
       return { steps: [`E₁ = h²/8m*t² = ${eV(e)}. Open sub-bands: i²E₁ ≤ E gives i = ${i}.`, `Film: ${i} × m*/(πħ²t) = ${n(D * i * 1e21)} per eV per cm³.`, `Bulk formula at the same E: ${n(b * 1e21)} per eV per cm³.`, `Film/bulk = ${n(D * i / b)}. The film never lies above the bulk curve and touches it at each step.`, `Gap between the first two sub-bands: 3E₁ = ${n(3 * e / kt, 3)} k_BT. ${3 * e > kt ? 'The steps matter: a thin film.' : 'Heat smears out the steps: nearly bulk.'}`], results: [['Open sub-bands', String(i)], ['Film DOS', n(D * i * 1e21) + ' eV⁻¹cm⁻³'], ['Film/bulk', n(D * i / b)]] };
     } };
-  const TOP = { nmsurf: [1], nmscale: [2], nmbohr: [3], nmjump: [3], nmdb: [4], nmunc: [5], nmspread: [5], nmregion: [6], nmmix: [6, 7], nmwell: [7], nmprob: [7], nmstep: [8], nmtunnel: [9], nmstm: [9], nmdot: [10], nmdegen: [10], nmsheet: [11], nmwire: [12], nmexc: [13], nmbrus: [14], nmtune: [14], nmfermi: [15], nmcount0: [15], nmdos2: [16], nmcount2: [16], nmdos3: [17], nmef3: [17], nmfilm: [17] };
+  S.nmdos1 = { title: 'Density of states of a 1D box (Book 2, Eq. 1.43)', unit: 'Unit 4', intro: 'E = n²h²/8m*a² gives dn/dE = (a/h)√(2m*/E). Multiply by 2 for spin.',
+    inputs: [['m', 'Effective mass m*/m₀', 1], ['a', 'Length of the box a (nm)', 100], ['E', 'Energy E (eV)', 0.1]],
+    solve(v) {
+      pos(v.m, 'Mass'); pos(v.a, 'a'); pos(v.E, 'E'); const e = E1 / v.m / v.a ** 2, q = Math.sqrt(v.E / e), D = q / (2 * v.E);
+      return { steps: [`h²/8m*a² = ${eV(e)}.`, `n = √(E/${n(e)}) = ${n(q)}, so about ${Math.floor(q + 1e-9)} levels lie at or below E.`, `dn/dE = n/2E = ${n(D)} levels per eV.`, `With two spins: ${n(2 * D)} states per eV, or ${n(2 * D / v.a)} per eV per nm of length.`, 'dn/dE ∝ E^(−1/2): at four times the energy it is half as large.'], results: [['Levels per eV', n(D)], ['States per eV (spin)', n(2 * D)], ['Per eV per nm', n(2 * D / v.a)]] };
+    } };
+  const TOP = { nmsurf: [1], nmscale: [2], nmbohr: [3], nmjump: [3], nmdb: [4], nmunc: [5], nmspread: [5], nmregion: [6], nmmix: [6, 7], nmwell: [7], nmprob: [7], nmstep: [8], nmtunnel: [9], nmstm: [9], nmdot: [10], nmdegen: [10], nmsheet: [11], nmwire: [12], nmexc: [13], nmbrus: [14], nmtune: [14], nmfermi: [15], nmcount0: [15], nmdos1: [15], nmdos2: [16], nmcount2: [16], nmdos3: [17], nmef3: [17], nmfilm: [17] };
   Object.entries(TOP).forEach(([id, t]) => { S[id].topic = t; });
 }
