@@ -33,9 +33,9 @@ $$
 
 [[sim:nanodot]]
 
-The balls and rods are the **silicon crystal**. Each atom is joined to four neighbours, 0.235 nm away, and the pattern repeats every 0.543 nm. A 7 nm cube holds about 17 thousand atoms, so the panel draws only a few, much enlarged. The atoms enter the formula through the effective mass m*. Choose **GaAs** or **InSb** to see a crystal of two kinds of atoms and a lighter electron.
+Follow the four steps above the picture first. The model on the lab bench is the dot, enlarged many million times. Its golden balls and grey rods are the **silicon crystal**. Each atom is joined to four neighbours, 0.235 nm away, and the pattern repeats every 0.543 nm. A 7 nm cube holds about 17 thousand atoms, so the panel draws only a few, much enlarged. The atoms enter the formula through the effective mass m*. Choose **GaAs** or **InSb** to see a crystal of two kinds of atoms and a lighter electron.
 
-The colour of the cloud shows the strength of the probability |ψ|². It is zero at the walls and largest, cream in colour, in the middle of each clump. Along x there are n_x clumps, along y n_y and along z n_z. Between two clumps there is a plane where the electron is never found. Choose **Slice through the box** to see it.
+The colour of the cloud shows the strength of the probability |ψ|². It is zero at the walls and largest, dark blue, in the middle of each clump. Along x there are n_x clumps, along y n_y and along z n_z. Between two clumps there is a plane where the electron is never found. It is the red line on the monitor. Choose **Slice through the cloud** to see it in the model.
 
 **Mechanics comparison.** Each direction is like its own guitar string. The three strings vibrate independently, and the total energy is the sum of the three.
 
@@ -69,7 +69,7 @@ Try these:
 1. **FESEM:** press **Scan**. The narrow beam visits the surface point by point and the picture grows line by line. Raise the zoom to find the dot.
 2. **HRTEM:** choose the second view. The stripes are planes of atoms. Tilt the crystal by a few degrees and they fade.
 3. Set the crystal direction to **Along [110]** and zoom in. Several sets of planes cross, and the picture turns into a pattern of dots.
-4. **Inside:** choose the third view. Here the box is cut open. You see the silicon atoms at their true spacing, and the glowing cloud shows where the electron is likely to be, in the same colours as in the first panel. Choose the state (2, 1, 1) and see two clouds along x.
+4. **Inside:** choose the third view. Here the box is cut open. You see the silicon atoms at their true spacing, and the blue cloud shows where the electron is likely to be, in the same colours as in the first panel. Choose the state (2, 1, 1) and see two clouds along x.
 5. Make one side shorter. The levels move up, most of all those with a large n along that side. Make all three sides equal and the levels (2,1,1), (1,2,1) and (1,1,2) join.
 
 ### What the figure tells us
