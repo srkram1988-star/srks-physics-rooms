@@ -56,14 +56,17 @@ Degeneracy comes from **symmetry**: x, y and z are alike in a cube. Make the sid
 
 Particles from a fraction of a nanometre to a few tens of nanometres across trap their electrons and holes along all three directions. A silicon nanoparticle is a good example. Fig. 5.23 of the book shows such particles, about **15 nm** across, in two different electron microscopes.
 
+In the model below the dot is a **rectangular box** of silicon with sides L_x, L_y and L_z, like the potential box of Eq. 5.76. You can change each side. Choose **Round** to get the shape in the book's figure.
+
 [[sim:nanomicro]]
 
 Try these:
 
-1. **FESEM:** press **Scan**. The narrow beam visits the surface point by point and the picture grows line by line. Raise the zoom to find the particle.
+1. **FESEM:** press **Scan**. The narrow beam visits the surface point by point and the picture grows line by line. Raise the zoom to find the dot.
 2. **HRTEM:** choose the second view. The stripes are planes of atoms. Tilt the crystal by a few degrees and they fade.
 3. Set the crystal direction to **Along [110]** and zoom in. Several sets of planes cross, and the picture turns into a pattern of dots.
-4. **Inside:** choose the third view and make D smaller. The energy levels move up and spread apart.
+4. **Inside:** choose the third view. Here the box is cut open and the cloud shows where the electron is likely to be. Choose the state (2, 1, 1) and see two clouds along x.
+5. Make one side shorter. The levels move up, most of all those with a large n along that side. Make all three sides equal and the levels (2,1,1), (1,2,1) and (1,1,2) join.
 
 ### What the figure tells us
 
@@ -150,15 +153,22 @@ No two of these are equal: the degeneracy has gone.
 
 An HRTEM image 25 nm wide would therefore show about 48 stripes across the particle. In a FESEM image with a resolution of 1 nm the stripes, 0.31 nm apart, cannot be seen.
 
-### Example D: levels in the silicon particle
+### Example D: a rectangular silicon dot, 15 nm × 12 nm × 10 nm
 
-Take a cube of side 15 nm and m* = 0.26 m₀ as an estimate for an electron in silicon.
+Take m* = 0.26 m₀ as an estimate for an electron in silicon. Then h²/8m* = 376/0.26 = 1446 meV nm² and
 
 $$
-E_0=\frac{0.376\ \text{eV nm}^2}{0.26\times(15\ \text{nm})^2}=6.4\ \text{meV}
+E=1446\left(\frac{n_x^2}{225}+\frac{n_y^2}{144}+\frac{n_z^2}{100}\right)\ \text{meV}
 $$
 
-The lowest level is 3E₀ = **19 meV** and the next is 6E₀ = **39 meV**. The step, 19 meV, is smaller than 26 meV. For a side of 4 nm, E₀ = 90 meV and the step is **0.27 eV**, about ten times the thermal energy.
+| State | Energy |
+|---|---|
+| (1,1,1) | 6.4 + 10.0 + 14.5 = **31 meV** |
+| (2,1,1) | **50 meV** |
+| (1,2,1) | **61 meV** |
+| (1,1,2) | **74 meV** |
+
+In a cube the last three would be equal. The longest side, L_x, gives the smallest step, 19 meV. This is less than the thermal energy of 26 meV. A cube of side 4 nm has E₀ = 90 meV and a step of **0.27 eV**, about ten times the thermal energy.
 
 ## 6. Summary
 
