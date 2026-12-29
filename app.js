@@ -341,7 +341,7 @@
     { id: 'stmlab', title: 'Scanning tunnelling microscope: a working model', type: 'stmlab', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.tunnel,
       blurb: 'Turn a 3D microscope, scan graphite or gold line by line, and build the picture of its atoms.', tries: ['Drag to turn the microscope and tap its parts.', 'Press Scan and watch the last atom of the tip.', 'Scan the graphite step at constant current, then at constant height.', 'Change to the blunt tip: the atoms fade.'] },
     { id: 'nanodot', title: 'Nanodot: electron in a 3D box', type: 'nanodot', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.dot,
-      blurb: 'Levels and degeneracy of a trapped electron. Drag to turn the box.', tries: ['Find the three states with the same energy.', 'Make the sides unequal and see the levels split.'] },
+      blurb: 'A glowing probability cloud inside a silicon crystal, with its energy levels.', tries: ['Find the three states with the same energy.', 'Choose the rectangular box and see the levels split.', 'Slice the box to look inside the cloud.'] },
     { id: 'nanomicro', title: 'Silicon nanodot in a FESEM and a HRTEM', type: 'nanomicro', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.dot,
       blurb: 'Scan its surface, look through its atomic planes, and see the electrons trapped inside.', tries: ['Scan with the FESEM, then zoom in on the dot.', 'Tilt the crystal in the HRTEM: the stripes fade.', 'Make one side shorter and watch the levels move.'] },
     { id: 'nanosheet', title: 'Nanosheet: electron in a 2D plane', type: 'nanosheet', preset: {}, k: 'PHY6EJ301-0', lesson: 1, pic: T.dot,
