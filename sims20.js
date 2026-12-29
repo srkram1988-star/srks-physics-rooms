@@ -11,20 +11,42 @@
 
   /* ---------- 10. Nanodot: particle in a 3D box ---------- */
   const ND = { cube: 'Cube, L × L × L', brick: 'Unequal sides, L × 0.8L × 1.2L' };
+  // colour of the probability: deep blue (small) through violet, pink and orange to pale yellow (largest)
+  const HEAT = [[24, 42, 120], [49, 84, 214], [124, 58, 237], [219, 39, 119], [249, 115, 22], [253, 200, 60], [255, 250, 214]];
+  const heat = t => { const u = Math.max(0, Math.min(0.9999, t)) * (HEAT.length - 1), i = Math.floor(u), f = u - i; return HEAT[i].map((v, k) => v + (HEAT[i + 1][k] - v) * f); };
+  const HLUT = [...Array(256)].map((_, i) => heat(i / 255)), SIN2 = [1, 2, 3].map(n => Float32Array.from({ length: 513 }, (_, i) => Math.sin(n * Math.PI * i / 512) ** 2));
+  // |ψ|² of the box drawn as glowing fog: one ray for each pixel; with cut, the exact values on a plane through a peak
+  const fog = (cv, V, H, n, sc, cut) => {
+    const w = Math.round(VW * sc), h = Math.round(VH * sc), g = cv.getContext('2d'); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const im = g.createImageData(w, h), D = im.data, [A, B, F] = V, T = n.map(k => SIN2[k - 1]), y0 = H[1] * (1 / n[1] - 1), rad = Math.hypot(...H) * 72, ds = 0.075, cx = VW / 2 - 95, cy = VH / 2 + 10, o = [0, 0, 0];
+    for (let j = Math.max(0, Math.floor((cy - rad) * sc)); j < Math.min(h, (cy + rad) * sc); j++) for (let i = Math.max(0, Math.floor((cx - rad) * sc)); i < Math.min(w, (cx + rad) * sc); i++) {
+      const a = ((i + 0.5) / sc - cx) / 72, b = (cy - (j + 0.5) / sc) / 72; let t0 = -1e9, t1 = 1e9;
+      for (let k = 0; k < 3; k++) { o[k] = a * A[k] + b * B[k]; if (Math.abs(F[k]) < 1e-6) { if (Math.abs(o[k]) > H[k]) t1 = -1e9; continue; } const p = (-H[k] - o[k]) / F[k], q = (H[k] - o[k]) / F[k]; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q)); }
+      if (t1 <= t0) continue; const m = (j * w + i) * 4, val = t => { let v = 1; for (let k = 0; k < 3; k++) v *= T[k][Math.max(0, Math.min(512, Math.round((o[k] + t * F[k] + H[k]) / (2 * H[k]) * 512)))]; return v; };
+      if (cut) { if (Math.abs(F[1]) < 1e-3) continue; const t = (y0 - o[1]) / F[1]; if (t < t0 || t > t1) continue; const c = HLUT[Math.round(val(t) * 255)]; D[m] = c[0]; D[m + 1] = c[1]; D[m + 2] = c[2]; D[m + 3] = 240; continue; }
+      let sum = 0, best = 0; for (let t = t0 + ds / 2; t < t1; t += ds) { const v = val(t); if (v > best) best = v; sum += v * Math.sqrt(v); }   // colour: strongest value along the ray; thickness of the fog: the sum
+      if (best < 0.004) continue; const c = HLUT[Math.round(best * 255)]; D[m] = c[0]; D[m + 1] = c[1]; D[m + 2] = c[2]; D[m + 3] = 255 * (1 - Math.exp(-7 * sum * ds - 2.2 * best));
+    }
+    g.putImageData(im, 0, 0);
+  };
   window.mountNanoDot = function (el, preset = {}) {
     const { ui, V, home } = setup(el, 'Try it: an electron trapped in a nanodot',
-      'The cloud shows where the electron is likely to be: bigger and brighter dots mean larger |ψ|². Each quantum number sets the number of clumps along one side. In a cube, states such as (2,1,1), (1,2,1) and (1,1,2) share one energy: they are degenerate. Choose unequal sides and the shared level splits. Drag the picture to turn it.',
+      'The cloud shows where the electron is likely to be. Its colour gives the strength of the probability |ψ|²: deep blue is small and pale yellow is largest. Choose the slice to see the values on a plane through the box. Each quantum number sets the number of clumps along one side. In a cube, states such as (2,1,1), (1,2,1) and (1,1,2) share one energy: they are degenerate. Choose unequal sides and the shared level splits. Drag the picture to turn it.',
       [{ type: 'select', key: 'm', label: 'Shape', value: preset.m || 'cube', options: Object.entries(ND) },
        { type: 'select', key: 'ms', label: 'Electron mass', value: String(preset.ms || 0.067), options: Object.entries(MASS) },
+       { type: 'select', key: 'vw', label: 'Show', value: preset.vw || 'cloud', options: [['cloud', 'Whole cloud'], ['cut', 'Slice through the box']] },
        { key: 'nx', label: 'n_x', min: 1, max: 3, step: 1, value: 2 }, { key: 'ny', label: 'n_y', min: 1, max: 3, step: 1, value: 1 }, { key: 'nz', label: 'n_z', min: 1, max: 3, step: 1, value: 1 },
        { key: 'L', label: 'Side L (nm)', min: 1, max: 20, step: 0.5, value: 7 }], 4, -28, 22);
-    second(el);
-    const paint = () => {
+    second(el); second(el);
+    const wrap = document.createElement('div'), cv = document.createElement('canvas'); wrap.className = 'fogbox'; ui.svg.before(wrap); wrap.append(cv, ui.svg); let later = 0;
+    const paint = quick => {
       const { m, nx, ny, nz, L } = ui.p, ms = +ui.p.ms, S = m === 'cube' ? [1, 1, 1] : [1, 0.8, 1.2], H = S.map(s => 1.35 * s), Pj = shift(makeProj(V, 72), -95), n = [nx, ny, nz];
-      const en = q => q.reduce((t, v, i) => t + v * v / S[i] ** 2, 0), E1 = E0 / ms / L / L, N = 12, P = [];
-      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let k = 0; k < N; k++) { const u = [i, j, k].map(v => (v + 0.5) / N), w = u.reduce((t, v, q) => t * Math.sin(n[q] * Math.PI * v) ** 2, 1); if (w > 0.06) P.push([Pj(...u.map((v, q) => (2 * v - 1) * H[q])), w]); }
-      P.sort((a, b) => b[0][2] - a[0][2]); let g = cuboid(Pj, ...H);
-      P.forEach(([p, w]) => { g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(1.2 + 5 * w).toFixed(1)}" fill="${w > 0.6 ? '#fde68a' : w > 0.3 ? '#a78bfa' : '#38bdf8'}" fill-opacity="${(0.25 + 0.6 * w).toFixed(2)}"/>`; });
+      const en = q => q.reduce((t, v, i) => t + v * v / S[i] ** 2, 0), E1 = E0 / ms / L / L, cut = ui.p.vw === 'cut';
+      fog(cv, V, H, n, quick === true ? 0.42 : 0.8, cut); clearTimeout(later); if (quick === true) later = setTimeout(() => { if (el.isConnected) paint(); }, 140);
+      let g = cuboid(Pj, ...H, 'none');
+      if (cut) { const y = H[1] * (1 / ny - 1); g += poly([[-H[0], y, -H[2]], [H[0], y, -H[2]], [H[0], y, H[2]], [-H[0], y, H[2]]].map(p => Pj(...p)), 'none', 'rgba(253,230,138,.8)'); }
+      for (let i = 0; i < 60; i++) g += `<rect x="${58 + i * 2.4}" y="378" width="2.8" height="10" fill="rgb(${heat(i / 59).map(Math.round).join(',')})"/>`;
+      g += txt(130, 371, 'Probability strength |ψ|²', DIM, 11.5) + txt(52, 388, '0', INK, 11.5, 'end') + txt(208, 388, 'largest', INK, 11.5, 'start');
       [['x', [H[0] + 0.25, -H[1], -H[2]]], ['y', [-H[0], H[1] + 0.25, -H[2]]], ['z', [-H[0], -H[1], H[2] + 0.2]]].forEach(([t, q]) => { g += lab(Pj, q, t, INK, 14); });
       const all = []; for (let a = 1; a <= 5; a++) for (let b = 1; b <= 5; b++) for (let c = 1; c <= 5; c++) all.push([en([a, b, c]), [a, b, c]]);
       const lv = []; all.sort((a, b) => a[0] - b[0]).forEach(([e, q]) => { const l = lv[lv.length - 1]; if (l && Math.abs(l.e - e) < 1e-6) l.q.push(q); else lv.push({ e, q: [q] }); });
@@ -34,7 +56,7 @@
       g += hint(); ui.svg.innerHTML = SB(g);
       RO(ui, [['Energy E', eV(E1 * cur)], ['E₀ = h²/8m*L²', eV(E1)], ['E / E₀', f2(cur, m === 'cube' ? 0 : 2)], ['Degeneracy (spin left out)', me.q.length], ['Ground state E₁₁₁', eV(E1 * en([1, 1, 1]))]]);
     };
-    drag3D(ui, V, home, paint); ui.onChange(paint); paint();
+    drag3D(ui, V, home, () => paint(true)); ui.onChange(() => paint()); paint();
   };
 
   /* ---------- 11. Nanosheet ---------- */

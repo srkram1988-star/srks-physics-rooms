@@ -33,6 +33,8 @@ $$
 
 [[sim:nanodot]]
 
+The colour of the cloud shows the strength of the probability |ψ|². It is zero at the walls and largest in the middle of each clump. Along x there are n_x clumps, along y n_y and along z n_z. Between two clumps there is a plane where the electron is never found. Choose **Slice through the box** to see it.
+
 **Mechanics comparison.** Each direction is like its own guitar string. The three strings vibrate independently, and the total energy is the sum of the three.
 
 ## 2. Degeneracy
