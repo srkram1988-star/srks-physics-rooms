@@ -2178,17 +2178,81 @@
    "pyq": "CSIR-NET September 2022 (Chemical Sciences)"
   },
   {
+   "id": "n1t10q16",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The stripes seen inside a silicon nanoparticle in an HRTEM image are",
+   "options": [
+    "lines scanned by the beam",
+    "energy levels of the electrons",
+    "grain boundaries",
+    "planes of atoms almost parallel to the electron beam"
+   ],
+   "answer": 3,
+   "solution": [
+    "Waves diffracted by these planes interfere with the direct wave and give stripes with the spacing of the planes."
+   ]
+  },
+  {
+   "id": "n1t10q17",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "A FESEM image is formed mainly by",
+   "options": [
+    "electrons that tunnel to a tip",
+    "electrons that pass through the sample",
+    "X-rays from the sample",
+    "secondary electrons from the surface"
+   ],
+   "answer": 3,
+   "solution": [
+    "The focused beam scans the surface and the detector counts the secondary electrons from each point."
+   ]
+  },
+  {
+   "id": "n1t10q18",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "Silicon has a = 0.543 nm. The number of {111} planes across a particle 15 nm wide is about",
+   "options": [
+    "48",
+    "15",
+    "28",
+    "80"
+   ],
+   "answer": 0,
+   "solution": [
+    "d = 0.543/√3 = 0.314 nm and 15/0.314 = 48."
+   ]
+  },
+  {
+   "id": "n1t10q19",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "Which sample is suitable for HRTEM?",
+   "options": [
+    "A film 10 μm thick",
+    "A metal block 1 cm thick",
+    "A flake 10 nm thick",
+    "A wafer 0.5 mm thick"
+   ],
+   "answer": 2,
+   "solution": [
+    "The electrons must pass through, so the sample must be far thinner than 100 nm."
+   ]
+  },
+  {
    "id": "n1t11q1",
    "unit": "Unit 2",
    "topic": 11,
    "question": "In a nanosheet the electron is free to move in",
    "options": [
+    "2 directions",
     "1 direction",
     "no direction",
-    "2 directions",
     "3 directions"
    ],
-   "answer": 2,
+   "answer": 0,
    "solution": [
     "It is confined only across the thickness."
    ]
@@ -2199,12 +2263,12 @@
    "topic": 11,
    "question": "The energy of an electron in a sheet of thickness t is",
    "options": [
-    "n²h²/8mt² + ħ²(kₓ² + k_y²)/2m",
-    "ħ²(kₓ² + k_y² + k_z²)/2m",
     "(nₓ² + n_y²)h²/8mt² + ħ²k_z²/2m",
+    "ħ²(kₓ² + k_y² + k_z²)/2m",
+    "n²h²/8mt² + ħ²(kₓ² + k_y²)/2m",
     "n²h²/8mt²"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": [
     "One quantised direction and two free ones."
    ]
@@ -2216,11 +2280,11 @@
    "question": "The gap between the edges of the first and second sub-bands of a sheet is",
    "options": [
     "2h²/8mt²",
+    "3h²/8mt²",
     "4h²/8mt²",
-    "h²/8mt²",
-    "3h²/8mt²"
+    "h²/8mt²"
    ],
-   "answer": 3,
+   "answer": 1,
    "solution": [
     "(4 − 1)E₁ = 3E₁."
    ]
@@ -2232,11 +2296,11 @@
    "question": "The thickness of a nanosheet is made half. Its sub-band gap becomes",
    "options": [
     "2 times larger",
-    "4 times larger",
     "half",
-    "one quarter"
+    "one quarter",
+    "4 times larger"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
     "Gap ∝ 1/t²."
    ]
@@ -2247,12 +2311,12 @@
    "topic": 11,
    "question": "For a GaAs sheet (m* = 0.067 m₀) 5 nm thick, E₁ is about",
    "options": [
-    "0.075 eV",
     "0.015 eV",
-    "1.1 eV",
-    "0.22 eV"
+    "0.22 eV",
+    "0.075 eV",
+    "1.1 eV"
    ],
-   "answer": 3,
+   "answer": 1,
    "solution": [
     "0.376/(0.067 × 25) = 0.224 eV."
    ]
@@ -2264,8 +2328,8 @@
    "question": "A sheet behaves as truly two-dimensional when",
    "options": [
     "3h²/8m*t² is much larger than k_BT",
-    "3h²/8m*t² is much smaller than k_BT",
     "its area is very small",
+    "3h²/8m*t² is much smaller than k_BT",
     "its thickness is zero"
    ],
    "answer": 0,
@@ -2279,12 +2343,12 @@
    "topic": 11,
    "question": "For a fixed n, the energy of an electron in a sheet plotted against k in the plane is",
    "options": [
+    "a horizontal line",
     "an exponential",
     "a parabola",
-    "a horizontal line",
     "a straight line"
    ],
-   "answer": 1,
+   "answer": 2,
    "solution": [
     "E = Eₙ + ħ²k²/2m."
    ]
@@ -2295,12 +2359,12 @@
    "topic": 11,
    "question": "At the same thickness, which electron shows the largest sub-band gap?",
    "options": [
-    "One with a large effective mass",
     "All show the same gap",
-    "One with a small effective mass",
-    "One with zero charge"
+    "One with zero charge",
+    "One with a large effective mass",
+    "One with a small effective mass"
    ],
-   "answer": 2,
+   "answer": 3,
    "solution": [
     "Gap ∝ 1/m*."
    ]
@@ -2311,12 +2375,12 @@
    "topic": 11,
    "question": "Two states of a sheet have the same total energy: one with n = 1 and wave number k, the other with n = 2 and k = 0. Then ħ²k²/2m equals",
    "options": [
-    "E₁",
-    "3E₁",
     "2E₁",
-    "4E₁"
+    "E₁",
+    "4E₁",
+    "3E₁"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
     "E₁ + ħ²k²/2m = 4E₁."
    ]
@@ -2328,9 +2392,9 @@
    "question": "A quantum corral, made of a ring of atoms on a copper surface, shows",
    "options": [
     "standing waves of the surface electrons",
-    "nuclear reactions",
     "the orbits of planets",
-    "bulk sound waves"
+    "bulk sound waves",
+    "nuclear reactions"
    ],
    "answer": 0,
    "solution": [
@@ -2343,12 +2407,12 @@
    "topic": 11,
    "question": "The probability density of an electron in the first sub-band of a sheet from z = 0 to z = t is largest at",
    "options": [
-    "z = t",
     "z = t/4",
     "z = t/2",
-    "z = 0"
+    "z = 0",
+    "z = t"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "|ψ|² ∝ sin²(πz/t)."
    ]
@@ -2359,12 +2423,12 @@
    "topic": 12,
    "question": "In a nanowire the electron is confined in",
    "options": [
-    "3 directions",
-    "no direction",
     "2 directions",
-    "1 direction"
+    "no direction",
+    "1 direction",
+    "3 directions"
    ],
-   "answer": 2,
+   "answer": 0,
    "solution": [
     "It is free only along the wire."
    ]
@@ -2375,10 +2439,10 @@
    "topic": 12,
    "question": "The lowest energy of an electron in a square wire of side t (with kₓ = 0) is",
    "options": [
-    "0",
+    "3h²/8mt²",
     "h²/4mt²",
     "h²/8mt²",
-    "3h²/8mt²"
+    "0"
    ],
    "answer": 1,
    "solution": [
@@ -2391,12 +2455,12 @@
    "topic": 12,
    "question": "For a square wire the second sub-band edge has degeneracy",
    "options": [
-    "1",
     "4",
-    "3",
-    "2"
+    "1",
+    "2",
+    "3"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "(1,2) and (2,1) have the same energy 5h²/8mt²."
    ]
@@ -2407,12 +2471,12 @@
    "topic": 12,
    "question": "For the same small dimension, the lowest energies of sheet, wire and dot are in the ratio",
    "options": [
-    "1 : 2 : 3",
     "1 : 1 : 1",
     "3 : 2 : 1",
-    "1 : 4 : 9"
+    "1 : 4 : 9",
+    "1 : 2 : 3"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": [
     "Each confined direction adds h²/8mt²."
    ]
@@ -2423,12 +2487,12 @@
    "topic": 12,
    "question": "A nanobelt differs from a square nanowire because its cross-section is",
    "options": [
-    "rectangular with very different sides",
     "a triangle",
-    "circular",
-    "a hollow ring"
+    "a hollow ring",
+    "rectangular with very different sides",
+    "circular"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": [
     "It is a flat ribbon."
    ]
@@ -2439,12 +2503,12 @@
    "topic": 12,
    "question": "If one side of the cross-section of a nanowire is made very large, the wire becomes",
    "options": [
+    "a nanotube",
     "a bulk crystal",
-    "a nanosheet",
     "a nanodot",
-    "a nanotube"
+    "a nanosheet"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
     "That direction becomes free, so two directions are free."
    ]
@@ -2456,11 +2520,11 @@
    "question": "If a nanorod is made very short, it becomes",
    "options": [
     "a longer wire",
-    "a nanosheet",
     "a nanodot",
-    "a bulk crystal"
+    "a bulk crystal",
+    "a nanosheet"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "The last free direction is confined too."
    ]
@@ -2471,12 +2535,12 @@
    "topic": 12,
    "question": "A square GaAs wire (m* = 0.067 m₀) has side 10 nm. The lowest sub-band edge is about",
    "options": [
-    "11 meV",
+    "112 meV",
     "56 meV",
     "168 meV",
-    "112 meV"
+    "11 meV"
    ],
-   "answer": 3,
+   "answer": 0,
    "solution": [
     "2 × 0.376/(0.067 × 100) = 0.112 eV."
    ]
@@ -2487,12 +2551,12 @@
    "topic": 12,
    "question": "In a wire with t_y = 2t_z, the sub-band next above (1,1) is",
    "options": [
-    "(n_y, n_z) = (3,3)",
     "(n_y, n_z) = (2,2)",
     "(n_y, n_z) = (2,1)",
-    "(n_y, n_z) = (1,2)"
+    "(n_y, n_z) = (1,2)",
+    "(n_y, n_z) = (3,3)"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "E ∝ n_y²/4 + n_z². (1,1): 1.25; (2,1): 2; (1,2): 4.25."
    ]
@@ -2503,12 +2567,12 @@
    "topic": 12,
    "question": "In a wire with t_y = 2t_z, the ratio of the energies of (2,1) and (1,1) at kₓ = 0 is",
    "options": [
-    "1.25",
+    "1.6",
     "4",
-    "2.5",
-    "1.6"
+    "1.25",
+    "2.5"
    ],
-   "answer": 3,
+   "answer": 0,
    "solution": [
     "(4/4 + 1)/(1/4 + 1) = 2/1.25 = 1.6."
    ]
@@ -2520,11 +2584,11 @@
    "question": "The group velocity of an electron with wave number kₓ in a sub-band of a wire is",
    "options": [
     "h/8m*t",
-    "ħkₓ/m*",
+    "ħkₓ/2m*",
     "zero",
-    "ħkₓ/2m*"
+    "ħkₓ/m*"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
     "v = (1/ħ)dE/dkₓ, and the sub-band edge does not depend on kₓ."
    ]
@@ -2551,12 +2615,12 @@
    "topic": 13,
    "question": "The reduced mass of an electron (mₑ*) and a hole (m_h*) is",
    "options": [
-    "mₑ*m_h*/(mₑ* + m_h*)",
-    "(mₑ* + m_h*)/2",
+    "mₑ* + m_h*",
     "√(mₑ*m_h*)",
-    "mₑ* + m_h*"
+    "(mₑ* + m_h*)/2",
+    "mₑ*m_h*/(mₑ* + m_h*)"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": [
     "1/μ = 1/mₑ* + 1/m_h*."
    ]
@@ -2567,12 +2631,12 @@
    "topic": 13,
    "question": "The exciton radius is related to the Bohr radius a₀ by",
    "options": [
-    "a₀/ε_r",
     "a₀ ε_r (m₀/μ)",
+    "a₀ ε_r² (m₀/μ)",
     "a₀ μ/(m₀ε_r)",
-    "a₀ ε_r² (m₀/μ)"
+    "a₀/ε_r"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
     "Replace m₀ by μ and e² by e²/ε_r in Bohr’s formula."
    ]
@@ -2583,12 +2647,12 @@
    "topic": 13,
    "question": "The exciton binding energy is related to 13.6 eV by",
    "options": [
-    "13.6 (m₀/μ)/ε_r²",
-    "13.6 ε_r²(μ/m₀)",
     "13.6 (μ/m₀)/ε_r",
-    "13.6 (μ/m₀)/ε_r²"
+    "13.6 (μ/m₀)/ε_r²",
+    "13.6 ε_r²(μ/m₀)",
+    "13.6 (m₀/μ)/ε_r²"
    ],
-   "answer": 3,
+   "answer": 1,
    "solution": [
     "E ∝ mass × (charge²)², and e² → e²/ε_r."
    ]
@@ -2599,12 +2663,12 @@
    "topic": 13,
    "question": "With μ = 0.10 m₀ and ε_r = 10 the exciton radius is about",
    "options": [
-    "5.3 nm",
-    "0.53 nm",
+    "0.053 nm",
     "53 nm",
-    "0.053 nm"
+    "5.3 nm",
+    "0.53 nm"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": [
     "0.053 × 10/0.10 = 5.3 nm."
    ]
@@ -2615,12 +2679,12 @@
    "topic": 13,
    "question": "With μ = 0.10 m₀ and ε_r = 10 the binding energy is about",
    "options": [
-    "1.4 eV",
-    "14 meV",
     "136 meV",
-    "1.4 meV"
+    "1.4 eV",
+    "1.4 meV",
+    "14 meV"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
     "13.6 × 0.10/100 = 0.0136 eV."
    ]
@@ -2631,12 +2695,12 @@
    "topic": 13,
    "question": "A Frenkel exciton, compared with a Mott–Wannier exciton, is",
    "options": [
-    "larger and more weakly bound",
     "the same in every way",
+    "smaller and more strongly bound",
     "larger and more strongly bound",
-    "smaller and more strongly bound"
+    "larger and more weakly bound"
    ],
-   "answer": 3,
+   "answer": 1,
    "solution": [
     "It forms in materials with a small dielectric constant and stays within about one unit cell."
    ]
@@ -2647,12 +2711,12 @@
    "topic": 13,
    "question": "Strong confinement occurs when the radius R of the nanoparticle is",
    "options": [
+    "smaller than the exciton radius",
     "larger than 1 μm",
     "equal to the wavelength of visible light",
-    "smaller than the exciton radius",
     "much larger than the exciton radius"
    ],
-   "answer": 2,
+   "answer": 0,
    "solution": [
     "Then the walls, not the attraction, decide the motion of electron and hole."
    ]
@@ -2663,12 +2727,12 @@
    "topic": 13,
    "question": "The photon energy needed to create an exciton in a bulk semiconductor is",
    "options": [
-    "exactly twice the band gap",
     "slightly less than the band gap",
     "slightly more than the band gap",
+    "exactly twice the band gap",
     "zero"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
     "E = E_g − E_b."
    ]
@@ -2680,11 +2744,11 @@
    "question": "In bulk GaAs (binding energy about 5 meV) excitons are hard to see at room temperature because",
    "options": [
     "electrons have no charge in GaAs",
-    "holes do not exist at room temperature",
     "k_BT is about 26 meV, enough to break them",
+    "holes do not exist at room temperature",
     "GaAs has no band gap"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "The thermal energy is about five times the binding energy."
    ]
@@ -2695,12 +2759,12 @@
    "topic": 13,
    "question": "CdS has an exciton radius of about 2–3 nm and GaAs about 12 nm. For particles of radius 8 nm",
    "options": [
-    "neither shows any confinement",
     "both show strong confinement",
-    "CdS shows strong confinement and GaAs weak confinement",
-    "GaAs shows strong confinement and CdS weak confinement"
+    "neither shows any confinement",
+    "GaAs shows strong confinement and CdS weak confinement",
+    "CdS shows strong confinement and GaAs weak confinement"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "8 nm is smaller than 12 nm but about three times larger than the CdS exciton."
    ]
@@ -2711,12 +2775,12 @@
    "topic": 14,
    "question": "When the size of a semiconductor crystal is reduced to a few nanometres, its band gap",
    "options": [
-    "increases",
     "stays the same",
-    "decreases",
-    "becomes zero"
+    "becomes zero",
+    "increases",
+    "decreases"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": [
     "The confinement energy of electron and hole adds to the gap."
    ]
@@ -2727,12 +2791,12 @@
    "topic": 14,
    "question": "The confinement term in the band gap of a dot of radius r varies as",
    "options": [
-    "r²",
     "1/r²",
+    "1/r",
     "1/r³",
-    "1/r"
+    "r²"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
     "It is h²/8μr², as for a particle in a box."
    ]
@@ -2743,12 +2807,12 @@
    "topic": 14,
    "question": "The electron–hole attraction term in the band gap of a dot of radius r varies as",
    "options": [
-    "1/r², and it lowers the gap",
     "r, and it raises the gap",
     "1/r, and it lowers the gap",
-    "1/r, and it raises the gap"
+    "1/r, and it raises the gap",
+    "1/r², and it lowers the gap"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "It is −1.8e²/4πε₀ε_r r."
    ]
@@ -2759,9 +2823,9 @@
    "topic": 14,
    "question": "Two bottles hold CdSe quantum dots of radius 2 nm and 4 nm under an ultraviolet lamp. Which is correct?",
    "options": [
-    "The 4 nm dots give out light nearer to blue",
-    "Neither gives out light",
     "Both give out the same colour",
+    "Neither gives out light",
+    "The 4 nm dots give out light nearer to blue",
     "The 2 nm dots give out light nearer to blue"
    ],
    "answer": 3,
@@ -2775,12 +2839,12 @@
    "topic": 14,
    "question": "The band gap of a dot is 2.48 eV. It gives out light of wavelength about",
    "options": [
-    "620 nm",
     "500 nm",
+    "620 nm",
     "400 nm",
     "310 nm"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
     "1240/2.48 = 500 nm."
    ]
@@ -2792,11 +2856,11 @@
    "question": "In Table 5.2 of the book, the gap of CuAlO₂ particles changes from bulk to 10 nm by",
    "options": [
     "+3.94 eV",
-    "−0.60 eV",
     "+0.60 eV",
-    "+0.06 eV"
+    "+0.06 eV",
+    "−0.60 eV"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "3.94 − 3.34 = 0.60 eV."
    ]
@@ -2809,10 +2873,10 @@
    "options": [
     "absorption starts at a lower energy",
     "the crystal emits only blue light",
-    "the crystal always looks blue",
-    "absorption starts at a shorter wavelength"
+    "absorption starts at a shorter wavelength",
+    "the crystal always looks blue"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "A larger gap means higher photon energy, so shorter wavelength."
    ]
@@ -2823,12 +2887,12 @@
    "topic": 14,
    "question": "The radius of a dot is halved. The confinement term and the attraction term become respectively",
    "options": [
-    "4 times and 2 times larger",
     "2 times and 4 times larger",
+    "2 times and 2 times larger",
     "4 times and 4 times larger",
-    "2 times and 2 times larger"
+    "4 times and 2 times larger"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": [
     "1/r² and 1/r."
    ]
@@ -2839,12 +2903,12 @@
    "topic": 14,
    "question": "For the same radius, the largest increase of the gap by confinement is expected in a material with",
    "options": [
-    "a large bulk gap",
-    "a small reduced mass",
+    "a large reduced mass",
     "a heavy electron and a heavy hole",
-    "a large reduced mass"
+    "a large bulk gap",
+    "a small reduced mass"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
     "The term h²/8μr² is large when μ is small."
    ]
@@ -2855,12 +2919,12 @@
    "topic": 14,
    "question": "The model with infinitely high walls gives, for dots smaller than about 2 nm,",
    "options": [
-    "too large a gap, because real wave functions leak out",
     "exactly the measured gap",
     "a negative gap",
+    "too large a gap, because real wave functions leak out",
     "too small a gap, because electrons are heavy"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": [
     "Leaking makes the effective box larger and lowers the confinement energy."
    ]
@@ -2871,12 +2935,12 @@
    "topic": 14,
    "question": "h²/8μr² for μ = 0.10 m₀ and r = 2 nm is about",
    "options": [
-    "0.094 eV",
     "0.19 eV",
-    "1.9 eV",
-    "0.94 eV"
+    "0.94 eV",
+    "0.094 eV",
+    "1.9 eV"
    ],
-   "answer": 3,
+   "answer": 1,
    "solution": [
     "0.376/(0.10 × 4) = 0.94 eV."
    ]
@@ -2887,12 +2951,12 @@
    "topic": 15,
    "question": "The density of states ρ(E) is defined so that ρ(E)dE is",
    "options": [
-    "the number of electrons below E",
-    "the energy of each state",
     "the probability that a state is full",
-    "the number of states between E and E + dE"
+    "the number of states between E and E + dE",
+    "the number of electrons below E",
+    "the energy of each state"
    ],
-   "answer": 3,
+   "answer": 1,
    "solution": [
     "Whether the states are occupied is given by f(E), not by ρ(E)."
    ]
@@ -2903,12 +2967,12 @@
    "topic": 15,
    "question": "The density of states of a zero-dimensional system is",
    "options": [
-    "proportional to √E",
+    "a constant",
     "proportional to 1/√E",
-    "a set of sharp lines (delta functions)",
-    "a constant"
+    "proportional to √E",
+    "a set of sharp lines (delta functions)"
    ],
-   "answer": 2,
+   "answer": 3,
    "solution": [
     "All three directions are quantised, so only separate energies exist."
    ]
@@ -2919,12 +2983,12 @@
    "topic": 15,
    "question": "For free electrons moving in d dimensions, ρ(E) is proportional to",
    "options": [
-    "E^(1 − d/2)",
     "E^(d/2 − 1)",
+    "E^(d − 1)",
     "E^(d/2)",
-    "E^(d − 1)"
+    "E^(1 − d/2)"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
     "N ∝ k^d ∝ E^(d/2), and ρ = dN/dE."
    ]
@@ -2935,12 +2999,12 @@
    "topic": 15,
    "question": "The density of states of a one-dimensional free electron system near the bottom of the band varies as",
    "options": [
-    "E^(−1/2)",
+    "E⁰",
     "E^(−1)",
-    "E^(1/2)",
-    "E⁰"
+    "E^(−1/2)",
+    "E^(1/2)"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": [
     "d = 1 gives E^(1/2 − 1)."
    ]
@@ -2951,12 +3015,12 @@
    "topic": 15,
    "question": "At any temperature above zero, the Fermi function at E = E_F is",
    "options": [
-    "1",
     "1/e",
-    "0",
-    "1/2"
+    "1",
+    "1/2",
+    "0"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "1/(1 + e⁰) = 1/2."
    ]
@@ -2967,12 +3031,12 @@
    "topic": 15,
    "question": "In ρ₀D = Σ 2δ(E − Eᵢ), the factor 2 comes from",
    "options": [
-    "electrons and holes",
+    "positive and negative k",
     "the two walls of the box",
-    "the two spin states",
-    "positive and negative k"
+    "electrons and holes",
+    "the two spin states"
    ],
-   "answer": 2,
+   "answer": 3,
    "solution": [
     "Each orbital state holds one electron of each spin."
    ]
@@ -2983,10 +3047,10 @@
    "topic": 15,
    "question": "The integral of 2δ(E − E₁) over an energy range that contains E₁ is",
    "options": [
-    "infinite",
+    "1",
     "2",
     "0",
-    "1"
+    "infinite"
    ],
    "answer": 1,
    "solution": [
@@ -3000,9 +3064,9 @@
    "question": "How many electrons can the first two energy levels of a cubic dot hold?",
    "options": [
     "8",
-    "10",
     "2",
-    "4"
+    "4",
+    "10"
    ],
    "answer": 0,
    "solution": [
@@ -3015,12 +3079,12 @@
    "topic": 15,
    "question": "At 300 K (k_BT = 0.0259 eV), the probability that a state 0.10 eV above E_F is occupied is about",
    "options": [
-    "0.98",
     "0.5",
     "0.02",
+    "0.98",
     "0.10"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "1/(1 + e^{3.87}) = 0.020."
    ]
@@ -3031,12 +3095,12 @@
    "topic": 15,
    "question": "Light from a quantum dot has a narrow range of colour because",
    "options": [
-    "its density of states is constant",
-    "its density of states is made of sharp lines",
     "it has a very large surface",
-    "it contains no electrons"
+    "it contains no electrons",
+    "its density of states is constant",
+    "its density of states is made of sharp lines"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
     "The jumps are between separate levels."
    ]
@@ -3049,10 +3113,10 @@
    "options": [
     "a parabola",
     "a straight line",
-    "an exponential",
-    "a staircase"
+    "a staircase",
+    "an exponential"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "It is the integral of a set of delta functions."
    ]
@@ -3064,8 +3128,8 @@
    "question": "In d dimensions a system has ε(k) = Ak^s, with A and s positive. Its density of states varies as",
    "options": [
     "ε^(d/s − 1)",
-    "ε^(d/s + 1)",
     "ε^(s/d + 1)",
+    "ε^(d/s + 1)",
     "ε^(s/d − 1)"
    ],
    "answer": 0,
@@ -3081,12 +3145,12 @@
    "topic": 15,
    "question": "A one-dimensional crystal has E = E₀ − 2t cos ka. Its density of states is proportional to",
    "options": [
-    "1/√(4t² − (E − E₀)²)",
+    "1/(E − E₀)",
     "a constant",
     "√(4t² − (E − E₀)²)",
-    "1/(E − E₀)"
+    "1/√(4t² − (E − E₀)²)"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": [
     "ρ ∝ 1/|dE/dk| = 1/(2ta|sin ka|).",
     "2t|sin ka| = √(4t² − (E − E₀)²)."
@@ -3099,12 +3163,12 @@
    "topic": 16,
    "question": "For free electrons in two dimensions the density of states is",
    "options": [
-    "proportional to √E",
     "proportional to E",
     "proportional to 1/√E",
-    "independent of energy"
+    "independent of energy",
+    "proportional to √E"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "N ∝ k² ∝ E, so dN/dE is constant."
    ]
@@ -3132,11 +3196,11 @@
    "question": "In a 2D box with hard walls, the states below energy E lie inside",
    "options": [
     "one eighth of a sphere",
+    "a full circle",
     "a square",
-    "one quarter of a circle",
-    "a full circle"
+    "one quarter of a circle"
    ],
-   "answer": 2,
+   "answer": 3,
    "solution": [
     "Only positive nₓ and n_y are different states."
    ]
@@ -3149,8 +3213,8 @@
    "options": [
     "a staircase with equal steps",
     "a set of delta functions",
-    "a set of 1/√E spikes",
-    "a smooth curve √E"
+    "a smooth curve √E",
+    "a set of 1/√E spikes"
    ],
    "answer": 0,
    "solution": [
@@ -3164,11 +3228,11 @@
    "question": "The step edges in the density of states of a sheet of thickness t are at energies in the ratio",
    "options": [
     "1 : 3 : 5",
-    "1 : 2 : 3",
     "1 : 8 : 27",
-    "1 : 4 : 9"
+    "1 : 4 : 9",
+    "1 : 2 : 3"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "Eᵢ = i²h²/8m*t²."
    ]
@@ -3179,12 +3243,12 @@
    "topic": 16,
    "question": "For electrons in the first sub-band at T = 0, E_F − E₁ depends on the number per unit area n as",
    "options": [
-    "n²",
     "n",
+    "n²",
     "n^(2/3)",
     "n^(1/2)"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
     "n = (m*/πħ²)(E_F − E₁)."
    ]
@@ -3195,12 +3259,12 @@
    "topic": 16,
    "question": "If the effective mass is doubled, the height of each step in the 2D density of states becomes",
    "options": [
+    "4 times larger",
     "2 times larger",
     "half",
-    "4 times larger",
     "2√2 times larger"
    ],
-   "answer": 0,
+   "answer": 1,
    "solution": [
     "ρ₂D ∝ m*."
    ]
@@ -3211,12 +3275,12 @@
    "topic": 16,
    "question": "A GaAs sheet has ρ₂D = 2.8 × 10¹³ eV⁻¹cm⁻² and 2.8 × 10¹¹ electrons per cm² in the first sub-band. E_F − E₁ at T = 0 is",
    "options": [
-    "1 meV",
     "28 meV",
-    "10 meV",
-    "100 meV"
+    "1 meV",
+    "100 meV",
+    "10 meV"
    ],
-   "answer": 2,
+   "answer": 3,
    "solution": [
     "2.8 × 10¹¹/2.8 × 10¹³ = 0.010 eV."
    ]
@@ -3227,12 +3291,12 @@
    "topic": 16,
    "question": "The average kinetic energy in the plane of 2D electrons at T = 0 (one sub-band, E_F measured from its edge) is",
    "options": [
-    "E_F/3",
     "3E_F/5",
     "E_F/2",
+    "E_F/3",
     "E_F"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "With constant ρ: ∫E dE/∫dE = E_F/2."
    ]
@@ -3244,8 +3308,8 @@
    "question": "In terms of k, the number of states between k and k + dk in a 2D system of area A (with spin) is",
    "options": [
     "A k² dk/π²",
-    "A k dk/2π²",
     "2A dk/π",
+    "A k dk/2π²",
     "A k dk/π"
    ],
    "answer": 3,
@@ -3259,12 +3323,12 @@
    "topic": 16,
    "question": "Particles in two dimensions have E = uk, where u is a constant speed. Their density of states varies as",
    "options": [
-    "E²",
     "E",
-    "a constant",
-    "√E"
+    "E²",
+    "√E",
+    "a constant"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
     "N ∝ k² ∝ E², so ρ ∝ E."
    ],
@@ -3276,12 +3340,12 @@
    "topic": 16,
    "question": "Near the Dirac point the energy of electrons in graphene is proportional to |k|. Its density of states is",
    "options": [
-    "proportional to |E|",
-    "proportional to E²",
     "independent of E",
-    "proportional to √|E|"
+    "proportional to √|E|",
+    "proportional to |E|",
+    "proportional to E²"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": [
     "In 2D, N ∝ k² ∝ E², so ρ ∝ |E|."
    ],
@@ -3293,12 +3357,12 @@
    "topic": 16,
    "question": "The Fermi energy of graphene (E ∝ |k|, two dimensions) depends on the electron density ρ as",
    "options": [
-    "ρ²",
-    "ρ",
+    "ρ^(2/3)",
     "ρ^(1/2)",
-    "ρ^(2/3)"
+    "ρ",
+    "ρ²"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
     "ρ ∝ k_F², so k_F ∝ ρ^(1/2) and E_F ∝ k_F."
    ],
@@ -3327,10 +3391,10 @@
    "topic": 17,
    "question": "The density of states of free electrons in three dimensions is proportional to",
    "options": [
-    "1/√E",
+    "a constant",
     "√E",
     "E",
-    "a constant"
+    "1/√E"
    ],
    "answer": 1,
    "solution": [
@@ -3343,12 +3407,12 @@
    "topic": 17,
    "question": "In a 3D box with hard walls, the states below energy E lie inside",
    "options": [
+    "one eighth of a sphere",
     "a full sphere",
     "half of a sphere",
-    "one quarter of a circle",
-    "one eighth of a sphere"
+    "one quarter of a circle"
    ],
-   "answer": 3,
+   "answer": 0,
    "solution": [
     "nₓ, n_y and n_z must all be positive."
    ]
@@ -3359,12 +3423,12 @@
    "topic": 17,
    "question": "The 3D density of states depends on the effective mass as",
    "options": [
-    "m*",
     "m*^(1/2)",
-    "m*^(3/2)",
-    "m*²"
+    "m*",
+    "m*²",
+    "m*^(3/2)"
    ],
-   "answer": 2,
+   "answer": 3,
    "solution": [
     "ρ = (1/2π²)(2m*/ħ²)^(3/2) √E."
    ]
@@ -3375,12 +3439,12 @@
    "topic": 17,
    "question": "The 3D density of states at energy 4E, divided by that at E, is",
    "options": [
-    "2",
     "8",
     "4",
+    "2",
     "1"
    ],
-   "answer": 0,
+   "answer": 2,
    "solution": [
     "√4 = 2."
    ]
@@ -3391,12 +3455,12 @@
    "topic": 17,
    "question": "The number of states from 0 to 4E in a 3D box, divided by the number from 0 to E, is",
    "options": [
-    "16",
-    "4",
     "8",
+    "4",
+    "16",
     "2"
    ],
-   "answer": 2,
+   "answer": 0,
    "solution": [
     "N ∝ E^(3/2): 4^(3/2) = 8."
    ]
@@ -3408,11 +3472,11 @@
    "question": "The Fermi energy of a 3D free electron gas depends on the density n as",
    "options": [
     "n",
-    "n^(1/3)",
     "n^(1/2)",
-    "n^(2/3)"
+    "n^(2/3)",
+    "n^(1/3)"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "E_F = (ħ²/2m)(3π²n)^(2/3)."
    ]
@@ -3423,10 +3487,10 @@
    "topic": 17,
    "question": "The average energy of the electrons of a 3D metal at T = 0 is",
    "options": [
-    "E_F/2",
+    "2E_F/3",
     "3E_F/5",
-    "E_F/3",
-    "2E_F/3"
+    "E_F/2",
+    "E_F/3"
    ],
    "answer": 1,
    "solution": [
@@ -3439,12 +3503,12 @@
    "topic": 17,
    "question": "The staircase density of states per unit volume of a thin film meets the 3D curve",
    "options": [
-    "at the corner of every step, E = i²E₁",
-    "only at E = 0",
     "nowhere",
-    "in the middle of each step"
+    "only at E = 0",
+    "in the middle of each step",
+    "at the corner of every step, E = i²E₁"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": [
     "At E = i²E₁ both are equal to im*/(πħ²t)."
    ]
@@ -3455,12 +3519,12 @@
    "topic": 17,
    "question": "When a thin film is made thicker, its density of states",
    "options": [
-    "has more and closer steps and approaches the √E curve",
-    "becomes zero",
     "becomes a set of delta functions",
-    "keeps the same steps"
+    "keeps the same steps",
+    "becomes zero",
+    "has more and closer steps and approaches the √E curve"
    ],
-   "answer": 0,
+   "answer": 3,
    "solution": [
     "The step edges i²h²/8m*t² move closer together."
    ]
@@ -3471,12 +3535,12 @@
    "topic": 17,
    "question": "For copper with 8.5 × 10²⁸ free electrons per m³, E_F is about",
    "options": [
-    "4.7 eV",
-    "0.7 eV",
     "7.0 eV",
-    "70 eV"
+    "70 eV",
+    "4.7 eV",
+    "0.7 eV"
    ],
-   "answer": 2,
+   "answer": 0,
    "solution": [
     "(0.0381 eV nm²)(3π² × 85 nm⁻³)^(2/3) = 7.05 eV."
    ]
@@ -3487,10 +3551,10 @@
    "topic": 17,
    "question": "The density of states at the Fermi energy of a 3D free electron gas of density n is",
    "options": [
-    "3n/E_F",
+    "n/E_F",
     "3n/2E_F",
-    "2n/3E_F",
-    "n/E_F"
+    "3n/E_F",
+    "2n/3E_F"
    ],
    "answer": 1,
    "solution": [
@@ -3503,12 +3567,12 @@
    "topic": 17,
    "question": "The density of a three-dimensional free electron gas is increased 8 times. Its Fermi temperature becomes",
    "options": [
-    "8 times larger",
     "16 times larger",
     "2 times larger",
-    "4 times larger"
+    "4 times larger",
+    "8 times larger"
    ],
-   "answer": 3,
+   "answer": 2,
    "solution": [
     "T_F ∝ n^(2/3): 8^(2/3) = 4."
    ],
@@ -3520,9 +3584,9 @@
    "topic": 17,
    "question": "The pressure of a three-dimensional non-relativistic Fermi gas at T = 0 depends on its density n as",
    "options": [
-    "n",
     "n^(4/3)",
     "n^(2/3)",
+    "n",
     "n^(5/3)"
    ],
    "answer": 3,

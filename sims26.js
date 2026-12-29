@@ -3,6 +3,7 @@
 {
   let lib = null;
   const load = () => lib || (lib = import('./vendor/three/three.min.js').catch(e => { lib = null; throw e; }));
+  window.loadThree = load;                                                     // also used by sims27.js
   const V = 600, H = 440, WIN = { x: 372, y: 10, w: 218, h: 176 };          // panel and window, in drawing units
   const PARTS = {
     tube: ['Piezoelectric tube', 'A ceramic tube with four metal electrodes outside. Opposite voltages on two facing electrodes make one side longer and the other shorter, so the tube bends and carries the tip along x and y. The same voltage on all four changes its length and moves the tip along z.'],

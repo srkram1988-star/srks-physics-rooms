@@ -2779,6 +2779,14 @@
   {
    "unit": "Unit 2",
    "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between FESEM and HRTEM. Which of them shows the atomic planes of a silicon nanoparticle?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
    "marks": 6,
    "section": "Section B",
    "question": "Calculate the lowest three energy levels of an electron in a GaAs nanocube of side 7.0 nm (m* = 0.067 m₀).",
@@ -2793,6 +2801,14 @@
    "question": "Find the lowest energy of an electron in a GaAs box with sides 10 nm, 8 nm and 12 nm, and explain why the first excited level is not degenerate.",
    "topic": 10,
    "hint": "0.183 eV; unequal sides remove the symmetry."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare FESEM and HRTEM with respect to the electrons used, resolution, sample and information obtained. Explain what each shows for a silicon nanoparticle 15 nm across.",
+   "topic": 10
   },
   {
    "unit": "Unit 2",

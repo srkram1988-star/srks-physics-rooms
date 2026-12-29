@@ -324,6 +324,7 @@ pre code{background:none;padding:0}
 .tablewrap{overflow-x:auto;margin:14px 0}
 .mdtable{border-collapse:collapse;width:100%;font-size:14px}
 .mdtable th,.mdtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.mdtable img{display:block;width:100%;min-width:220px;border-radius:8px}
 .mdtable th{background:var(--glass2);font-weight:600}
 /* dot product simulator layout */
 .dp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:12px 20px;align-items:start;margin:12px 0 6px}
@@ -403,7 +404,7 @@ p .katex,li .katex,td .katex{font-size:1.05em}
 /* STM: instrument beside the picture it makes */
 .stm-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:8px;margin-top:6px}
 .sim .stm-pair .graph{margin:0}.stm-pair svg,.stm-pair canvas{display:block;width:100%;background:rgba(255,255,255,.03);border-radius:12px}
-.stm-pair canvas{aspect-ratio:600/440;cursor:grab}.stm-pair canvas:active{cursor:grabbing}
+.stm-pair canvas{aspect-ratio:600/440;cursor:grab}.stm-pair canvas.still{cursor:default}.stm-pair canvas:active{cursor:grabbing}
 .sim.stm .dp-top{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sim.stm .dp-top .readouts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sim.stm .dp-drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;align-items:end}
