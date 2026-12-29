@@ -115,6 +115,12 @@
       const e = v.E / v.V, ap = 16 * e * (1 - e) * Math.exp(-2 * q * v.a);
       return { steps: [`α = √(2m(V₀ − E))/ħ = ${n(q)} nm⁻¹, so αa = ${n(q * v.a)}.`, 'Exact: T = 1/[1 + V₀² sinh²(αa)/(4E(V₀ − E))].', `T = ${n(T)}.`, `Approximate: 16(E/V₀)(1 − E/V₀)e^{−2αa} = ${n(ap)}.`, q * v.a > 1.5 ? 'αa is large enough for the approximation to be good.' : 'αa is small, so use the exact formula.'], results: [['T (exact)', n(T)], ['T (approx.)', n(ap)], ['α', n(q) + ' nm⁻¹']] };
     } };
+  S.nmstmi = { title: 'STM: tunnelling current and height of a hill', unit: 'Unit 2', intro: 'One-atom estimate: I ≈ (2e²/h) V e^{−2k₃d}, with 2e²/h = 7.75 × 10⁻⁵ A/V.',
+    inputs: [['w', 'Work function φ (eV)', 4.5], ['V', 'Voltage V (V)', 0.1], ['d', 'Gap d (nm)', 0.45], ['r', 'Current above an atom ÷ current between atoms', 3]],
+    solve(v) {
+      pos(v.w, 'φ'); pos(v.V, 'V'); pos(v.d, 'd'); pos(v.r, 'The ratio'); const k = Math.sqrt(v.w / HM), I = 2 * Q * Q / H * v.V * Math.exp(-2 * k * v.d), h = Math.log(v.r) / (2 * k);
+      return { steps: [`k₃ = √(2mφ)/ħ = 5.12√${n(v.w)} = ${n(k)} nm⁻¹.`, `2k₃d = ${n(2 * k * v.d)}, so e^{−2k₃d} = ${n(Math.exp(-2 * k * v.d))}.`, `I = 7.75 × 10⁻⁵ × ${n(v.V)} × ${n(Math.exp(-2 * k * v.d))} = ${n(I)} A.`, `Electrons per second: I/e = ${n(I / Q)}.`, `Height of the hill at constant height: Δd = ln(${n(v.r)})/2k₃ = ${n(h)} nm.`], results: [['Current', n(I * 1e9) + ' nA'], ['Electrons per second', n(I / Q)], ['Height of the hill', n(h) + ' nm']] };
+    } };
   S.nmstm = { title: 'STM: how the current changes with the gap', unit: 'Unit 2', intro: 'I ∝ e^{−2αd}, with α set by the work function.',
     inputs: [['w', 'Work function φ (eV)', 4.5], ['d', 'Tip moves away by Δd (nm)', 0.1]],
     solve(v) {
@@ -228,6 +234,6 @@
       pos(v.m, 'Mass'); pos(v.a, 'a'); pos(v.E, 'E'); const e = E1 / v.m / v.a ** 2, q = Math.sqrt(v.E / e), D = q / (2 * v.E);
       return { steps: [`h²/8m*a² = ${eV(e)}.`, `n = √(E/${n(e)}) = ${n(q)}, so about ${Math.floor(q + 1e-9)} levels lie at or below E.`, `dn/dE = n/2E = ${n(D)} levels per eV.`, `With two spins: ${n(2 * D)} states per eV, or ${n(2 * D / v.a)} per eV per nm of length.`, 'dn/dE ∝ E^(−1/2): at four times the energy it is half as large.'], results: [['Levels per eV', n(D)], ['States per eV (spin)', n(2 * D)], ['Per eV per nm', n(2 * D / v.a)]] };
     } };
-  const TOP = { nmsurf: [1], nmscale: [2], nmbohr: [3], nmjump: [3], nmdb: [4], nmunc: [5], nmspread: [5], nmregion: [6], nmmix: [6, 7], nmwell: [7], nmprob: [7], nmstep: [8], nmtunnel: [9], nmstm: [9], nmdot: [10], nmdegen: [10], nmsheet: [11], nmwire: [12], nmexc: [13], nmbrus: [14], nmtune: [14], nmfermi: [15], nmcount0: [15], nmdos1: [15], nmdos2: [16], nmcount2: [16], nmdos3: [17], nmef3: [17], nmfilm: [17] };
+  const TOP = { nmsurf: [1], nmscale: [2], nmbohr: [3], nmjump: [3], nmdb: [4], nmunc: [5], nmspread: [5], nmregion: [6], nmmix: [6, 7], nmwell: [7], nmprob: [7], nmstep: [8], nmtunnel: [9], nmstm: [9], nmstmi: [9], nmdot: [10], nmdegen: [10], nmsheet: [11], nmwire: [12], nmexc: [13], nmbrus: [14], nmtune: [14], nmfermi: [15], nmcount0: [15], nmdos1: [15], nmdos2: [16], nmcount2: [16], nmdos3: [17], nmef3: [17], nmfilm: [17] };
   Object.entries(TOP).forEach(([id, t]) => { S[id].topic = t; });
 }
