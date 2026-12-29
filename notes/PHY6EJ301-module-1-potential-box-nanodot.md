@@ -33,7 +33,9 @@ $$
 
 [[sim:nanodot]]
 
-The colour of the cloud shows the strength of the probability |ψ|². It is zero at the walls and largest in the middle of each clump. Along x there are n_x clumps, along y n_y and along z n_z. Between two clumps there is a plane where the electron is never found. Choose **Slice through the box** to see it.
+The balls and rods are the **silicon crystal**. Each atom is joined to four neighbours, 0.235 nm away, and the pattern repeats every 0.543 nm. A 7 nm cube holds about 17 thousand atoms, so the panel draws only a few, much enlarged. The atoms enter the formula through the effective mass m*. Choose **GaAs** or **InSb** to see a crystal of two kinds of atoms and a lighter electron.
+
+The colour of the cloud shows the strength of the probability |ψ|². It is zero at the walls and largest, cream in colour, in the middle of each clump. Along x there are n_x clumps, along y n_y and along z n_z. Between two clumps there is a plane where the electron is never found. Choose **Slice through the box** to see it.
 
 **Mechanics comparison.** Each direction is like its own guitar string. The three strings vibrate independently, and the total energy is the sum of the three.
 
@@ -50,7 +52,7 @@ Write E₀ = h²/8mL². The lowest state is (1,1,1), with energy 3E₀. The next
 | 12 | (2,2,2) | 1 |
 | 14 | (1,2,3) and permutations | 6 |
 
-Degeneracy comes from **symmetry**: x, y and z are alike in a cube. Make the sides unequal and the shared levels split. Try "Unequal sides" in the panel.
+Degeneracy comes from **symmetry**: x, y and z are alike in a cube. Make the sides unequal and the shared levels split. Choose **Rectangular box** in the panel. You can also tap a level in the panel to see its cloud.
 
 > **SRK's tip:** To find a degeneracy, write E/E₀ as a sum of three squares and count the arrangements: all different gives 6, two equal gives 3, all equal gives 1. Watch for accidents: 27 = 25 + 1 + 1 = 9 + 9 + 9, so its degeneracy is 3 + 1 = **4**. Spin doubles every count.
 
@@ -67,7 +69,7 @@ Try these:
 1. **FESEM:** press **Scan**. The narrow beam visits the surface point by point and the picture grows line by line. Raise the zoom to find the dot.
 2. **HRTEM:** choose the second view. The stripes are planes of atoms. Tilt the crystal by a few degrees and they fade.
 3. Set the crystal direction to **Along [110]** and zoom in. Several sets of planes cross, and the picture turns into a pattern of dots.
-4. **Inside:** choose the third view. Here the box is cut open and the cloud shows where the electron is likely to be. Choose the state (2, 1, 1) and see two clouds along x.
+4. **Inside:** choose the third view. Here the box is cut open. You see the silicon atoms at their true spacing, and the glowing cloud shows where the electron is likely to be, in the same colours as in the first panel. Choose the state (2, 1, 1) and see two clouds along x.
 5. Make one side shorter. The levels move up, most of all those with a large n along that side. Make all three sides equal and the levels (2,1,1), (1,2,1) and (1,1,2) join.
 
 ### What the figure tells us
