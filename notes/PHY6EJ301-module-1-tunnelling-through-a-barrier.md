@@ -74,11 +74,13 @@ Here d is the gap and φ is the work function, which plays the part of V₀ − 
 
 Try these:
 
-1. Press **Scan** and watch the circle. The tip rises over each atom and sinks between atoms, while the current stays the same.
-2. Choose **Constant height**. Now the tip stays level and the current goes up and down.
-3. Choose the **graphite step** with constant height. The current becomes too large for the amplifier on the upper terrace and the atoms there are lost. Constant current handles the step well.
-4. Choose the **blunt tip**. Many atoms share the current and the picture is washed out.
-5. Raise the gap to 0.8 nm. The current falls below the noise and the picture disappears.
+1. **Drag** the microscope to turn it, and **tap a part** to see what it does.
+2. Press **Scan** and watch the small window. The tip rises over each atom and sinks between atoms, while the current stays the same. Press **Atoms large** to see this closely.
+3. Watch the tube. When one side turns red and the opposite side blue, they have opposite voltages, and the tube bends.
+4. Choose **Constant height**. Now the tip stays level and the current goes up and down.
+5. Choose the **graphite step** with constant height. The current becomes too large for the amplifier on the upper terrace and the atoms there are lost. Constant current handles the step well.
+6. Choose the **blunt tip**. Many atoms share the current and the picture is washed out.
+7. Raise the gap to 0.8 nm. The current falls below the noise and the picture disappears.
 
 ### Two ways to scan
 

@@ -5,7 +5,7 @@ order: 10
 unit: 2
 ---
 
-Reference: Chattopadhyay and Banerjee, *Introduction to Nanoscience and Nanotechnology*, section 5.3.6(d) (Eqs. 5.73 – 5.76, Figs. 5.22 and 5.23, exercise 18). This note explains the ideas in my own words.
+Reference: Chattopadhyay and Banerjee, *Introduction to Nanoscience and Nanotechnology*, sections 5.3.6(d) (Eqs. 5.73 – 5.76, Figs. 5.22 and 5.23, exercise 18), 7.3 (scanning electron microscope) and 7.4.1 (high resolution TEM). This note explains the ideas in my own words.
 
 ## 1. Trapped in all three directions
 
@@ -52,11 +52,75 @@ Degeneracy comes from **symmetry**: x, y and z are alike in a cube. Make the sid
 
 > **SRK's tip:** To find a degeneracy, write E/E₀ as a sum of three squares and count the arrangements: all different gives 6, two equal gives 3, all equal gives 1. Watch for accidents: 27 = 25 + 1 + 1 = 9 + 9 + 9, so its degeneracy is 3 + 1 = **4**. Spin doubles every count.
 
-## 3. Real nanodots
+## 3. A real nanodot: the silicon nanoparticle of Fig. 5.23
 
-A silicon nanoparticle 15 nm across is shown in Fig. 5.23 of the book. In the electron microscope the rows of atoms are visible, so it is a small piece of real crystal. Its electrons have separate levels like those above, and that is why quantum dots are called **artificial atoms**. In a real dot the walls are not infinitely high and the shape is not a cube, so the numbers change a little.
+Particles from a fraction of a nanometre to a few tens of nanometres across trap their electrons and holes along all three directions. A silicon nanoparticle is a good example. Fig. 5.23 of the book shows such particles, about **15 nm** across, in two different electron microscopes.
 
-## 4. Worked examples
+[[sim:nanomicro]]
+
+Try these:
+
+1. **FESEM:** press **Scan**. The narrow beam visits the surface point by point and the picture grows line by line. Raise the zoom to find the particle.
+2. **HRTEM:** choose the second view. The stripes are planes of atoms. Tilt the crystal by a few degrees and they fade.
+3. Set the crystal direction to **Along [110]** and zoom in. Several sets of planes cross, and the picture turns into a pattern of dots.
+4. **Inside:** choose the third view and make D smaller. The energy levels move up and spread apart.
+
+### What the figure tells us
+
+| | Fig. 5.23(a), FESEM | Fig. 5.23(b), HRTEM |
+|---|---|---|
+| What we see | A film made of large grains, and one tiny bright particle at the arrow | One dark, round particle filled with fine parallel stripes |
+| Scale bar | 100 nm | 5 nm |
+| What we learn | The particle is there, it is round, and it is about 15 nm across | It is a **crystal**. The stripes are planes of atoms in regular order |
+| What we cannot see | Its atoms | The surface and the third dimension. It is a flat shadow |
+
+The stripes appear only where the planes stand almost **parallel to the beam**. In silicon the widest spaced planes are the {111} planes:
+
+$$
+d_{111}=\frac{a}{\sqrt{1^2+1^2+1^2}}=\frac{0.543\ \text{nm}}{\sqrt3}=0.314\ \text{nm}
+$$
+
+### The electrons inside
+
+The surface of the particle acts as the wall of the box. So the energy levels are separate, and their formula is similar to Eq. 5.76. It needs small changes, because the particle is round, its walls are not infinitely high, and the electron moves with the effective mass m*. This is why nanodots are called **artificial atoms**.
+
+Size matters. At 15 nm the steps are only about 20 meV, which is less than the thermal energy at room temperature (26 meV), so the levels are blurred. At 4 nm the steps are 14 times larger and the levels are clear.
+
+## 4. FESEM and HRTEM compared
+
+**FESEM** is Field Emission Scanning Electron Microscopy. A strong electric field pulls electrons out of a very sharp tip, and lenses focus them to a tiny spot that scans the surface. A detector counts the **secondary electrons** knocked out at each point.
+
+**HRTEM** is High Resolution Transmission Electron Microscopy. A wide beam of fast electrons passes **through** a very thin sample. The direct wave and the waves diffracted by the crystal planes meet again and interfere, and this makes the stripes. It is called **phase contrast**.
+
+### Real images
+
+| FESEM | HRTEM, same powder | HRTEM, one silicon crystal |
+|---|---|---|
+| ![FESEM image of a powder of silicon and silicon carbide nanoparticles, scale bar 500 nm](img/fesem-si-sic-nanoparticles.jpg) | ![HRTEM image of the same powder with planes 0.306 nm apart in silicon, scale bar 5 nm](img/hrtem-si-sic-nanoparticles.jpg) | ![HRTEM image of a silicon nanocrystal with (111) planes 0.31 nm apart, scale bar 2 nm](img/hrtem-silicon-nanocrystal.jpg) |
+| Many round particles in clusters. We see shape and surface. | Planes 0.306 nm apart in Si and 0.241 nm apart in SiC | The (111) planes, 0.31 nm apart |
+
+The first two images show the same powder, a mixture of Si and SiC particles. Look at the scale bars: 500 nm, 5 nm and 2 nm.
+
+*Image credits, cropped from the originals, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):* first and second, Yu, Naik, Lim and Yoon, Nanoscale Research Letters 12, 606 (2017), Fig. 3, [article](https://doi.org/10.1186/s11671-017-2370-8). Third, Tarasenka and co-workers, Beilstein Journal of Nanotechnology 16, 1533 (2025), Fig. 4(d), [article](https://doi.org/10.3762/bjnano.16.108).
+
+### The differences
+
+| | FESEM | HRTEM |
+|---|---|---|
+| Electrons used | Secondary electrons from the surface | Electrons that pass through the sample |
+| Beam | Narrow spot that scans | Wide beam that covers the whole area |
+| Picture made | Point by point | All points at once |
+| Usual voltage | About 1 to 30 kV | About 200 to 300 kV |
+| Resolution | About 1 nm | Better than 0.2 nm |
+| Shows | Shape, size and surface, with a 3D look | Planes of atoms, crystal defects, spacing d |
+| Picture is | A view of the surface | A flat projection |
+| Sample | Can be thick. An insulator needs a thin metal coat or a low voltage | Must be very thin, well below 100 nm |
+| Preparation | Easy | Slow and difficult |
+| Area seen | Large | Very small, so it may not represent the whole sample |
+
+> **SRK's tip:** **FESEM looks at the particle. HRTEM looks through it.** To know the shape and size, use FESEM. To prove that it is a crystal, use HRTEM.
+
+## 5. Worked examples
 
 ### Example A: exercise 18, a GaAs cube of side 7.0 nm
 
@@ -78,6 +142,24 @@ Now h²/8m* = 5.61 eV nm² and E = 5.61(n_x²/100 + n_y²/64 + n_z²/144).
 
 No two of these are equal: the degeneracy has gone.
 
-## 5. Summary
+### Example C: planes in a 15 nm silicon particle
 
-> **Summary:** In a cube, E = (h²/8mL²)(n_x² + n_y² + n_z²) and the wave function is a product of three sines. The ground state energy is 3h²/8mL². Symmetry makes many levels degenerate, and unequal sides split them. A nanodot has separate levels like an atom, and we choose them by choosing its size.
+- Number of {111} planes across it: 15 / 0.314 ≈ **48**
+- Volume: πD³/6 = 1767 nm³. One cell of side 0.543 nm holds 8 atoms, which gives 50 atoms per nm³.
+- Number of atoms: 1767 × 50 ≈ **88 000**
+
+An HRTEM image 25 nm wide would therefore show about 48 stripes across the particle. In a FESEM image with a resolution of 1 nm the stripes, 0.31 nm apart, cannot be seen.
+
+### Example D: levels in the silicon particle
+
+Take a cube of side 15 nm and m* = 0.26 m₀ as an estimate for an electron in silicon.
+
+$$
+E_0=\frac{0.376\ \text{eV nm}^2}{0.26\times(15\ \text{nm})^2}=6.4\ \text{meV}
+$$
+
+The lowest level is 3E₀ = **19 meV** and the next is 6E₀ = **39 meV**. The step, 19 meV, is smaller than 26 meV. For a side of 4 nm, E₀ = 90 meV and the step is **0.27 eV**, about ten times the thermal energy.
+
+## 6. Summary
+
+> **Summary:** In a cube, E = (h²/8mL²)(n_x² + n_y² + n_z²) and the wave function is a product of three sines. The ground state energy is 3h²/8mL². Symmetry makes many levels degenerate, and unequal sides split them. A nanodot has separate levels like an atom, and we choose them by choosing its size. FESEM shows the shape and size of a nanoparticle, and HRTEM shows its planes of atoms.

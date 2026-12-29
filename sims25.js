@@ -1,5 +1,5 @@
 // Nanoscience Module 1, Unit 2: a working scanning tunnelling microscope (Chattopadhyay & Banerjee Fig. 5.21).
-// Left: the instrument (SVG). Right: the picture it builds line by line (canvas).
+// Left: the instrument in 3D (sims26.js), with a flat drawing (SVG) as a fallback. Right: the picture it builds line by line (canvas).
 {
   const { C, f2 } = window.SimKit;
   const { txt, ln, DASH } = window.Sims9Kit;
@@ -20,24 +20,26 @@
   const vacAt = a => { const j = 2 * Math.round(SIZE / 2 / (2 * rowH(a))); return [Math.round(SIZE / 2 / a) * a, j * rowH(a)]; };
   // height of the electron cloud above the mean plane, nm (triangular lattice of bright spots)
   const height = (S, x, y) => {
-    const k = 2 * Math.PI / S.a, s = k * y / Math.sqrt(3), c = Math.cos(k * x - s) + Math.cos(2 * s) + Math.cos(k * x + s);
-    let h = S.A * (c / 4.5);
+    const k = 2 * Math.PI / S.a, wave = y => { const s = k * y / Math.sqrt(3); return Math.cos(k * x - s) + Math.cos(2 * s) + Math.cos(k * x + s); }, up = S.step ? 1 / (1 + Math.exp(-(x - XS) / 0.025)) : 0;
+    let h = S.A / 4.5 * (up ? wave(y) * (1 - up) + wave(y + S.a / Math.sqrt(3)) * up : wave(y));   // on the upper sheet the bright atoms sit over the hollows below
     if (S.vac) { const [vx, vy] = vacAt(S.a); h -= 1.3 * S.A * Math.exp(-((x - vx) ** 2 + (y - vy) ** 2) / 0.014); }
-    if (S.step) h += S.step / (1 + Math.exp(-(x - XS) / 0.025));
+    h += (S.step || 0) * up;
     return h;
   };
   const hash = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return (v - Math.floor(v) + ((v * 7.13) % 1 + 1) % 1 - 1); };   // −1…1, repeatable
   const pA = I => { const a = Math.abs(I); return a >= 1 ? f2(a, 1) + ' nA' : a >= 0.001 ? f2(a * 1000, a < 0.01 ? 1 : 0) + ' pA' : a > 0 ? '< 1 pA' : '0'; };
   const RAMP = [[58, 12, 10], [128, 30, 16], [196, 76, 22], [240, 146, 60], [255, 214, 150], [255, 250, 232]];
+  const rgb = t => { const u = Math.max(0, Math.min(0.9999, t)) * 5, i = Math.floor(u), f = u - i; return RAMP[i].map((v, k) => Math.round(v + (RAMP[i + 1][k] - v) * f)); };
   const ramp = (t, l) => { const u = Math.max(0, Math.min(0.9999, t)) * 5, i = Math.floor(u), f = u - i; return 'rgb(' + RAMP[i].map((v, k) => Math.round(Math.max(0, Math.min(255, (v + (RAMP[i + 1][k] - v) * f) * l)))).join(',') + ')'; };
   let uid = 0;
 
   window.mountStmLab = function (el, preset = {}) {
     const { ui } = setup(el, 'Try it: a working scanning tunnelling microscope',
-      'Press Scan. The tip crosses the sample line by line, and every line is added to the picture. The first lines are slow so that you can watch the tip; the rest run faster. The circle shows the last atoms of the tip above the surface, and the movements of the tube are drawn much larger than they are. Drag the picture to turn it. The current is a simple model, I = (2e²/h) V e<sup>−2k₃d</sup>, with a little amplifier noise.',
+      'Press Scan. The tip crosses the sample line by line, and every line is added to the picture beside it. Drag the microscope to turn it any way you like, and tap a part to see what it does. The small window shows the atoms at the end of the tip. The movements of the tube are drawn much larger than they are. The current is a simple model, I = (2e²/h) V e<sup>−2k₃d</sup>, with a little amplifier noise.',
       [{ type: 'select', key: 'm', label: 'Sample', value: preset.m || 'gr', options: Object.entries(SURF).map(([k, s]) => [k, s.name]) },
        { type: 'select', key: 'w', label: 'How it scans', value: preset.w || 'cc', options: Object.entries(MODES) },
        { type: 'select', key: 'tip', label: 'Tip', value: preset.tip || 'one', options: Object.entries(TIPS) },
+       { type: 'select', key: 'spd', label: 'Speed', value: preset.spd || 'auto', options: [['auto', 'First lines slow, then fast'], ['slow', 'Slow all the time']] },
        { key: 'd', label: 'Tip gap d (nm)', min: 0.35, max: 0.8, step: 0.01, value: 0.45 },
        { key: 'V', label: 'Sample voltage V (volt)', min: -1, max: 1, step: 0.05, value: 0.1 },
        { key: 'phi', label: 'Work function φ (eV)', min: 3, max: 5.5, step: 0.1, value: 4.5 },
@@ -46,7 +48,9 @@
     const drops = el.querySelector('.dp-drops'); [...el.querySelectorAll('.dp-sliders label')].filter(n => n.querySelector('select')).forEach(n => drops.append(n));
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn'; btn.textContent = '▶ Scan';
     const pair = document.createElement('div'), cv = document.createElement('canvas'), id = 'stm' + (++uid);
-    pair.className = 'stm-pair'; ui.svg.before(pair); pair.append(ui.svg, cv); btn.style.margin = '10px 0'; pair.after(btn);
+    const box = document.createElement('div'), gl = document.createElement('canvas'), bar = document.createElement('div'), info = document.createElement('p');
+    box.className = 'stm-3d'; bar.className = 'stm-bar'; info.className = 'stm-info'; info.setAttribute('aria-live', 'polite');
+    pair.className = 'stm-pair'; ui.svg.before(pair); box.append(ui.svg); pair.append(box, cv); bar.append(btn); pair.after(bar, info);
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Picture of the surface built up by the scan'); cv.style.touchAction = 'pan-y';
     ui.svg.setAttribute('viewBox', '0 0 600 440'); ui.svg.style.aspectRatio = '600 / 440';
     let yaw = 45, elev = 38, img = null, key = '', phase = 0;
@@ -106,8 +110,22 @@
 
     const ball = (x, y, r, k) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#${id}${k})"/>`;
     const grad = (k, a, b, c) => `<radialGradient id="${id}${k}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
-    const drawInstrument = (M, W) => {
-      const { p, S } = M, x = SIZE * W.u, y = SIZE * W.j / (NY - 1), now = M.at(x, y, Math.round(W.u * (NX - 1)), W.j), I = now.I;
+    const spot = (M, W) => M.at(SIZE * W.u, SIZE * W.j / (NY - 1), Math.round(W.u * (NX - 1)), W.j);
+    const readings = (M, W, now) => RO(ui, [['Current now', now.crash ? 'tip crash' : now.over ? 'above ' + LIMIT + ' nA' : pA(now.I)], ['Tip height z', f2(now.z, 3) + ' nm'], ['Decay constant k₃', f2(M.q / 2, 2) + ' per nm'], ['0.1 nm closer: I grows', f2(Math.exp(0.1 * M.q), 1) + ' times'], ['Electrons go', !M.I0 ? 'nowhere' : M.p.V >= 0 ? 'tip to sample' : 'sample to tip'], ['Line', `${W.j + 1} of ${NY}`]]);
+    // the 3D microscope, with its labels written on the SVG that lies over it
+    let scope = null, dt = null;
+    const drawScope = (M, W, now) => {
+      scope.update({ M, W, now, img, key, phase, dt, text: { I: now.crash ? 'CRASH' : now.over ? 'TOO LARGE' : pA(now.I), V: (M.p.V < 0 ? '−' : '+') + f2(Math.abs(M.p.V), 2) + ' V' } }); scope.render();
+      const { WIN: w } = scope, z = Math.max(1, Math.min(1.7, 520 / (box.clientWidth || 520))), fs = 12 * z, T = (x, y, t, c, a = 'middle') => txt(x, y, t, c, fs.toFixed(1), a); let g = '';
+      if (scope.full()) { const [tx, ty] = scope.tipAt(); g += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="9" fill="none" stroke="${INK}" stroke-width="1.3"/>` + ln(tx + 8, ty - 5, w.x, w.y + w.h, 'rgba(226,232,240,.55)', 1, DASH) + ln(tx + 5, ty - 8, w.x, w.y, 'rgba(226,232,240,.35)', 1, DASH); }
+      const used = [[w.x, w.y, w.x + w.w, w.y + w.h + fs + 10]];
+      for (const l of scope.labels()) { const b = l.t.length * fs * 0.6 + 12, h = fs + 8, x = Math.max(4, Math.min(596 - b, l.side < 0 ? l.x - b - 8 : l.side === 1 ? l.x + 8 : l.x - b / 2)), y = Math.max(4, Math.min(436 - h, l.side === 2 ? l.y + 4 : l.side ? l.y - h / 2 : l.y - h - 4)); if (used.some(u => x < u[2] && x + b > u[0] && y < u[3] && y + h > u[1])) continue; used.push([x, y, x + b, y + h]); g += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${b.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h / 2).toFixed(1)}" fill="#0b1022" fill-opacity=".78"/>` + T(x + b / 2, y + fs * 0.95 + 3, l.t, INK); }
+      g += `<rect x="${w.x}" y="${w.y}" width="${w.w}" height="${w.h}" rx="10" fill="none" stroke="${INK}" stroke-width="1.6"/><rect x="${(w.x + w.w / 2 - fs * 6.5).toFixed(1)}" y="${w.y + w.h + 3}" width="${(fs * 13).toFixed(1)}" height="${(fs + 7).toFixed(1)}" rx="9" fill="#0b1022" fill-opacity=".78"/>` + T(w.x + w.w / 2, w.y + w.h + fs + 5, now.crash ? 'The tip hits the surface!' : scope.full() ? `gap here ${f2(now.z - now.h, 3)} nm` : 'the whole microscope', now.crash ? '#fb7185' : '#34d399');
+      if (!scope.full()) g += T(12, 424, now.crash ? 'The tip hits the surface!' : `gap here ${f2(now.z - now.h, 3)} nm`, now.crash ? '#fb7185' : '#34d399', 'start');
+      ui.svg.innerHTML = g;
+    };
+    const drawInstrument = (M, W, now) => {
+      const { p, S } = M, x = SIZE * W.u, y = SIZE * W.j / (NY - 1), I = now.I;
       const bend = (W.u - 0.5) * 22, bendY = (W.j / NY - 0.5) * 6, ext = (0.45 - now.z) * 30;                // drawn far larger than life
       let g = `<defs>${grad('b', '#bfdbfe', '#3b5bdb', '#12205e')}${grad('r', '#fecaca', '#dc2626', '#450a0a')}${grad('l', '#ffffff', '#93c5fd', '#1d4ed8')}<linearGradient id="${id}t"><stop offset="0" stop-color="#7f1d1d"/><stop offset=".3" stop-color="#ef4444"/><stop offset=".55" stop-color="#dc2626"/><stop offset="1" stop-color="#5b1010"/></linearGradient><linearGradient id="${id}e"><stop offset="0" stop-color="#475569"/><stop offset=".4" stop-color="#cbd5e1"/><stop offset="1" stop-color="#334155"/></linearGradient><clipPath id="${id}c"><circle cx="312" cy="318" r="88"/></clipPath></defs>`;
       // sample and voltage
@@ -140,21 +158,35 @@
       for (let q = rowsT.length - 1; q >= 0; q--) for (let i = 0; i < rowsT[q]; i++) g += ball(cx + (i - (rowsT[q] - 1) / 2) * 2 * r, ay - r - q * r * 1.72, r, 'r');
       g += `</g><circle cx="312" cy="318" r="88" fill="none" stroke="${INK}" stroke-width="2"/>` + txt(312, 424, now.crash ? 'The tip hits the surface!' : `gap here ${f2(now.z - now.h, 3)} nm`, now.crash ? '#fb7185' : '#34d399', 13);
       ui.svg.innerHTML = SB(g);
-      RO(ui, [['Current now', now.crash ? 'tip crash' : now.over ? 'above ' + LIMIT + ' nA' : pA(I)], ['Tip height z', f2(now.z, 3) + ' nm'], ['Decay constant k₃', f2(M.q / 2, 2) + ' per nm'], ['0.1 nm closer: I grows', f2(Math.exp(0.1 * M.q), 1) + ' times'], ['Electrons go', !M.I0 ? 'nowhere' : sg ? 'tip to sample' : 'sample to tip'], ['Line', `${W.j + 1} of ${NY}`]]);
     };
-    const paint = () => { const M = model(), W = where(); picture(M); drawPicture(M, W); drawInstrument(M, W); };
+    const paint = () => { const M = model(), W = where(); picture(M); const now = spot(M, W); drawPicture(M, W); scope ? drawScope(M, W, now) : drawInstrument(M, W, now); readings(M, W, now); };
+    let due = false; const soon = () => { if (due || on) return; due = true; requestAnimationFrame(() => { due = false; if (!on) paint(); }); };
 
     // the scan: five slow lines, then fast ones
     let on = false, last = 0; const inp = el.querySelector('[data-k="s"]'), show = el.querySelector('[data-v="s"]');
     const put = v => { ui.p.s = v; inp.value = v; if (show) show.textContent = '= ' + Math.round(v); };
     const set = s => { on = s; btn.textContent = on ? '❚❚ Pause' : '▶ Scan'; if (on) { if (ui.p.s >= 100) put(0); last = performance.now(); requestAnimationFrame(tick); } };
-    const tick = t => { if (!on || !el.isConnected) return; const dt = Math.min(0.06, Math.max(0, t - last) / 1000), L = ui.p.s / 100 * NY; last = t; phase = (phase + dt * 0.9) % 1; put(Math.min(100, ui.p.s + 100 / NY * dt / (L < 5 ? 2.4 : 0.14))); paint(); ui.p.s >= 100 ? set(false) : requestAnimationFrame(tick); };
+    const tick = t => { if (!on || !el.isConnected) return; dt = Math.min(0.06, Math.max(0, t - last) / 1000); const L = ui.p.s / 100 * NY; last = t; phase = (phase + dt * 0.9) % 1; put(Math.min(100, ui.p.s + 100 / NY * dt / (L < 5 || ui.p.spd === 'slow' ? 2.4 : 0.14))); paint(); dt = null; ui.p.s >= 100 ? set(false) : requestAnimationFrame(tick); };
     btn.addEventListener('click', () => set(!on)); inp.addEventListener('pointerdown', () => set(false));
     let from = null; cv.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY, yaw, elev]; cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove', e => { if (!from) return; yaw = from[2] + (e.clientX - from[0]) * 0.5; elev = Math.max(18, Math.min(90, from[3] + (e.clientY - from[1]) * 0.4)); if (!on) paint(); });
     ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { from = null; }));
-    if (window.ResizeObserver) new ResizeObserver(() => { if (!on) paint(); }).observe(cv);
-    ui.onChange(paint); paint();
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); if (scope) { scope.dispose(); scope = null; } return; } soon(); }); ro.observe(cv); }
+    ui.onChange(soon); paint();
+    const button = (t, f, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = t; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', () => { f(b); soon(); }); bar.append(b); return b; };
+    const start3d = () => window.StmScope(gl, { SIZE, NX, NY, XS, rgb, height, rowH, vacAt }).then(k => {
+      if (!el.isConnected) { k.dispose(); return; }
+      scope = k; gl.setAttribute('role', 'img'); gl.setAttribute('aria-label', 'Three-dimensional model of the microscope'); box.prepend(gl); box.classList.add('on');
+      const sw = () => { scope.swap(); swap.textContent = scope.full() ? 'Atoms large' : 'Microscope large'; }, swap = button('Atoms large', sw);
+      button('+', () => scope.zoom(1.2), 'Zoom in'); button('−', () => scope.zoom(1 / 1.2), 'Zoom out'); button('Reset view', () => scope.reset());
+      const pos = e => { const b = gl.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 600, (e.clientY - b.top) / b.height * 440]; }, down = new Map(); let grab = null, moved = 0;
+      gl.addEventListener('pointerdown', e => { const q = pos(e); down.set(e.pointerId, q); if (down.size === 1) { grab = q; moved = 0; } gl.setPointerCapture(e.pointerId); });
+      gl.addEventListener('pointermove', e => { const a = down.get(e.pointerId); if (!a) return; const b = pos(e); if (down.size === 2) { const c = [...down].find(([i]) => i !== e.pointerId)[1], d0 = Math.hypot(a[0] - c[0], a[1] - c[1]), d1 = Math.hypot(b[0] - c[0], b[1] - c[1]); if (d0 > 5) scope.zoom(d1 / d0); moved = 99; } else { moved += Math.hypot(b[0] - a[0], b[1] - a[1]); if (moved > 4) scope.rotate(grab[0], grab[1], b[0] - a[0], b[1] - a[1]); } down.set(e.pointerId, b); soon(); });
+      const up = e => { const a = down.get(e.pointerId); down.delete(e.pointerId); if (!a || e.type !== 'pointerup' || moved > 4) return; const q = scope.part(a[0], a[1]); info.textContent = ''; if (q) { const b = document.createElement('b'); b.textContent = q[0] + '. '; info.append(b, q[1]); } };
+      gl.addEventListener('pointerup', up); gl.addEventListener('pointercancel', up); gl.addEventListener('dblclick', () => { scope.reset(); soon(); });
+      paint();
+    });
+    if (window.StmScope) start3d().catch(e => console.warn('3D microscope not available, using the flat drawing.', e));
   };
   window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { stmlab: window.mountStmLab });
 }
