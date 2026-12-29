@@ -26,6 +26,12 @@ The first term is fixed by the sheet. The other two can take any value from zero
 
 [[sim:nanosheet]]
 
+Follow the five steps above the picture. Three things to notice:
+
+- **Across the sheet** the cloud is strongest in the middle and zero at the two walls. For n_z = 2 it splits into two layers.
+- **In the plane** the cloud is equally strong everywhere, because |e^{ikx}|² = 1. An electron with an exact k has no definite place in the plane.
+- **On the move:** a real moving electron is a mixture of nearby k values, so its cloud is a patch that travels over the sheet. It can go anywhere in the plane but it cannot leave the sheet. (A real patch also spreads slowly. The model leaves this out.)
+
 **Mechanics comparison.** Think of a ball rolling on a shelf. It moves freely over the shelf, but its height is set by which shelf it is on. To go to the next shelf it must be given a definite amount of energy.
 
 ## 2. Sub-bands

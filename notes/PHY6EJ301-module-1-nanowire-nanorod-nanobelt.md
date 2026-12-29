@@ -23,6 +23,8 @@ $$
 
 [[sim:nanowire]]
 
+Follow the five steps above the picture. Looking along the wire you see n_y × n_z spots, and each spot is the end of a **strand** of cloud that runs along the whole wire. Choose **Electron on the move** and the electron travels along the wire, but never sideways. On the monitor each pair (n_y, n_z) has its own curve of energy against k_x, and the dark dot marks the electron.
+
 **Mechanics comparison.** A bead on a wire can slide only along the wire. The quantum wire does the same to an electron, but at a price: even an electron at rest along x has the energy 2h²/8mt² of its sideways motion.
 
 ## 2. Sub-bands and degeneracy
