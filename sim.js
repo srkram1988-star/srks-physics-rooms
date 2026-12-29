@@ -5,12 +5,12 @@
   const WINDOW = 8;
 
   function analyse(p) {
-    const w0 = Math.sqrt(p.k / p.m), gamma = p.b / p.m, ratio = gamma / (2 * w0);
+    const w0 = Math.sqrt(p.k / p.m), gamma = p.b / (2 * p.m), ratio = gamma / w0;
     let regime = 'Undamped';
     if (p.b > 0) regime = Math.abs(ratio - 1) < 0.03 ? 'Critically damped' : ratio < 1 ? 'Underdamped' : 'Overdamped';
-    const w1 = ratio < 1 ? Math.sqrt(w0 * w0 - gamma * gamma / 4) : 0;
-    const Q = gamma > 0 ? w0 / gamma : Infinity;
-    const amp = p.drive ? (p.F0 / p.m) / Math.sqrt((w0 * w0 - p.wd * p.wd) ** 2 + (gamma * p.wd) ** 2) : 0;
+    const w1 = ratio < 1 ? Math.sqrt(w0 * w0 - gamma * gamma) : 0;
+    const Q = gamma > 0 ? w0 / (2 * gamma) : Infinity;
+    const amp = p.drive ? (p.F0 / p.m) / Math.sqrt((w0 * w0 - p.wd * p.wd) ** 2 + (2 * gamma * p.wd) ** 2) : 0;
     return { w0, gamma, regime, w1, Q, amp, T: 2 * Math.PI / w0 };
   }
 
@@ -29,7 +29,7 @@
       ? `<svg class="spring" height="110"></svg><svg class="graph" height="120"></svg>`
       : `<h3>Try it: mass on a spring</h3>
       <svg class="spring" height="80"></svg>
-      <div class="meta">Displacement x against time (last ${WINDOW} s). Dashed line: the e<sup>−γt/2</sup> envelope.</div>
+      <div class="meta">Displacement x against time (last ${WINDOW} s). Dashed line: the e<sup>−γt</sup> envelope.</div>
       <svg class="graph" height="130"></svg>
       <div class="readouts"></div>
       <div class="controls">
@@ -59,7 +59,7 @@
       if (!readouts) return;
       const a = analyse(p);
       const items = [['Regime', a.regime], ['ω₀', a.w0.toFixed(2) + ' rad/s'], ['Period T', a.T.toFixed(2) + ' s'],
-        ['γ = b/m', a.gamma.toFixed(2) + ' s⁻¹'], ['Q', isFinite(a.Q) ? a.Q.toFixed(1) : '∞'],
+        ['γ = b/2m', a.gamma.toFixed(2) + ' s⁻¹'], ['Q', isFinite(a.Q) ? a.Q.toFixed(1) : '∞'],
         ['Critical b', (2 * Math.sqrt(p.k * p.m)).toFixed(1) + ' kg/s']];
       if (a.w1 && p.b > 0) items.push(['ω₁', a.w1.toFixed(2) + ' rad/s']);
       if (p.drive) items.push(['Steady amplitude', a.amp.toFixed(2)]);
@@ -86,7 +86,7 @@
       let g = `<line x1="0" y1="${gH / 2}" x2="${W}" y2="${gH / 2}" style="stroke:${ink}" opacity=".25"/>`;
       if (!p.drive && p.b > 0 && a.regime === 'Underdamped') {
         const pts = [];
-        for (let i = 0; i <= 40; i++) { const t = s.t - WINDOW + WINDOW * i / 40; if (t >= 0) pts.push(`${gx(t)},${y(Math.exp(-a.gamma * t / 2))}`); }
+        for (let i = 0; i <= 40; i++) { const t = s.t - WINDOW + WINDOW * i / 40; if (t >= 0) pts.push(`${gx(t)},${y(Math.exp(-a.gamma * t))}`); }
         g += `<polyline points="${pts.join(' ')}" fill="none" stroke="#e8ecff" stroke-opacity=".5" stroke-dasharray="5 4"/>`;
       }
       if (hist.length > 1) g += `<polyline points="${hist.map(h => gx(h.t) + ',' + y(h.x)).join(' ')}" style="fill:none;stroke:${blue}" stroke-width="2.4"/>`;

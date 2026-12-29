@@ -4761,5 +4761,721 @@
    "question": "Discuss the successes and the failures of the Bohr model. Which of its errors can be corrected, and which show that a new theory is needed?",
    "topic": 13
   }
+ ],
+ "PHY4CJ204-1": [
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define simple harmonic motion. Write its differential equation.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that gravity does not change the period of a mass that oscillates vertically on a spring.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A mass of 5 kg is attached to a spring of stiffness 2000 N/m. It is displaced by 20 mm and released from rest. Find the natural angular frequency, the natural frequency, the maximum velocity and the total energy.",
+   "topic": 1,
+   "hint": "20 rad/s; 3.18 Hz; 0.4 m/s; 0.4 J."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two springs of constants k₁ and k₂ carry a mass m. Find the period when they are joined side by side and when they are joined end to end.",
+   "topic": 1,
+   "hint": "2π√(m/(k₁ + k₂)); 2π√(m(k₁ + k₂)/k₁k₂)."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the motion of a mass on a spring. Set up the equation of motion, define the natural frequency and the period, and explain why any body near a stable rest position performs simple harmonic motion.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define simple harmonic motion. Show that a simple pendulum performs simple harmonic motion for small angles.",
+   "topic": 2,
+   "hint": "Force along the arc −mg sin θ ≈ −mgθ; ω₀ = √(g/l)."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the mass of the bob not enter the period of a simple pendulum?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the length of a pendulum with a period of 2 s. What is its period on the Moon, where g = 1.62 m/s²?",
+   "topic": 2,
+   "hint": "0.993 m; 4.92 s."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The period of a pendulum at sea level is 2 s. Find the change of the period on a mountain 3 km high. (R = 6400 km)",
+   "topic": 2,
+   "hint": "ΔP/P = h/R = 4.7 × 10⁻⁴, about 0.94 ms."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the equation of motion of a simple pendulum. Solve it for small angles. Discuss how the period depends on the mass, the length, g and the amplitude, and mention applications of springs and pendulums.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by a linear homogeneous differential equation? Give an example.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an auxiliary equation?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Solve x″ − 4x = 0 with x(0) = 0 and x′(0) = 3.",
+   "topic": 3,
+   "hint": "(3/2) sinh 2t."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Solve x″ + 6x′ + 9x = 0 with x(0) = 2 and x′(0) = 0.",
+   "topic": 3,
+   "hint": "2(1 + 3t)e^(−3t)."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how a linear homogeneous differential equation of second order with constant coefficients is solved with the trial solution e^(pt). Discuss the cases of real roots, a double root and complex roots.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the general solution of the undamped oscillator and explain the constants in it.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Sketch the displacement, the velocity and the acceleration of a harmonic oscillator against time.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 0.2 kg mass on a spring with k = 100 N/m oscillates with an amplitude of 0.1 m. Find the period, the largest velocity and the largest acceleration.",
+   "topic": 4,
+   "hint": "0.281 s; 2.24 m/s; 50 m/s²."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 5 kg mass on a spring with k = 100 N/m starts at 3.0 cm with the velocity −5.8 cm/s. Find x(t).",
+   "topic": 4,
+   "hint": "(3.0 cos 4.47t − 1.3 sin 4.47t) cm."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Solve the equation of motion of an undamped harmonic oscillator. Find the amplitude and the phase from the start position and velocity, and discuss the two special cases of release from rest and a blow at the rest position.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the total energy of an undamped oscillator is constant.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "At which displacement are the kinetic and the potential energy of a harmonic oscillator equal?",
+   "topic": 5,
+   "hint": "A/√2."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the averages of the kinetic and the potential energy over one period are equal.",
+   "topic": 5,
+   "hint": "Each is ¼kA²."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 0.5 kg mass oscillates with an amplitude of 10 cm on a spring with k = 8 N/m. Find the total energy and the speed at x = 6 cm.",
+   "topic": 5,
+   "hint": "40 mJ; 0.32 m/s."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain expressions for the kinetic, potential and total energy of a harmonic oscillator. Show their change with time and with position in graphs, and obtain the equation of motion from the conservation of energy.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the equation of motion of a damped oscillator and explain each term.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Differentiate between underdamped, overdamped and critically damped motion.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 5 kg mass is on a spring with k = 200 N/m and has b = 40 kg/s. Find the kind of damping. What value of b would give critical damping?",
+   "topic": 6,
+   "hint": "Underdamped, γ = 4 s⁻¹ < 6.32; 63.2 kg/s."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the energy of a damped oscillator falls at the rate b(dx/dt)².",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut April 2026",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the complete solution of the differential equation of damped free vibrations. Discuss all the cases of damping with sketches.",
+   "topic": 6,
+   "hint": "Roots −γ ± √(γ² − ω₀²); three cases."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the logarithmic decrement?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does light damping change the frequency of an oscillator?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An underdamped oscillator has k = 2 N/m, m = 1 kg and b = 0.1 kg/s. Find the number of oscillations it makes before its amplitude falls to 1/e of the first value.",
+   "topic": 7,
+   "hint": "1/γ = 20 s, ω₁ = 1.41 rad/s, 4.5 oscillations."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 0.25 kg mass swings with a period of 5 s and each swing is half as large as the one before. Find γ and b.",
+   "topic": 7,
+   "hint": "0.139 s⁻¹; 0.069 kg/s."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the displacement of an underdamped oscillator. Discuss the envelope, the frequency, the ratio of successive amplitudes and the loss of energy.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does an overdamped oscillator not oscillate?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does heavier damping make the return to the rest position slower?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An overdamped oscillator has ω₀ = 2 rad/s and γ = 2.5 s⁻¹. It is released from rest at 6 cm. Find x(t).",
+   "topic": 8,
+   "hint": "2(4e^(−t) − e^(−4t)) cm."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that an overdamped oscillator can cross its rest position only once.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Solve the equation of an overdamped oscillator released from rest at x₀. Discuss the parts played by the two exponential terms, and describe the motion for different start velocities.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is critical damping? Give two uses.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the condition for critical damping in terms of m, k and b.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A critically damped oscillator with m = 5 kg and k = 200 N/m is struck at the rest position and starts with 10 m/s. Find its largest displacement.",
+   "topic": 9,
+   "hint": "0.58 m at 0.158 s."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A bathroom scale sinks by 2 cm under a person of 70 kg. Find b for critical damping.",
+   "topic": 9,
+   "hint": "3.1 × 10³ kg/s."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the solution for a critically damped oscillator. Compare it with the underdamped and the overdamped case in a sketch, and explain why it is used in car suspensions and meters.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between free and forced oscillations.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are the transient and the steady state of a driven oscillator?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the sum of the complementary function and a particular solution is the general solution of the inhomogeneous equation.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Solve x″ + 4x = 8 with x(0) = 0 and x′(0) = 0.",
+   "topic": 10,
+   "hint": "2(1 − cos 2t)."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Set up the equation of motion of a forced, damped oscillator. Explain the method of solution with the complementary function and the particular solution, and the physical meaning of the two parts.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the particular solution for a mass hung on a damped spring.",
+   "topic": 11,
+   "hint": "mg/k."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How is a complex exponential used to find the particular solution for a cosine force?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find a particular solution of x″ + 3x′ + 2x = 12e^t.",
+   "topic": 11,
+   "hint": "2e^t."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find a particular solution of x″ + 2x′ + 5x = 10 cos t.",
+   "topic": 11,
+   "hint": "2 cos t + sin t."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how the particular solution is found for a constant force, an exponential force and a sinusoidal force. Give one example of each.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What happens when an undamped oscillator is driven exactly at its natural frequency?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are beats?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An undamped oscillator with m = 0.5 kg and k = 10 N/m is driven by a force of amplitude 0.10 N. Find the driven amplitude at 4 rad/s and at 6 rad/s.",
+   "topic": 12,
+   "hint": "5 cm in step; 1.25 cm opposite."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the driven part of the motion changes sign when the driving frequency passes the natural frequency. Explain the meaning.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the solution for a forced oscillator without damping. Sketch the amplitude against the driving frequency and discuss the cases of very slow driving, very fast driving and resonance.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the steady state not depend on the start conditions?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the phase difference between the force and the displacement at ω_d = ω₀?",
+   "topic": 13,
+   "hint": "90°."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 0.5 kg mass on a spring with k = 10 N/m has b = 0.4 kg/s and is driven with F₀ = 0.14 N. Find the amplitude and the lag at 2 rad/s and at resonance.",
+   "topic": 13,
+   "hint": "1.7 cm, 5.7°; 7.8 cm, 90°."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that in the steady state the average power given by the force is ½bω_d²A².",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain expressions for the amplitude and the phase of the steady motion of a forced, damped oscillator. Discuss how both change with the driving frequency.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is resonance? Give two examples.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why do soldiers break step on a bridge?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the amplitude of a forced, damped oscillator is largest at √(ω₀² − 2γ²).",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A car of 900 kg has springs with k = 36 000 N/m in all. The road has bumps 8 m apart. At which speed does the car shake most?",
+   "topic": 14,
+   "hint": "29 km/h."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss resonance in a forced, damped oscillator. Find the frequency and the height of the peak, show the effect of damping in a sketch, and give examples where resonance is useful and where it is dangerous.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define Q-factor and explain its physical significance.",
+   "topic": 15,
+   "hint": "Q = ω₀/Δω: sharpness of the resonance; small energy loss in each cycle."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the Q factor show the sharpness of a resonance?",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that Q = mω₀/b for a lightly damped oscillator.",
+   "topic": 15,
+   "hint": "A² is half its top at |ω₀ − ω_d| = γ."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An oscillator has m = 0.5 kg, k = 200 N/m and b = 0.2 kg/s. Find Q and the width of the resonance curve.",
+   "topic": 15,
+   "hint": "50; 0.4 rad/s."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define the Q factor with the resonance curve. Obtain it in terms of m, k and b, and discuss the behaviour of oscillators with high and with low Q.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the relation between Q and the energy lost in one period.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does a bell with a high Q ring for a long time?",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the energy of a lightly damped oscillator is multiplied by e^(−2π/Q) in each period.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A tuning fork of 440 Hz loses half its energy in 5 s. Find Q.",
+   "topic": 16,
+   "hint": "2.0 × 10⁴."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Show that Q is 2π times the energy stored divided by the energy lost in one period, for large Q. Explain why a narrow resonance and a slow loss of energy go together.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the differential equation of a series RLC circuit and compare it with that of a mechanical oscillator.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the resonance angular frequency for R = 10 Ω, C = 6 μF and L = 0.2 H.",
+   "topic": 17,
+   "hint": "913 rad/s."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A series circuit has R = 20 Ω, L = 100 mH and C = 10 μF, and is driven with 5 V. Find f₀, Q and the current at resonance.",
+   "topic": 17,
+   "hint": "159 Hz; 5; 0.25 A."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how a radio receiver is tuned to a station. Which capacitance receives 810 kHz with a coil of 0.20 mH?",
+   "topic": 17,
+   "hint": "193 pF."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss resonance in a series RLC circuit with the help of the mechanical comparison. Obtain the resonance frequency, the current and the Q factor, and describe one use.",
+   "topic": 17
+  }
  ]
 }

@@ -2,7 +2,15 @@
  "courseCode": "PHY4CJ204",
  "moduleIndex": 1,
  "title": "Harmonic Motion",
- "summary": "Springs and pendulums, the undamped oscillator, damping (under, critical, over), forced oscillations, the Q factor and resonance in LCR circuits.",
+ "summary": "Springs and pendulums, the undamped oscillator, damping (under, over, critical), forced oscillations and resonance, the Q factor, and resonance in electrical circuits.",
+ "unitNames": {
+  "9": "Springs and Pendulums",
+  "10": "Solving the Differential Equation",
+  "11": "The Damped Oscillator",
+  "12": "The Forced Oscillator",
+  "13": "The Q Factor",
+  "14": "Electrical Resonance"
+ },
  "lessons": [
   {
    "unit": "Unit 9",
@@ -10,170 +18,259 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Any system pulled back toward equilibrium by a force proportional to the displacement oscillates. A mass on a spring is the cleanest example: stretch it by x and the spring pulls back with F = −kx (Hooke's law)."
+     "text": "A body that is pulled back in proportion to its displacement performs simple harmonic motion. A mass on a spring is the cleanest example."
     },
     {
      "kind": "formula",
-     "text": "m d²x/dt² + k x = 0",
-     "note": "Newton's second law for a mass on a spring"
-    },
-    {
-     "kind": "text",
-     "text": "A simple pendulum is the same equation in disguise. For a bob on a string of length L, the restoring torque is −mgL sin θ. For small swings sin θ ≈ θ, which gives:"
-    },
-    {
-     "kind": "formula",
-     "text": "d²θ/dt² + (g/L) θ = 0"
-    },
-    {
-     "kind": "tip",
-     "text": "Compare the two equations: k/m for the spring plays the same role as g/L for the pendulum. Both set ω₀², the square of the natural angular frequency."
+     "text": "F = −kx     ω₀ = √(k/m)     P = 2π√(m/k)"
     },
     {
      "kind": "sim",
-     "preset": {
-      "m": 1,
-      "k": 20,
-      "b": 0,
-      "locked": [
-       "b",
-       "drive"
-      ]
-     }
+     "type": "hmspring",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmspr"
+    },
+    {
+     "kind": "text",
+     "text": "A simple pendulum obeys the same equation if the angle is small, because then sin θ ≈ θ."
+    },
+    {
+     "kind": "formula",
+     "text": "d²θ/dt² + (g/l) θ = 0     P = 2π√(l/g)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmpend",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmpen"
+    },
+    {
+     "kind": "tip",
+     "text": "The mass matters for the spring but not for the pendulum."
     }
    ]
   },
   {
    "unit": "Unit 10",
-   "title": "Solving the undamped oscillator",
+   "title": "Solving the differential equation",
    "blocks": [
     {
      "kind": "text",
-     "text": "Divide m d²x/dt² + k x = 0 by m and write ω₀² = k/m. The general solution is a sinusoid:"
+     "text": "Try x = e^(pt). The differential equation becomes a quadratic equation for p."
     },
     {
      "kind": "formula",
-     "text": "x(t) = A cos(ω₀t + φ)",
-     "note": "A = amplitude, φ = phase, both set by the starting conditions"
-    },
-    {
-     "kind": "formula",
-     "text": "ω₀ = √(k/m)      T = 2π/ω₀ = 2π√(m/k)"
-    },
-    {
-     "kind": "text",
-     "text": "The period does not depend on the amplitude. A stiffer spring (bigger k) oscillates faster; a heavier mass (bigger m) oscillates slower. Try both on the slider below and watch the period readout."
-    },
-    {
-     "kind": "formula",
-     "text": "E = ½ m dx/dt² + ½ k x² = ½ k A²",
-     "note": "Energy swaps between kinetic and potential but the total stays fixed"
+     "text": "a p² + b p + c = 0"
     },
     {
      "kind": "sim",
-     "preset": {
-      "m": 1,
-      "k": 20,
-      "b": 0,
-      "locked": [
-       "b",
-       "drive"
-      ]
-     }
+     "type": "hmarrows",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmaux"
+    },
+    {
+     "kind": "text",
+     "text": "Without damping p = ±iω₀. The start fixes the amplitude and the phase."
+    },
+    {
+     "kind": "formula",
+     "text": "x = x₀ cos ω₀t + (v₀/ω₀) sin ω₀t = A sin(ω₀t + β)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmsho",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmund0"
+    },
+    {
+     "kind": "text",
+     "text": "The energy goes to and fro between the spring and the mass. Their sum does not change."
+    },
+    {
+     "kind": "formula",
+     "text": "E = ½mv² + ½kx² = ½kA²"
+    },
+    {
+     "kind": "sim",
+     "type": "hmenergy",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmen"
+    },
+    {
+     "kind": "tip",
+     "text": "K = V at x = A/√2, not at A/2."
     }
    ]
   },
   {
    "unit": "Unit 11",
-   "title": "Damped oscillator",
+   "title": "The damped oscillator",
    "blocks": [
     {
      "kind": "text",
-     "text": "Add a drag force proportional to velocity, −b dx/dt. Writing γ = b/m, the equation becomes:"
+     "text": "A resistance −b dx/dt takes energy away. What happens depends on γ = b/2m compared with ω₀."
     },
     {
      "kind": "formula",
-     "text": "d²x/dt² + γ dx/dt + ω₀² x = 0"
-    },
-    {
-     "kind": "text",
-     "text": "What happens depends on how γ compares with 2ω₀. There are three regimes:"
-    },
-    {
-     "kind": "formula",
-     "text": "Underdamped (γ < 2ω₀):  x = A e^(−γt/2) cos(ω₁t + φ),   ω₁ = √(ω₀² − γ²/4)",
-     "note": "Oscillates, but the swings shrink inside an exponential envelope"
-    },
-    {
-     "kind": "formula",
-     "text": "Critically damped (γ = 2ω₀):  x = (A + Bt) e^(−γt/2)",
-     "note": "Returns to zero as fast as possible without overshooting"
-    },
-    {
-     "kind": "formula",
-     "text": "Overdamped (γ > 2ω₀):  x = A e^(−α₊t) + B e^(−α₋t)",
-     "note": "Creeps back slowly with no oscillation"
-    },
-    {
-     "kind": "tip",
-     "text": "Slide the damping b up from zero. The label switches from under to critical to over damped. Car shock absorbers are designed to sit near critical damping."
+     "text": "d²x/dt² + 2γ dx/dt + ω₀² x = 0     p = −γ ± √(γ² − ω₀²)"
     },
     {
      "kind": "sim",
-     "preset": {
-      "m": 1,
-      "k": 20,
-      "b": 1,
-      "locked": [
-       "drive"
-      ]
-     }
+     "type": "hmdamp",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmcase"
+    },
+    {
+     "kind": "text",
+     "text": "Underdamped, γ < ω₀: swings that die out."
+    },
+    {
+     "kind": "formula",
+     "text": "x = A e^(−γt) cos(ω₁t + θ)     ω₁ = √(ω₀² − γ²)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmunder",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmosc"
+    },
+    {
+     "kind": "text",
+     "text": "Overdamped, γ > ω₀: two falling exponentials, no swing, and at most one crossing of the centre."
+    },
+    {
+     "kind": "formula",
+     "text": "x = C₁e^(−γ₁t) + C₂e^(−γ₂t)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmover",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmovr"
+    },
+    {
+     "kind": "text",
+     "text": "Critically damped, γ = ω₀: the quickest return without running past the centre."
+    },
+    {
+     "kind": "formula",
+     "text": "x = (C₁ + C₂t)e^(−γt)     b = 2√(mk)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmcrit",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmcrt"
     }
    ]
   },
   {
    "unit": "Unit 12",
-   "title": "Forced oscillator",
+   "title": "The forced oscillator",
    "blocks": [
     {
      "kind": "text",
-     "text": "Now push the oscillator with a periodic force F₀ cos ωt:"
-    },
-    {
-     "kind": "formula",
-     "text": "d²x/dt² + γ dx/dt + ω₀² x = (F₀/m) cos ωt"
-    },
-    {
-     "kind": "text",
-     "text": "After the starting transient dies away, the mass moves at the driving frequency ω, not its own natural frequency, with a steady amplitude and a phase lag:"
-    },
-    {
-     "kind": "formula",
-     "text": "A(ω) = (F₀/m) / √[(ω₀² − ω²)² + (γω)²]"
-    },
-    {
-     "kind": "formula",
-     "text": "tan φ = γω / (ω₀² − ω²)",
-     "note": "The lag goes from 0 (slow drive) through 90° (at ω₀) to 180° (fast drive)"
-    },
-    {
-     "kind": "text",
-     "text": "Forced undamped case (γ = 0): the amplitude blows up as ω → ω₀. With damping the peak stays finite."
-    },
-    {
-     "kind": "tip",
-     "text": "Turn the drive on, then move the drive frequency slowly through ω₀. The amplitude peaks near resonance. Lower the damping to make the peak taller and sharper."
+     "text": "A small force in the right rhythm builds up a large motion."
     },
     {
      "kind": "sim",
-     "preset": {
-      "m": 1,
-      "k": 20,
-      "b": 0.5,
-      "drive": true,
-      "F0": 2,
-      "wd": 3
-     }
+     "type": "hmswing",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "The solution is the free motion plus a particular solution. With damping only the second one stays."
+    },
+    {
+     "kind": "formula",
+     "text": "x = x_g + x_p"
+    },
+    {
+     "kind": "sim",
+     "type": "hmparts",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmcon"
+    },
+    {
+     "kind": "text",
+     "text": "Without damping the driven part is in step below ω₀ and opposite above it. At ω₀ it grows in proportion to t."
+    },
+    {
+     "kind": "formula",
+     "text": "x_p = (F₀/m) sin ω_d t/(ω₀² − ω_d²)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmdriven0",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmfu"
+    },
+    {
+     "kind": "text",
+     "text": "With damping the steady motion has a fixed amplitude and lags behind the force."
+    },
+    {
+     "kind": "formula",
+     "text": "A = (F₀/m)/√((ω₀² − ω_d²)² + 4γ²ω_d²)     tan δ = 2γω_d/(ω₀² − ω_d²)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmdriven",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmfd"
+    },
+    {
+     "kind": "text",
+     "text": "The amplitude is largest a little below ω₀. The power is largest at ω₀."
+    },
+    {
+     "kind": "formula",
+     "text": "ω′ = √(ω₀² − 2γ²)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmres",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmpk"
     }
    ]
   },
@@ -183,35 +280,41 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "The quality factor measures how lightly damped an oscillator is:"
+     "text": "Q tells how sharp the resonance is. Draw A² against the frequency and take the full width at half height."
     },
     {
      "kind": "formula",
-     "text": "Q = ω₀ / γ"
-    },
-    {
-     "kind": "text",
-     "text": "Three ways to read the same number. Energy decays as E = E₀ e^(−γt), so a high-Q oscillator rings for a long time. Q ≈ 2π × (energy stored) / (energy lost per cycle). And for a lightly damped forced oscillator the resonance peak has full width Δω ≈ γ, so Q ≈ ω₀ / Δω."
-    },
-    {
-     "kind": "formula",
-     "text": "At resonance:  A_max ≈ Q · F₀ / k",
-     "note": "A high Q means a big response to a small push"
-    },
-    {
-     "kind": "tip",
-     "text": "A tuning fork has Q in the thousands; a car suspension has Q of about 1. The simulator shows Q live as you change b."
+     "text": "Q = ω₀/Δω = ω₀/2γ = mω₀/b"
     },
     {
      "kind": "sim",
-     "preset": {
-      "m": 1,
-      "k": 20,
-      "b": 0.3,
-      "locked": [
-       "drive"
-      ]
-     }
+     "type": "hmq",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmqf"
+    },
+    {
+     "kind": "text",
+     "text": "Q also tells how slowly the energy is lost."
+    },
+    {
+     "kind": "formula",
+     "text": "E after one period = E e^(−2π/Q)"
+    },
+    {
+     "kind": "sim",
+     "type": "hmring",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "hmel"
+    },
+    {
+     "kind": "tip",
+     "text": "Long ringing and a narrow peak are the same thing."
     }
    ]
   },
@@ -221,226 +324,3142 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "A series LCR circuit obeys the same equation, with charge q in place of x:"
+     "text": "A series RLC circuit obeys the same equation, with L for m, R for b and 1/C for k."
     },
     {
      "kind": "formula",
-     "text": "L d²q/dt² + R dq/dt + q/C = V₀ cos ωt"
+     "text": "L d²q/dt² + R dq/dt + q/C = V(t)"
     },
     {
-     "kind": "text",
-     "text": "Match the terms: inductance L acts like mass, resistance R like the damping b, and 1/C like the spring constant k."
+     "kind": "formula",
+     "text": "ω₀ = 1/√(LC)     Q = ω₀L/R"
     },
     {
      "kind": "sim",
-     "type": "lcr",
-     "preset": {},
-     "_u": 1
+     "type": "hmlcr",
+     "preset": {}
     },
     {
-     "kind": "formula",
-     "text": "ω₀ = 1/√(LC)      γ = R/L      Q = ω₀L/R = (1/R)√(L/C)"
+     "kind": "solver",
+     "id": "hmrlc"
     },
     {
      "kind": "tip",
-     "text": "This is how a radio tunes in a station: changing C moves ω₀ onto the station's frequency, and a high Q rejects nearby stations."
+     "text": "The current is largest exactly at ω₀, where the coil and the capacitor cancel each other."
     }
    ]
   }
  ],
  "problems": [
   {
-   "id": "hm1",
-   "unit": "Unit 10",
-   "question": "A 0.5 kg mass hangs on a spring with k = 200 N/m. What is the period of oscillation?",
+   "id": "hm2t1q1",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "In simple harmonic motion the acceleration is",
    "options": [
-    "0.10 s",
+    "proportional to the velocity",
+    "proportional to the displacement and directed towards the rest position",
+    "proportional to the displacement and directed away from the rest position",
+    "constant"
+   ],
+   "answer": 1,
+   "solution": [
+    "a = −ω₀²x. The minus sign gives the direction."
+   ]
+  },
+  {
+   "id": "hm2t1q2",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "A 0.5 kg mass hangs on a spring with k = 200 N/m. The period of oscillation is",
+   "options": [
     "0.31 s",
     "0.63 s",
-    "3.14 s"
+    "3.14 s",
+    "0.10 s"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
-    "ω₀ = √(k/m) = √(200/0.5) = √400 = 20 rad/s",
-    "T = 2π/ω₀ = 2π/20 ≈ 0.314 s"
+    "ω₀ = √(200/0.5) = 20 rad/s.",
+    "P = 2π/20 = 0.314 s."
    ]
   },
   {
-   "id": "hm2",
+   "id": "hm2t1q3",
    "unit": "Unit 9",
-   "question": "What is the period of a simple pendulum 1.0 m long (g = 9.8 m/s²), for small swings?",
+   "topic": 1,
+   "question": "The amplitude of a mass on a spring is doubled. The period",
    "options": [
+    "is halved",
+    "doubles",
+    "does not change",
+    "grows by √2"
+   ],
+   "answer": 2,
+   "solution": [
+    "P = 2π√(m/k) has no amplitude in it."
+   ]
+  },
+  {
+   "id": "hm2t1q4",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "A mass stretches a spring by 10 cm when it hangs at rest. The period of small vertical oscillations is about (g = 9.8 m/s²)",
+   "options": [
+    "0.32 s",
     "1.00 s",
+    "2.0 s",
+    "0.63 s"
+   ],
+   "answer": 3,
+   "solution": [
+    "k/m = g/s, so P = 2π√(0.10/9.8) = 0.635 s."
+   ]
+  },
+  {
+   "id": "hm2t1q5",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "A spring of constant k is cut into two equal parts. One part carries the mass m. The new angular frequency is",
+   "options": [
+    "√(k/m)",
+    "2√(k/m)",
+    "√(k/2m)",
+    "√(2k/m)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Half the spring stretches half as much for the same force, so its constant is 2k."
+   ]
+  },
+  {
+   "id": "hm2t1q6",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "Two equal springs k join a mass m to two opposite walls, one on each side. The angular frequency is",
+   "options": [
+    "√(k/2m)",
+    "√(4k/m)",
+    "√(2k/m)",
+    "√(k/m)"
+   ],
+   "answer": 2,
+   "solution": [
+    "When the mass moves by x one spring pulls and the other pushes. The force is −2kx."
+   ]
+  },
+  {
+   "id": "hm2t1q7",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "Two springs of constants 100 N/m and 300 N/m are joined end to end. Together they have the constant",
+   "options": [
+    "400 N/m",
+    "75 N/m",
+    "200 N/m",
+    "133 N/m"
+   ],
+   "answer": 1,
+   "solution": [
+    "k = 100 × 300/400 = 75 N/m. It is smaller than each of them."
+   ]
+  },
+  {
+   "id": "hm2t1q8",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "To halve the frequency of a mass on a spring, the mass must be made",
+   "options": [
+    "4 times as large",
+    "√2 times as large",
+    "2 times as large",
+    "half as large"
+   ],
+   "answer": 0,
+   "solution": [
+    "f ∝ 1/√m."
+   ]
+  },
+  {
+   "id": "hm2t1q9",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "What is the effect of gravity on a mass that oscillates vertically on a spring?",
+   "options": [
+    "It makes the motion no longer harmonic",
+    "It shifts the rest position but not the period",
+    "It makes the period longer",
+    "It makes the period shorter"
+   ],
+   "answer": 1,
+   "solution": [
+    "Measured from the new rest position the force is again −kx."
+   ]
+  },
+  {
+   "id": "hm2t1q10",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "A body moves in the potential V(x) with a minimum at x₀. For small oscillations its angular frequency is",
+   "options": [
+    "√(V″(x₀)/m)",
+    "√(V(x₀)/m)",
+    "√(V′(x₀)/m)",
+    "V″(x₀)/m"
+   ],
+   "answer": 0,
+   "solution": [
+    "Near x₀, V ≈ V(x₀) + ½V″(x − x₀)², a spring with k = V″(x₀)."
+   ]
+  },
+  {
+   "id": "hm2t1q11",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "Molecules of a halogen vibrate at 16.7 THz. The force constant is 325 N/m. Which molecule is it? (atomic masses F 19, Cl 35, Br 80, I 127; 1 u = 1.66 × 10⁻²⁷ kg)",
+   "options": [
+    "Br₂",
+    "F₂",
+    "I₂",
+    "Cl₂"
+   ],
+   "answer": 3,
+   "solution": [
+    "For two equal atoms the reduced mass is m/2, so m = 2k/(4π²f²).",
+    "m = 650/(39.48 × 2.79 × 10²⁶) = 5.9 × 10⁻²⁶ kg = 35.5 u: chlorine."
+   ],
+   "pyq": "IIT-JAM 2015"
+  },
+  {
+   "id": "hm2t1q12",
+   "unit": "Unit 9",
+   "topic": 1,
+   "question": "In an experiment on a spring, P² is plotted against the mass m. The slope of the line is",
+   "options": [
+    "4π²k",
+    "2π/√k",
+    "4π²/k",
+    "k/4π²"
+   ],
+   "answer": 2,
+   "solution": [
+    "P² = (4π²/k)m."
+   ]
+  },
+  {
+   "id": "hm2t2q1",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "The period of a simple pendulum 1.0 m long (g = 9.8 m/s²), for small swings, is",
+   "options": [
     "1.57 s",
     "2.01 s",
-    "6.28 s"
+    "6.28 s",
+    "1.00 s"
    ],
-   "answer": 2,
+   "answer": 1,
    "solution": [
-    "T = 2π√(L/g) = 2π√(1.0/9.8)",
-    "√(0.102) ≈ 0.319, so T ≈ 2π × 0.319 ≈ 2.01 s"
+    "P = 2π√(1.0/9.8) = 2.01 s."
    ]
   },
   {
-   "id": "hm3",
-   "unit": "Unit 10",
-   "question": "A 1 kg mass on a spring (k = 100 N/m) is pulled 5 cm from equilibrium and released. What is its maximum speed?",
-   "options": [
-    "0.05 m/s",
-    "0.25 m/s",
-    "0.50 m/s",
-    "5.0 m/s"
-   ],
-   "answer": 2,
-   "solution": [
-    "ω₀ = √(100/1) = 10 rad/s, amplitude A = 0.05 m",
-    "v_max = ω₀ A = 10 × 0.05 = 0.50 m/s",
-    "Check with energy: ½kA² = ½mv² gives v = A√(k/m), the same."
-   ]
-  },
-  {
-   "id": "hm4",
+   "id": "hm2t2q2",
    "unit": "Unit 9",
-   "question": "You take a mass-spring system and a pendulum to the Moon (g is about 1/6 of Earth's). What happens to their periods?",
+   "topic": 2,
+   "question": "The motion of a simple pendulum is simple harmonic only if",
    "options": [
-    "Both get longer",
-    "Spring unchanged, pendulum longer",
-    "Spring longer, pendulum unchanged",
-    "Both unchanged"
+    "the angle is small, so that sin θ ≈ θ",
+    "the string is long",
+    "the bob is heavy",
+    "the bob starts from the lowest point"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
-    "Spring: T = 2π√(m/k) has no g in it, so it does not change.",
-    "Pendulum: T = 2π√(L/g). Smaller g means a longer period (about √6 ≈ 2.4 times longer)."
+    "The force goes as sin θ. It is proportional to θ only for small angles."
    ]
   },
   {
-   "id": "hm5",
-   "unit": "Unit 11",
-   "question": "m = 1 kg, k = 100 N/m, b = 4 kg/s. Which regime is this, and what is the oscillation frequency ω₁?",
+   "id": "hm2t2q3",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "A mass on a spring and a pendulum are taken to the Moon. Their periods",
    "options": [
-    "Overdamped, no oscillation",
-    "Underdamped, ω₁ ≈ 9.80 rad/s",
-    "Critically damped, ω₁ = 0",
-    "Underdamped, ω₁ = 10 rad/s"
+    "both longer",
+    "both unchanged",
+    "spring longer, pendulum unchanged",
+    "spring unchanged, pendulum longer"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
-    "γ = b/m = 4 s⁻¹, ω₀ = √(k/m) = 10 rad/s",
-    "γ = 4 < 2ω₀ = 20, so it is underdamped",
-    "ω₁ = √(ω₀² − γ²/4) = √(100 − 4) = √96 ≈ 9.80 rad/s"
+    "2π√(m/k) has no g. 2π√(l/g) grows by √6 ≈ 2.5."
    ]
   },
   {
-   "id": "hm6",
-   "unit": "Unit 11",
-   "question": "A 2 kg mass is on a spring with k = 50 N/m. What damping constant b makes it critically damped?",
+   "id": "hm2t2q4",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "The bob of a pendulum is replaced by one four times heavier, of the same size. The period",
    "options": [
-    "5 kg/s",
+    "doubles",
+    "becomes four times longer",
+    "does not change",
+    "is halved"
+   ],
+   "answer": 2,
+   "solution": [
+    "The mass cancels: it is in the force and in the inertia."
+   ]
+  },
+  {
+   "id": "hm2t2q5",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "When the amplitude of a pendulum is increased from 5° to 60°, the period",
+   "options": [
+    "does not change",
+    "becomes shorter",
+    "becomes longer",
+    "becomes zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "For large angles sin θ < θ, so the pull is weaker than in the simple formula."
+   ]
+  },
+  {
+   "id": "hm2t2q6",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "The length of a pendulum is increased by 2 %. The period increases by about",
+   "options": [
+    "2 %",
+    "0.5 %",
+    "4 %",
+    "1 %"
+   ],
+   "answer": 3,
+   "solution": [
+    "P ∝ √l, so ΔP/P = ½Δl/l."
+   ]
+  },
+  {
+   "id": "hm2t2q7",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "The error of P = 2π√(l/g) for a largest angle of 20° is about",
+   "options": [
+    "0.8 %",
+    "0.01 %",
+    "3 %",
+    "8 %"
+   ],
+   "answer": 0,
+   "solution": [
+    "θ₀²/16 = 0.349²/16 = 0.0076."
+   ]
+  },
+  {
+   "id": "hm2t2q8",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "The ratio of the period of a pendulum on a mountain 6 km high to that at sea level is 1 + ε. The radius of the Earth is taken as 6000 km. ε is about",
+   "options": [
+    "10⁻²",
+    "10⁻³",
+    "5 × 10⁻⁴",
+    "10⁻⁴"
+   ],
+   "answer": 1,
+   "solution": [
+    "g ∝ 1/(R + h)², so P ∝ R + h.",
+    "ε = h/R = 6/6000."
+   ],
+   "pyq": "CSIR-NET June 2022"
+  },
+  {
+   "id": "hm2t2q9",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "A pendulum has the period T in a lift at rest. The lift accelerates downwards with g/4. The period is now",
+   "options": [
+    "√3T/2",
+    "T",
+    "4T/3",
+    "2T/√3"
+   ],
+   "answer": 3,
+   "solution": [
+    "The effective value is 3g/4, so T′ = T√(4/3)."
+   ],
+   "pyq": "JEST 2013"
+  },
+  {
+   "id": "hm2t2q10",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "A pendulum hangs in a lift that falls freely. Its period is",
+   "options": [
+    "infinite: it does not oscillate",
+    "zero",
+    "half as long",
+    "unchanged"
+   ],
+   "answer": 0,
+   "solution": [
+    "The effective g is zero, so nothing pulls the bob back."
+   ]
+  },
+  {
+   "id": "hm2t2q11",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "A ring of mass M and radius R is fixed to the end of a massless rod of length l and swings in its own plane about the other end of the rod. The period of small oscillations is",
+   "options": [
+    "2π√[(R² + l²)/(g(R + l))]",
+    "2π√[(R + l)/g]",
+    "2π√[(2R² + 2Rl + l²)/(g(R + l))]",
+    "2π√[(2R² + 2Rl + l²)/(gl)]"
+   ],
+   "answer": 2,
+   "solution": [
+    "Moment of inertia about the pivot: MR² + M(R + l)² = M(2R² + 2Rl + l²).",
+    "The restoring torque for small angles is Mg(R + l)θ."
+   ],
+   "pyq": "CSIR-NET December 2013"
+  },
+  {
+   "id": "hm2t2q12",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "A pendulum clock loses time in summer because",
+   "options": [
+    "the air pushes it",
+    "the rod becomes longer and the period grows",
+    "g becomes smaller",
+    "the bob becomes lighter"
+   ],
+   "answer": 1,
+   "solution": [
+    "P ∝ √l."
+   ]
+  },
+  {
+   "id": "hm2t2q13",
+   "unit": "Unit 9",
+   "topic": 2,
+   "question": "The bob of a simple pendulum swings in water. In a graph of its angular momentum against the angle, the path of the motion is",
+   "options": [
+    "a closed ellipse round the origin",
+    "a parabola",
+    "a straight line through the origin",
+    "a spiral that ends at the origin"
+   ],
+   "answer": 3,
+   "solution": [
+    "Without damping it is a closed ellipse. The resistance of the water takes energy away, so the curve winds inwards to the state of rest."
+   ],
+   "pyq": "CSIR-NET June 2012"
+  },
+  {
+   "id": "hm2t3q1",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The trial solution x = e^(pt) changes ax″ + bx′ + cx = 0 into",
+   "options": [
+    "ap² + bp + c = e^(pt)",
+    "a + bp + cp² = 0",
+    "ap + b + c/p² = 0",
+    "ap² + bp + c = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each derivative gives a factor p. Then divide by e^(pt)."
+   ]
+  },
+  {
+   "id": "hm2t3q2",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "Which equation is linear and homogeneous?",
+   "options": [
+    "x″ + sin x = 0",
+    "x″ + 3x′ + 2x = 0",
+    "x″ + x² = 0",
+    "x″ + 3x′ + 2x = sin t"
+   ],
+   "answer": 1,
+   "solution": [
+    "The second one has an outside force. The last two are not linear."
+   ]
+  },
+  {
+   "id": "hm2t3q3",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The general solution of a differential equation of second order contains",
+   "options": [
+    "two free constants",
+    "one free constant",
+    "no free constants",
+    "three free constants"
+   ],
+   "answer": 0,
+   "solution": [
+    "They are fixed by the start position and the start velocity."
+   ]
+  },
+  {
+   "id": "hm2t3q4",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The auxiliary equation has the double root p. The general solution is",
+   "options": [
+    "C₁e^(pt) + C₂e^(−pt)",
+    "e^(pt)(C₁ cos t + C₂ sin t)",
+    "(C₁ + C₂t)e^(pt)",
+    "C₁e^(pt) only"
+   ],
+   "answer": 2,
+   "solution": [
+    "The second independent solution is te^(pt)."
+   ]
+  },
+  {
+   "id": "hm2t3q5",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The roots are −2 ± 5i. The motion is",
+   "options": [
+    "an oscillation with ω = 2 rad/s that dies as e^(−5t)",
+    "an oscillation with ω = 5 rad/s that dies as e^(−2t)",
+    "a growing oscillation",
+    "a sum of two falling exponentials without oscillation"
+   ],
+   "answer": 1,
+   "solution": [
+    "The real part gives the decay and the imaginary part the frequency."
+   ]
+  },
+  {
+   "id": "hm2t3q6",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The solution of x″ − 4x = 0 with x(0) = 0 and x′(0) = 3 is",
+   "options": [
+    "(3/2) sin 2t",
+    "3 cosh 2t",
+    "(3/2) sinh 2t",
+    "3 sinh 2t"
+   ],
+   "answer": 2,
+   "solution": [
+    "p = ±2. C₁ = −C₂ and 2C₁ − 2C₂ = 3 give C₁ = ¾.",
+    "¾(e^(2t) − e^(−2t)) = (3/2) sinh 2t."
+   ]
+  },
+  {
+   "id": "hm2t3q7",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The solution of x″ + 4x = 0 with x(0) = 3 and x′(0) = 1 is",
+   "options": [
+    "3 cos 2t + sin 2t",
+    "½ cos 2t + 3 sin 2t",
+    "3 cos 4t + ¼ sin 4t",
+    "3 cos 2t + ½ sin 2t"
+   ],
+   "answer": 3,
+   "solution": [
+    "C₂ω = 1 with ω = 2."
+   ]
+  },
+  {
+   "id": "hm2t3q8",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "x₁(t) and x₂(t) are solutions of a linear homogeneous equation. Which is always a solution too?",
+   "options": [
+    "3x₁ − 5x₂",
+    "x₁²",
+    "x₁x₂",
+    "x₁ + 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is Rule 1, superposition."
+   ]
+  },
+  {
+   "id": "hm2t3q9",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "Which equation has the roots −1 and −4?",
+   "options": [
+    "x″ + 5x′ + 4x = 0",
+    "x″ + 3x′ − 4x = 0",
+    "x″ + 4x′ + 5x = 0",
+    "x″ − 5x′ + 4x = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "Minus the sum is +5, and the product is 4."
+   ]
+  },
+  {
+   "id": "hm2t3q10",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "x″ + 6x′ + 9x = 0, x(0) = 2, x′(0) = 0. Then x(t) is",
+   "options": [
+    "2(1 − 3t)e^(−3t)",
+    "2e^(−3t)",
+    "2 cos 3t",
+    "2(1 + 3t)e^(−3t)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Double root −3. x′(0) = C₂ − 3 × 2 = 0, so C₂ = 6."
+   ]
+  },
+  {
+   "id": "hm2t3q11",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "e^(iωt) + e^(−iωt) is equal to",
+   "options": [
+    "2 sin ωt",
+    "2 cos ωt",
+    "2i sin ωt",
+    "0"
+   ],
+   "answer": 1,
+   "solution": [
+    "The imaginary parts cancel."
+   ]
+  },
+  {
+   "id": "hm2t4q1",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "For x″ + ω₀²x = 0 the roots of the auxiliary equation are",
+   "options": [
+    "±ω₀",
+    "±iω₀",
+    "0 and −ω₀²",
+    "−ω₀ twice"
+   ],
+   "answer": 1,
+   "solution": [
+    "p² = −ω₀²."
+   ]
+  },
+  {
+   "id": "hm2t4q2",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "A mass on a spring is released from rest at x₀. Then x(t) is",
+   "options": [
+    "x₀ cos ω₀t",
+    "x₀ sin ω₀t",
+    "(x₀/ω₀) sin ω₀t",
+    "x₀e^(−ω₀t)"
+   ],
+   "answer": 0,
+   "solution": [
+    "v₀ = 0, so there is no sine term."
+   ]
+  },
+  {
+   "id": "hm2t4q3",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "A mass at the rest position is given the velocity v₀. Its amplitude is",
+   "options": [
+    "v₀ω₀",
+    "v₀/ω₀²",
+    "v₀",
+    "v₀/ω₀"
+   ],
+   "answer": 3,
+   "solution": [
+    "x = (v₀/ω₀) sin ω₀t."
+   ]
+  },
+  {
+   "id": "hm2t4q4",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "x₀ = 3 cm, v₀ = 8 cm/s and ω₀ = 2 rad/s. The amplitude is",
+   "options": [
+    "11 cm",
+    "8.5 cm",
+    "5 cm",
+    "7 cm"
+   ],
+   "answer": 2,
+   "solution": [
+    "√(3² + (8/2)²) = 5."
+   ]
+  },
+  {
+   "id": "hm2t4q5",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "In SHM the velocity compared with the displacement is",
+   "options": [
+    "a quarter of a period behind",
+    "a quarter of a period ahead",
+    "half a period ahead",
+    "in step"
+   ],
+   "answer": 1,
+   "solution": [
+    "x = A sin ω₀t gives v = Aω₀ cos ω₀t."
+   ]
+  },
+  {
+   "id": "hm2t4q6",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "A 1 kg mass on a spring (k = 100 N/m) is pulled 5 cm and released. Its largest speed is",
+   "options": [
+    "0.50 m/s",
+    "5.0 m/s",
+    "0.05 m/s",
+    "0.25 m/s"
+   ],
+   "answer": 0,
+   "solution": [
+    "ω₀ = 10 rad/s. v = ω₀A = 0.50 m/s."
+   ]
+  },
+  {
+   "id": "hm2t4q7",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "m = 0.2 kg, k = 100 N/m, A = 0.1 m. The largest acceleration is",
+   "options": [
+    "10 m/s²",
+    "500 m/s²",
+    "5 m/s²",
+    "50 m/s²"
+   ],
+   "answer": 3,
+   "solution": [
+    "ω₀² = 500 s⁻², times 0.1 m."
+   ]
+  },
+  {
+   "id": "hm2t4q8",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "Two oscillators have the same m and k, but different starts. Which quantity is the same for both?",
+   "options": [
+    "the phase constant",
+    "the energy",
+    "the period",
+    "the amplitude"
+   ],
+   "answer": 2,
+   "solution": [
+    "m and k fix ω₀. The start fixes the rest."
+   ]
+  },
+  {
+   "id": "hm2t4q9",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "A 0.38 kg block is at rest on a smooth table, tied to a spring with k = 640 N/m. A 0.02 kg bullet with 200 m/s, moving along the spring, sticks in it. The displacement in metres is then",
+   "options": [
+    "10 sin 40t",
+    "0.25 sin 40t",
+    "0.5 sin 20t",
+    "0.25 cos 40t"
+   ],
+   "answer": 1,
+   "solution": [
+    "v₀ = 0.02 × 200/0.40 = 10 m/s and ω₀ = √(640/0.40) = 40 rad/s.",
+    "It starts at the centre: x = (10/40) sin 40t."
+   ],
+   "pyq": "IIT-JAM 2016"
+  },
+  {
+   "id": "hm2t4q10",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "The time to go from the centre to half the amplitude is",
+   "options": [
+    "P/4",
+    "P/6",
+    "P/12",
+    "P/8"
+   ],
+   "answer": 2,
+   "solution": [
+    "sin ω₀t = ½ gives ω₀t = π/6."
+   ]
+  },
+  {
+   "id": "hm2t4q11",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "Where is the acceleration of a harmonic oscillator zero?",
+   "options": [
+    "at the centre",
+    "nowhere",
+    "at half the amplitude",
+    "at the ends"
+   ],
+   "answer": 0,
+   "solution": [
+    "a = −ω₀²x."
+   ]
+  },
+  {
+   "id": "hm2t4q12",
+   "unit": "Unit 10",
+   "topic": 4,
+   "question": "A particle of unit mass moves in V(x) = x(x − 2)². The period of small oscillations about the stable rest position is",
+   "options": [
+    "π/2",
+    "π√2",
+    "2π",
+    "π"
+   ],
+   "answer": 3,
+   "solution": [
+    "V′ = (x − 2)(3x − 2). The minimum is at x = 2.",
+    "V″ = 6x − 8 = 4, so ω = 2 and T = π."
+   ],
+   "pyq": "GATE 2012"
+  },
+  {
+   "id": "hm2t5q1",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "The energy of a mass on a spring with amplitude A is",
+   "options": [
+    "½kA",
+    "¼kA²",
+    "kA²",
+    "½kA²"
+   ],
+   "answer": 3,
+   "solution": [
+    "At the end of the swing all of it is in the spring."
+   ]
+  },
+  {
+   "id": "hm2t5q2",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "The amplitude is made three times larger. The energy becomes",
+   "options": [
+    "9 times larger",
+    "√3 times larger",
+    "3 times larger",
+    "6 times larger"
+   ],
+   "answer": 0,
+   "solution": [
+    "E ∝ A²."
+   ]
+  },
+  {
+   "id": "hm2t5q3",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "At x = A/2 the kinetic energy is",
+   "options": [
+    "½ of E",
+    "¾ of E",
+    "¼ of E",
+    "all of E"
+   ],
+   "answer": 1,
+   "solution": [
+    "V/E = (x/A)² = ¼."
+   ]
+  },
+  {
+   "id": "hm2t5q4",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "The kinetic and the potential energy are equal at",
+   "options": [
+    "x = A/2",
+    "x = A/4",
+    "x = A/√2",
+    "x = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "½kx² = ½ × ½kA²."
+   ]
+  },
+  {
+   "id": "hm2t5q5",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "x oscillates with the frequency f. The kinetic energy oscillates with the frequency",
+   "options": [
+    "2f",
+    "f",
+    "f/2",
+    "4f"
+   ],
+   "answer": 0,
+   "solution": [
+    "The mass is fastest twice in every period, once in each direction."
+   ]
+  },
+  {
+   "id": "hm2t5q6",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "The average of the potential energy over one period is",
+   "options": [
+    "zero",
+    "¼kA²",
+    "½kA²",
+    "kA²"
+   ],
+   "answer": 1,
+   "solution": [
+    "The average of cos² is ½."
+   ]
+  },
+  {
+   "id": "hm2t5q7",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "The speed of the mass at the position x is",
+   "options": [
+    "ω₀x",
+    "ω₀(A − x)",
+    "ω₀√(A² + x²)",
+    "ω₀√(A² − x²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "From ½mv² + ½kx² = ½kA²."
+   ]
+  },
+  {
+   "id": "hm2t5q8",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "m = 0.5 kg, k = 8 N/m and A = 10 cm. The speed at x = 6 cm is",
+   "options": [
+    "0.40 m/s",
+    "0.24 m/s",
+    "0.32 m/s",
+    "0.16 m/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "ω₀ = 4 rad/s. 4 × √(100 − 36) = 32 cm/s."
+   ]
+  },
+  {
+   "id": "hm2t5q9",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "A particle of unit mass moves in V = ax² + b/x² with a and b positive. The angular frequency of small oscillations about the minimum is",
+   "options": [
+    "√(8b/a)",
+    "√(8b)",
+    "√(8a)",
+    "√(8a/b)"
+   ],
+   "answer": 2,
+   "solution": [
+    "x₀⁴ = b/a, and V″ = 2a + 6b/x₀⁴ = 8a."
+   ],
+   "pyq": "CSIR-NET June 2011"
+  },
+  {
+   "id": "hm2t5q10",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "A particle of mass m moves in V = −½ax² + ¼bx⁴ with a and b positive. The angular frequency of small oscillations about a minimum is",
+   "options": [
+    "√(2b/m)",
+    "√(a/m)",
+    "√(a/2m)",
+    "√(2a/m)"
+   ],
+   "answer": 3,
+   "solution": [
+    "x₀² = a/b, and V″ = −a + 3bx₀² = 2a."
+   ],
+   "pyq": "CSIR-NET December 2014"
+  },
+  {
+   "id": "hm2t5q11",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "The energy of a system is E = ½M(dq/dt)² + ½Kq². Its angular frequency is",
+   "options": [
+    "√(K/M)",
+    "K/M",
+    "√(2K/M)",
+    "√(M/K)"
+   ],
+   "answer": 0,
+   "solution": [
+    "dE/dt = 0 gives Mq″ + Kq = 0."
+   ]
+  },
+  {
+   "id": "hm2t5q12",
+   "unit": "Unit 10",
+   "topic": 5,
+   "question": "Two equal masses hang on springs with k and 4k, and have the same energy. The ratio of their amplitudes is",
+   "options": [
+    "1 : 1",
+    "2 : 1",
+    "4 : 1",
+    "1 : 2"
+   ],
+   "answer": 1,
+   "solution": [
+    "kA₁² = 4kA₂²."
+   ]
+  },
+  {
+   "id": "hm2t6q1",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "In m x″ + b x′ + kx = 0 the damping force is",
+   "options": [
+    "proportional to the square of the velocity",
+    "constant in size",
+    "opposite to the displacement",
+    "opposite to the velocity and proportional to it"
+   ],
+   "answer": 3,
+   "solution": [
+    "F = −b dx/dt."
+   ]
+  },
+  {
+   "id": "hm2t6q2",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "With γ = b/2m, the roots of the auxiliary equation are",
+   "options": [
+    "−γ ± √(γ² − ω₀²)",
+    "−γ ± √(γ² + ω₀²)",
+    "γ ± √(γ² − ω₀²)",
+    "−2γ ± √(γ² − ω₀²)"
+   ],
+   "answer": 0,
+   "solution": [
+    "p² + 2γp + ω₀² = 0."
+   ]
+  },
+  {
+   "id": "hm2t6q3",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "The oscillator is underdamped if",
+   "options": [
+    "b² > 4mk",
+    "b² < 4mk",
+    "b² = 4mk",
+    "b < k"
+   ],
+   "answer": 1,
+   "solution": [
+    "γ < ω₀ means b/2m < √(k/m)."
+   ]
+  },
+  {
+   "id": "hm2t6q4",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "m = 1 kg, k = 100 N/m, b = 4 kg/s. The motion is",
+   "options": [
+    "underdamped with ω₁ = 9.17 rad/s",
+    "overdamped",
+    "underdamped with ω₁ = 9.80 rad/s",
+    "critically damped"
+   ],
+   "answer": 2,
+   "solution": [
+    "γ = b/2m = 2 s⁻¹ and ω₀ = 10 rad/s.",
+    "ω₁ = √(100 − 4) = 9.80 rad/s."
+   ]
+  },
+  {
+   "id": "hm2t6q5",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "A 2 kg mass is on a spring with k = 50 N/m. Critical damping needs b equal to",
+   "options": [
     "10 kg/s",
     "20 kg/s",
+    "5 kg/s",
     "100 kg/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "b = 2√(mk) = 2 × 10."
+   ]
+  },
+  {
+   "id": "hm2t6q6",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "The unit of the damping constant b is",
+   "options": [
+    "s⁻¹",
+    "kg m/s",
+    "kg/s",
+    "N/m"
    ],
    "answer": 2,
    "solution": [
-    "Critical damping: γ = 2ω₀, i.e. b/m = 2√(k/m)",
-    "So b = 2√(km) = 2√(50 × 2) = 2 × 10 = 20 kg/s"
+    "N/(m/s) = kg/s."
    ]
   },
   {
-   "id": "hm7",
+   "id": "hm2t6q7",
    "unit": "Unit 11",
-   "question": "An overdamped oscillator is displaced and released. What does it do?",
+   "topic": 6,
+   "question": "The energy of the oscillator changes at the rate",
    "options": [
-    "Oscillates with shrinking amplitude",
-    "Returns to equilibrium without oscillating, more slowly than critical damping",
-    "Returns to equilibrium faster than critical damping",
-    "Oscillates forever at ω₀"
+    "−kx dx/dt",
+    "−b dx/dt",
+    "+b(dx/dt)²",
+    "−b(dx/dt)²"
+   ],
+   "answer": 3,
+   "solution": [
+    "Force −bv times velocity v."
+   ]
+  },
+  {
+   "id": "hm2t6q8",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "x″ + 5x′ + 4x = 0 describes an oscillator that is",
+   "options": [
+    "overdamped",
+    "undamped",
+    "underdamped",
+    "critically damped"
+   ],
+   "answer": 0,
+   "solution": [
+    "γ = 2.5 is larger than ω₀ = 2. The roots are −1 and −4."
+   ]
+  },
+  {
+   "id": "hm2t6q9",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "x″ + 4x′ + 4x = 0 describes an oscillator that is",
+   "options": [
+    "underdamped",
+    "forced",
+    "overdamped",
+    "critically damped"
+   ],
+   "answer": 3,
+   "solution": [
+    "γ = 2 = ω₀. Double root −2."
+   ]
+  },
+  {
+   "id": "hm2t6q10",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "As b grows from zero to the critical value, the two complex roots",
+   "options": [
+    "move to the left on a circle of radius ω₀ and meet on the real axis",
+    "stay where they are",
+    "move up and down the imaginary axis",
+    "move to the right"
+   ],
+   "answer": 0,
+   "solution": [
+    "|p|² = γ² + (ω₀² − γ²) = ω₀²."
+   ]
+  },
+  {
+   "id": "hm2t6q11",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "In which device is a very light damping wanted?",
+   "options": [
+    "a car suspension",
+    "a tuning fork",
+    "a door closer",
+    "the pointer of a meter"
    ],
    "answer": 1,
    "solution": [
-    "With γ > 2ω₀ both roots of the characteristic equation are real and negative, so x(t) is a sum of decaying exponentials: no oscillation.",
-    "The slower exponential dominates at long times, so it returns more slowly than the critically damped case."
+    "It should ring for a long time."
    ]
   },
   {
-   "id": "hm8",
-   "unit": "Unit 13",
-   "question": "For m = 1 kg, k = 100 N/m, b = 4 kg/s, what is the Q factor?",
+   "id": "hm2t6q12",
+   "unit": "Unit 11",
+   "topic": 6,
+   "question": "A critically damped oscillator gets four times the mass, with the same k and b. It is now",
    "options": [
+    "undamped",
+    "critically damped",
+    "underdamped",
+    "overdamped"
+   ],
+   "answer": 2,
+   "solution": [
+    "The critical b has doubled, since it goes as √m."
+   ]
+  },
+  {
+   "id": "hm2t7q1",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "Compared with the undamped oscillator, the underdamped oscillator has",
+   "options": [
+    "a slightly longer period",
+    "the same period",
+    "no definite period between crossings",
+    "a slightly shorter period"
+   ],
+   "answer": 0,
+   "solution": [
+    "ω₁ = √(ω₀² − γ²) < ω₀."
+   ]
+  },
+  {
+   "id": "hm2t7q2",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "The amplitude of an underdamped oscillator falls to 1/e in the time",
+   "options": [
+    "1/2γ",
+    "γ",
+    "2/γ",
+    "1/γ"
+   ],
+   "answer": 3,
+   "solution": [
+    "x ∝ e^(−γt) with γ = b/2m."
+   ]
+  },
+  {
+   "id": "hm2t7q3",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "The energy of a lightly damped oscillator falls to 1/e in the time",
+   "options": [
+    "1/γ",
+    "1/γ²",
+    "1/2γ",
+    "2/γ"
+   ],
+   "answer": 2,
+   "solution": [
+    "E ∝ A² ∝ e^(−2γt)."
+   ]
+  },
+  {
+   "id": "hm2t7q4",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "k = 2 N/m, m = 1 kg and b = 0.1 kg/s. The number of oscillations before the amplitude falls to 1/e is about",
+   "options": [
+    "9",
+    "4.5",
+    "28",
+    "2.2"
+   ],
+   "answer": 1,
+   "solution": [
+    "t = 1/γ = 2m/b = 20 s. ω₁ = 1.41 rad/s.",
+    "N = 1.41 × 20/2π = 4.5."
+   ]
+  },
+  {
+   "id": "hm2t7q5",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "Successive peaks of an underdamped oscillator are 8.0 cm, 4.0 cm and then",
+   "options": [
+    "3.0 cm",
+    "2.0 cm",
+    "1.0 cm",
+    "0 cm"
+   ],
+   "answer": 1,
+   "solution": [
+    "The ratio is always the same."
+   ]
+  },
+  {
+   "id": "hm2t7q6",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "The amplitude is half after 5.0 s. γ is",
+   "options": [
+    "0.10 s⁻¹",
+    "0.0693 s⁻¹",
+    "0.139 s⁻¹",
+    "0.20 s⁻¹"
+   ],
+   "answer": 2,
+   "solution": [
+    "γ = ln 2/5.0."
+   ]
+  },
+  {
+   "id": "hm2t7q7",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "γ = 0.1 ω₀. Then ω₁/ω₀ is about",
+   "options": [
+    "0.995",
+    "0.90",
+    "0.99",
+    "1.005"
+   ],
+   "answer": 0,
+   "solution": [
+    "√(1 − 0.01) = 0.995."
+   ]
+  },
+  {
+   "id": "hm2t7q8",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "x(t) = Ae^(−γt) cos(ωt + α) with x(0) = 0 and x′(0) = v₀. The size of A and α are",
+   "options": [
+    "v₀ω, and an odd multiple of π/2",
+    "v₀/ω, and zero",
+    "v₀/γ, and zero",
+    "v₀/ω, and an odd multiple of π/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "cos α = 0. Then x′(0) = −Aω sin α = v₀."
+   ],
+   "pyq": "IIT-JAM 2008"
+  },
+  {
+   "id": "hm2t7q9",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "The logarithmic decrement is",
+   "options": [
+    "γ divided by the period",
+    "γ times the period",
+    "the ratio of two peaks",
+    "ω₁/γ"
+   ],
+   "answer": 1,
+   "solution": [
+    "ln(x_n/x_{n+1}) = γP₁."
+   ]
+  },
+  {
+   "id": "hm2t7q10",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "m = 1 kg, γ = 3 s⁻¹ and ω₁ = 4 rad/s. The spring constant is",
+   "options": [
+    "16 N/m",
+    "7 N/m",
+    "5 N/m",
+    "25 N/m"
+   ],
+   "answer": 3,
+   "solution": [
+    "ω₀² = ω₁² + γ² = 16 + 9."
+   ]
+  },
+  {
+   "id": "hm2t7q11",
+   "unit": "Unit 11",
+   "topic": 7,
+   "question": "After ten swings the amplitude has fallen to 1/2. After thirty swings it is",
+   "options": [
+    "1/8",
+    "1/30",
+    "1/4",
+    "1/6"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each group of ten swings halves it: (1/2)³."
+   ]
+  },
+  {
+   "id": "hm2t8q1",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "An overdamped oscillator is released from rest. It",
+   "options": [
+    "oscillates with falling amplitude",
+    "returns faster than with critical damping",
+    "returns to the centre without crossing it, more slowly than with critical damping",
+    "crosses the centre once"
+   ],
+   "answer": 2,
+   "solution": [
+    "Both roots are real and negative. The slow term rules late on."
+   ]
+  },
+  {
+   "id": "hm2t8q2",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "The largest number of times an overdamped oscillator can cross the centre is",
+   "options": [
+    "1",
+    "no limit",
+    "0",
+    "2"
+   ],
+   "answer": 0,
+   "solution": [
+    "C₁e^(−γ₁t) + C₂e^(−γ₂t) = 0 has at most one solution."
+   ]
+  },
+  {
+   "id": "hm2t8q3",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "γ = 5 s⁻¹ and ω₀ = 4 rad/s. The two decay rates γ₁ and γ₂ are",
+   "options": [
+    "5 and 4 s⁻¹",
+    "8 and 2 s⁻¹",
+    "7 and 3 s⁻¹",
+    "9 and 1 s⁻¹"
+   ],
+   "answer": 1,
+   "solution": [
+    "5 ± √(25 − 16) = 5 ± 3."
+   ]
+  },
+  {
+   "id": "hm2t8q4",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "The product γ₁γ₂ of the two decay rates is",
+   "options": [
+    "γω₀",
+    "γ²",
+    "2γ",
+    "ω₀²"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is the product of the roots of p² + 2γp + ω₀² = 0."
+   ]
+  },
+  {
+   "id": "hm2t8q5",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "After a long time the motion of an overdamped oscillator goes as",
+   "options": [
+    "e^(−γ₂t), the slow term",
+    "e^(−γt)",
+    "cos ω₁t",
+    "e^(−γ₁t), the fast term"
+   ],
+   "answer": 0,
+   "solution": [
+    "The term with the larger rate has died out."
+   ]
+  },
+  {
+   "id": "hm2t8q6",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "For very heavy damping the slow rate γ₂ is about",
+   "options": [
+    "b/m",
+    "b/2m",
+    "√(k/m)",
+    "k/b"
+   ],
+   "answer": 3,
+   "solution": [
+    "The spring force balances the resistance: b x′ ≈ −kx."
+   ]
+  },
+  {
+   "id": "hm2t8q7",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "The oil in an overdamped door closer is replaced by a thicker one. The door will close",
+   "options": [
+    "just as before",
+    "with oscillations",
+    "more slowly",
+    "more quickly"
+   ],
+   "answer": 2,
+   "solution": [
+    "γ₂ ≈ k/b becomes smaller."
+   ]
+  },
+  {
+   "id": "hm2t8q8",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "An overdamped body is at x₀ > 0. To make it cross the centre it must be pushed inwards with a speed larger than",
+   "options": [
+    "ω₀x₀",
+    "γ₁x₀",
+    "γ₂x₀",
+    "γx₀"
+   ],
+   "answer": 1,
+   "solution": [
+    "C₂ = (v₀ + γ₁x₀)/(γ₁ − γ₂) must be negative."
+   ]
+  },
+  {
+   "id": "hm2t8q9",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "ω₀ = 2 rad/s, γ = 2.5 s⁻¹, released from rest at x₀. Then x(t) is",
+   "options": [
+    "x₀e^(−2.5t) cos 1.5t",
+    "x₀e^(−2.5t)",
+    "(x₀/3)(4e^(−4t) − e^(−t))",
+    "(x₀/3)(4e^(−t) − e^(−4t))"
+   ],
+   "answer": 3,
+   "solution": [
+    "γ₁ = 4 and γ₂ = 1. The slow term has the larger factor.",
+    "Check: v(0) = (x₀/3)(−4 + 4) = 0."
+   ]
+  },
+  {
+   "id": "hm2t8q10",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "b = 0.4 kg/s and k = 0.8 N/m. For which mass is the oscillator overdamped?",
+   "options": [
+    "0.04 kg",
+    "0.10 kg",
+    "0.05 kg",
+    "0.06 kg"
+   ],
+   "answer": 0,
+   "solution": [
+    "m must be smaller than b²/4k = 0.16/3.2 = 0.05 kg."
+   ]
+  },
+  {
+   "id": "hm2t8q11",
+   "unit": "Unit 11",
+   "topic": 8,
+   "question": "Which equation describes an overdamped oscillator?",
+   "options": [
+    "x″ + 2x′ + 10x = 0",
+    "x″ + 9x = 0",
+    "x″ + 7x′ + 10x = 0",
+    "x″ + 6x′ + 9x = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "49 > 40. The roots are −2 and −5."
+   ]
+  },
+  {
+   "id": "hm2t9q1",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "The critical damping constant is",
+   "options": [
+    "4mk",
+    "2√(k/m)",
+    "√(mk)",
+    "2√(mk)"
+   ],
+   "answer": 3,
+   "solution": [
+    "γ = ω₀ gives b = 2mω₀."
+   ]
+  },
+  {
+   "id": "hm2t9q2",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "The displacement of a critically damped oscillator is",
+   "options": [
+    "Ae^(−γt) cos ωt",
+    "C₁e^(−γt) + C₂e^(γt)",
+    "(C₁ + C₂t)e^(−γt)",
+    "C₁e^(−γt) only"
+   ],
+   "answer": 2,
+   "solution": [
+    "One double root needs the factor t."
+   ]
+  },
+  {
+   "id": "hm2t9q3",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "A critically damped oscillator is given γ = 10 s⁻¹, x₀ = 0 and v₀ = 2 m/s. The largest displacement is about",
+   "options": [
+    "2.7 cm",
+    "7.4 cm",
+    "20 cm",
+    "54 cm"
+   ],
+   "answer": 1,
+   "solution": [
+    "x_max = v₀/(eγ) = 2/(27.18) m."
+   ]
+  },
+  {
+   "id": "hm2t9q4",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "The displacement in a critically damped oscillator is x₀(1 + ω₀t)e^(−ω₀t) with ω₀ = 100 rad/s. The damping force is largest at",
+   "options": [
+    "t = 0.01 s",
+    "t = 0.02 s",
+    "t = 0",
+    "t = 0.1 s"
+   ],
+   "answer": 0,
+   "solution": [
+    "v = −ω₀²x₀te^(−ω₀t). |v| is largest at t = 1/ω₀."
+   ],
+   "pyq": "IIT-JAM 2006"
+  },
+  {
+   "id": "hm2t9q5",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "Among all oscillators with the same m and k that are released from rest and do not run past the centre, the quickest to return is the",
+   "options": [
+    "undamped one",
+    "critically damped one",
+    "overdamped one",
+    "one with the largest b"
+   ],
+   "answer": 1,
+   "solution": [
+    "The slowest term dies quickest at γ = ω₀."
+   ]
+  },
+  {
+   "id": "hm2t9q6",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "A car is critically damped when empty. With five passengers it is",
+   "options": [
+    "underdamped",
+    "overdamped",
+    "still critically damped",
+    "undamped"
+   ],
+   "answer": 0,
+   "solution": [
+    "The critical b = 2√(mk) grows with m."
+   ]
+  },
+  {
+   "id": "hm2t9q7",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "m = 900 kg and k = 3600 N/m. Critical damping needs b equal to",
+   "options": [
+    "1800 kg/s",
+    "7200 kg/s",
+    "900 kg/s",
+    "3600 kg/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "2√(900 × 3600) = 2 × 1800."
+   ]
+  },
+  {
+   "id": "hm2t9q8",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "A scale sinks by 2.45 cm under a load M. The value of ω₀ is (g = 9.8 m/s²)",
+   "options": [
+    "10 rad/s",
+    "400 rad/s",
+    "20 rad/s",
+    "It cannot be found without M"
+   ],
+   "answer": 2,
+   "solution": [
+    "ω₀² = k/M = g/s = 9.8/0.0245 = 400 s⁻²."
+   ]
+  },
+  {
+   "id": "hm2t9q9",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "A critically damped body is at x₀ > 0. It crosses the centre only if it is pushed inwards faster than",
+   "options": [
+    "γ²x₀",
+    "2γx₀",
+    "γx₀",
+    "x₀/γ"
+   ],
+   "answer": 2,
+   "solution": [
+    "C₂ = v₀ + γx₀ must be negative."
+   ]
+  },
+  {
+   "id": "hm2t9q10",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "The motion x = (2 + 3t)e^(−t) (in cm and s) began with the velocity",
+   "options": [
+    "−2 cm/s",
+    "−1 cm/s",
+    "3 cm/s",
+    "1 cm/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v(0) = C₂ − γC₁ = 3 − 2."
+   ]
+  },
+  {
+   "id": "hm2t9q11",
+   "unit": "Unit 11",
+   "topic": 9,
+   "question": "The spring of a critically damped scale is replaced by a stiffer one. The scale is now",
+   "options": [
+    "underdamped",
+    "overdamped",
+    "undamped",
+    "still critical"
+   ],
+   "answer": 0,
+   "solution": [
+    "ω₀ has grown and γ has not."
+   ]
+  },
+  {
+   "id": "hm2t10q1",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "The general solution of m x″ + b x′ + kx = F(t) is",
+   "options": [
+    "the particular solution only",
+    "the general solution without the force plus one particular solution",
+    "the product of the two solutions",
+    "the solution without the force only"
+   ],
+   "answer": 1,
+   "solution": [
+    "Rule 3: x = x_g + x_p."
+   ]
+  },
+  {
+   "id": "hm2t10q2",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "The complementary function of a damped, driven oscillator",
+   "options": [
+    "grows with time",
+    "stays for ever",
+    "dies out with time",
+    "has the frequency of the driving force"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is the free damped motion, the transient."
+   ]
+  },
+  {
+   "id": "hm2t10q3",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "In the steady state a driven oscillator moves with",
+   "options": [
+    "the frequency of the driving force",
+    "the average of both frequencies",
+    "its natural frequency ω₀",
+    "the frequency ω₁"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only the particular solution is left."
+   ]
+  },
+  {
+   "id": "hm2t10q4",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "At which stage are the constants C₁ and C₂ found?",
+   "options": [
+    "from the force alone",
+    "before x_g is found",
+    "as soon as x_g is known",
+    "after x_g and x_p have been added"
+   ],
+   "answer": 3,
+   "solution": [
+    "The start conditions belong to the full solution."
+   ]
+  },
+  {
+   "id": "hm2t10q5",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "x″ + 4x = 8, x(0) = 0 and x′(0) = 0. Then x(t) is",
+   "options": [
+    "8 sin 2t",
+    "2(1 − cos 2t)",
+    "2 cos 2t",
+    "2"
+   ],
+   "answer": 1,
+   "solution": [
+    "x_p = 2, and C₁ = −2, C₂ = 0."
+   ]
+  },
+  {
+   "id": "hm2t10q6",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "A weak push makes a swing go high if it",
+   "options": [
+    "comes as quickly as possible",
+    "is constant",
+    "comes in step with the swing",
+    "comes when the swing is moving towards you"
+   ],
+   "answer": 2,
+   "solution": [
+    "Then the force is along the velocity and adds energy in every swing."
+   ]
+  },
+  {
+   "id": "hm2t10q7",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "A pendulum clock goes on for days because",
+   "options": [
+    "a weight or a spring replaces the energy lost in each swing",
+    "the bob is heavy",
+    "gravity supplies energy to the pendulum for ever",
+    "it has no friction"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is a driven oscillator."
+   ]
+  },
+  {
+   "id": "hm2t10q8",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "Two people start the same damped, driven oscillator in different ways. After a long time",
+   "options": [
+    "the amplitudes differ",
+    "the frequencies differ",
+    "one of the motions has stopped",
+    "both see the same motion"
+   ],
+   "answer": 3,
+   "solution": [
+    "The start is only in x_g, which has died out."
+   ]
+  },
+  {
+   "id": "hm2t10q9",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "Which equation is inhomogeneous?",
+   "options": [
+    "x″ = −5x",
+    "x″ + 2x′ + 5x = 0",
+    "x″ + 2x′ = −5x",
+    "x″ + 2x′ + 5x = cos 3t"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only the first has a term without x."
+   ]
+  },
+  {
+   "id": "hm2t10q10",
+   "unit": "Unit 12",
+   "topic": 10,
+   "question": "A force F acts on a body with the velocity v. The power given to the body is largest, for given sizes, when",
+   "options": [
+    "F and v have the same direction",
+    "F and v are opposite",
+    "v = 0",
+    "F and v are perpendicular"
+   ],
+   "answer": 0,
+   "solution": [
+    "P = Fv for the same direction."
+   ]
+  },
+  {
+   "id": "hm2t11q1",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "A mass m is hung on a damped spring. The particular solution (measured downwards from the unstretched position) is",
+   "options": [
+    "zero",
+    "½gt²",
+    "mg/k",
+    "mg/b"
+   ],
+   "answer": 2,
+   "solution": [
+    "All derivatives of a constant are zero, so kx_p = mg."
+   ]
+  },
+  {
+   "id": "hm2t11q2",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "An undamped spring carries a mass that is let go suddenly from the unstretched position. The largest stretch is",
+   "options": [
+    "2mg/k",
+    "4mg/k",
+    "mg/k",
+    "√2 mg/k"
+   ],
+   "answer": 0,
+   "solution": [
+    "It oscillates with the amplitude mg/k about the rest position mg/k."
+   ]
+  },
+  {
+   "id": "hm2t11q3",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "For x″ + 3x′ + 2x = 12e^t a particular solution is",
+   "options": [
+    "12e^t",
+    "6e^t",
+    "2te^t",
+    "2e^t"
+   ],
+   "answer": 3,
+   "solution": [
+    "1 + 3 + 2 = 6, and 12/6 = 2."
+   ]
+  },
+  {
+   "id": "hm2t11q4",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "For x″ − x = 4e^t a particular solution is",
+   "options": [
+    "2e^t",
+    "2te^t",
+    "4e^t",
+    "4te^t"
+   ],
+   "answer": 1,
+   "solution": [
+    "e^t is a free motion, so try Cte^t. This gives 2C = 4."
+   ]
+  },
+  {
+   "id": "hm2t11q5",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "To find x_p for a force F₀ sin ωt with the complex method, one solves with F₀e^(iωt) and takes",
+   "options": [
+    "the real part",
+    "the size",
+    "the imaginary part",
+    "the square"
+   ],
+   "answer": 2,
+   "solution": [
+    "sin ωt is the imaginary part of e^(iωt)."
+   ]
+  },
+  {
+   "id": "hm2t11q6",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "For x″ + 2x′ + 5x = 10 cos t a particular solution is",
+   "options": [
+    "2 cos t + sin t",
+    "2.5 cos t",
+    "cos t + 2 sin t",
+    "2 cos t"
+   ],
+   "answer": 0,
+   "solution": [
+    "10/(4 + 2i) = 2 − i. The real part of (2 − i)e^(it) is 2 cos t + sin t."
+   ]
+  },
+  {
+   "id": "hm2t11q7",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "The method of taking the real part works because the equation",
+   "options": [
+    "has no damping",
+    "has complex roots",
+    "is of second order",
+    "is linear with real coefficients"
+   ],
+   "answer": 3,
+   "solution": [
+    "Then the real part of x depends only on the real part of F."
+   ]
+  },
+  {
+   "id": "hm2t11q8",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "For F = F₁(t) + F₂(t) the particular solution is",
+   "options": [
+    "their product",
+    "the sum of the particular solutions for F₁ and F₂",
+    "the larger of the two",
+    "their average"
+   ],
+   "answer": 1,
+   "solution": [
+    "Superposition for a linear equation."
+   ]
+  },
+  {
+   "id": "hm2t11q9",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "With damping, why does x_p = C cos ωt fail for the force F₀ cos ωt?",
+   "options": [
+    "The cosine is not periodic",
+    "The amplitude must grow with t",
+    "The term with x′ gives a sine that nothing cancels",
+    "The force has the wrong sign"
+   ],
+   "answer": 2,
+   "solution": [
+    "One needs C cos ωt + D sin ωt, or the complex method."
+   ]
+  },
+  {
+   "id": "hm2t11q10",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "For x″ + 9x = 5 cos 2t a particular solution is",
+   "options": [
+    "5 cos 2t",
+    "cos 2t",
+    "cos 3t",
+    "(5/13) cos 2t"
+   ],
+   "answer": 1,
+   "solution": [
+    "5/(9 − 4) = 1."
+   ]
+  },
+  {
+   "id": "hm2t11q11",
+   "unit": "Unit 12",
+   "topic": 11,
+   "question": "m = 0.4 kg hangs on a spring with k = 80 N/m. After the oscillation has died out the spring is stretched by (g = 9.8 m/s²)",
+   "options": [
+    "4.9 cm",
+    "2.5 cm",
+    "0.5 cm",
+    "9.8 cm"
+   ],
+   "answer": 0,
+   "solution": [
+    "mg/k = 3.92/80 = 0.049 m."
+   ]
+  },
+  {
+   "id": "hm2t12q1",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "Without damping, the amplitude of the driven part for the force F₀ sin ω_d t is the size of",
+   "options": [
+    "F₀/(ω₀² − ω_d²)",
+    "(F₀/k)/(ω₀² − ω_d²)",
+    "(F₀/m)/(ω₀ − ω_d)",
+    "(F₀/m)/(ω₀² − ω_d²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Put x_p = B sin ω_d t into the equation."
+   ]
+  },
+  {
+   "id": "hm2t12q2",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "The driving frequency is far below ω₀. The amplitude is about",
+   "options": [
+    "F₀/(mω_d²)",
+    "F₀/k",
+    "zero",
+    "infinite"
+   ],
+   "answer": 1,
+   "solution": [
+    "(F₀/m)/ω₀² = F₀/k: the static stretch."
+   ]
+  },
+  {
+   "id": "hm2t12q3",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "The driving frequency is far above ω₀. The amplitude is about",
+   "options": [
+    "F₀/(mω_d²)",
+    "F₀/(mω₀²)",
+    "F₀/k",
+    "F₀/(bω_d)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Then only the inertia matters."
+   ]
+  },
+  {
+   "id": "hm2t12q4",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "Without damping and with ω_d > ω₀ the driven part of the displacement is",
+   "options": [
+    "90° ahead of the force",
+    "in step with the force",
+    "opposite to the force",
+    "90° behind the force"
+   ],
+   "answer": 2,
+   "solution": [
+    "ω₀² − ω_d² is negative."
+   ]
+  },
+  {
+   "id": "hm2t12q5",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "An undamped oscillator with the natural frequency ω is driven by A cos Ωt. At Ω = ω the amplitude",
+   "options": [
+    "grows in proportion to t",
+    "stays constant",
+    "grows as e^(ωt)",
+    "grows as t²"
+   ],
+   "answer": 0,
+   "solution": [
+    "x_p = (A/2ω) t sin ωt for unit mass."
+   ],
+   "pyq": "CSIR-NET June 2019"
+  },
+  {
+   "id": "hm2t12q6",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "m = 0.5 kg, k = 10 N/m, F₀ = 0.10 N and ω_d = 4 rad/s, without damping. The driven amplitude is",
+   "options": [
+    "10 cm",
+    "2.5 cm",
+    "1.0 cm",
+    "5.0 cm"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.2/(20 − 16) = 0.05 m."
+   ]
+  },
+  {
+   "id": "hm2t12q7",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "Beats of an undamped oscillator started from rest arise because",
+   "options": [
+    "there is friction",
+    "the force changes its size",
+    "the free and the driven motion have nearly equal frequencies",
+    "the spring gets tired"
+   ],
+   "answer": 2,
+   "solution": [
+    "They get in and out of step."
+   ]
+  },
+  {
+   "id": "hm2t12q8",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "ω₀ = 10 rad/s and ω_d = 9 rad/s. The motion swells and dies down with the period",
+   "options": [
+    "0.63 s",
+    "6.3 s",
+    "0.70 s",
+    "12.6 s"
+   ],
+   "answer": 1,
+   "solution": [
+    "2π/|ω₀ − ω_d| = 2π/1."
+   ]
+  },
+  {
+   "id": "hm2t12q9",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "At exact resonance without damping, the energy of the oscillator grows as",
+   "options": [
+    "t²",
+    "e^t",
+    "√t",
+    "t"
+   ],
+   "answer": 0,
+   "solution": [
+    "A ∝ t and E ∝ A²."
+   ]
+  },
+  {
+   "id": "hm2t12q10",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "m = 2 kg, k = 50 N/m, F₀ = 4 N, no damping. In resonance the amplitude grows each second by",
+   "options": [
+    "0.08 m",
+    "0.20 m",
+    "1.0 m",
+    "0.40 m"
+   ],
+   "answer": 1,
+   "solution": [
+    "F₀/2mω₀ = 4/(2 × 2 × 5)."
+   ]
+  },
+  {
+   "id": "hm2t12q11",
+   "unit": "Unit 12",
+   "topic": 12,
+   "question": "The same oscillator has ω₀² = 20 s⁻² and F₀/m = 0.2 m/s². The driven amplitude is 5 cm at",
+   "options": [
+    "ω_d = 4.47 rad/s",
+    "ω_d = 4.0 rad/s only",
+    "ω_d = 2.0 and 6.0 rad/s",
+    "ω_d = 4.0 and 4.9 rad/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "|20 − ω_d²| = 0.2/0.05 = 4, so ω_d² = 16 or 24."
+   ]
+  },
+  {
+   "id": "hm2t13q1",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "The steady amplitude of a damped, driven oscillator is",
+   "options": [
+    "(F₀/m)/√((ω₀² − ω_d²)² + 4γ²ω_d²)",
+    "(F₀/m)/(ω₀² − ω_d²)",
+    "(F₀/k)e^(−γt)",
+    "(F₀/m)/√((ω₀ − ω_d)² + γ²)"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is the size of (F₀/m)/(ω₀² − ω_d² + 2iγω_d)."
+   ]
+  },
+  {
+   "id": "hm2t13q2",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "At ω_d = ω₀ the displacement lags behind the force by",
+   "options": [
+    "45°",
+    "0°",
+    "90°",
+    "180°"
+   ],
+   "answer": 2,
+   "solution": [
+    "tan δ is infinite there."
+   ]
+  },
+  {
+   "id": "hm2t13q3",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "At ω_d = ω₀ the outside force is in step with the",
+   "options": [
+    "displacement",
+    "velocity",
+    "spring force",
+    "acceleration"
+   ],
+   "answer": 1,
+   "solution": [
+    "The spring force and ma cancel. F = b dx/dt is left."
+   ]
+  },
+  {
+   "id": "hm2t13q4",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "m = 1 kg, k = 100 N/m, b = 0.5 kg/s, F₀ = 1 N, driven at ω₀. The steady amplitude is",
+   "options": [
+    "2 m",
+    "0.02 m",
+    "0.01 m",
+    "0.2 m"
+   ],
+   "answer": 3,
+   "solution": [
+    "F₀/(bω₀) = 1/(0.5 × 10)."
+   ]
+  },
+  {
+   "id": "hm2t13q5",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "Far above resonance the lag δ is close to",
+   "options": [
+    "0°",
+    "270°",
+    "180°",
+    "90°"
+   ],
+   "answer": 2,
+   "solution": [
+    "The mass moves opposite to the force."
+   ]
+  },
+  {
+   "id": "hm2t13q6",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "In the steady state the average energy given by the force is",
+   "options": [
+    "smaller than the energy lost",
+    "zero",
+    "larger than the energy lost",
+    "equal to the energy lost by damping"
+   ],
+   "answer": 3,
+   "solution": [
+    "So the amplitude stays the same."
+   ]
+  },
+  {
+   "id": "hm2t13q7",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "The transient of an oscillator with b = 0.8 kg/s and m = 0.5 kg falls to 1/e in",
+   "options": [
+    "1.6 s",
+    "1.25 s",
+    "0.8 s",
+    "0.63 s"
+   ],
+   "answer": 1,
+   "solution": [
+    "γ = 0.8/(2 × 0.5) = 0.8 s⁻¹, and 1/0.8 = 1.25 s."
+   ]
+  },
+  {
+   "id": "hm2t13q8",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "ω₀² = 20 s⁻², γ = 0.4 s⁻¹ and ω_d = 8 rad/s. The lag δ is about",
+   "options": [
+    "172°",
+    "8°",
+    "−8°",
+    "90°"
+   ],
+   "answer": 0,
+   "solution": [
+    "tan δ = 6.4/(−44). sin δ must be positive, so δ = 180° − 8.3°."
+   ]
+  },
+  {
+   "id": "hm2t13q9",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "The largest average power that the force F₀ sin ω_d t can give is",
+   "options": [
+    "F₀²/2k",
+    "F₀²/2b",
+    "F₀²/b",
+    "F₀²/4m"
+   ],
+   "answer": 1,
+   "solution": [
+    "At ω₀ the velocity amplitude is F₀/b. The average is ½F₀ × F₀/b."
+   ]
+  },
+  {
+   "id": "hm2t13q10",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "The driving force is doubled. The steady amplitude and the lag",
+   "options": [
+    "amplitude is unchanged, lag doubles",
+    "both double",
+    "amplitude becomes four times larger, lag is unchanged",
+    "amplitude doubles, lag is unchanged"
+   ],
+   "answer": 3,
+   "solution": [
+    "The equation is linear. F₀ is not in tan δ."
+   ]
+  },
+  {
+   "id": "hm2t13q11",
+   "unit": "Unit 12",
+   "topic": 13,
+   "question": "For very slow driving the lag is almost",
+   "options": [
+    "45°",
+    "180°",
+    "0°",
+    "90°"
+   ],
+   "answer": 2,
+   "solution": [
+    "The mass simply follows the force."
+   ]
+  },
+  {
+   "id": "hm2t14q1",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "The steady amplitude of a damped, driven oscillator is largest at",
+   "options": [
+    "ω₀",
+    "√(ω₀² + 2γ²)",
+    "√(ω₀² − 2γ²)",
+    "√(ω₀² − γ²)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Put the derivative of (ω₀² − ω_d²)² + 4γ²ω_d² equal to zero."
+   ]
+  },
+  {
+   "id": "hm2t14q2",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "The maximum of the amplitude of a driven, damped oscillator lies",
+   "options": [
+    "exactly at the natural frequency for any damping",
+    "slightly below the natural frequency",
+    "slightly above the natural frequency",
+    "at zero frequency for any damping"
+   ],
+   "answer": 1,
+   "solution": [
+    "ω′² = ω₀² − 2γ²."
+   ],
+   "pyq": "IIT-JAM 2016"
+  },
+  {
+   "id": "hm2t14q3",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "The average power taken in is largest at",
+   "options": [
+    "ω₀ exactly",
+    "√(ω₀² − 2γ²)",
+    "√(ω₀² − γ²)",
+    "2ω₀"
+   ],
+   "answer": 0,
+   "solution": [
+    "The velocity amplitude peaks at ω₀."
+   ]
+  },
+  {
+   "id": "hm2t14q4",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "Which order is right for a damped oscillator?",
+   "options": [
+    "ω₁ < ω′ < ω₀",
+    "ω′ = ω₁ = ω₀",
+    "ω₀ < ω₁ < ω′",
+    "ω′ < ω₁ < ω₀"
+   ],
+   "answer": 3,
+   "solution": [
+    "ω₀² − 2γ² < ω₀² − γ² < ω₀²."
+   ]
+  },
+  {
+   "id": "hm2t14q5",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "There is no peak in the amplitude curve if",
+   "options": [
+    "γ > 2ω₀ only",
+    "γ > ω₀/√2",
+    "γ > ω₀/2",
+    "γ < ω₀"
+   ],
+   "answer": 1,
+   "solution": [
+    "Then ω₀² − 2γ² is negative."
+   ]
+  },
+  {
+   "id": "hm2t14q6",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "ω₀ = 10 rad/s and γ = 2 s⁻¹. The amplitude peaks at",
+   "options": [
+    "9.17 rad/s",
+    "10.0 rad/s",
+    "9.80 rad/s",
+    "9.59 rad/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "√(100 − 8) = 9.59."
+   ]
+  },
+  {
+   "id": "hm2t14q7",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "Less damping makes the resonance peak",
+   "options": [
+    "higher and narrower",
+    "lower and wider",
+    "lower and narrower",
+    "higher and wider"
+   ],
+   "answer": 0,
+   "solution": [
+    "Height goes as 1/γ and width as γ."
+   ]
+  },
+  {
+   "id": "hm2t14q8",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "Soldiers break step on a bridge because",
+   "options": [
+    "their weight is smaller when they walk freely",
+    "it is quicker",
+    "their steps may have the natural frequency of the bridge",
+    "the bridge has no damping"
+   ],
+   "answer": 2,
+   "solution": [
+    "Resonance could build up a large swing."
+   ]
+  },
+  {
+   "id": "hm2t14q9",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "A car with springs of natural frequency 1.0 Hz drives over bumps 10 m apart. It shakes most at",
+   "options": [
+    "72 km/h",
+    "10 km/h",
+    "18 km/h",
+    "36 km/h"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = f₀d = 10 m/s."
+   ]
+  },
+  {
+   "id": "hm2t14q10",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "In a reed meter the reed marked 48 Hz swings most. The engine makes",
+   "options": [
+    "2880 turns a minute",
+    "48 turns a minute",
+    "800 turns a minute",
+    "4800 turns a minute"
+   ],
+   "answer": 0,
+   "solution": [
+    "48 × 60."
+   ]
+  },
+  {
+   "id": "hm2t14q11",
+   "unit": "Unit 12",
+   "topic": 14,
+   "question": "Far away from resonance the steady amplitude",
+   "options": [
+    "is proportional to 1/b",
+    "hardly depends on the damping",
+    "is proportional to b",
+    "is zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "(ω₀² − ω_d²)² is much larger than 4γ²ω_d²."
+   ]
+  },
+  {
+   "id": "hm2t15q1",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "Q is defined from the resonance curve as",
+   "options": [
+    "ω₀/Δω, with Δω the full width of the A² curve at half height",
+    "ω₀Δω",
+    "Δω/ω₀",
+    "the height of the A curve"
+   ],
+   "answer": 0,
+   "solution": [
+    "Frequency of the peak divided by its width."
+   ]
+  },
+  {
+   "id": "hm2t15q2",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "In terms of m, k and b, Q is",
+   "options": [
+    "√(k/m)/b",
+    "√(mk)/b",
+    "b/√(mk)",
+    "k/b"
+   ],
+   "answer": 1,
+   "solution": [
+    "Q = mω₀/b with ω₀ = √(k/m)."
+   ]
+  },
+  {
+   "id": "hm2t15q3",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "m = 1 kg, k = 100 N/m and b = 4 kg/s. Q is",
+   "options": [
+    "5",
     "0.4",
     "2.5",
-    "25",
-    "40"
+    "25"
    ],
-   "answer": 1,
+   "answer": 2,
    "solution": [
-    "ω₀ = 10 rad/s, γ = b/m = 4 s⁻¹",
-    "Q = ω₀/γ = 10/4 = 2.5"
+    "mω₀/b = 10/4."
    ]
   },
   {
-   "id": "hm9",
+   "id": "hm2t15q4",
    "unit": "Unit 13",
-   "question": "Same oscillator (γ = 4 s⁻¹). How long until its energy falls to 1/e of its starting value?",
+   "topic": 15,
+   "question": "The width Δω of the A² curve at half height is",
    "options": [
-    "0.125 s",
-    "0.25 s",
+    "b/2m",
+    "k/m",
+    "2b/m",
+    "b/m"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is 2γ."
+   ]
+  },
+  {
+   "id": "hm2t15q5",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "At the half-height points of the A² curve the amplitude itself is",
+   "options": [
+    "25 % of its largest value",
+    "71 % of its largest value",
+    "50 % of its largest value",
+    "87 % of its largest value"
+   ],
+   "answer": 1,
+   "solution": [
+    "1/√2 = 0.707."
+   ]
+  },
+  {
+   "id": "hm2t15q6",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "A resonance is at 500 Hz and A² is half as large at 495 Hz and 505 Hz. Q is",
+   "options": [
+    "100",
+    "25",
+    "50",
+    "10"
+   ],
+   "answer": 2,
+   "solution": [
+    "500/10."
+   ]
+  },
+  {
+   "id": "hm2t15q7",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "Critical damping corresponds to",
+   "options": [
+    "Q = ½",
+    "Q = 0",
+    "Q = 2",
+    "Q = 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "ω₀/2γ with γ = ω₀."
+   ]
+  },
+  {
+   "id": "hm2t15q8",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "At ω_d = ω₀ the steady amplitude is",
+   "options": [
+    "F₀/(Qk)",
+    "F₀/k",
+    "Q² × F₀/k",
+    "Q × F₀/k"
+   ],
+   "answer": 3,
+   "solution": [
+    "F₀/(bω₀) = (F₀/k)(k/bω₀) = (F₀/k)Q."
+   ]
+  },
+  {
+   "id": "hm2t15q9",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "The damping is doubled. The resonance peak becomes",
+   "options": [
+    "twice as wide and equally high",
+    "four times as wide",
+    "twice as wide and the amplitude half as high",
+    "half as wide and twice as high"
+   ],
+   "answer": 2,
+   "solution": [
+    "Δω = b/m, and A = F₀/(bω₀)."
+   ]
+  },
+  {
+   "id": "hm2t15q10",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "For which device is a LOW Q wanted?",
+   "options": [
+    "a tuning fork",
+    "a loudspeaker",
+    "a quartz watch",
+    "a radio tuner"
+   ],
+   "answer": 1,
+   "solution": [
+    "It must answer to all notes equally."
+   ]
+  },
+  {
+   "id": "hm2t15q11",
+   "unit": "Unit 13",
+   "topic": 15,
+   "question": "Two oscillators have the same m and b, but the second has a spring four times stiffer. Its Q compared with the first is",
+   "options": [
+    "the same",
+    "4 times larger",
+    "half",
+    "2 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "Q = √(mk)/b."
+   ]
+  },
+  {
+   "id": "hm2t16q1",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "The energy of a lightly damped oscillator after one period is multiplied by",
+   "options": [
+    "e^(−π/Q)",
+    "1/Q",
+    "e^(−2π/Q)",
+    "e^(−Q)"
+   ],
+   "answer": 2,
+   "solution": [
+    "e^(−2γT) with T = 2π/ω₀ and Q = ω₀/2γ."
+   ]
+  },
+  {
+   "id": "hm2t16q2",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "m = 1 kg, k = 100 N/m and b = 4 kg/s. The energy falls to 1/e in about",
+   "options": [
     "0.5 s",
+    "0.25 s",
+    "0.125 s",
     "4 s"
    ],
    "answer": 1,
    "solution": [
-    "E(t) = E₀ e^(−γt), so E = E₀/e when γt = 1",
-    "t = 1/γ = 1/4 = 0.25 s"
+    "1/2γ = m/b = 0.25 s."
    ]
   },
   {
-   "id": "hm10",
-   "unit": "Unit 12",
-   "question": "m = 1 kg, k = 100 N/m, b = 0.5 kg/s is driven by F₀ = 1 N at ω = ω₀. What is the steady-state amplitude?",
+   "id": "hm2t16q3",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "For large Q, Q is equal to",
    "options": [
-    "0.01 m",
-    "0.02 m",
-    "0.2 m",
-    "2 m"
+    "2π × energy stored/energy lost in one period",
+    "energy lost/energy stored",
+    "π × energy lost in one period",
+    "energy stored/energy lost in one period"
+   ],
+   "answer": 0,
+   "solution": [
+    "ΔE ≈ 2πE/Q."
+   ]
+  },
+  {
+   "id": "hm2t16q4",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "Q = 100. The part of the energy lost in one period is about",
+   "options": [
+    "10 %",
+    "0.6 %",
+    "1 %",
+    "6 %"
+   ],
+   "answer": 3,
+   "solution": [
+    "2π/100 = 0.063."
+   ]
+  },
+  {
+   "id": "hm2t16q5",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "The energy falls to 1/e after a number of oscillations equal to",
+   "options": [
+    "2πQ",
+    "Q",
+    "Q/π",
+    "Q/2π"
+   ],
+   "answer": 3,
+   "solution": [
+    "2πN/Q = 1."
+   ]
+  },
+  {
+   "id": "hm2t16q6",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "The amplitude falls to 1/e after a number of oscillations equal to",
+   "options": [
+    "Q",
+    "Q/π",
+    "Q/2π",
+    "πQ"
+   ],
+   "answer": 1,
+   "solution": [
+    "The amplitude goes as the square root of the energy, so it takes twice as long."
+   ]
+  },
+  {
+   "id": "hm2t16q7",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "A tuning fork of 440 Hz loses half its energy in 5.0 s. Its Q is about",
+   "options": [
+    "2 × 10⁴",
+    "2 × 10³",
+    "440",
+    "4 × 10⁴"
+   ],
+   "answer": 0,
+   "solution": [
+    "2γ = ln 2/5 = 0.139 s⁻¹. Q = 2764/0.139 = 2.0 × 10⁴."
+   ]
+  },
+  {
+   "id": "hm2t16q8",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "The time τ in which the energy falls to 1/e and the width Δω of the resonance obey",
+   "options": [
+    "τΔω = Q",
+    "τ = Δω",
+    "τΔω = 1",
+    "τΔω = 2π"
    ],
    "answer": 2,
    "solution": [
-    "ω₀ = 10 rad/s, γ = 0.5 s⁻¹",
-    "At ω = ω₀ the (ω₀² − ω²) term vanishes, so A = (F₀/m)/(γω₀) = 1/(0.5 × 10) = 0.2 m",
-    "Equivalently A = Q F₀/k with Q = 20: 20 × 1/100 = 0.2 m"
+    "τ = 1/2γ and Δω = 2γ."
    ]
   },
   {
-   "id": "hm11",
-   "unit": "Unit 14",
-   "question": "A series LCR circuit has L = 10 mH and C = 1 μF. What is its resonant frequency f₀?",
+   "id": "hm2t16q9",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "A bell that rings for a long time after a blow has",
    "options": [
+    "a high Q and a narrow resonance",
+    "a low Q and a wide resonance",
+    "a high Q and a wide resonance",
+    "a low Q and a narrow resonance"
+   ],
+   "answer": 0,
+   "solution": [
+    "It loses little energy in each swing."
+   ]
+  },
+  {
+   "id": "hm2t16q10",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "After 10 oscillations the energy is 1/e² of its first value. Q is about",
+   "options": [
+    "5",
+    "63",
+    "31",
+    "10"
+   ],
+   "answer": 2,
+   "solution": [
+    "2π × 10/Q = 2, so Q = 10π."
+   ]
+  },
+  {
+   "id": "hm2t16q11",
+   "unit": "Unit 13",
+   "topic": 16,
+   "question": "An oscillator with Q = 50 starts with 2.0 J. After 10 oscillations it has about",
+   "options": [
+    "0.20 J",
+    "1.0 J",
+    "1.6 J",
+    "0.57 J"
+   ],
+   "answer": 3,
+   "solution": [
+    "2.0 × e^(−20π/50) = 2.0 × 0.285."
+   ]
+  },
+  {
+   "id": "hm2t17q1",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "In the comparison between a series RLC circuit and a mass on a spring, 1/C plays the part of",
+   "options": [
+    "the mass m",
+    "the damping constant b",
+    "the force F₀",
+    "the spring constant k"
+   ],
+   "answer": 3,
+   "solution": [
+    "q/C stands where kx stands."
+   ]
+  },
+  {
+   "id": "hm2t17q2",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "The inductance L corresponds to",
+   "options": [
+    "the damping constant",
+    "the mass",
+    "the spring constant",
+    "the velocity"
+   ],
+   "answer": 1,
+   "solution": [
+    "L d²q/dt² and m d²x/dt²."
+   ]
+  },
+  {
+   "id": "hm2t17q3",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "L = 10 mH and C = 1 μF in series. The resonance frequency f₀ is",
+   "options": [
+    "10 kHz",
     "159 Hz",
     "1.59 kHz",
-    "10 kHz",
     "15.9 kHz"
    ],
-   "answer": 1,
+   "answer": 2,
    "solution": [
-    "ω₀ = 1/√(LC) = 1/√(10⁻² × 10⁻⁶) = 1/10⁻⁴ = 10⁴ rad/s",
-    "f₀ = ω₀/2π ≈ 1592 Hz ≈ 1.59 kHz"
+    "ω₀ = 1/√(10⁻⁸) = 10⁴ rad/s."
    ]
   },
   {
-   "id": "hm12",
+   "id": "hm2t17q4",
    "unit": "Unit 14",
-   "question": "The same circuit (L = 10 mH, C = 1 μF) has R = 10 Ω. What is its Q?",
+   "topic": 17,
+   "question": "The same circuit has R = 10 Ω. Its Q is",
    "options": [
-    "1",
     "10",
     "100",
+    "1",
     "1000"
+   ],
+   "answer": 0,
+   "solution": [
+    "ω₀L/R = 100/10."
+   ]
+  },
+  {
+   "id": "hm2t17q5",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "R = 10 Ω, C = 6 μF and L = 0.2 H. The resonance angular frequency is",
+   "options": [
+    "833 rad/s",
+    "1.2 × 10⁶ rad/s",
+    "145 rad/s",
+    "913 rad/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "1/√(1.2 × 10⁻⁶)."
+   ]
+  },
+  {
+   "id": "hm2t17q6",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "The current of a series RLC circuit is largest at",
+   "options": [
+    "1/√(LC), for any R",
+    "√(1/LC − R²/4L²)",
+    "a little below 1/√(LC)",
+    "R/L"
+   ],
+   "answer": 0,
+   "solution": [
+    "Then ωL = 1/ωC, and the impedance is only R."
+   ]
+  },
+  {
+   "id": "hm2t17q7",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "At resonance the current in a series RLC circuit is",
+   "options": [
+    "90° behind it",
+    "90° ahead of it",
+    "in step with the voltage of the generator",
+    "180° behind it"
+   ],
+   "answer": 2,
+   "solution": [
+    "The voltages of the coil and the capacitor cancel."
+   ]
+  },
+  {
+   "id": "hm2t17q8",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "At resonance the voltage of the capacitor is",
+   "options": [
+    "zero",
+    "Q times the voltage of the generator",
+    "equal to the voltage of the generator",
+    "1/Q of the voltage of the generator"
    ],
    "answer": 1,
    "solution": [
-    "Q = ω₀L/R = (10⁴ × 10⁻²)/10 = 100/10 = 10"
+    "I₀/(ω₀C) = V₀/(ω₀CR) = QV₀."
+   ]
+  },
+  {
+   "id": "hm2t17q9",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "The width of the resonance of a series RLC circuit is Δω equal to",
+   "options": [
+    "R/2L",
+    "L/R",
+    "1/RC",
+    "R/L"
+   ],
+   "answer": 3,
+   "solution": [
+    "b/m with R for b and L for m."
+   ]
+  },
+  {
+   "id": "hm2t17q10",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "A charged capacitor is joined to R and L. The discharge does not oscillate if",
+   "options": [
+    "R ≥ √(LC)",
+    "R ≤ 2√(L/C)",
+    "R ≥ 2√(L/C)",
+    "R = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is b ≥ 2√(mk) in circuit letters."
+   ]
+  },
+  {
+   "id": "hm2t17q11",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "To move a radio from 600 kHz to 1200 kHz with the same coil, the capacitance must become",
+   "options": [
+    "a quarter",
+    "four times as large",
+    "twice as large",
+    "half"
+   ],
+   "answer": 0,
+   "solution": [
+    "C ∝ 1/f²."
+   ]
+  },
+  {
+   "id": "hm2t17q12",
+   "unit": "Unit 14",
+   "topic": 17,
+   "question": "Below resonance the current in a series RLC circuit is",
+   "options": [
+    "behind the voltage",
+    "ahead of the voltage",
+    "zero",
+    "in step with the voltage"
+   ],
+   "answer": 1,
+   "solution": [
+    "There 1/ωC is larger than ωL, so the capacitor decides."
    ]
   }
  ]
