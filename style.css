@@ -407,4 +407,6 @@ p .katex,li .katex,td .katex{font-size:1.05em}
 .sim.stm .dp-top{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sim.stm .dp-top .readouts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sim.stm .dp-drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;align-items:end}
+.stm-3d{position:relative}.stm-pair .stm-3d>canvas{touch-action:none;background:radial-gradient(circle at 40% 35%,#1c2744,#0a0f20)}.stm-3d.on>svg{position:absolute;inset:0;height:100%;background:none;pointer-events:none}
+.stm-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.stm-info{margin:0 0 8px;min-height:1.5em}.stm-info:empty{display:none}
 @media(max-width:600px){.sim.stm .dp-drops{grid-template-columns:minmax(0,1fr)}.sim.stm .dp-top{grid-template-columns:minmax(0,1fr)}.sim.stm .dp-top .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}
