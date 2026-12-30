@@ -14,18 +14,18 @@
     const { ui } = setup(el, o.title, o.note, o.ctrls, 4, 0, 0); el.classList.add('uv', 'stm', 'ndot'); const drops = el.querySelector('.dp-drops'); [...el.querySelectorAll('.dp-sliders label')].filter(n => n.querySelector('select')).forEach(n => drops.append(n));
     const mk = (t, c) => { const n = document.createElement(t); if (c) n.className = c; return n; }, pair = mk('div', 'stm-pair'), box = mk('div', 'stm-3d on'), gl = mk('canvas'), over = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), tools = mk('div', 'stm-bar'), steps = mk('div', 'stm-bar nd-steps'), say = mk('p', 'nd-say'), svg = ui.svg;
     say.setAttribute('aria-live', 'polite'); svg.before(steps, say, pair); over.setAttribute('viewBox', '0 0 600 440'); svg.setAttribute('viewBox', '0 0 600 440'); svg.style.aspectRatio = '600 / 440'; svg.classList.add('ladder'); box.append(gl, over); pair.append(box, svg); pair.after(tools);
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; let S3 = null, run = !calm, going = false, seen = true, last = 0, due = false, time = calm ? o.rest : 0, playB = null;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; const sw = o.sweep; let S3 = null, run = !calm && !sw, val = 0, going = false, seen = true, last = 0, due = false, time = calm ? o.rest : 0, playB = null;
     const set = (q, v) => { const n = el.querySelector(`[data-k="${q}"]`); if (String(n.value) === String(v)) return; n.value = v; ['input', 'change'].forEach(e => n.dispatchEvent(new Event(e, { bubbles: true }))); };
-    const sb = o.steps.map(([t, v]) => { const b = mk('button', 'btn ghost'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => { for (const q in v) set(q, v[q]); time = run ? 0 : o.rest; if (S3) S3.reset(); soon(); }); steps.append(b); return b; });
+    const sb = o.steps.map(([t, v]) => { const b = mk('button', 'btn ghost'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => { for (const q in v) set(q, v[q]); if (sw) run = false; time = run ? 0 : o.rest; if (S3) S3.reset(); soon(); }); steps.append(b); return b; });
     const monitor = () => { const p = ui.p, small = (svg.clientWidth || 520) < 420; svg.innerHTML = SB(P.SCREEN + o.monitor(p, small ? 16 : 13.5)); say.textContent = o.say(p); RO(ui, o.read(p)); for (const k in o.hide || {}) { const n = el.querySelector(`[data-k="${k}"]`).closest('label'); n.style.display = o.hide[k](p) ? 'none' : ''; } sb.forEach((b, i) => { const v = o.steps[i][1], on = Object.keys(v).every(x => String(p[x]) === String(v[x])); b.classList.toggle('ghost', !on); b.setAttribute('aria-pressed', on); }); };
     if (o.tap) svg.addEventListener('click', e => { const t = e.target.closest('[data-q]'); if (t) o.tap(t.dataset.q, set); });
     const paint = () => { monitor(); if (S3) { S3.draw(); go(); } else over.innerHTML = txt(300, 220, 'Loading the lab', DIM, 14); }, soon = () => { if (due) return; due = true; requestAnimationFrame(() => { due = false; if (el.isConnected && !dead) paint(); }); };
-    const go = () => { const m = o.moves(ui.p); if (playB) { playB.style.display = m ? '' : 'none'; playB.textContent = run ? '❚❚ Pause' : '▶ Play'; } if (run && m && !going) { going = true; last = performance.now(); requestAnimationFrame(tick); } };
-    const tick = t => { if (!run || !o.moves(ui.p) || !el.isConnected || !S3) { going = false; return; } if (seen) { time += Math.min(0.06, (t - last) / 1000); S3.draw(); } last = t; requestAnimationFrame(tick); };
+    const go = () => { const m = sw || o.moves(ui.p); if (playB) { playB.style.display = m ? '' : 'none'; playB.textContent = run ? '❚❚ Pause' : `▶ ${sw ? sw.label : 'Play'}`; } if (run && m && !going) { going = true; last = performance.now(); requestAnimationFrame(tick); } };
+    const tick = t => { if (!run || !(sw || o.moves(ui.p)) || !el.isConnected || !S3) { going = false; return; } if (seen) { const dt = Math.min(sw ? 0.2 : 0.06, (t - last) / 1000); time += dt; if (sw) { const n = el.querySelector(`[data-k="${sw.key}"]`), lo = +n.min, hi = +n.max, st = +n.step; val += dt * (hi - lo) / sw.secs; if (val >= hi) { val = hi; run = false; } set(sw.key, +(lo + Math.round((val - lo) / st) * st).toFixed(3)); soon(); } else S3.draw(); } last = t; requestAnimationFrame(tick); };
     const build = async () => {
-      const T = await window.loadThree(); if (!el.isConnected) return; const { R, sc, cam, G } = P.stage(T, gl); const W = new T.Group(); sc.add(W); const cloud = P.fog(T), v3 = (...a) => new T.Vector3(...a); G.add(cloud.mesh); cloud.mesh.visible = false; G.position.set(0.55, 0.12, 0);
-      const start = () => new T.Quaternion().setFromAxisAngle(v3(1, 0, 0), 0.1).multiply(new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), -0.3)); G.quaternion.copy(start()); let zoom = 1;
-      const pr = u => { const q = u.clone().project(cam); return [(q.x + 1) * 300, (1 - q.y) * 220]; }, ctx = { T, sc, G, W, cloud, v3, at: (x, y, z) => pr(G.localToWorld(v3(x, y, z))), on: (x, y, z) => pr(v3(x, y, z)) }, scene = o.scene(ctx);
+      const T = await window.loadThree(); if (!el.isConnected) return; const { R, sc, cam, G } = P.stage(T, gl); const W = new T.Group(); sc.add(W); const cloud = P.fog(T), v3 = (...a) => new T.Vector3(...a); G.add(cloud.mesh); cloud.mesh.visible = false; G.position.set(...(o.pos || [0.55, 0.12, 0]));
+      const start = () => new T.Quaternion().setFromAxisAngle(v3(1, 0, 0), (o.view || [0.1, -0.3])[0]).multiply(new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), (o.view || [0.1, -0.3])[1])); G.quaternion.copy(start()); let zoom = 1;
+      const running = () => run, pr = u => { const q = u.clone().project(cam); return [(q.x + 1) * 300, (1 - q.y) * 220]; }, ctx = { running, T, sc, G, W, cloud, v3, at: (x, y, z) => pr(G.localToWorld(v3(x, y, z))), on: (x, y, z) => pr(v3(x, y, z)) }, scene = o.scene(ctx);
       const rot = (ax, a) => G.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(ax, a)).normalize();
       S3 = {
         draw() {
@@ -37,7 +37,7 @@
       };
       gl.setAttribute('role', 'img'); gl.setAttribute('aria-label', o.aria);
       const button = (t, f, l, c = 'btn ghost') => { const b = mk('button', c); b.type = 'button'; b.textContent = t; if (l) b.setAttribute('aria-label', l); b.addEventListener('click', () => { f(); soon(); }); tools.append(b); return b; };
-      playB = button('▶ Play', () => { run = !run; }, '', 'btn'); button('+', () => S3.zoom(1.2), 'Move closer'); button('−', () => S3.zoom(1 / 1.2), 'Move away'); button('Reset view', () => S3.reset()); P.drag(gl, S3, soon, () => {});
+      playB = button('▶ Play', () => { run = !run; if (run && sw) { const n = el.querySelector(`[data-k="${sw.key}"]`); val = +n.value >= +n.max ? +n.min : +n.value; } }, '', 'btn'); button('+', () => S3.zoom(1.2), 'Move closer'); button('−', () => S3.zoom(1 / 1.2), 'Move away'); button('Reset view', () => S3.reset()); P.drag(gl, S3, soon, () => {});
       if (window.IntersectionObserver) new IntersectionObserver(q => { seen = q[q.length - 1].isIntersecting; }).observe(gl); paint();
     };
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); run = false; if (S3) { S3.dispose(); S3 = null; } return; } soon(); }); ro.observe(svg); }
@@ -64,6 +64,8 @@
   const wave = (x0, x1, y, c, up = true) => { let d = ''; for (let i = 0; i <= 60; i++) { const u = i / 60; d += `${i ? 'L' : 'M'}${(x0 + (x1 - x0) * u).toFixed(1)} ${(y - 8 * Math.sin(u * Math.PI * 8) * Math.sin(u * Math.PI)).toFixed(1)}`; } const s = x1 > x0 ? 1 : -1; return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.6"/><path d="M${x1 + 11 * s} ${y}l${-12 * s} -6v12z" fill="${c}"/>`; };
   const arrowV = (x, y0, y1, c, w = 3) => { const s = y1 < y0 ? -1 : 1; return `<path d="M${x} ${y0}V${y1 - 9 * s}" stroke="${c}" stroke-width="${w}"/><path d="M${x} ${y1}l-7 ${-12 * s}h14z" fill="${c}"/>`; };
   const ball2 = (x, y, r, c, t) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1.6"/><path d="M${x - r * 0.5} ${y}h${r}${t === '+' ? `M${x} ${y - r * 0.5}v${r}` : ''}" stroke="#fff" stroke-width="2"/>`;
+
+  window.LabPanel = { panel, std, clamp, ease, arrowV, K, D, B, GOLD };
 
   /* ---------- 1. Exciton ---------- */
   const XV = { crystal: 'Crystal only', absorb: 'Light goes in', pair: 'The pair (exciton)', emit: 'Light comes out' };

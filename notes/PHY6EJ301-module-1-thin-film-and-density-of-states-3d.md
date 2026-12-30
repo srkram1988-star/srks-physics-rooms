@@ -21,6 +21,8 @@ $$
 N=2\times\frac{1}{8}\times\frac{4}{3}\pi n^3=\frac{\pi}{3}\left(\frac{8mL^2E}{h^2}\right)^{3/2}
 $$
 
+**In the vacuum lab.** The balls now fill a corner of space. Press **Raise E** and drag the model to look at it from all sides.
+
 [[sim:kspace m=3]]
 
 Differentiate and divide by the volume L³:
@@ -56,6 +58,8 @@ $$
 $$
 
 It is exactly the film's value. **The corner of every step touches the 3D curve.** As t grows the steps become low and close together, and the staircase becomes the √E curve.
+
+**Grow a film yourself.** In the glass jar, atoms leave a hot source and settle on a cold disc. Press **Grow** and watch the monitor: the levels move closer together, and the blue staircase of the film melts into the gold curve of the solid.
 
 [[sim:filmdos]]
 
