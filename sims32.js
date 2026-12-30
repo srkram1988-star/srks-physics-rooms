@@ -40,10 +40,15 @@
       gl.setAttribute('role', 'img'); gl.setAttribute('aria-label', o.aria);
       const button = (t, f, l, c = 'btn ghost') => { const b = mk('button', c); b.type = 'button'; b.textContent = t; if (l) b.setAttribute('aria-label', l); b.addEventListener('click', () => { f(); soon(); }); tools.append(b); return b; };
       playB = button('▶ Play', () => { run = !run; if (run && sw) { const n = el.querySelector(`[data-k="${sw.key}"]`); val = +n.value >= +n.max ? +n.min : +n.value; } }, '', 'btn'); if (o.spin) turnB = button('', () => { turn = !turn; held = 0; wind(); }); button('+', () => S3.zoom(1.2), 'Move closer'); button('−', () => S3.zoom(1 / 1.2), 'Move away'); button('Reset view', () => S3.reset()); P.drag(gl, S3, soon, () => {});
-      if (window.IntersectionObserver) new IntersectionObserver(q => { seen = q[q.length - 1].isIntersecting; }).observe(gl); paint(); wind();
+      let lost = false; gl.addEventListener('webglcontextlost', () => { if (!S3 || dead) return; lost = true; if (seen) again(); });
+      // browsers keep only 8 to 16 3D pictures alive; one that was given up is made again when it comes into view
+      const again = () => { if (dead || !el.isConnected) return; dead = true; run = turn = false; eye.disconnect(); const s3 = S3, p = ui.p; S3 = null; s3.dispose(); el.innerHTML = ''; panel(el, { ...o, ctrls: o.ctrls.map(c => ({ ...c, value: p[c.key] })) }); };
+      const eye = window.IntersectionObserver ? new IntersectionObserver(q => { seen = q[q.length - 1].isIntersecting; if (seen && lost) again(); }) : { observe() {}, disconnect() {} }; eye.observe(gl); paint(); wind();
     };
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); run = turn = false; if (S3) { S3.dispose(); S3 = null; } return; } soon(); }); ro.observe(svg); }
-    ui.onChange(soon); paint(); build().catch(e => { console.warn('3D view not available, using the flat drawing.', e); S3 = null; flat(); });
+    const begin = () => build().catch(e => { console.warn('3D view not available, using the flat drawing.', e); S3 = null; flat(); }); ui.onChange(soon); paint();
+    // the 3D picture is made when the panel comes near the screen
+    if (window.IntersectionObserver) { const io = new IntersectionObserver(q => { if (q.some(v => v.isIntersecting)) { io.disconnect(); begin(); } }, { rootMargin: '500px' }); io.observe(box); } else begin();
   };
 
   /* ---------- things on the bench ---------- */

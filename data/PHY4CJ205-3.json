@@ -189,7 +189,7 @@
     },
     {
      "kind": "sim",
-     "type": "bohrnano",
+     "type": "bohrwave",
      "preset": {}
     },
     {

@@ -21,7 +21,7 @@ $$
 
 > **SRK's tip:** Radius goes as **n²/Z**, speed as **Z/n**, energy as **Z²/n²**. Learn these three and you can solve almost any one-electron problem from the hydrogen values.
 
-[[sim:bohrnano]]
+[[sim:bohrwave]]
 
 ## 2. Physical significance
 
