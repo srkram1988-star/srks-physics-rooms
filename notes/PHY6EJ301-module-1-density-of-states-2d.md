@@ -57,7 +57,7 @@ $$
 
 This is Eq. 3.4: a **staircase**, with steps of equal height at E₁, 4E₁, 9E₁, …
 
-Look at the shelves of the sheet in the panel. From E₀ to 4E₀ every shelf holds the same number of balls. From 4E₀ to 9E₀ every shelf holds twice as many, and above 9E₀ three times as many.
+Look at the shelves of the sheet in the panel. From E₀ to 4E₀ every shelf holds the same number of balls. From 4E₀ to 9E₀ every shelf holds twice as many, and above 9E₀ three times as many. Make the sheet thinner and the golden bars, where the sub-bands start, move up and apart.
 
 [[sim:dosdim m=2]]
 

@@ -22,6 +22,8 @@
     const paint = () => { monitor(); if (S3) { S3.draw(); go(); } else over.innerHTML = txt(300, 220, 'Loading the lab', DIM, 14); }, soon = () => { if (due) return; due = true; requestAnimationFrame(() => { due = false; if (el.isConnected && !dead) paint(); }); };
     const go = () => { const m = sw || o.moves(ui.p); if (playB) { playB.style.display = m ? '' : 'none'; playB.textContent = run ? '❚❚ Pause' : `▶ ${sw ? sw.label : 'Play'}`; } if (run && m && !going) { going = true; last = performance.now(); requestAnimationFrame(tick); } };
     const tick = t => { if (!run || !(sw || o.moves(ui.p)) || !el.isConnected || !S3) { going = false; return; } if (seen) { const dt = Math.min(sw ? 0.2 : 0.06, (t - last) / 1000); time += dt; if (sw) { const n = el.querySelector(`[data-k="${sw.key}"]`), lo = +n.min, hi = +n.max, st = +n.step; val += dt * (hi - lo) / sw.secs; if (val >= hi) { val = hi; run = false; } set(sw.key, +(lo + Math.round((val - lo) / st) * st).toFixed(3)); soon(); } else S3.draw(); } last = t; requestAnimationFrame(tick); };
+    // o.spin(p, s): turning speed of the model about its own upright axis, after s seconds; a button stops it
+    let turn = !!o.spin, turning = false, held = 0, ts = 0, tl = 0, turnB = null; const spin = t => { if (!turn || !el.isConnected || !S3) { turning = false; return; } const dt = Math.min(0.06, (t - tl) / 1000); tl = t; if (seen && t - held > 1200) { ts += dt; S3.yaw(dt * o.spin(ui.p, ts)); if (!going) S3.draw(); } requestAnimationFrame(spin); }, wind = () => { if (turnB) turnB.textContent = turn ? '❚❚ Stop turning' : '⟳ Turn'; if (turn && !turning && S3) { turning = true; tl = performance.now(); requestAnimationFrame(spin); } };
     const build = async () => {
       const T = await window.loadThree(); if (!el.isConnected) return; const { R, sc, cam, G } = P.stage(T, gl); const W = new T.Group(); sc.add(W); const cloud = P.fog(T), v3 = (...a) => new T.Vector3(...a); G.add(cloud.mesh); cloud.mesh.visible = false; G.position.set(...(o.pos || [0.55, 0.12, 0]));
       const start = () => new T.Quaternion().setFromAxisAngle(v3(1, 0, 0), (o.view || [0.1, -0.3])[0]).multiply(new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), (o.view || [0.1, -0.3])[1])); G.quaternion.copy(start()); let zoom = 1;
@@ -32,15 +34,15 @@
           const w = gl.clientWidth; if (!w) return; const h = Math.round(w * 440 / 600), z = R.getSize(new T.Vector2()), p = ui.p; R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); const bk = P.lab(T, R, sc.environment, o.bench(p)).sharp; if (gl._bk !== bk) { gl._bk = bk; gl.style.background = bk; } if (z.x !== w || z.y !== h) R.setSize(w, h, false);
           P.aim(cam); G.scale.setScalar(zoom); G.updateMatrixWorld(true); const tg = P.tagger(box); tg.dark = (t, u, c = '#27496d') => tg.tag(t, u[0], u[1], '#ffffff', c); tg.white = (t, u) => tg.tag(t, u[0], u[1]); const g = scene(p, time, tg); G.updateMatrixWorld(true); W.updateMatrixWorld(true); cloud.render(R, sc, cam); over.innerHTML = SB(g);
         },
-        rot, X: v3(1, 0, 0), Y: v3(0, 1, 0), zoom(f) { zoom = clamp(zoom * f, 0.6, 1.7); }, reset() { G.quaternion.copy(start()); zoom = 1; },
+        yaw(a) { G.quaternion.multiply(new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), a)).normalize(); }, rot(ax, a) { held = performance.now(); rot(ax, a); }, X: v3(1, 0, 0), Y: v3(0, 1, 0), zoom(f) { zoom = clamp(zoom * f, 0.6, 1.7); }, reset() { G.quaternion.copy(start()); zoom = 1; },
         dispose() { cloud.dispose(); sc.environment.dispose(); sc.traverse(m => { if (m.geometry) m.geometry.dispose(); }); R.dispose(); R.forceContextLoss(); },
       };
       gl.setAttribute('role', 'img'); gl.setAttribute('aria-label', o.aria);
       const button = (t, f, l, c = 'btn ghost') => { const b = mk('button', c); b.type = 'button'; b.textContent = t; if (l) b.setAttribute('aria-label', l); b.addEventListener('click', () => { f(); soon(); }); tools.append(b); return b; };
-      playB = button('▶ Play', () => { run = !run; if (run && sw) { const n = el.querySelector(`[data-k="${sw.key}"]`); val = +n.value >= +n.max ? +n.min : +n.value; } }, '', 'btn'); button('+', () => S3.zoom(1.2), 'Move closer'); button('−', () => S3.zoom(1 / 1.2), 'Move away'); button('Reset view', () => S3.reset()); P.drag(gl, S3, soon, () => {});
-      if (window.IntersectionObserver) new IntersectionObserver(q => { seen = q[q.length - 1].isIntersecting; }).observe(gl); paint();
+      playB = button('▶ Play', () => { run = !run; if (run && sw) { const n = el.querySelector(`[data-k="${sw.key}"]`); val = +n.value >= +n.max ? +n.min : +n.value; } }, '', 'btn'); if (o.spin) turnB = button('', () => { turn = !turn; held = 0; wind(); }); button('+', () => S3.zoom(1.2), 'Move closer'); button('−', () => S3.zoom(1 / 1.2), 'Move away'); button('Reset view', () => S3.reset()); P.drag(gl, S3, soon, () => {});
+      if (window.IntersectionObserver) new IntersectionObserver(q => { seen = q[q.length - 1].isIntersecting; }).observe(gl); paint(); wind();
     };
-    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); run = false; if (S3) { S3.dispose(); S3 = null; } return; } soon(); }); ro.observe(svg); }
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); run = turn = false; if (S3) { S3.dispose(); S3 = null; } return; } soon(); }); ro.observe(svg); }
     ui.onChange(soon); paint(); build().catch(e => { console.warn('3D view not available, using the flat drawing.', e); S3 = null; flat(); });
   };
 
