@@ -145,7 +145,7 @@
       RO(ui, [['E just outside, σ/ε₀', sn(sg / EPS0) + ' V/m'], ['E_other = average field', sn(sg / (2 * EPS0)) + ' V/m'], ['Pressure f = σ²/2ε₀', sn(f) + ' N/m² (Pa)'], [m === 'patch' ? 'Same as ε₀E²/2' : `Charge on the sphere, Q = 4πR²σ`, m === 'patch' ? sn(EPS0 * (sg / EPS0) ** 2 / 2) + ' Pa' : sn(Q) + ' C'], ['Force between hemispheres πR²σ²/2ε₀', sn(Math.PI * R * R * f) + ' N']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { t += dt; if (ui.p.m === 'hemi') paint(); });
+    loop(el, dt => { t += dt; paint(); }, { active: () => ui.p.m === 'hemi' });
   };
 
   /* ---------- 2.5.4 Capacitors ---------- */

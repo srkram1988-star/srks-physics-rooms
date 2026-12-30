@@ -21,11 +21,7 @@
     } };
   }
   const readouts = (ro, items) => { ro.innerHTML = items.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join(''); };
-  function loop(el, step) {
-    let last = null;
-    const f = now => { if (!el.isConnected) return; const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.05); last = now; step(dt); if (!still) requestAnimationFrame(f); };
-    requestAnimationFrame(f);
-  }
+  const loop = window.SimClock.loop;
   const redrawOnResize = (el, svg, draw) => { const ro = new ResizeObserver(draw); ro.observe(svg); draw(); };
 
   // Field lines of two point charges.

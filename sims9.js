@@ -379,7 +379,7 @@
     const up = () => { drag = null; ui.svg.style.cursor = 'grab'; };
     ui.svg.addEventListener('pointerup', up); ui.svg.addEventListener('pointercancel', up);
     ui.onChange(draw); draw();
-    if (!still) loop(el, dt => {
+    loop(el, dt => {
       const D = DIVF[ui.p.f], F = D.F;
       for (const q of P) {
         const v = F(...q.p); q.age += dt;
@@ -424,7 +424,7 @@
     };
     dragProbe(el, ui, draw);
     ui.onChange(draw); draw();
-    loop(el, dt => { ang += w * dt; if (!still) stepParticles(P, CURLF[ui.p.f].F, dt, spawnAny); paint(); });
+    loop(el, dt => { ang += w * dt; stepParticles(P, CURLF[ui.p.f].F, dt, spawnAny); paint(); });
   };
 
   /* 1.2.6 Product rule: d(fg) = f dg + g df, seen as the growth of a rectangle */

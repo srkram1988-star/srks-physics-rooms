@@ -445,7 +445,7 @@
     el.querySelector('button').addEventListener('click', async () => { try { await fetch(location.pathname, { cache: 'reload' }); } catch {} location.reload(); });
     refreshIfOld();
   };
-  const mountSims = root => root.querySelectorAll('.sim').forEach(el => !lazySkip(el) && (MOUNT()[el.dataset.type] || missingSim)(el, JSON.parse(el.dataset.preset)));
+  const mountSims = root => root.querySelectorAll('.sim').forEach(el => { if (lazySkip(el)) return; const f = MOUNT()[el.dataset.type] || missingSim; el._mount = () => f(el, JSON.parse(el.dataset.preset)); el._mount(); });
   const simBox = (type, preset) => `<div class="sim" data-type="${esc(type)}" data-preset='${esc(JSON.stringify(preset || {}))}'></div>`;
   const courseTitle = k => (modOf(k) || {}).c?.title || '';
   const simCard = s => `<a class="glass labcard" href="#sim-${s.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${s.pic || T.wave}</svg><h4>${esc(s.title)}</h4><small>${esc(courseTitle(s.k))}</small></a>`;

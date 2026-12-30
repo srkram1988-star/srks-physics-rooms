@@ -165,7 +165,7 @@
       RO(ui, [['Pieces', String(pcs.length)], ['Sum of k dq/𝓇', sn(Vs) + ' V'], [F, isFinite(exact) ? sn(exact) + ' V' : '∞ (P is on the line)'], ['Difference', isFinite(exact) ? f2(Math.abs(Vs - exact) / exact * 100, 2) + ' %' : '—'], ['This piece adds', sn(dV[k]) + ' V']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { const a = Math.floor(t * 2); t += dt; if (Math.floor(t * 2) !== a) paint(); });
+    loop(el, dt => { const a = Math.floor(t * 2); t += dt; if (Math.floor(t * 2) !== a) paint(); });
   };
 
   /* ---------- 2.3.5 Boundary conditions at a charged sheet ---------- */
