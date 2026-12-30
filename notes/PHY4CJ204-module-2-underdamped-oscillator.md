@@ -1,24 +1,51 @@
 ---
 title: "The Underdamped Oscillator"
-date: 2026-12-29
-order: 7
+date: 2026-12-30
+order: 8
 unit: 11
 ---
 
 Reference: Patrick Hamill, *Intermediate Dynamics*, 2nd edition, section 11.3. This note explains the ideas in my own words.
 
-## 1. The solution
+## 1. Derivation of the solution
 
-For γ < ω₀ the number under the root is negative. Write
+**Step 1.** For γ < ω₀ the number under the root in Eq. 11.13 is negative. Take out −1:
+
+$$
+\sqrt{\gamma^2-\omega_0^2}=\sqrt{(-1)(\omega_0^2-\gamma^2)}=i\omega_1
+$$
 
 $$
 \omega_1=\sqrt{\omega_0^2-\gamma^2}=\sqrt{\frac km-\frac{b^2}{4m^2}}
 $$
 
-The roots are p = −γ ± iω₁, and the general solution is
+ω₁ is a real number, and p = −γ ± iω₁.
+
+**Step 2.** Put the two values into Eq. 11.12:
 
 $$
-x=A\,e^{-\gamma t}\cos(\omega_1t+\theta)
+\begin{aligned}
+x&=C_1e^{(-\gamma+i\omega_1)t}+C_2e^{(-\gamma-i\omega_1)t}\\
+&=e^{-\gamma t}\left(C_1e^{i\omega_1t}+C_2e^{-i\omega_1t}\right)
+\end{aligned}
+$$
+
+**Step 3.** C₁ and C₂ are complex constants. Write them with two real constants A and θ:
+
+$$
+C_1=\tfrac12Ae^{i\theta},\qquad C_2=\tfrac12Ae^{-i\theta}\tag{11.14}
+$$
+
+This choice makes C₂ the conjugate of C₁, so x is real. Then
+
+$$
+x=e^{-\gamma t}\,\tfrac12A\left[e^{i(\omega_1t+\theta)}+e^{-i(\omega_1t+\theta)}\right]
+$$
+
+**Step 4.** The bracket is 2 cos(ω₁t + θ). So
+
+$$
+x(t)=A\,e^{-\gamma t}\cos(\omega_1t+\theta)\tag{11.15}
 $$
 
 It is a cosine whose amplitude gets smaller and smaller. The curves ±Ae^(−γt) are called the **envelope**.
@@ -43,17 +70,42 @@ Its logarithm δ = γP₁ is the **logarithmic decrement**. From two peaks and a
 
 > **SRK's tip:** The peaks of the curve do not touch the envelope exactly. They come a little earlier. For light damping you need not worry. The *ratio* of peaks is exact in any case.
 
-## 3. Start conditions
+## 3. Derivation: A and θ from the start
 
-For x = x₀ and v = v₀ at t = 0:
+Differentiate Eq. 11.15 with the product rule:
+
+$$
+\dot x=-Ae^{-\gamma t}\left[\gamma\cos(\omega_1t+\theta)+\omega_1\sin(\omega_1t+\theta)\right]
+$$
+
+At t = 0, with x(0) = x₀ and ẋ(0) = v₀:
+
+$$
+\begin{aligned}
+A\cos\theta&=x_0\\
+-A(\gamma\cos\theta+\omega_1\sin\theta)&=v_0
+\end{aligned}
+$$
+
+Put the first line into the second: −A sin θ = (v₀ + γx₀)/ω₁. Use cos(ω₁t + θ) = cos ω₁t cos θ − sin ω₁t sin θ:
 
 $$
 x=e^{-\gamma t}\left[x_0\cos\omega_1t+\frac{v_0+\gamma x_0}{\omega_1}\sin\omega_1t\right]
 $$
 
-Even when the mass is released from rest there is a sine term. Without it the starting velocity would be −γx₀, not zero.
+**Released from rest at x₀ = 1 (Problem 11.3):** A cos θ = 1 and tan θ = −γ/ω₁. So A = √(1 + γ²/ω₁²) = ω₀/ω₁. Even when the mass is released from rest there is a sine term. Without it the starting velocity would be −γx₀, not zero.
 
-## 4. How many oscillations?
+## 4. Derivation: the ratio of successive swings
+
+One period later the cosine has the same value, but the exponential has fallen:
+
+$$
+\frac{x(t+P_1)}{x(t)}=\frac{e^{-\gamma(t+P_1)}}{e^{-\gamma t}}=e^{-\gamma P_1},\qquad P_1=\frac{2\pi}{\omega_1}
+$$
+
+The time t has dropped out. So the ratio is the same for every pair of swings.
+
+## 5. How many oscillations?
 
 The amplitude falls to 1/e in the time 1/γ. In this time the number of oscillations is
 
@@ -61,7 +113,7 @@ $$
 N=\frac{1/\gamma}{2\pi/\omega_1}=\frac{\omega_1}{2\pi\gamma}
 $$
 
-## 5. Worked examples
+## 6. Worked examples
 
 ### Example A: Calicut April 2026 (Worked Example 11.3)
 
@@ -75,6 +127,6 @@ A mass of 0.25 kg swings with a period of 5.0 s, and each swing is half as large
 
 x = Ae^(−γt) cos(ωt + α) with x(0) = 0 and v(0) = v₀. cos α = 0, so α is an odd multiple of π/2. v(0) = −Aω sin α = v₀, so |A| = **v₀/ω**.
 
-## 6. Summary
+## 7. Summary
 
 > **Summary:** For γ < ω₀, x = Ae^(−γt) cos(ω₁t + θ) with ω₁ = √(ω₀² − γ²) < ω₀. The amplitude falls to 1/e in 1/γ, in N = ω₁/2πγ oscillations. Successive peaks have the constant ratio e^(−γP₁), which is used to measure γ.

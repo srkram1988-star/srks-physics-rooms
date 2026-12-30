@@ -1,7 +1,7 @@
 ---
 title: "Resonance"
-date: 2026-12-29
-order: 14
+date: 2026-12-30
+order: 15
 unit: 12
 ---
 
@@ -19,27 +19,58 @@ $$
 
 In the panel an engine shakes thirteen steel reeds. Each reed has its own natural frequency. Only the one that fits the engine swings widely. So the reeds tell us how fast the engine runs. Such meters were really used in power stations.
 
-## 2. Where exactly is the peak?
+## 2. Derivation: where exactly is the peak?
 
-A is largest where the expression under the root is smallest. Set its derivative with respect to ω_d² to zero: −2(ω₀² − ω_d²) + 4γ² = 0.
-
-$$
-\omega'=\sqrt{\omega_0^2-2\gamma^2},\qquad A_{max}=\frac{F_0}{2m\gamma\sqrt{\omega_0^2-\gamma^2}}
-$$
-
-We now have three frequencies. Keep them in order:
+Write the amplitude of Eq. 11.27 as A = F₀/√N, with
 
 $$
-\omega'=\sqrt{\omega_0^2-2\gamma^2}\;<\;\omega_1=\sqrt{\omega_0^2-\gamma^2}\;<\;\omega_0
+N=m^2(\omega_0^2-\omega_d^2)^2+\omega_d^2b^2
+$$
+
+A is largest where N is smallest. Differentiate N with respect to ω_d and set the result to zero:
+
+$$
+\frac{dN}{d\omega_d}=-4m^2\omega_d(\omega_0^2-\omega_d^2)+2\omega_db^2=0
+$$
+
+Divide by 2ω_d:
+
+$$
+\omega_0^2-\omega_d^2=\frac{b^2}{2m^2}\tag{11.28}
+$$
+
+The driving frequency with the largest amplitude is called the **resonant frequency** ω′:
+
+$$
+\omega'=\sqrt{\omega_0^2-\frac{b^2}{2m^2}}=\sqrt{\omega_0^2-2\gamma^2}
+$$
+
+**The largest amplitude.** Put ω₀² − ω′² = 2γ² and b = 2mγ into N:
+
+$$
+\begin{aligned}
+N&=m^2(4\gamma^4)+4m^2\gamma^2(\omega_0^2-2\gamma^2)\\
+&=4m^2\gamma^2(\omega_0^2-\gamma^2)
+\end{aligned}
+$$
+
+$$
+A_{max}=\frac{F_0}{2m\gamma\sqrt{\omega_0^2-\gamma^2}}=\frac{F_0}{b\,\omega_1}
+$$
+
+**Three frequencies.** ω′ is neither the frequency of the undamped oscillator nor that of the damped oscillator. Keep them in order:
+
+$$
+\sqrt{\omega_0^2-2\gamma^2}\;<\;\sqrt{\omega_0^2-\gamma^2}\;<\;\omega_0
 $$
 
 | what | frequency |
 |---|---|
-| free damped oscillation | ω₁ |
-| largest **amplitude** | ω′ |
+| free damped oscillation | ω₁ = √(ω₀² − γ²) |
+| largest **amplitude** | ω′ = √(ω₀² − 2γ²) |
 | largest **velocity and power**, and δ = 90° | ω₀ |
 
-For light damping all three are nearly the same. If γ > ω₀/√2 there is no peak at all. The amplitude only falls as ω_d grows.
+For light damping all three are nearly the same. If γ > ω₀/√2, ω′ would be imaginary: there is no peak at all. The amplitude only falls as ω_d grows.
 
 > **SRK's tip:** “The amplitude peaks a little **below** ω₀” is a common JRF statement (IIT-JAM 2016). “The power peaks **at** ω₀” is another. Both are right.
 

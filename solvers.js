@@ -5,9 +5,11 @@
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Plain-text formulas: a_b, a_{bc}, x^{…} and x^(…) become real subscripts and superscripts. Input must already be escaped.
-  const subsup = h => h.replace(/<[^>]*>|[^<]+/g, t => t[0] === '<' ? t : t
+  // ẋ, θ̈ and the like: the site font has no such letters, so the dots are drawn by CSS
+  const dots = h => h.replace(/ẋ/g, 'x\u0307').replace(/ẍ/g, 'x\u0308').replace(/ẏ/g, 'y\u0307').replace(/([a-zθξ])([\u0307\u0308])/g, (m, a, d) => `<span class="${d === '\u0307' ? 'dt1' : 'dt2'}${a === 'θ' || a === 'ξ' ? '' : ' dtl'}" aria-label="${a} ${d === '\u0307' ? 'dot' : 'double dot'}">${a}</span>`);
+  const subsup = h => dots(h.replace(/<[^>]*>|[^<]+/g, t => t[0] === '<' ? t : t
     .replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/\^\(([^()]+)\)/g, '<sup>$1</sup>').replace(/\^([½∞]|\p{L}(?![\p{L}\d]))/gu, '<sup>$1</sup>')
-    .replace(/([\p{L}*²∮∫Σ)⊥∥])_(?:\{([^{}]+)\}|(eff_min|eff|Th(?![a-z])|[0-3]D(?![a-z])|[A-Z]?[a-z]{2,}(?![A-Za-z_])|[A-Za-z0-9α-ω]))/gu, (m, a, b, c) => `${a}<sub>${(b || c).replace('_', ' ')}</sub>`));
+    .replace(/([\p{L}*²∮∫Σ)⊥∥])_(?:\{([^{}]+)\}|(eff_min|eff|Th(?![a-z])|[0-3]D(?![a-z])|[A-Z]?[a-z]{2,}(?![A-Za-z_])|[A-Za-z0-9α-ω]))/gu, (m, a, b, c) => `${a}<sub>${(b || c).replace('_', ' ')}</sub>`)));
   const rich = s => subsup(esc(s));
   function n(v, sig = 4) {   // pretty number: 3.14, 2.50 × 10⁻⁶
     if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '—';
@@ -1100,7 +1102,7 @@
         results: [['B above (mT)', `(${n(Ba[0])}, ${n(Ba[1])}, ${n(Ba[2])})`], ['Jump μ₀K', n(j) + ' mT']] };
     } };
   Object.entries({ wireforce: [1, 5], lorentzsolve: [2], cyclo: [2], hangloop: [3], currdens: [3], contin: [4], bsav: [5], bsource: [5, 8], amperecount: [6], divBcheck: [7], ampsolve: [8], emratio: [9], Asolve: [10], vecpot: [10], bcB: [11] }).forEach(([id, t]) => { if (S[id]) S[id].topic = t; });
-  window.SOLVERS = S; window.SolverKit = { n, subsup };
+  window.SOLVERS = S; window.SolverKit = { n, subsup, dots };
   const scrH = s => s.replace(/𝓇̂/g, '<span class="scr">r̂</span>').replace(/𝓇/g, '<span class="scr">r</span>');
   window.mountSolver = function (el, id) {
     const sv = S[id]; if (!sv) { el.textContent = 'Unknown solver'; return; }

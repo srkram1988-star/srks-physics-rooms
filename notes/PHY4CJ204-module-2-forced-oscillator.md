@@ -1,7 +1,7 @@
 ---
 title: "The Forced Harmonic Oscillator"
-date: 2026-12-29
-order: 10
+date: 2026-12-30
+order: 11
 unit: 12
 ---
 
@@ -23,7 +23,23 @@ Try this in the panel. A push of 10 N is small compared with the weight of the c
 
 **Physical significance.** The power given by a force is F times v. If F points along v all the time, every push adds energy. If the rhythm is wrong, F is sometimes along v and sometimes against it. Then the energy given in one swing is taken back in another.
 
-## 2. Two frequencies
+## 2. The equation of motion
+
+Three forces act along x: the spring −kx, the resistance −bẋ, and the driving force F(t). Newton's second law gives mẍ = −kx − bẋ + F(t), or
+
+$$
+m\ddot x+b\dot x+kx=F(t)\tag{11.17}
+$$
+
+**From the Lagrangian.** L = ½mẋ² − ½kx² knows only the spring. The other two forces stand on the right side of Lagrange's equation:
+
+$$
+\frac{d}{dt}\left(\frac{\partial L}{\partial\dot x}\right)-\frac{\partial L}{\partial x}=-b\dot x+F(t)
+$$
+
+The left side is mẍ + kx, so this is Eq. 11.17 again.
+
+## 3. Two frequencies
 
 Keep these apart:
 
@@ -32,26 +48,49 @@ Keep these apart:
 
 > **SRK's tip:** Most mistakes in this unit come from mixing ω₀ and ω_d. In the steady state the oscillator moves with the frequency of the **force**, ω_d, and not with its own.
 
-## 3. Inhomogeneous equations: Rule 3
+## 4. Inhomogeneous equations: Rule 3
 
-The right side is no longer zero, so the equation is **inhomogeneous**. The old trial e^(pt) alone is not enough. We need Rule 3:
+Write D for d/dt and D² for d²/dt². A linear homogeneous equation of order n then has the form
 
 $$
-x(t)=x_g(t)+x_p(t)
+a_nD^nx+a_{n-1}D^{n-1}x+\cdots+a_1Dx+a_0x=0
 $$
 
-- **x_p, a particular solution:** any one function that satisfies the full equation, with the force.
-- **x_g, the complementary function:** the general solution of the equation *without* the force. It carries the two constants C₁ and C₂.
+If there is a function f(t) on the right instead of zero, the equation is **inhomogeneous**. Eq. 11.17 is of this kind. The old trial e^(pt) alone is not enough.
 
-**Why it works.** Put x_g + x_p into the left side. The equation is linear, so x_g gives 0 and x_p gives F(t). Together they give F(t). And there are two free constants, as Rule 2 demands.
+**Rule 3.** The solution of an inhomogeneous equation is the sum of the general solution of the homogeneous equation and a particular solution of the inhomogeneous equation:
 
-## 4. What the two parts mean
+$$
+\displaystyle x(t)=x_g(t)+x_p(t)
+$$
+
+- **x_g, the complementary function:** the general solution *without* the force. It has two free constants.
+- **x_p, a particular solution:** any one function that satisfies the full equation.
+
+**Proof (Exercise 11.18).** By definition
+
+$$
+\begin{aligned}
+m\ddot x_g+b\dot x_g+kx_g&=0\\
+m\ddot x_p+b\dot x_p+kx_p&=F(t)
+\end{aligned}
+$$
+
+Add the two lines:
+
+$$
+m(\ddot x_g+\ddot x_p)+b(\dot x_g+\dot x_p)+k(x_g+x_p)=F(t)
+$$
+
+So x_g + x_p satisfies the full equation. It also has two free constants, as many as the order of the equation. So it is the general solution. ∎
+
+## 5. What the two parts mean
 
 x_g is the free motion, which we already know from Unit 11. With damping it always dies out. It is called the **transient**. x_p is kept up by the force and stays as long as the force acts. It is the **steady state**.
 
 Late on, the oscillator has forgotten how it was started. The start conditions are only in x_g, and x_g is gone.
 
-## 5. The steps, in this order
+## 6. The steps, in this order
 
 1. Solve the equation with F = 0. This gives x_g with C₁ and C₂.
 2. Find one x_p (next note).
@@ -60,7 +99,7 @@ Late on, the oscillator has forgotten how it was started. The start conditions a
 
 > **SRK's tip:** Do not fix C₁ and C₂ in step 1. The start conditions belong to the whole x = x_g + x_p, not to x_g alone.
 
-## 6. Worked example
+## 7. Worked example
 
 x″ + 4x = 8 with x(0) = 0 and v(0) = 0.
 
@@ -72,6 +111,6 @@ $$
 
 It oscillates between 0 and 4, about the new rest position 2. Fixing C₁ in step 1 would have given the wrong answer x = 2.
 
-## 7. Summary
+## 8. Summary
 
 > **Summary:** mx″ + bx′ + kx = F(t). The solution is x = x_g + x_p: the free motion (transient) and a particular solution (steady state). The constants are fixed last. A small force in step with the oscillator can build up a large motion.
