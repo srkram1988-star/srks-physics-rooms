@@ -174,7 +174,7 @@
       for (let k = 0; k < 40; k++) { const a = k / 40 * 2 * Math.PI, px = cx + R * Math.cos(a), py = R * Math.sin(a), [bx, by] = B(px, py), bt = bx * -Math.sin(a) + by * Math.cos(a); if (!isFinite(bt)) continue; const L = Math.max(-16, Math.min(16, bt * 8)); g += line(X(px), Y(py), X(px) - Math.sin(a) * L, Y(py) - Math.cos(a) * L, bt > 0 ? C.pos : C.neg, 2.5); }
       for (const w of Wr) if (w.I) g += `<circle cx="${X(w.x)}" cy="${Y(w.y)}" r="11" fill="#070b1a" stroke="${C.gold}" stroke-width="2"/>` + (w.I > 0 ? `<circle cx="${X(w.x)}" cy="${Y(w.y)}" r="3.5" fill="${C.gold}"/>` : line(X(w.x) - 5, Y(w.y) - 5, X(w.x) + 5, Y(w.y) + 5, C.gold, 2.5) + line(X(w.x) + 5, Y(w.y) - 5, X(w.x) - 5, Y(w.y) + 5, C.gold, 2.5));
       ui.svg.innerHTML = g;
-      const enc = Wr.filter(w => Math.hypot(w.x - cx, w.y) < R).reduce((s, w) => s + w.I, 0), on = Wr.some(w => Math.abs(Math.hypot(w.x - cx, w.y) - R) < 0.06);
+      const enc = Wr.filter(w => Math.hypot(w.x - cx, w.y) < R).reduce((s, w) => s + w.I, 0), on = Wr.some(w => w.I && Math.abs(Math.hypot(w.x - cx, w.y) - R) < 0.101);
       readouts(ui.ro, [['I enclosed', `${enc} A`], ['∮ B · dl (computed)', on ? 'a wire is on the loop' : `${f2(circ / (2 * Math.PI))} μ₀ A`], ['Ampère says', `μ₀ I_enc = ${enc} μ₀ A`]]);
     };
     ui.onChange(draw); draw();
@@ -212,7 +212,7 @@
       g += `<path d="M${x0} ${y}V60H260" fill="none" stroke="${C.ink}" stroke-width="1.5"/><path d="M${x1} ${y}V60H300" fill="none" stroke="${C.ink}" stroke-width="1.5"/>` + line(270, 48, 270, 72, C.ink, 2) + line(286, 54, 286, 66, C.ink, 4) + text(278, 38, 'driver cell', '#9aa4c7', 11);
       g += `<path d="M${x0} ${y}V120H200" fill="none" stroke="${C.sky}" stroke-width="1.5"/>` + line(208, 108, 208, 132, C.sky, 2) + line(220, 113, 220, 127, C.sky, 4) + text(214, 100, `test cell ${E.toFixed(2)} V`, C.sky, 11);
       g += `<path d="M220 120H330" fill="none" stroke="${C.sky}" stroke-width="1.5"/><circle cx="350" cy="120" r="20" fill="#070b1a" stroke="${C.sky}" stroke-width="2"/>${text(350, 107, 'G', C.sky, 11)}` + line(350, 128, 350 + 15 * Math.sin(defl * 1.2), 128 - 15 * Math.cos(defl * 1.2), Math.abs(diff) < 0.01 ? C.good : C.pos, 2.5);
-      g += `<path d="M370 120H${Math.max(390, xj + 0)}" fill="none" stroke="${C.sky}" stroke-width="1.5"/>` + `<path d="M${xj} 120V${y - 8}" stroke="${C.gold}" stroke-width="2"/><path d="M${xj - 7} ${y - 16}L${xj} ${y - 4}L${xj + 7} ${y - 16}Z" fill="${C.gold}"/>${text(xj, y - 22 - 0, 'J', C.gold)}`;
+      g += `<path d="M370 120H392V146H${xj}" fill="none" stroke="${C.sky}" stroke-width="1.5"/>` + `<path d="M${xj} 146V${y - 8}" stroke="${C.gold}" stroke-width="2"/><path d="M${xj - 7} ${y - 16}L${xj} ${y - 4}L${xj + 7} ${y - 16}Z" fill="${C.gold}"/>${text(xj + 13, y - 16, 'J', C.gold)}`;
       ui.svg.innerHTML = g;
       readouts(ui.ro, [['Drop across AJ', `${Vaj.toFixed(3)} V`], ['Galvanometer', Math.abs(diff) < 0.01 ? 'Zero: balanced' : diff > 0 ? 'Deflects right: move J towards A' : 'Deflects left: move J towards B'], ['Balance length', `${(E / V * 100).toFixed(1)} cm`], ['emf = (V/L) × balance length', `${E.toFixed(2)} V`]]);
     };
