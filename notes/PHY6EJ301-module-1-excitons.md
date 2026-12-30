@@ -15,6 +15,8 @@ Because the pair is bound, creating it needs slightly **less** energy than creat
 
 [[sim:exciton]]
 
+Follow the five steps above the picture: a photon goes in, the pair forms and circles, and light comes out again. In the last step the crystal is smaller than the pair would like to be. The monitor draws the crystal and the exciton to the same scale, and it compares the binding energy with the thermal energy. Section 4 explains why the walls then take over.
+
 ## 2. A hydrogen atom inside a crystal
 
 The Schrödinger equation of the pair is
