@@ -29,6 +29,8 @@ $$
 N=2\times\frac{1}{4}\times\pi n^2=\frac{\pi}{2}\cdot\frac{8mL^2E}{h^2}=\frac{4\pi mL^2}{h^2}\,E
 $$
 
+**In the clean room.** Every ball on the board is one allowed state, placed at its whole numbers n_x and n_y. The orange curve is the energy E. Press **Raise E** and the balls inside the curve turn blue. The monitor compares their number with the area of the quarter circle. The count stays a little below the formula, because the curve cuts through the squares at the edge. The difference matters less and less as n grows.
+
 [[sim:kspace m=2]]
 
 ## 2. The result
@@ -54,6 +56,8 @@ $$
 $$
 
 This is Eq. 3.4: a **staircase**, with steps of equal height at E₁, 4E₁, 9E₁, …
+
+Look at the shelves of the sheet in the panel. From E₀ to 4E₀ every shelf holds the same number of balls. From 4E₀ to 9E₀ every shelf holds twice as many, and above 9E₀ three times as many.
 
 [[sim:dosdim m=2]]
 

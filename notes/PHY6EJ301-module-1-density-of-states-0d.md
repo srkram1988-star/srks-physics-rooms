@@ -63,6 +63,8 @@ $$
 
 H is the step function: 0 below E_i, and 1 from E_i upwards.
 
+**In the laser room.** The rack beside the crystal works like the seats of a stadium. Each shelf is a small range of energy, and each ball is a place (a state) for an electron. For the dot most shelves are empty. Press **Fill** to raise the energy E, then choose the wire, the sheet and the bulk crystal and see how the shelves fill up.
+
 [[sim:dosdim m=0]]
 
 > **SRK's tip:** For a dot, do not look for a smooth curve. The DOS is a set of **sharp lines**, like the spectrum of an atom. This is why a quantum dot is called an *artificial atom*, and why its light has such a pure colour.
