@@ -60,6 +60,9 @@
 
   /* ---------- 3. Rutherford scattering orbits ---------- */
   const orb = (b, d) => { b = Math.max(b, 0.02); const c = d / 2 / b / b, B = Math.hypot(1 / b, c), f0 = Math.atan2(1 / b, c), rm = 1 / (B - c); return { th: 2 * Math.atan(d / 2 / b), rm, at: (r, s) => { const f = f0 + s * Math.acos(Math.max(-1, Math.min(1, (1 / r + c) / B))); return [-r * Math.cos(f), r * Math.sin(f)]; } }; };
+  // the flight past the nucleus against time. a = d/2 and e fix the hyperbola: r = a(e cosh F + 1), t = (a/v)(e sinh F + F), v is the speed far away.
+  // at(u): place after the part u of the time between r = Rm on the way in (u = 0) and r = Rm on the way out (u = 1); s is that time times v, in fm
+  const flight = (b, d, Rm) => { const a = d / 2, e = Math.hypot(1, Math.max(b, 0.02) / a), o = orb(b, d), F1 = Math.acosh(Math.max(1, (Rm / a - 1) / e)), T = a * (e * Math.sinh(F1) + F1); return { s: 2 * T, rm: a * (1 + e), at: u => { const w = Math.abs(2 * u - 1) * T / a; let lo = 0, hi = F1, F = F1 * Math.abs(2 * u - 1); for (let i = 0; i < 40; i++) { const g = e * Math.sinh(F) + F - w; if (g > 0) hi = F; else lo = F; let n = F - g / (e * Math.cosh(F) + 1); if (!(n >= lo && n <= hi)) n = (lo + hi) / 2; if (Math.abs(n - F) < 1e-13) break; F = n; } const r = a * (e * Math.cosh(F) + 1), p = b === 0 ? [-r, 0] : o.at(r, u < 0.5 ? -1 : 1); return { r, p, v: Math.sqrt(Math.max(0, 1 - d / r)) }; } }; };
   const track = (b, d, Rm, n = 70) => { const o = orb(b, d), P = []; for (let i = -n; i <= n; i++) { const w = i / n, r = o.rm + (Rm - o.rm) * w * w; P.push(o.at(r, Math.sign(w) || 1)); } return P; };
   const RB = { fan: 'Many impact parameters', ring: 'One ring of particles (3D cone)' };
   window.mountRuthOrbit = function (el, preset = {}) {
@@ -102,10 +105,10 @@
   window.mountClosest = function (el, preset = {}) {
     const { ui } = setup(el, 'Try it: how close does it come?',
       'Press Play. As the projectile comes nearer, kinetic energy (blue) turns into potential energy (pink). Their sum stays the same. For a head-on shot (b = 0) all of it is changed at the distance d, and the particle turns back. With b > 0 it stays farther away and always keeps some speed. Raise K for a light nucleus until the gold ball is touched: there the formula fails.',
-      [{ type: 'select', key: 'e', label: 'Target', value: preset.e || 'au', options: elOpt }, { type: 'select', key: 'p', label: 'Projectile', value: 'a', options: pjOpt }, { key: 'K', label: 'Kinetic energy K (MeV)', min: 2, max: 40, step: 0.5, value: 8 }, { key: 'b', label: 'Impact parameter b (fm)', min: 0, max: 40, step: 0.5, value: preset.b ?? 0 }, { key: 't', label: 'Position along the path', min: -1, max: 1, step: 0.01, value: 0 }], 3, 0, 0);
+      [{ type: 'select', key: 'e', label: 'Target', value: preset.e || 'au', options: elOpt }, { type: 'select', key: 'p', label: 'Projectile', value: 'a', options: pjOpt }, { key: 'K', label: 'Kinetic energy K (MeV)', min: 2, max: 40, step: 0.5, value: 8 }, { key: 'b', label: 'Impact parameter b (fm)', min: 0, max: 40, step: 0.5, value: preset.b ?? 0 }, { key: 't', label: 'Time (0 = closest)', min: -1, max: 1, step: 0.005, value: 0 }], 3, 0, 0);
     second(el);
     const paint = () => {
-      const { e, p, K, b, t } = ui.p, Z = EL[e][1], R = Rn(EL[e][2]), d = KE * PJ[p][1] * Z / K, o = orb(b, d), rm = b === 0 ? d : o.rm, W = 110, sc = 1.35, X = x => 150 + sc * x, Y = y => 215 - sc * y, r = rm + (W - rm) * t * t, U = K * d / r; let g = '';
+      const { e, p, K, b, t } = ui.p, Z = EL[e][1], R = Rn(EL[e][2]), d = KE * PJ[p][1] * Z / K, o = orb(b, d), rm = b === 0 ? d : o.rm, W = 110, sc = 1.35, X = x => 150 + sc * x, Y = y => 215 - sc * y, r = flight(b, d, W).at((t + 1) / 2).r, U = K * d / r; let g = '';
       const P = track(b, d, 150); g += `<clipPath id="clo"><rect x="4" y="24" width="300" height="350"/></clipPath><g clip-path="url(#clo)">` + `<polyline points="${P.map(([x, y]) => X(x).toFixed(1) + ',' + Y(y).toFixed(1)).join(' ')}" fill="none" stroke="rgba(56,189,248,.55)" stroke-width="2.2"/>` + `<circle cx="${X(0)}" cy="${Y(0)}" r="${sc * rm}" fill="none" stroke="${GOLD}" stroke-dasharray="5 4"/>` + dot(X(0), Y(0), GOLD, Math.max(3, sc * R)); const q = b === 0 ? [-r, 0] : o.at(r, Math.sign(t) || 1); g += ln(X(0), Y(0), X(q[0]), Y(q[1]), FAINT, 1.4) + dot(X(q[0]), Y(q[1]), SKY, 7) + '</g>' + txt(150, 388, `dashed circle: r_min = ${f2(rm, 1)} fm`, GOLD, 13);
       const G = gr(345, 50, 230, 240, 0, W, 0, 1.25); g += G.path(x => Math.min(1.25, d / Math.max(x, 0.1)), ROSE, 2.6) + ln(345, G.py(1), 575, G.py(1), INK, 1.6) + txt(572, G.py(1) - 7, 'total energy E = K', INK, 12, 'end') + G.frame('distance r (fm) →', 'energy ÷ K') + ticks(G, 290, [0, 25, 50, 75, 100]) + rect(345, 50, G.px(Math.min(W, R)) - 345, 240, 'rgba(253,230,138,.2)') + dot(G.px(r), G.py(Math.min(1.25, U / K)), ROSE, 7) + ln(G.px(r), G.py(U / K), G.px(r), G.py(1), SKY, 4) + ln(G.px(r), G.py(0), G.px(r), G.py(U / K), ROSE, 2, DASH);
       const wK = 230 * (1 - U / K); g += txt(345, 348, 'K', SKY, 12, 'start') + txt(575, 348, 'U', ROSE, 12, 'end') + rect(345, 354, wK, 18, SKY) + rect(345 + wK, 354, 230 - wK, 18, ROSE); ui.svg.innerHTML = SB(g);
@@ -251,6 +254,6 @@
     drag3D(ui, V, home, paint); player(el, ui, 't', 4, paint); ui.onChange(paint); paint();
   };
 
-  window.ModernAtoms = { EL, elOpt, PJ, pjOpt, Rn, dens, hue, lamU, region, SOL, orb, track, GMD, LN, SER, lamH, FG, NM, KE, RY, HC, RINF };
+  window.ModernAtoms = { flight, EL, elOpt, PJ, pjOpt, Rn, dens, hue, lamU, region, SOL, orb, track, GMD, LN, SER, lamH, FG, NM, KE, RY, HC, RINF };
   window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { atompack: window.mountAtomPack, thomson: window.mountThomson, ruthorbit: window.mountRuthOrbit, ruthtest: window.mountRuthTest, closest: window.mountClosest, linespec: window.mountLineSpec, hseries: window.mountHSeries, bohrfree: window.mountBohrFree, hlevels: window.mountHLevels, fhertz: window.mountFHertz, corresp: window.mountCorresp, redmass: window.mountRedMass });
 }

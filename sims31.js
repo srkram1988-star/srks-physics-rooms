@@ -56,8 +56,8 @@
     };
     svg.addEventListener('click', e => { const t = e.target.closest('[data-q]'); if (!t) return; const [a, c] = t.dataset.q.split(','); if (ui.p.vw === 'atoms') set('vw', 'open'); if (!sheet) set('ny', a); set('nz', c); });
     const paint = () => { monitor(); if (S3) { S3.draw(); go(); } else over.innerHTML = txt(300, 220, 'Loading the lab', DIM, 14); }, soon = () => { if (due) return; due = true; requestAnimationFrame(() => { due = false; if (el.isConnected) paint(); }); };
-    let playB = null; const moving = () => ui.p.vw === 'move' && (ui.p.kx || (sheet && ui.p.ky)), go = () => { if (playB) { playB.style.display = moving() ? '' : 'none'; playB.textContent = run ? '❚❚ Pause' : '▶ Play'; } if (run && moving() && !going) { going = true; last = performance.now(); requestAnimationFrame(tick); } };
-    const tick = t => { if (!run || !moving() || !el.isConnected || !S3) { going = false; return; } if (seen) { S3.step(Math.min(0.06, (t - last) / 1000)); S3.draw(); } last = t; requestAnimationFrame(tick); };
+    let playB = null, stepB = null, slowB = null, slow = 1; const moving = () => ui.p.vw === 'move' && (ui.p.kx || (sheet && ui.p.ky)), go = () => { if (playB) { playB.style.display = moving() ? '' : 'none'; playB.textContent = run ? '❚❚ Pause' : '▶ Play'; if (slowB) stepB.style.display = slowB.style.display = playB.style.display; } if (run && moving() && !going) { going = true; last = performance.now(); requestAnimationFrame(tick); } };
+    const tick = t => { if (!run || !moving() || !el.isConnected || !S3) { going = false; return; } if (seen) { S3.step(Math.min(0.06, (t - last) / 1000) * slow); S3.draw(); } last = t; requestAnimationFrame(tick); };
 
     const build = async () => {
       const T = await window.loadThree(); if (!el.isConnected) return; const { R, sc, cam, G } = P.stage(T, gl); gl.style.background = P.lab(T, R, sc.environment).sharp; const cloud = P.fog(T), edge = P.edges(T, G), v3 = (...a) => new T.Vector3(...a), hold = new T.Group(); G.add(cloud.mesh, hold); const crystal = P.lattice(T, hold);
@@ -84,7 +84,7 @@
       };
       gl.setAttribute('role', 'img'); gl.setAttribute('aria-label', `Laboratory bench with an enlarged model of the ${sheet ? 'nanosheet' : 'nanowire, rod or belt'}: the crystal and the probability cloud of the electron`);
       const button = (t, f, l, c = 'btn ghost') => { const b = mk('button', c); b.type = 'button'; b.textContent = t; if (l) b.setAttribute('aria-label', l); b.addEventListener('click', () => { f(); soon(); }); tools.append(b); return b; };
-      playB = button('▶ Play', () => { run = !run; }, '', 'btn'); button('+', () => S3.zoom(1.2), 'Move closer'); button('−', () => S3.zoom(1 / 1.2), 'Move away'); button('Reset view', () => S3.reset()); P.drag(gl, S3, soon, () => {});
+      playB = button('▶ Play', () => { run = !run; }, '', 'btn'); stepB = button('Step', () => { run = false; S3.step(0.04); }, 'Pause and move on by a small step'); slowB = button('Slow motion', () => { slow = slow === 1 ? 0.25 : 1; slowB.classList.toggle('ghost', slow === 1); slowB.setAttribute('aria-pressed', slow !== 1); }); slowB.setAttribute('aria-pressed', false); button('+', () => S3.zoom(1.2), 'Move closer'); button('−', () => S3.zoom(1 / 1.2), 'Move away'); button('Reset view', () => S3.reset()); P.drag(gl, S3, soon, () => {});
       if (window.IntersectionObserver) new IntersectionObserver(q => { seen = q[q.length - 1].isIntersecting; }).observe(gl); paint();
     };
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); run = false; if (S3) { S3.dispose(); S3 = null; } return; } soon(); }); ro.observe(svg); }
