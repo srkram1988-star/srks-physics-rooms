@@ -54,6 +54,7 @@
   };
 
   /* ---------- 5.1.2 Lorentz force: cyclotron, helix, cycloid, velocity selector ---------- */
+  const lerp3 = (a, b, u) => a.map((c, i) => c + (b[i] - c) * u);
   const LZ = { circle: 'Circle: v perpendicular to B (Ex. 5.1)', helix: 'Helix: v at an angle to B', cycloid: 'Cycloid: released at rest in crossed E and B (Ex. 5.2)', select: 'Velocity selector: E and B crossed (Prob. 5.3)' };
   window.mountLorentz3D = function (el, preset = {}) {
     const { ui, V, home } = setup(el, 'Try it: a proton in a magnetic field',
@@ -63,7 +64,7 @@
        { key: 'v', label: 'Speed v (10⁵ m/s)', min: 1, max: 10, step: 0.5, value: 5 },
        { key: 'a', label: 'Angle of v to B, helix (°)', min: 5, max: 90, step: 5, value: 60 },
        { key: 'E', label: 'E (kV/m), cycloid and selector', min: 5, max: 100, step: 5, value: 50 }], 5, -35, 25);
-    let t = 0, key = '', path = [], bx = 1;
+    let f = 0, key = '', path = [], vels = [], bx = 1; const RATE = 2.5e-7; // one second on the screen is 250 ns
     const build = () => {
       const m = ui.p.m, B = ui.p.B, v0 = ui.p.v * 1e5, E = ui.p.E * 1e3, w = QP * B / MP, T = 2 * Math.PI / w, n = 1600;
       let Bv, Ev, x = [0, 0, 0], v;
@@ -72,32 +73,33 @@
       else if (m === 'cycloid') { Bv = [B, 0, 0]; Ev = [0, 0, E]; v = [0, 0, 0]; }
       else { Bv = [B, 0, 0]; Ev = [0, 0, E]; v = [0, v0, 0]; }
       const tot = m === 'circle' ? T : m === 'helix' ? 3 * T : m === 'cycloid' ? 3 * T : 1.2 * T, dt = tot / n;
-      const P = [x.slice()];
-      for (let i = 0; i < n; i++) {   // Boris push: exact speed conservation in a pure magnetic field
-        const qm = QP / MP * dt / 2, vm = add(v, mul(Ev, qm)), tt = mul(Bv, qm), s = mul(tt, 2 / (1 + dotp(tt, tt)));
-        const vp = add(vm, cross(vm, tt)), vq = add(vm, cross(vp, s)); v = add(vq, mul(Ev, qm)); x = add(x, mul(v, dt)); P.push(x.slice());
+      const P = [x.slice()], acc = u => mul(add(Ev, cross(u, Bv)), QP / MP); vels = [v.slice()];
+      for (let i = 0; i < n; i++) {   // fourth-order Runge-Kutta method
+        const a1 = acc(v), v2 = add(v, mul(a1, dt / 2)), a2 = acc(v2), v3 = add(v, mul(a2, dt / 2)), a3 = acc(v3), v4 = add(v, mul(a3, dt)), a4 = acc(v4);
+        x = add(x, mul(add(add(v, v4), mul(add(v2, v3), 2)), dt / 6)); v = add(v, mul(add(add(a1, a4), mul(add(a2, a3), 2)), dt / 6)); P.push(x.slice()); vels.push(v.slice());
       }
       let mx = 1e-9; P.forEach(p => { mx = Math.max(mx, ...p.map(Math.abs)); });
       const c = P.reduce((a, p) => add(a, p), [0, 0, 0]).map(q => q / P.length);
       bx = 1.6 / mx; path = P.map(p => mul(m === 'circle' || m === 'helix' ? sub(p, [c[0], c[1], 0]) : sub(p, c), bx));
-      return { w, T, Bv, Ev, v0, E, B, R: MP * (m === 'helix' ? v0 * Math.sin(ui.p.a * RAD) : v0) / (QP * B) };
+      return { w, T, tot, px: 85 * bx / 100, vm: Math.max(...vels.map(norm)), Bv, Ev, v0, E, B, R: MP * (m === 'helix' ? v0 * Math.sin(ui.p.a * RAD) : v0) / (QP * B) };
     };
     let info = build();
     const paint = () => {
-      const k = JSON.stringify(ui.p); if (k !== key) { key = k; info = build(); t = 0; }
-      const m = ui.p.m, Pj = makeProj(V, 85), n = path.length - 1, i = Math.min(n, Math.floor((t / 6 % 1) * n));
+      const k = JSON.stringify(ui.p); if (k !== key) { key = k; info = build(); }
+      const m = ui.p.m, Pj = makeProj(V, 85), n = path.length - 1, at = f * n, i = Math.min(n - 1, Math.floor(at));
       let g = axes(Pj, 2.1);
       const bd = unit(info.Bv); for (const o of [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]]) { const base = m === 'cycloid' || m === 'select' ? [0, o[0], o[1]] : [o[0], o[1], 0]; g += vec(Pj, sub(base, mul(bd, 0.5)), mul(bd, 1), 'rgba(56,189,248,.5)', '', 1.6); }
       g += lab(Pj, m === 'cycloid' || m === 'select' ? [1.2, 1.6, 1.6] : [1.6, 1.6, 0.9], 'B', C.sky, 14);
       if (m === 'cycloid' || m === 'select') { g += vec(Pj, [0, -1.8, -0.6], [0, 0, 1.2], C.gold, 'E', 2.4) + vec(Pj, [0, 1.8, -0.6], [0, 0, 1.2], C.gold, '', 2.4); }
       g += `<polyline points="${path.map(p => Pj(...p)).map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="rgba(167,139,250,.35)" stroke-width="1.4"/>`;
-      g += `<polyline points="${path.slice(0, i + 1).map(p => Pj(...p)).map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="${VIO}" stroke-width="2.4"/>`;
-      const p = path[i], q = path[Math.min(n, i + 1)], vel = unit(sub(q, p)), Fm = unit(cross(vel, bd));
-      g += vec(Pj, p, mul(vel, 0.45), GREEN, 'v', 2.6);
-      if (m !== 'select' || true) g += vec(Pj, p, mul(Fm, 0.4), ROSE, 'qv × B', 2.6);
+      g += `<polyline points="${path.slice(0, i + 1).concat([lerp3(path[i], path[i + 1], at - i)]).map(p => Pj(...p)).map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="${VIO}" stroke-width="2.4"/>`;
+      const p = lerp3(path[i], path[i + 1], at - i), vn = lerp3(vels[i], vels[i + 1], at - i), kF = 0.55 / (info.vm * info.B);
+      if (norm(vn) > 0.02 * info.vm) g += vec(Pj, p, mul(vn, 0.7 / info.vm), GREEN, 'v', 2.6);
+      if (norm(vn) > 0.02 * info.vm) g += vec(Pj, p, mul(cross(vn, info.Bv), kF), ROSE, 'qv × B', 2.6);
+      if (norm(info.Ev)) g += vec(Pj, p, mul(info.Ev, kF), C.gold, 'qE', 2.6);
       const s = Pj(...p); g += `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="8" fill="#f87171" stroke="#070b1a" stroke-width="1.5"/>` + txt(s[0], s[1] + 4, '+', '#070b1a', 12);
       g += legend([[VIO, 'Path of the proton', 'line'], [GREEN, 'Velocity v', 'arrow'], [ROSE, 'Magnetic force (⊥ v)', 'arrow'], [C.sky, 'B', 'arrow']], 8, 8, 200);
-      g += txt(VW - 12, 20, HINT, '#9aa4c7', 12, 'end');
+      g += txt(VW - 12, 20, HINT, '#9aa4c7', 12, 'end') + txt(12, VH - 12, `1 cm = ${sn(info.px)} px. One second on the screen is 250 ns. Forces share one scale.`, '#9aa4c7', 12, 'start');
       ui.svg.innerHTML = SCS(g);
       const ke = 0.5 * MP * info.v0 ** 2;
       RO(ui, m === 'circle' || m === 'helix'
@@ -107,7 +109,7 @@
           : [['Speed that goes straight, E/B', sn(info.E / info.B) + ' m/s'], ['This proton’s speed', sn(info.v0) + ' m/s'], ['Result', Math.abs(info.v0 - info.E / info.B) < 0.02 * info.v0 ? 'goes straight: forces balance' : info.v0 > info.E / info.B ? 'too fast: magnetic force wins' : 'too slow: electric force wins'], ['Electric force qE', sn(QP * info.E) + ' N'], ['Magnetic force qvB', sn(QP * info.v0 * info.B) + ' N']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    loop(el, dt => { t += dt; paint(); });
+    loop(el, dt => { f += dt * RATE / info.tot; if (f >= 1) f = ui.p.m === 'circle' ? f % 1 : 0; paint(); });
   };
 
   /* ---------- 5.1.3 Line, surface and volume currents ---------- */
@@ -119,29 +121,29 @@
        { key: 'n', label: 'Charge density λ (μC/m), σ (μC/m²), ρ (C/m³) or k', min: 1, max: 10, step: 0.5, value: 4 },
        { key: 'v', label: 'Drift speed v (mm/s)', min: 1, max: 10, step: 0.5, value: 3 },
        { key: 'a', label: 'Width or radius a (mm)', min: 1, max: 5, step: 0.5, value: 2 }], 4, -30, 22);
-    let t = 0;
+    let way = 0; // distance gone, as a part of the length shown, for a speed of 1
     const seeds = Array.from({ length: 90 }, (_, i) => [((i * 0.6180339) % 1), ((i * 0.7548776) % 1), ((i * 0.5698403) % 1)]);
     const paint = () => {
       const m = ui.p.m, n = ui.p.n, v = ui.p.v, a = ui.p.a, Pj = makeProj(V, 80), L = 1.8, ra = 0.25 + a * 0.12;
       let g = '';
-      const flow = (pos, speed) => { const z = ((pos + t * 0.12 * speed) % 1) * 2 * L - L; return z; };
+      const flow = (pos, speed) => { const z = ((pos + way * speed) % 1) * 2 * L - L; return z; };
       if (m === 'line') {
         g += seg(Pj, [0, 0, -L], [0, 0, L], 'rgba(203,213,225,.5)', 6);
-        seeds.slice(0, 30).forEach(s => { const z = flow(s[0], v); g += dot(...Pj(0, 0, z).slice(0, 2), '#f87171', 4); });
+        seeds.slice(0, 30).forEach(s => { const z = flow(s[0], 1); g += dot(...Pj(0, 0, z).slice(0, 2), '#f87171', 4); });
         g += crv(Pj, u => [0.2 * Math.cos(u * 2 * Math.PI), 0.2 * Math.sin(u * 2 * Math.PI), 0], 30, C.gold, 2.4) + lab(Pj, [0.35, 0, 0], 'P', C.gold, 13);
       } else if (m === 'surface') {
         g += poly([[-1.2, 0, -L], [1.2, 0, -L], [1.2, 0, L], [-1.2, 0, L]].map(p => Pj(...p)), 'rgba(148,163,184,.15)', 'rgba(203,213,225,.4)');
-        seeds.forEach(s => { const z = flow(s[0], v); g += dot(...Pj(-1.15 + 2.3 * s[1], 0, z).slice(0, 2), '#f87171', 3); });
+        seeds.forEach(s => { const z = flow(s[0], 1); g += dot(...Pj(-1.15 + 2.3 * s[1], 0, z).slice(0, 2), '#f87171', 3); });
         g += seg(Pj, [-ra, 0, 0], [ra, 0, 0], C.gold, 4) + lab(Pj, [0, 0, -0.18], 'dl⊥', C.gold, 13);
       } else {
         for (let k = 0; k < 12; k++) { const ph = k * 30 * RAD; g += seg(Pj, [ra * Math.cos(ph), ra * Math.sin(ph), -L], [ra * Math.cos(ph), ra * Math.sin(ph), L], 'rgba(203,213,225,.18)', 1); }
         [-L, L].forEach(z => { g += crv(Pj, u => [ra * Math.cos(u * 2 * Math.PI), ra * Math.sin(u * 2 * Math.PI), z], 40, 'rgba(203,213,225,.45)', 1.4); });
         if (m === 'ks') for (let r = 1; r <= 5; r++) { const s = ra * r / 5; g += crv(Pj, u => [s * Math.cos(u * 2 * Math.PI), s * Math.sin(u * 2 * Math.PI), 0], 40, `rgba(253,230,138,${0.15 + 0.15 * r})`, 1 + r * 0.5); }
         else g += poly(Array.from({ length: 40 }, (_, i) => Pj(ra * Math.cos(i * 9 * RAD), ra * Math.sin(i * 9 * RAD), 0)), 'rgba(253,230,138,.25)', C.gold, 2);
-        seeds.forEach(s => { const r = ra * Math.sqrt(s[1]), ph = s[2] * 2 * Math.PI, sp = m === 'ks' ? v * 2 * r / ra : v, z = flow(s[0], sp); g += dot(...Pj(r * Math.cos(ph), r * Math.sin(ph), z).slice(0, 2), '#f87171', 3); });
+        seeds.forEach(s => { const r = ra * Math.sqrt(s[1]), ph = s[2] * 2 * Math.PI, sp = m === 'ks' ? 2 * r / ra : 1, z = flow(s[0], sp); g += dot(...Pj(r * Math.cos(ph), r * Math.sin(ph), z).slice(0, 2), '#f87171', 3); });
         g += lab(Pj, [ra + 0.2, 0, 0], 'da⊥', C.gold, 13);
       }
-      g += vec(Pj, [m === 'line' ? 0.5 : 1.5, 0, -0.6], [0, 0, 1.2], C.gold, m === 'line' ? 'I' : m === 'surface' ? 'K' : 'J', 3);
+      g += vec(Pj, [m === 'line' ? 0.5 : 1.5, 0, -0.6], [0, 0, 1.2], C.gold, m === 'line' ? 'I' : m === 'surface' ? 'K' : 'J', 3) + txt(12, VH - 12, 'Along the flow, 1 mm = 29 px; the dots move at the true speed.', '#9aa4c7', 12, 'start');
       g += txt(VW - 12, 20, HINT, '#9aa4c7', 12, 'end');
       ui.svg.innerHTML = SCS(g);
       const vv = v * 1e-3, aa = a * 1e-3;
@@ -151,7 +153,7 @@
       else { const k = n * 1e6; RO(ui, [['J = ks, with k', sn(k) + ' A/m³'], ['J at the surface, ka', sn(k * aa) + ' A/m²'], ['I = ∫J da = 2πka³/3', sn(2 * Math.PI * k * aa ** 3 / 3) + ' A'], ['Uniform J with the same I', sn(2 * k * aa / 3) + ' A/m²'], ['Where is J largest?', 'at the surface, s = a']]); }
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    loop(el, dt => { t += dt; paint(); });
+    loop(el, dt => { way += dt * ui.p.v * 0.1; paint(); });
   };
 
   /* ---------- 5.2.1 Steady currents and charge conservation ---------- */
@@ -163,14 +165,14 @@
        { key: 'I', label: 'Current in, I (A)', min: 0, max: 10, step: 0.5, value: 5 },
        { key: 'I1', label: 'Current out, branch 1 (A)', min: 0, max: 10, step: 0.5, value: 5 },
        { key: 'I2', label: 'Current out, branch 2 (A)', min: 0, max: 10, step: 0.5, value: 0 }], 4, -30, 20);
-    let t = 0, Q = 0, key = '';
+    let Q = 0, key = ''; const way = [0, 0, 0];
     const seeds = Array.from({ length: 14 }, (_, i) => i / 14);
     const paint = () => {
       const k = JSON.stringify(ui.p); if (k !== key) { key = k; Q = 0; }
       const m = ui.p.m, Iin = ui.p.I, I1 = ui.p.I1, I2 = m === 'split' ? ui.p.I2 : 0, net = Iin - I1 - I2, Pj = makeProj(V, 80);
       const legs = [[[-2, 0, 0], [0, 0, 0], Iin], [[0, 0, 0], m === 'split' ? [1.6, 1, 0] : [2, 0, 0], I1], ...(m === 'split' ? [[[0, 0, 0], [1.6, -1, 0], I2]] : [])];
       let g = plane(Pj);
-      legs.forEach(([a, b, I]) => { g += seg(Pj, a, b, 'rgba(203,213,225,.45)', 6); seeds.forEach(s => { const u = (s + t * 0.08 * I) % 1, p = add(a, mul(sub(b, a), u)); if (I > 0) g += dot(...Pj(...p).slice(0, 2), '#f87171', 3.5); }); g += vec(Pj, add(a, mul(sub(b, a), 0.4)), mul(unit(sub(b, a)), 0.4), C.gold, sn(I) + ' A', 2.4); });
+      legs.forEach(([a, b, I], j) => { g += seg(Pj, a, b, 'rgba(203,213,225,.45)', 6); seeds.forEach(s => { const u = (s + way[j]) % 1, p = add(a, mul(sub(b, a), u)); if (I > 0) g += dot(...Pj(...p).slice(0, 2), '#f87171', 3.5); }); g += vec(Pj, add(a, mul(sub(b, a), 0.4)), mul(unit(sub(b, a)), 0.4), C.gold, sn(I) + ' A', 2.4); });
       const glow = Math.min(60, 10 + Math.abs(Q) * 4), s = Pj(0, 0, 0), col = Q >= 0 ? '248,113,113' : '56,189,248';
       g += `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="${glow.toFixed(1)}" fill="rgba(${col},${Math.min(0.6, 0.1 + Math.abs(Q) * 0.05)})"/>` + dot(s[0], s[1], '#e8ecff', 6);
       g += txt(VW - 12, 20, HINT, '#9aa4c7', 12, 'end');
@@ -179,7 +181,7 @@
       return net;
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    loop(el, dt => { t += dt; Q += dt * (ui.p.I - ui.p.I1 - (ui.p.m === 'split' ? ui.p.I2 : 0)); paint(); });
+    loop(el, dt => { [ui.p.I, ui.p.I1, ui.p.I2].forEach((I, j) => { way[j] += dt * 0.08 * I; }); Q += dt * (ui.p.I - ui.p.I1 - (ui.p.m === 'split' ? ui.p.I2 : 0)); paint(); });
   };
 
   /* ---------- 5.2.2 The Biot–Savart law ---------- */

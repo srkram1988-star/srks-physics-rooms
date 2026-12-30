@@ -99,7 +99,7 @@
 
   // Photoelectric effect.
   window.mountPhoto = function (el, preset = {}) {
-    const ui = shell(el, 'Try it: shine light on a metal', 'Each photon carries hf. Below the threshold frequency, no electrons come out however bright the light is.',
+    const ui = shell(el, 'Try it: shine light on a metal', 'Each photon carries hf. Below the threshold frequency, no electrons come out however bright the light is. The electrons shown are the fastest ones: 150 px/s stands for 593 km/s (1 eV).',
       [{ key: 'f', label: 'Light frequency (× 10¹⁴ Hz)', min: 3, max: 15, step: 0.1, value: preset.f ?? 7 },
        { key: 'I', label: 'Brightness (photons per moment)', min: 1, max: 10, step: 1, value: preset.I ?? 5 },
        { key: 'phi', label: 'Metal', type: 'select', value: preset.phi ?? 2.28, options: [[2.28, 'Sodium (φ = 2.28 eV)'], [4.3, 'Zinc (φ = 4.3 eV)'], [4.7, 'Copper (φ = 4.7 eV)']] }], 230);
@@ -113,7 +113,7 @@
       while (acc > 1) { acc--; ph.push({ x: 20, y: 30 + Math.random() * 60 }); }
       const plate = W * 0.45;
       ph.forEach(p => { p.x += dt * 260; p.y += dt * 120; });
-      ph = ph.filter(p => { if (p.y > 150 || p.x > plate) { if (K > 0) el2.push({ x: plate - 4 + Math.random() * 8, y: 160, v: 60 + 120 * Math.sqrt(K) }); return false; } return true; });
+      ph = ph.filter(p => { if (p.y > 150 || p.x > plate) { if (K > 0) el2.push({ x: plate - 4 + Math.random() * 8, y: 160, v: 150 * Math.sqrt(K) }); return false; } return true; });
       el2.forEach(e => { e.x += dt * e.v; e.y -= dt * e.v * 0.25; });
       el2 = el2.filter(e => e.x < W);
       let g = `<rect x="${plate - 60}" y="160" width="140" height="18" fill="#94a3b8"/><text x="${plate + 10}" y="198" text-anchor="middle" fill="${C.ink}" font-size="12">metal plate</text>`;

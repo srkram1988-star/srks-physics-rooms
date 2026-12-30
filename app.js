@@ -278,7 +278,7 @@
       blurb: 'Move a charge in and out of a spherical Gaussian surface and watch the computed flux.', tries: ['Keep the charge inside and change R: the flux stays the same.', 'Turn on q₂ outside: the field on the surface changes, but the flux does not.'] },
     { id: 'potential', title: 'Potential and equipotentials', type: 'potential', preset: { q1: 2, q2: -1, px: 0, py: 1 }, k: 'PHY4CJ203-1', lesson: 2, pic: T.pot,
       blurb: 'The potential of two charges as a colour map, with equipotentials and E = −∇V at a probe.', tries: ['Move the probe along an equipotential: the arrow stays at right angles to it.', 'Make the charges equal and opposite: the zero-potential line is the perpendicular bisector.'] },
-    { id: 'lorentz', title: 'Lorentz force and cyclotron motion', type: 'lorentz', preset: { B: 1, E: 0, v: 1, q: 1 }, k: 'PHY4CJ203-2', lesson: 0, pic: T.lorentz,
+    { id: 'lorentz', title: 'Lorentz force and cyclotron motion', type: 'lorentz', preset: { B: 0.1, E: 0, v: 5, q: 1 }, k: 'PHY4CJ203-2', lesson: 0, pic: T.lorentz,
       blurb: 'A charged particle in uniform magnetic and electric fields: circles, cycloids and E × B drift.', tries: ['With E = 0, double v and watch the radius double while the period stays the same.', 'Add E: the particle drifts sideways. Flip the charge; the drift direction does not change.'] },
     { id: 'bwires', title: 'Magnetic field of wires', type: 'bwires', preset: { cfg: 'one', I1: 10, I2: 10 }, k: 'PHY4CJ203-2', lesson: 1, pic: T.wires,
       blurb: 'Field lines around one or two long currents, and the force between parallel wires.', tries: ['Two wires, same direction: find the point between them where B is zero.', 'Opposite directions: the field between the wires adds up and they repel.'] },
