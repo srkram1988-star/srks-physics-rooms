@@ -424,3 +424,5 @@ p .katex,li .katex,td .katex{font-size:1.05em}
 .lab-shows{align-items:center;gap:6px}.lab-lbl{font-size:.85rem;color:#aab4d4;margin-right:2px}.lab-chip{font:inherit;font-size:.82rem;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#aab4d4;cursor:pointer;transition:background .2s,color .2s}.lab-chip::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;border:2px solid var(--dot);box-sizing:border-box}.lab-chip[aria-pressed=true]{background:rgba(255,255,255,.1);color:#fff}.lab-chip[aria-pressed=true]::before{background:var(--dot)}
 .stm-pair .stm-3d>canvas.over{cursor:grab}.stm-pair .stm-3d>canvas.hold{cursor:grabbing}
 @media(max-width:600px){.lab-live div{padding:5px 8px}.lab-live b{font-size:.86rem}}
+@media(max-width:600px){.stm-bar{gap:6px}.stm-bar .btn{padding:10px 14px;font-size:.88rem;min-height:42px}}
+@container (max-width:420px){.lab-live{grid-template-columns:repeat(2,minmax(0,1fr))}}
