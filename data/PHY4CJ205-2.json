@@ -27,7 +27,7 @@
     },
     {
      "kind": "sim",
-     "type": "debroglie",
+     "type": "mpwave",
      "preset": {}
     },
     {

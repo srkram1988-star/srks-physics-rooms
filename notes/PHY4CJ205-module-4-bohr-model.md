@@ -80,7 +80,7 @@ $$
 2\pi r=n\lambda=n\frac{h}{mv}\quad\Longrightarrow\quad mvr=n\hbar
 $$
 
-[[sim:bohrnano]]
+[[sim:bohrwave]]
 
 ## 6. Worked examples
 

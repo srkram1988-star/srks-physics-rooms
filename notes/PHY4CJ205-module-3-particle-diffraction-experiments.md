@@ -13,7 +13,7 @@ Diffraction is the test for a wave. If λ = h/p is right, electrons, protons and
 
 Electrons were accelerated through V volts and sent straight onto a **nickel crystal**. A movable detector counted the electrons that came back at each angle φ. With V = 54 V there was a strong peak at φ = 50°.
 
-[[sim:debroglie m=dg]]
+[[sim:dgerm]]
 
 **Analysis.** The rows of atoms on the surface act like a diffraction grating of spacing d = 0.215 nm. Waves from neighbouring rows add up when
 

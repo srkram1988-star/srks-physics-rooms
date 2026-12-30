@@ -25,7 +25,7 @@ $$
 
 It is also passed in relativity. From E² = p²c² + m²c⁴ we get dE/dp = pc²/E = v.
 
-[[sim:wavepacket]]
+[[sim:mpacket]]
 
 ## 2. The phase speed is not the particle speed
 

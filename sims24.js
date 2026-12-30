@@ -251,5 +251,6 @@
     drag3D(ui, V, home, paint); player(el, ui, 't', 4, paint); ui.onChange(paint); paint();
   };
 
+  window.ModernAtoms = { EL, elOpt, PJ, pjOpt, Rn, dens, hue, lamU, region, SOL, orb, track, GMD, LN, SER, lamH, FG, NM, KE, RY, HC, RINF };
   window.EXTRA_SIMS = Object.assign(window.EXTRA_SIMS || {}, { atompack: window.mountAtomPack, thomson: window.mountThomson, ruthorbit: window.mountRuthOrbit, ruthtest: window.mountRuthTest, closest: window.mountClosest, linespec: window.mountLineSpec, hseries: window.mountHSeries, bohrfree: window.mountBohrFree, hlevels: window.mountHLevels, fhertz: window.mountFHertz, corresp: window.mountCorresp, redmass: window.mountRedMass });
 }

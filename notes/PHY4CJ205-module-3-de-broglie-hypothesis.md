@@ -27,7 +27,7 @@ This λ is the **de Broglie wavelength**. On the left of λ = h/p is a wave prop
 
 > **SRK's tip:** A wave shows itself (by diffraction or interference) only when it meets an opening or an obstacle of about its own size. Always compare λ with the **size of the thing it passes through**.
 
-[[sim:debroglie]]
+[[sim:mpwave]]
 
 ## 3. Useful forms
 
