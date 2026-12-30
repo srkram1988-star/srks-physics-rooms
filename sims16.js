@@ -132,7 +132,7 @@
         g += vec(Pj, [0, 0, 0.02], [0, 0, 0.8], ROSE, 'f', 3.4);
         g += legend([[C.sky, 'Field of the patch (±σ/2ε₀)', 'arrow'], [GREEN, 'Field of everything else', 'arrow'], [C.gold, 'Total field', 'arrow'], [ROSE, 'Force on the patch (outward)', 'arrow']], 8, 8, 230);
       } else {
-        const r = 1.1, gap = m === 'hemi' ? 0.25 + 0.1 * Math.sin(t * 2) : 0;
+        const r = 1.1, gap = m === 'hemi' ? 0.3 : 0;
         if (m === 'sphere') g += glassSphere(Pj, r, 85, 'prs');
         else for (const sgn of [1, -1]) { for (let k = 0; k <= 4; k++) { const th = k * 22.5 * RAD; g += crv(Pj, u => [r * Math.sin(th) * Math.cos(u * 2 * Math.PI), r * Math.sin(th) * Math.sin(u * 2 * Math.PI), sgn * (r * Math.cos(th) + gap)], 60, METAL_E, 1.2); } for (let k = 0; k < 8; k++) { const ph = k * 45 * RAD; g += crv(Pj, u => [r * Math.sin(u * Math.PI / 2) * Math.cos(ph), r * Math.sin(u * Math.PI / 2) * Math.sin(ph), sgn * (r * Math.cos(u * Math.PI / 2) + gap)], 30, METAL_E, 1); } }
         fib(40).forEach(d => { const o = add(mul(d, r), [0, 0, Math.sign(d[2]) * gap]); g += vec(Pj, o, mul(d, 0.12 + 0.35 * Math.min(1, f / 20)), ROSE, '', 1.8); });
@@ -145,7 +145,6 @@
       RO(ui, [['E just outside, σ/ε₀', sn(sg / EPS0) + ' V/m'], ['E_other = average field', sn(sg / (2 * EPS0)) + ' V/m'], ['Pressure f = σ²/2ε₀', sn(f) + ' N/m² (Pa)'], [m === 'patch' ? 'Same as ε₀E²/2' : `Charge on the sphere, Q = 4πR²σ`, m === 'patch' ? sn(EPS0 * (sg / EPS0) ** 2 / 2) + ' Pa' : sn(Q) + ' C'], ['Force between hemispheres πR²σ²/2ε₀', sn(Math.PI * R * R * f) + ' N']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    loop(el, dt => { t += dt; paint(); }, { active: () => ui.p.m === 'hemi' });
   };
 
   /* ---------- 2.5.4 Capacitors ---------- */

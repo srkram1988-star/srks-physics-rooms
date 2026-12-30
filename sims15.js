@@ -72,7 +72,7 @@
       let tot = 0; for (let j = 0; j < N; j++) tot += step(j);
       let half = 0; for (let i = 0; i < N; i++) { let Vi = 0; for (let j = 0; j < N; j++) if (j !== i) Vi += K * Qs[j] / norm(sub(P[i], P[j])); half += 0.5 * Qs[i] * Vi; }
       const last = N - 1, u = Math.min(1, (t % 4) / 3), dir = norm(P[last]) > 1e-9 ? mul(P[last], 1 / norm(P[last])) : [0, -1, 0], start = add(P[last], add(mul(dir, 2.2), [0, 0, 1.2]));
-      const here = N > 1 ? lerp(start, P[last], 1 - (1 - u) ** 2) : P[0];
+      const here = N > 1 ? lerp(start, P[last], u) : P[0];
       let g = plane(Pj);
       for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const pos = Qs[i] * Qs[j] > 0, end = j === last ? here : P[j]; g += seg(Pj, P[i], end, pos ? 'rgba(248,113,113,.6)' : 'rgba(56,189,248,.6)', j === last ? 2.2 : 1.4, j === last ? DASH : ''); if (j === last && u >= 1) g += lab(Pj, mul(add(P[i], P[j]), 0.5), (pos ? '+' : '−') + sn(Math.abs(pairW(i, j))) + ' J', pos ? '#fca5a5' : '#7dd3fc', 11, 0, -6); }
       for (let i = 0; i < N - 1; i++) g += ball(Pj, P[i], Qs[i], 12, `q${'₁₂₃₄'[i]}`);
