@@ -39,6 +39,15 @@ This "outflow per unit volume" idea will become the **divergence theorem** in se
 
 Try it below. The window is in 3D: drag it to turn and tilt, and use the sliders to move the closed surface anywhere in space and change its size. For the straight flows (uniform and growing) the surface is a small **box**; for the flows with spherical symmetry (source, sink, point source) it is a **sphere**, the natural shape for a field that points radially. Each part of the surface is coloured by the flow through it: **red** where the flow comes out, **blue** where it goes in, and **clear** where the flow runs along the surface. Only the part of v **perpendicular** to the surface carries anything through it (flux = v · da); flow parallel to the surface crosses nothing. Turn the box until a face is edge-on to see this. The readouts add up the flux over the whole surface (the net outflow) and divide by the volume inside: that number matches ∇ · v.
 
+The window opens with two examples from a wash basin. There v is the flow of the water along the basin, and the closed surface is a glass ring standing in the water:
+
+| Example | Divergence | Meaning |
+|---|---|---|
+| Water spreading from a faucet | Positive (> 0) | Source: expanding outward |
+| Water spiraling down a drain | Negative (< 0) | Sink: converging inward |
+
+Place the ring round the coloured circle, where the water arrives or leaves: the net outflow is positive for the faucet and negative for the drain. Now move the ring aside. The water still spreads or spirals, but it slows down or speeds up at just the right rate, so as much enters the ring as leaves it: ∇ · v = 0 there. The source is only under the faucet, and the sink is only at the drain.
+
 [[sim:divflow]]
 
 ## 3. Physical examples
