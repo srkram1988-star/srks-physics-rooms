@@ -171,6 +171,7 @@
     };
     const soon = () => { if (due || on) return; due = true; requestAnimationFrame(() => { due = false; if (!on) paint(); }); };
     const tick = t => { if (!on || !el.isConnected) return; const dt = Math.min(0.08, Math.max(0, t - last) / 1000); last = t; phase = (phase + dt * 0.55) % 1; prog = Math.min(1, prog + dt / (ui.p.m === 'sem' ? SCAN : EXPO)); if (prog >= 1) on = false; paint(); if (on) requestAnimationFrame(tick); };
+    const one = document.createElement('button'); one.type = 'button'; one.className = 'btn ghost'; one.textContent = 'Step'; one.setAttribute('aria-label', 'Pause and move on by a small step'); btn.after(one); one.addEventListener('click', () => { on = false; prog = prog >= 1 ? 0 : Math.min(1, prog + 0.02); paint(); });
     btn.addEventListener('click', () => { on = !on; if (on) { if (prog >= 1) prog = 0; last = performance.now(); requestAnimationFrame(tick); } else soon(); });
     let was = ui.p.m; ui.onChange(() => { if (ui.p.m !== was) { was = ui.p.m; on = false; prog = 1; } soon(); });
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); on = false; if (S3) { S3.dispose(); S3 = null; } return; } soon(); }); ro.observe(cv); }

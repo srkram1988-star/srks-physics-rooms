@@ -28,11 +28,13 @@
   // Play / Pause button that runs one slider from its lowest to its highest value, over and over
   const player = (el, ui, key, secs, paint) => {
     const b = document.createElement('button'), inp = el.querySelector(`[data-k="${key}"]`); b.type = 'button'; b.className = 'btn ghost'; b.textContent = '▶ Play';
-    el.querySelector('.dp-drops').append(b); let on = false, last = 0, v = 0;
+    const row = document.createElement('div'); row.className = 'stm-bar'; row.append(b); (el.querySelector('.stm-pair') || el.querySelector('svg')).after(row); let on = false, last = 0, v = 0, slow = 1, seen = true;
+    const more = (t, l, f) => { const n = document.createElement('button'); n.type = 'button'; n.className = 'btn ghost'; n.textContent = t; if (l) n.setAttribute('aria-label', l); n.addEventListener('click', () => f(n)); row.append(n); return n; };
+    if (window.IntersectionObserver) new IntersectionObserver(q => { seen = q[q.length - 1].isIntersecting; }).observe(el);
     const lo = +inp.min, hi = +inp.max, st = +inp.step, dp = (String(inp.step).split('.')[1] || '').length;
-    const tick = now => { if (!on || !el.isConnected) return; v += Math.min(0.05, (now - last) / 1000) * (hi - lo) / secs; last = now; if (v > hi) v = lo; ui.p[key] = +(Math.round(v / st) * st).toFixed(dp); inp.value = ui.p[key]; const s = el.querySelector(`[data-v="${key}"]`); if (s) s.textContent = '= ' + ui.p[key]; paint(); requestAnimationFrame(tick); };
+    const tick = now => { if (!on || !el.isConnected) return; if (!seen) { last = now; requestAnimationFrame(tick); return; } v += Math.min(0.05, (now - last) / 1000) * slow * (hi - lo) / secs; last = now; if (v > hi) v = lo; show(); requestAnimationFrame(tick); }, show = () => { ui.p[key] = +(Math.round(v / st) * st).toFixed(dp); inp.value = ui.p[key]; const s = el.querySelector(`[data-v="${key}"]`); if (s) s.textContent = '= ' + ui.p[key]; paint(); };
     const set = s => { on = s; b.textContent = on ? '❚❚ Pause' : '▶ Play'; if (on) { v = +ui.p[key]; last = performance.now(); requestAnimationFrame(tick); } };
-    b.addEventListener('click', () => set(!on)); inp.addEventListener('pointerdown', () => set(false));
+    more('Step', 'Pause and move on by a small step', () => { set(false); v = +ui.p[key] + Math.max(st, (hi - lo) / secs / 25); if (v > hi + 1e-9) v = lo; show(); }); more('Slow motion', '', n => { slow = slow === 1 ? 0.25 : 1; n.classList.toggle('ghost', slow === 1); n.setAttribute('aria-pressed', slow !== 1); }); b.addEventListener('click', () => set(!on)); inp.addEventListener('pointerdown', () => set(false));
   };
   const nm = v => v >= 1 ? f2(v, v < 10 ? 2 : 1) + ' m' : v >= 1e-3 ? f2(v * 1e3, 2) + ' mm' : v >= 1e-6 ? f2(v * 1e6, 2) + ' μm' : f2(v * 1e9, 2) + ' nm';
   const tsec = v => v >= 1 ? f2(v, 2) + ' s' : v >= 1e-3 ? f2(v * 1e3, 2) + ' ms' : v >= 1e-6 ? f2(v * 1e6, 2) + ' μs' : v >= 1e-9 ? f2(v * 1e9, 2) + ' ns' : sn(v) + ' s';

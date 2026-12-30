@@ -167,6 +167,7 @@
     const put = v => { ui.p.s = v; inp.value = v; if (show) show.textContent = '= ' + Math.round(v); };
     const set = s => { on = s; btn.textContent = on ? '❚❚ Pause' : '▶ Scan'; if (on) { if (ui.p.s >= 100) put(0); last = performance.now(); requestAnimationFrame(tick); } };
     const tick = t => { if (!on || !el.isConnected) return; dt = Math.min(0.06, Math.max(0, t - last) / 1000); const L = ui.p.s / 100 * NY; last = t; phase = (phase + dt * 0.9) % 1; put(Math.min(100, ui.p.s + 100 / NY * dt / (L < 5 || ui.p.spd === 'slow' ? 2.4 : 0.14))); paint(); dt = null; ui.p.s >= 100 ? set(false) : requestAnimationFrame(tick); };
+    const one = document.createElement('button'); one.type = 'button'; one.className = 'btn ghost'; one.textContent = 'Step'; one.setAttribute('aria-label', 'Pause and move on by a small step'); btn.after(one); one.addEventListener('click', () => { set(false); put(ui.p.s >= 100 ? 0 : Math.min(100, ui.p.s + 50 / NY)); paint(); });
     btn.addEventListener('click', () => set(!on)); inp.addEventListener('pointerdown', () => set(false));
     let from = null; cv.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY, yaw, elev]; cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove', e => { if (!from) return; yaw = from[2] + (e.clientX - from[0]) * 0.5; elev = Math.max(18, Math.min(90, from[3] + (e.clientY - from[1]) * 0.4)); if (!on) paint(); });
