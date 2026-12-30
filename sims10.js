@@ -267,7 +267,7 @@
     };
     const paint = () => {
       let g = base;
-      for (const [x, y, w] of wheels) { const a = ang * w * 2, rr = 0.17 * S; let s = `<g transform="translate(${X(x).toFixed(1)} ${Y(y).toFixed(1)}) rotate(${(-a * 180 / Math.PI).toFixed(1)})">`; for (let k = 0; k < 4; k++) s += `<line x1="0" y1="0" x2="${(rr * Math.cos(k * Math.PI / 2)).toFixed(1)}" y2="${(rr * Math.sin(k * Math.PI / 2)).toFixed(1)}" stroke="${C.gold}" stroke-width="2.4" stroke-linecap="round"/>`; g += s + '</g>'; }
+      for (const [x, y, w] of wheels) { const a = ang * w, rr = 0.17 * S; let s = `<g transform="translate(${X(x).toFixed(1)} ${Y(y).toFixed(1)}) rotate(${(-a * 180 / Math.PI).toFixed(1)})">`; for (let k = 0; k < 4; k++) s += `<line x1="0" y1="0" x2="${(rr * Math.cos(k * Math.PI / 2)).toFixed(1)}" y2="${(rr * Math.sin(k * Math.PI / 2)).toFixed(1)}" stroke="${C.gold}" stroke-width="2.4" stroke-linecap="round"/>`; g += s + '</g>'; }
       g += legend([[C.good, 'v · dl > 0: flow goes with you'], [C.pos, 'v · dl < 0: flow goes against you'], [C.gold, 'Paddle wheels: spin ½(∇ × v)']], 8, 8, 230);
       ui.svg.innerHTML = g;
     };

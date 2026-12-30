@@ -396,7 +396,7 @@
     shear: { label: 'Shear: v = x ŷ (Griffiths v_b)', F: (x) => [0, 0.4 * x] },
     river: { label: 'River: fast in the middle, slow at the banks', F: (x, y) => [1.2 * (1 - (y / 2) ** 2), 0] },
     radial: { label: 'Spreading out: v = x x̂ + y ŷ (no curl)', F: (x, y) => [0.5 * x, 0.5 * y] },
-    vortex: { label: 'Bathtub vortex: v = (−y x̂ + x ŷ) / r²', F: (x, y) => { const r2 = x * x + y * y; return r2 < 0.04 ? [NaN, NaN] : [-0.7 * y / r2, 0.7 * x / r2]; } },
+    vortex: { label: 'Bathtub vortex: turning core, v ∝ 1/r outside', F: (x, y) => { const r2 = x * x + y * y, w = r2 < 0.64 ? 2 : 1.28 / r2; return [-w * y, w * x]; } },
   };
   window.mountCurlWheel = function (el, preset = {}) {
     const ui = shell(el, 'Try it: curl as a paddle wheel',

@@ -43,7 +43,16 @@ $$
 Two surprises that the paddle wheel makes clear:
 
 - **Straight flow can have curl.** In a river, water near the bank is slower than water in the middle (shear). A paddle wheel placed off-centre has its two sides pushed at different speeds, so it spins, even though every arrow is parallel.
-- **Circular flow can have zero curl.** In a bathtub vortex, the speed falls off as 1/r away from the core. A paddle wheel carried round the vortex keeps pointing the same way: the faster push on its inner side is exactly cancelled because the flow lines bend. Away from the core, the curl is zero; all the curl sits in the core. (Choose **Bathtub vortex** in the window.)
+- **Circular flow can have zero curl.** In a bathtub vortex, the speed falls off as 1/r away from the core. A paddle wheel carried round the vortex keeps pointing the same way: the faster push on its inner side is exactly cancelled because the flow lines bend. Away from the core, the curl is zero; all the curl sits in the core.
+
+**The bathtub vortex has both.** A draining vortex is usually described by a simple model, the **Rankine vortex**, with a core of radius R that turns like a solid body at angular velocity Ω:
+
+| Region | Speed | Curl | Paddle wheel |
+|---|---|---|---|
+| Inside the core (r < R) | v = Ωr | 2Ω, not zero | Spins at Ω |
+| Outside the core (r > R) | v = ΩR²/r | Zero | Does not spin |
+
+The two speeds agree at the edge, r = R. In a real vortex the change from one region to the other is smooth, not sudden. (Choose **Bathtub vortex** in the window, put the wheel in the core, then drag it outward: the curl drops from 2Ω to zero.)
 
 Try it below. Choose a flow and move the paddle wheel. The readout shows the curl (its z component) and the spin rate ω.
 

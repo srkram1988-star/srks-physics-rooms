@@ -251,7 +251,7 @@
     { id: 'divflow', title: 'Divergence: flow through a closed surface (3D)', type: 'divflow', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
       blurb: 'Count the flow out of each face of a small box: out minus in, per unit volume, is the divergence.', tries: ['Uniform flow: turn the box so a side face is edge-on. The flow runs along it, so nothing crosses it.', 'Point source: the sphere shows zero outflow until it encloses the origin, then exactly 4π.'] },
     { id: 'curlwheel', title: 'Curl: a paddle wheel in the flow', type: 'curlwheel', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
-      blurb: 'A paddle wheel turns where the flow has curl, at half the curl.', tries: ['In the river, the wheel turns near the banks but not in the middle.', 'In the bathtub vortex, the water circles but the wheel does not turn.'] },
+      blurb: 'A paddle wheel turns where the flow has curl, at half the curl.', tries: ['In the river, the wheel turns near the banks but not in the middle.', 'Bathtub vortex: put the wheel in the core (x = 0, y = 0). It spins at Ω = 2 rad/s and the curl is 2Ω = 4 s⁻¹.', 'Now drag it out of the core: the water still circles, but the curl drops to zero and the wheel stops turning.'] },
     { id: 'prodrule', title: 'Product rule as a growing rectangle', type: 'prodrule', preset: {}, k: 'PHY4CJ203-0', lesson: 1, pic: T.vec,
       blurb: 'd(fg) = f dg + g df: two strips, plus a corner that vanishes.', tries: ['Make dt small: the gold corner disappears.', 'Rocket: the mass strip is negative, yet momentum still grows.'] },
     { id: 'workpath', title: 'Work along a path: the line integral', type: 'workpath', preset: {}, k: 'PHY4CJ203-0', lesson: 2, pic: T.vec,
