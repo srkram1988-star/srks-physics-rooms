@@ -29,6 +29,8 @@ At small r the 1/r² term wins, and the gap grows.
 
 [[sim:dotgap]]
 
+Follow the five steps above the picture. An ultraviolet lamp gives energy to the dots, and each dot returns it as light of its own colour. Make the dot smaller: the electron has less room, the gap grows and the bottle turns from red through green to blue. Step 4 puts five sizes side by side.
+
 **Mechanics comparison.** Shorten a guitar string and the note goes up. Shrink a dot and its "note", the colour of its light, goes up in frequency too.
 
 > **SRK's tip:** Smaller dot → larger gap → shorter wavelength → **bluer** light. Larger dot → **redder** light. The material is the same; only the size changes.
@@ -57,7 +59,7 @@ The book's authors made nanoparticles of p-type CuAlO₂ and measured the gap:
 | 20 | 3.84 |
 | 10 | 3.94 |
 
-The light they give out shifts the same way: 3.56 eV (348.5 nm), then 3.61 eV (343.6 nm), then 3.66 eV (339.0 nm) as the size falls. Choose "Measured" in the panel to see the graph of the gap.
+The light they give out shifts the same way: 3.56 eV (348.5 nm), then 3.61 eV (343.6 nm), then 3.66 eV (339.0 nm) as the size falls. Choose **5. A real measurement** in the panel to see the graph of the gap.
 
 **CdSe quantum dots** show it best (Fig. 5.6): bottles of the same compound shine from blue to red under one lamp, the smallest dots blue and the largest red.
 
