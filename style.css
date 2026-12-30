@@ -419,3 +419,8 @@ p .katex,li .katex,td .katex{font-size:1.05em}
 .dt2::after { left: calc(50% - .17em); box-shadow: .23em 0 0 currentColor; }
 .dtl::after { bottom: .94em; }
 @media (max-width: 800px) { .katex-display > .katex > .katex-html:has(> .tag) { min-width: max-content; padding-right: 5.2em; } }
+/* LabKit panels */
+.lab-box{container-type:inline-size;margin-top:8px}.lab-live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}@container (min-width:760px){.lab-live{grid-template-columns:repeat(6,minmax(0,1fr))}}.lab-live div{padding:6px 10px;border-radius:10px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.18);font-size:.72rem;color:#aab4d4;font-variant-numeric:tabular-nums}.lab-live b{display:block;font-size:.95rem;color:#e8ecff;white-space:nowrap}.lab-live small{font-size:.68rem;font-weight:400;color:#aab4d4;display:block}
+.lab-shows{align-items:center;gap:6px}.lab-lbl{font-size:.85rem;color:#aab4d4;margin-right:2px}.lab-chip{font:inherit;font-size:.82rem;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#aab4d4;cursor:pointer;transition:background .2s,color .2s}.lab-chip::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;border:2px solid var(--dot);box-sizing:border-box}.lab-chip[aria-pressed=true]{background:rgba(255,255,255,.1);color:#fff}.lab-chip[aria-pressed=true]::before{background:var(--dot)}
+.stm-pair .stm-3d>canvas.over{cursor:grab}.stm-pair .stm-3d>canvas.hold{cursor:grabbing}
+@media(max-width:600px){.lab-live div{padding:5px 8px}.lab-live b{font-size:.86rem}}

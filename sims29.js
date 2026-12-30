@@ -134,7 +134,7 @@
     if (c.rig) { over.innerHTML = T(300, 220, 'Loading the lab', '#9aa4c7', 14); (window.loadThree ? init3() : Promise.reject(new Error('no 3D'))).catch(e => { console.warn('3D view not available.', e); R3 = null; over.innerHTML = T(300, 220, 'The 3D view is not available on this device.', '#9aa4c7', 14); }); }
   };
   const fast = M0 => M0.speed > 1.05 ? `played ${f2(M0.speed, 1)}× faster` : 'real time';
-  window.OscKit = { PI, K, D, BLUE, AMB, GRN, RED, GREY, mn, clamp, L, R, O, P, T, dotL, arr, G, KEY, osc, panel, fast };
+  window.OscKit = { SCREEN, PI, K, D, BLUE, AMB, GRN, RED, GREY, mn, clamp, L, R, O, P, T, dotL, arr, G, KEY, osc, panel, fast };
   const reg = {};
 
   /* ---------- Unit 9: mass on a spring ---------- */
@@ -175,16 +175,7 @@
     say: (p, M) => p.m >= 0.9 ? 'Twice the mass doubles every energy and both curves below. So m cancels in the equation of motion, and the period is the same.' : p.a <= 20 ? 'For a small swing T is small and V changes little. The torque is now nearly −mglθ, and the motion is simple harmonic.' : p.L <= 0.45 ? 'A short pendulum has a smaller torque, but a much smaller ml². So it is quicker.' : 'We never needed the tension in the string: it does no work, so it is not in L. The two curves below still agree at every moment.',
     ro: (p, M) => [['mgl', f2(p.m * 9.8 * p.L) + ' J'], ['ml²', f2(p.m * p.L * p.L, 3) + ' kg m²'], ['T at the bottom', f2(p.m * 9.8 * p.L * (1 - Math.cos(M.A))) + ' J'], ['Energy T + V', mn(-p.m * 9.8 * p.L * Math.cos(M.A)) + ' J'], ['Equation of motion', `θ̈ + ${f2(9.8 / p.L, 1)} sin θ = 0`], ['Period', f2(M.T1) + ' s']] });
 
-  reg.hmpend = (el, pr = {}) => panel(el, pr, { rig: 'pend', title: 'Try it: a simple pendulum',
-    note: 'The red arrow is the weight mg. The orange arrow is its part along the path, mg sin θ, which pulls the bob back. On the screen the blue line is the real motion, calculated with sin θ. The dashed line uses the small-angle formula, with θ in place of sin θ. The mass of the bob is not a control, because it does not change anything.',
-    ctrls: [{ type: 'select', key: 'g', label: 'Place', value: '9.8', options: [['9.8', 'Earth, g = 9.8 m/s²'], ['1.62', 'Moon, g = 1.62 m/s²'], ['3.71', 'Mars, g = 3.71 m/s²'], ['24.8', 'Jupiter, g = 24.8 m/s²']] }, { key: 'L', label: 'Length l (m)', min: 0.3, max: 1.2, step: 0.05, value: 1 }, { key: 'a', label: 'Start angle θ₀ (°)', min: 2, max: 85, step: 1, value: 15 }],
-    steps: [['1. Small swing', { L: 1, a: 15, g: '9.8' }], ['2. Big swing', { L: 1, a: 80, g: '9.8' }], ['3. Short string', { L: 0.3, a: 15, g: '9.8' }], ['4. On the Moon', { L: 1, a: 15, g: '1.62' }]],
-    model: pendM,
-    monitor: (p, M, fs) => { const q = 180 / PI, m = Math.max(10, p.a * 1.15), a = G(70, 50, 490, 135, 0, M.tend, -m, m), b = G(70, 256, 215, 116, 0, 90, 0, 1.6);
-      return { base: a.frame('time (s)', 'Angle θ (degrees)', fs) + a.path(t => q * M.s(t), AMB, 2, '6 5') + a.path(t => q * M.x(t), BLUE) + KEY([[BLUE, 'real'], [AMB, 'small-angle formula', 1]], 300, 38, fs) + b.frame('θ (degrees)', 'sin θ and θ (rad)', fs, { nx: 3 }) + b.path(x => x / q, AMB, 2, '6 5') + b.path(x => Math.sin(x / q), BLUE) + L(b.px(p.a), b.y, b.px(p.a), b.y + b.h, RED, 1.4, 'stroke-dasharray="4 4"') + T(318, 268, 'Period from P = 2π√(l/g):', D, fs * 0.95, 'start') + T(318, 292, f2(M.T0, 3) + ' s', AMB, fs * 1.15, 'start', 1) + T(318, 322, 'Real period:', D, fs * 0.95, 'start') + T(318, 346, f2(M.T1, 3) + ' s', BLUE, fs * 1.15, 'start', 1) + T(318, 374, `The formula is ${f2(100 * (1 - M.T0 / M.T1), 1)} % too small`, K, fs * 0.95, 'start'),
-        live: t => dotL(a.px(t), a.py(q * M.x(t)), BLUE) }; },
-    say: (p, M) => p.g === '1.62' ? `On the Moon the weight is six times smaller, so the bob comes back slowly: P = ${f2(M.T1)} s.` : p.a > 45 ? `At ${p.a}° the two lines drift apart. sin θ is clearly smaller than θ, so the pull is weaker than the formula thinks and the real swing takes longer.` : p.a > 20 ? 'Above about 20° look closely: the dashed line slowly runs ahead of the real motion.' : p.L <= 0.35 ? `A short pendulum is quick: P = ${f2(M.T1)} s.` : 'For a small swing the two lines lie on each other. The pendulum is then a simple harmonic oscillator.',
-    ro: (p, M) => [['ω₀ = √(g/l)', f2(M.w) + ' rad/s'], ['Period, small angle', f2(M.T0, 3) + ' s'], ['Period, real', f2(M.T1, 3) + ' s'], ['θ₀ in radians', f2(M.A, 3)], ['sin θ₀', f2(Math.sin(M.A), 3)], ['Speed at the bottom', f2(Math.sqrt(2 * p.g * p.L * (1 - Math.cos(M.A)))) + ' m/s']] });
+  // hmpend, the simple pendulum, is in sims37.js: the first panel on the LabKit engine (labkit.js)
 
   /* ---------- Unit 10: e^{pt} as turning arrows ---------- */
   const board = `<defs><linearGradient id="okb" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3f7"/></linearGradient></defs>` + R(0, 0, 600, 440, '#c9d3da') + R(10, 10, 580, 404, '#9aa7b4', 8) + R(20, 20, 560, 384, 'url(#okb)', 3) + R(200, 408, 200, 12, '#7b8794', 3) + R(225, 402, 46, 8, BLUE, 4) + R(285, 402, 46, 8, AMB, 4) + R(345, 400, 36, 10, '#334155', 2);
