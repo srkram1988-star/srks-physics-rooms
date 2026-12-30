@@ -107,7 +107,7 @@
           : [['Speed that goes straight, E/B', sn(info.E / info.B) + ' m/s'], ['This proton’s speed', sn(info.v0) + ' m/s'], ['Result', Math.abs(info.v0 - info.E / info.B) < 0.02 * info.v0 ? 'goes straight: forces balance' : info.v0 > info.E / info.B ? 'too fast: magnetic force wins' : 'too slow: electric force wins'], ['Electric force qE', sn(QP * info.E) + ' N'], ['Magnetic force qvB', sn(QP * info.v0 * info.B) + ' N']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { t += dt; paint(); });
+    loop(el, dt => { t += dt; paint(); });
   };
 
   /* ---------- 5.1.3 Line, surface and volume currents ---------- */
@@ -151,7 +151,7 @@
       else { const k = n * 1e6; RO(ui, [['J = ks, with k', sn(k) + ' A/m³'], ['J at the surface, ka', sn(k * aa) + ' A/m²'], ['I = ∫J da = 2πka³/3', sn(2 * Math.PI * k * aa ** 3 / 3) + ' A'], ['Uniform J with the same I', sn(2 * k * aa / 3) + ' A/m²'], ['Where is J largest?', 'at the surface, s = a']]); }
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { t += dt; paint(); });
+    loop(el, dt => { t += dt; paint(); });
   };
 
   /* ---------- 5.2.1 Steady currents and charge conservation ---------- */
@@ -179,7 +179,7 @@
       return net;
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { t += dt; Q += dt * (ui.p.I - ui.p.I1 - (ui.p.m === 'split' ? ui.p.I2 : 0)); paint(); });
+    loop(el, dt => { t += dt; Q += dt * (ui.p.I - ui.p.I1 - (ui.p.m === 'split' ? ui.p.I2 : 0)); paint(); });
   };
 
   /* ---------- 5.2.2 The Biot–Savart law ---------- */

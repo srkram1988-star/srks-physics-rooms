@@ -9,26 +9,27 @@
   const rk4 = (f, y, h) => { const n = y.length, a = f(y), q = new Array(n); for (let i = 0; i < n; i++) q[i] = y[i] + h / 2 * a[i]; const b = f(q); for (let i = 0; i < n; i++) q[i] = y[i] + h / 2 * b[i]; const c = f(q); for (let i = 0; i < n; i++) q[i] = y[i] + h * c[i]; const d = f(q); return y.map((v, i) => v + h / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); };
 
   /* ---------- the room: a plain wall, a wooden bench, one lamp at the upper left in front ---------- */
+  const trail = (T3, g, n, c, r) => { const k = new T3.InstancedMesh(new T3.SphereGeometry(r, 12, 8), new T3.MeshBasicMaterial({ color: c, toneMapped: false }), n), m = new T3.Matrix4(); k.frustumCulled = false; k.count = 0; g.add(k); return { k, set(q, z) { k.count = Math.min(n, q.length); for (let i = 0; i < k.count; i++) { const s = 1 - 0.75 * i / k.count; m.makeScale(s, s, s); m.setPosition(q[i][0], q[i][1], q[i][2] ?? z); k.setMatrixAt(i, m); } k.instanceMatrix.needsUpdate = true; } }; };
   const rand = s => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const planks = (c, w, h) => { const r = rand(77); c.fillStyle = '#bd8f5c'; c.fillRect(0, 0, w, h); for (let b = 0; b < 4; b++) { c.fillStyle = ['#c39664', '#b98a56', '#c69b6a', '#b58653'][b]; c.fillRect(0, b * h / 4, w, h / 4); } for (let i = 0; i < 520; i++) { const y = r() * h, a = 2 + r() * 5, k = 0.002 + r() * 0.006, f = r() * 6; c.strokeStyle = r() < 0.6 ? `rgba(92,56,24,${0.05 + 0.13 * r()})` : `rgba(255,226,180,${0.05 + 0.1 * r()})`; c.lineWidth = 0.5 + 1.6 * r(); c.beginPath(); for (let x = 0; x <= w; x += 32) c.lineTo(x, y + a * Math.sin(k * x + f)); c.stroke(); } c.fillStyle = 'rgba(70,40,16,.45)'; for (let b = 1; b < 4; b++) c.fillRect(0, b * h / 4 - 1, w, 2); };
+  const shade = (c, w) => { const g = c.createRadialGradient(64, 64, 6, 64, 64, 64); g.addColorStop(0, 'rgba(20,14,8,.75)'); g.addColorStop(0.55, 'rgba(20,14,8,.38)'); g.addColorStop(1, 'rgba(20,14,8,0)'); c.fillStyle = g; c.fillRect(0, 0, w, w); };
   const room = (T3, gl) => {
     const Rn = new T3.WebGLRenderer({ canvas: gl, antialias: true, alpha: true }); Rn.toneMapping = T3.ACESFilmicToneMapping; Rn.toneMappingExposure = 0.95; Rn.shadowMap.enabled = true; Rn.shadowMap.type = T3.PCFShadowMap;
     const sc = new T3.Scene(), cam = new T3.PerspectiveCamera(30, 600 / 440, 0.1, 20), sun = new T3.DirectionalLight('#fff4e2', 2.5); sun.position.set(-1.7, 3.9, 3.0); sun.target.position.set(0, 0.7, -0.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.9, right: 1.9, top: 1.7, bottom: -1.5, near: 0.5, far: 8 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.004; sun.shadow.radius = 5;
     sc.environment = window.PsiCloud.ambience(T3, Rn); sc.environmentIntensity = 0.6; sc.add(sun, sun.target, new T3.HemisphereLight('#f3f8ff', '#a99a88', 0.6));
     const tex = (w, h, draw, col = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T3.CanvasTexture(c); if (col) t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 8; return t; };
-    const grain = tex(1024, 512, (c, w, h) => { const r = rand(77); c.fillStyle = '#bd8f5c'; c.fillRect(0, 0, w, h); for (let b = 0; b < 4; b++) { c.fillStyle = ['#c39664', '#b98a56', '#c69b6a', '#b58653'][b]; c.fillRect(0, b * h / 4, w, h / 4); } for (let i = 0; i < 520; i++) { const y = r() * h, a = 2 + r() * 5, k = 0.002 + r() * 0.006, f = r() * 6; c.strokeStyle = r() < 0.6 ? `rgba(92,56,24,${0.05 + 0.13 * r()})` : `rgba(255,226,180,${0.05 + 0.1 * r()})`; c.lineWidth = 0.5 + 1.6 * r(); c.beginPath(); for (let x = 0; x <= w; x += 32) c.lineTo(x, y + a * Math.sin(k * x + f)); c.stroke(); } c.fillStyle = 'rgba(70,40,16,.45)'; for (let b = 1; b < 4; b++) c.fillRect(0, b * h / 4 - 1, w, 2); });
+    const grain = tex(1024, 512, planks);
     const M = (color, metalness = 0, roughness = 0.6, x = {}) => new T3.MeshStandardMaterial({ color, metalness, roughness, ...x });
     const mats = { steel: M('#c9d0d9', 0.95, 0.25), iron: M('#2f3742', 0.55, 0.5), brass: M('#d8a23e', 0.95, 0.22), rubber: M('#22262c', 0, 0.9), wood: new T3.MeshStandardMaterial({ map: grain, roughness: 0.5 }), cotton: M('#4a4e57', 0, 0.95), white: M('#f4f1e6', 0, 0.55), glass: M('#d5ecf7', 0, 0.06, { transparent: true, opacity: 0.25, depthWrite: false, side: T3.DoubleSide }) };
     const add = (g, geo, m, x = 0, y = 0, z = 0, r) => { const k = new T3.Mesh(geo, typeof m === 'string' ? mats[m] : m); k.position.set(x, y, z); if (r) k.rotation.set(...r); k.castShadow = !k.material.transparent; k.receiveShadow = true; g.add(k); return k; };
     const bx = (...a) => new T3.BoxGeometry(...a), cy = (a, b, h, n = 40) => new T3.CylinderGeometry(a, b, h, n), sp = r => new T3.SphereGeometry(r, 48, 32);
     add(sc, bx(14, 9, 0.05), M('#cfd9e1', 0, 0.95), 0, 1, -2.8); add(sc, bx(5.2, 0.05, 1.7), 'wood', 0, -0.025, -0.18); add(sc, bx(5.2, 0.5, 0.03), M('#7d5a37', 0, 0.7), 0, -0.3, 0.62);
     // the dark line where two bodies touch
-    const blob = tex(128, 128, (c, w) => { const g = c.createRadialGradient(64, 64, 6, 64, 64, 64); g.addColorStop(0, 'rgba(20,14,8,.75)'); g.addColorStop(0.55, 'rgba(20,14,8,.38)'); g.addColorStop(1, 'rgba(20,14,8,0)'); c.fillStyle = g; c.fillRect(0, 0, w, w); });
+    const blob = tex(128, 128, shade);
     const contact = (g, w, d, x, z, y = 0.0015) => { const k = add(g, new T3.PlaneGeometry(w, d), new T3.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false }), x, y, z, [-PI / 2, 0, 0]); k.receiveShadow = false; return k; };
     // an arrow in the plane of the picture; set(x, y) takes its length in metres of the scene. It is drawn over the bodies.
     const arrow = (g, c, rank = 9) => { const k = new T3.Group(), m = new T3.MeshBasicMaterial({ color: c, toneMapped: false, depthTest: false, transparent: true }), a = add(k, cy(1, 1, 1, 14), m), b = add(k, cy(0, 1, 1, 20), m); [a, b].forEach(o => { o.castShadow = o.receiveShadow = false; o.renderOrder = rank; }); g.add(k); return { k, set(x, y) { const l = Math.hypot(x, y); k.visible = l > 0.004; if (!k.visible) return; const h = Math.min(0.055, l * 0.55), w = 0.0085 * Math.min(1, 0.45 + l * 6); a.scale.set(w, l - h, w); a.position.y = (l - h) / 2; b.scale.set(w * 2.7, h, w * 2.7); b.position.y = l - h / 2; k.rotation.z = Math.atan2(-x, y); } }; };
-    // dots left behind at equal times
-    const trail = (g, n, c, r) => { const k = new T3.InstancedMesh(new T3.SphereGeometry(r, 12, 8), new T3.MeshBasicMaterial({ color: c, toneMapped: false }), n), m = new T3.Matrix4(); k.frustumCulled = false; k.count = 0; g.add(k); return { k, set(q, z) { k.count = Math.min(n, q.length); for (let i = 0; i < k.count; i++) { const s = 1 - 0.75 * i / k.count; m.makeScale(s, s, s); m.setPosition(q[i][0], q[i][1], z); k.setMatrixAt(i, m); } k.instanceMatrix.needsUpdate = true; } }; };
-    return { T3, Rn, sc, cam, M, mats, add, bx, cy, sp, tex, contact, arrow, trail };
+    return { T3, Rn, sc, cam, M, mats, add, bx, cy, sp, tex, contact, arrow, trail: (...z) => trail(T3, ...z) };
   };
 
   /* ---------- the panel ----------
@@ -117,5 +118,5 @@
     el.lab = { get y() { return y; }, get t() { return time(); }, get marks() { return marks; }, get on() { return run; }, get scale() { return scale; }, p, advance: k => { while (k--) advance(); more(); }, show: () => show(true) };
     over.innerHTML = T(300, 220, 'Loading the lab', '#9aa4c7', 14); (window.loadThree ? init3() : Promise.reject(new Error('no 3D'))).catch(e => { console.warn('3D view not available.', e); R3 = null; over.innerHTML = T(300, 220, 'The 3D view is not available on this device.', '#9aa4c7', 14); });
   };
-  window.LabKit = { rk4, room, panel };
+  window.LabKit = { rk4, room, panel, trail, planks, shade };
 }

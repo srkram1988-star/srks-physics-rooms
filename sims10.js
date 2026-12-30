@@ -116,7 +116,7 @@
     const draw = () => { if (key !== ui.p.f) { key = ui.p.f; reset(); } compute(); paint(); };
     drag3D(ui, () => [yaw, elev], (a, b) => { yaw = a; elev = b; }, paint);
     ui.onChange(draw); draw();
-    if (!still) loop(el, dt => {
+    loop(el, dt => {
       const D = FLF[ui.p.f], { n, u, w } = frame(), s = ui.p.s;
       for (const p of P) {
         const v = D.F(...p.q), q2 = p.q.map((c, k) => c + v[k] * dt * 0.8);

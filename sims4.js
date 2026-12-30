@@ -23,11 +23,7 @@
       onButton(k, fn) { const b = el.querySelector(`[data-b="${k}"]`); if (b) b.addEventListener('click', fn); } };
   }
   const readouts = (ro, items) => { ro.innerHTML = items.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join(''); };
-  function loop(el, step) {
-    let last = null;
-    const f = now => { if (!el.isConnected) return; const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.05); last = now; step(dt); if (!still) requestAnimationFrame(f); };
-    requestAnimationFrame(f);
-  }
+  const loop = window.SimClock.loop;
   function arrow(x1, y1, x2, y2, color, op = 1, w = 1.6) {
     const a = Math.atan2(y2 - y1, x2 - x1), h = Math.min(7, Math.hypot(x2 - x1, y2 - y1) * 0.45);
     return `<g stroke="${color}" stroke-opacity="${op}" stroke-width="${w}" fill="none" stroke-linecap="round"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><path d="M${(x2 - h * Math.cos(a - 0.45)).toFixed(1)} ${(y2 - h * Math.sin(a - 0.45)).toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} L${(x2 - h * Math.cos(a + 0.45)).toFixed(1)} ${(y2 - h * Math.sin(a + 0.45)).toFixed(1)}"/></g>`;
@@ -118,7 +114,7 @@
       ui.svg.innerHTML = base + w + '</g>';
     };
     ui.onChange(draw); draw();
-    loop(el, dt => { if (Math.abs(curl) > 0.01) { ang += curl * 0.6 * dt; paint(); } });
+    loop(el, dt => { if (Math.abs(curl) > 0.01) { ang += curl * 0.6 * dt; paint(); } }, { active: () => Math.abs(curl) > 0.01 });
   };
 
   /* 2. Gauss's law: flux through a sphere, computed numerically */

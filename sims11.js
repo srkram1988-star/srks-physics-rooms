@@ -131,7 +131,7 @@
     };
     drag3D(ui, V, home, paint);
     ui.onChange(k => { if (k === 'm' || k === 'ph') t = 0; paint(); }); paint();
-    if (!still) loop(el, dt => { if (ui.p.m === 'move') { t += dt; paint(); } });
+    loop(el, dt => { t += dt; paint(); }, { active: () => ui.p.m === 'move' });
   };
 
   /* ---------- 1.4.2 Cylindrical coordinates ---------- */
@@ -202,7 +202,7 @@
     };
     drag3D(ui, V, home, paint);
     ui.onChange(k => { if (k === 'm' || k === 'ph' || k === 'z') t = 0; paint(); }); paint();
-    if (!still) loop(el, dt => { if (ui.p.m === 'move') { t += dt; paint(); } });
+    loop(el, dt => { t += dt; paint(); }, { active: () => ui.p.m === 'move' });
   };
 
   window.Sims11Kit = { VW, VH, RAD, dot, legend, viewFrom, makeProj, drag3D, glassSphere, poly, hull, add, mul, dotp, crv, seg, vec, lab, away, axes, comp, ROSE, GREEN };

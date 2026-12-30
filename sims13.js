@@ -166,7 +166,7 @@
       RO(ui, [['r_a, r_b', `${f2(ra)} m, ${f2(rbb)} m`], [loopd ? '∮E · dl round the loop' : '∫E · dl along this path', sn(Math.abs(I) < big * 1e-3 && loopd ? 0 : I) + ' V'], [loopd ? 'Expected: 0' : 'kq(1/r_a − 1/r_b)', loopd ? '0 V' : sn(exact) + ' V'], ['Running value at the moving point', sn(Math.abs(run[k]) < big * 1e-9 ? 0 : run[k]) + ' V'], ['Work by E on a 1 nC charge', sn(I * 1e-9) + ' J']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { t += dt; paint(); });
+    loop(el, dt => { t += dt; paint(); });
   };
 
   window.Sims13Kit = { EPS0, fib, inset, cube };

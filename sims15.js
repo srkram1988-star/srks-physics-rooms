@@ -49,7 +49,7 @@
         ['Meaning', (m === 'round' ? Wc[n] : Wtot) > 0 ? 'you do positive work: energy is stored' : (m === 'round' ? Math.abs(Wc[n]) < 1e-13 : Math.abs(Wtot) < 1e-13) ? 'no net work' : 'the field does the work: you hold Q back']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { t += dt; paint(); });
+    loop(el, dt => { t += dt; paint(); });
   };
 
   /* ---------- 2.4.2 Assembling point charges one by one ---------- */
@@ -84,7 +84,7 @@
       RO(ui, [[`Work to bring in q${'₁₂₃₄'[last]}`, N === 1 ? '0 (no field yet)' : sn(step(last)) + ' J'], ['Total so far: Σ pairs kqᵢqⱼ/𝓇ᵢⱼ', sn(tot) + ' J'], ['Same total from ½ Σ qᵢV(rᵢ)', sn(half) + ' J'], ['In units of kq²/a', N === 1 ? '0' : f2(tot / (K * q * q / a), 3)], ['Meaning', tot > 0 ? 'positive: you must do work, energy is stored' : tot < 0 ? 'negative: the charges pull together, energy is released' : 'zero']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { t += dt; paint(); });
+    loop(el, dt => { t += dt; paint(); });
   };
 
   /* ---------- 2.4.3 / 2.4.4 Energy stored in the field ---------- */

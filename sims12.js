@@ -192,7 +192,7 @@
       RO(ui, [['Total charge', sn(tot) + ' C'], [`Sum of ${pcs.length} pieces: E`, cs(E) + ' N/C'], [F, sn(exact) + ' N/C'], ['Error of the sum', f2(Math.abs(E[2] - exact) / exact * 100, 2) + ' %'], ['Point-charge value kQ/z²', sn(K * tot / (z * z)) + ' N/C']]);
     };
     drag3D(ui, V, home, paint); ui.onChange(paint); paint();
-    if (!still) loop(el, dt => { const k0 = Math.floor(t * 1.6); t += dt; if (Math.floor(t * 1.6) !== k0) paint(); });
+    loop(el, dt => { const k0 = Math.floor(t * 1.6); t += dt; if (Math.floor(t * 1.6) !== k0) paint(); });
   };
 
   window.Sims12Kit = { K, sub, norm, sci, sn, cs, SCS, SCH, RO, HINT, ball, plane, setup };
