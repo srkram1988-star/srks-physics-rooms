@@ -1,21 +1,35 @@
 ---
 title: "Resonance in Electrical Circuits"
-date: 2026-12-29
-order: 17
+date: 2026-12-30
+order: 18
 unit: 14
 ---
 
 Reference: Patrick Hamill, *Intermediate Dynamics*, 2nd edition, section 11.4.5, on electrical circuits. This note explains the ideas in my own words.
 
-## 1. The same equation again
+## 1. Derivation: the same equation again
 
-Join a resistance R, a coil L and a capacitor C in series with a generator V(t). Let q be the charge on the capacitor and I = dq/dt the current. The voltages add up:
+Join a resistance R, a coil L and a capacitor C in series. Let q be the charge on the capacitor and I = dq/dt the current.
+
+The voltages are:
+
+- across the coil: L dI/dt = L d²q/dt²,
+- across the resistor: IR = R dq/dt,
+- across the capacitor: q/C.
+
+Without a generator their sum round the circuit is zero:
+
+$$
+L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac qC=0
+$$
+
+This is Eq. 11.6, the damped oscillator, letter by letter. A generator V(t) in the circuit adds the driving force:
 
 $$
 L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac qC=V(t)
 $$
 
-This is the equation of the forced, damped oscillator, letter by letter.
+This is Eq. 11.17.
 
 | mechanics | circuit |
 |---|---|
@@ -28,10 +42,16 @@ This is the equation of the forced, damped oscillator, letter by letter.
 | kinetic energy ½mv² | ½LI² |
 | potential energy ½kx² | q²/2C |
 
-So nothing new has to be solved. We change the letters:
+**With the Lagrangian** (written 𝓛 here, because L is the coil): 𝓛 = ½L(dq/dt)² − q²/2C. Lagrange's equation, with −R dq/dt + V(t) on the right side, gives the same result.
+
+So nothing new has to be solved. We change the letters in ω₀ = √(k/m), γ = b/2m, Q = mω₀/b and Δω = b/m:
 
 $$
-\omega_0=\frac1{\sqrt{LC}},\qquad\gamma=\frac R{2L},\qquad Q=\frac{\omega_0L}R=\frac1R\sqrt{\frac LC},\qquad\Delta\omega=\frac RL
+\omega_0=\frac1{\sqrt{LC}},\qquad\gamma=\frac R{2L}
+$$
+
+$$
+Q=\frac{\omega_0L}R=\frac1R\sqrt{\frac LC},\qquad\Delta\omega=\frac RL
 $$
 
 [[sim:hmlcr]]
@@ -40,19 +60,29 @@ $$
 
 Charge the capacitor and let it discharge through the coil. The energy goes from the capacitor to the coil and back, as it goes from the spring to the mass. The circuit is underdamped for R < 2√(L/C), critical for R = 2√(L/C), and overdamped above it.
 
-## 3. The driven circuit
+## 3. Derivation: the driven circuit
 
-The amplitude of the current is
+Let V(t) = V₀ sin ωt. Change the letters in Eq. 11.27. The amplitude of the charge is
+
+$$
+q_0=\frac{V_0}{\sqrt{L^2(\omega_0^2-\omega^2)^2+\omega^2R^2}}
+$$
+
+The current is I = dq/dt, so its amplitude is I₀ = ωq₀. Take ω under the root and use Lω₀² = 1/C:
+
+$$
+\frac{L(\omega_0^2-\omega^2)}\omega=\frac1{\omega C}-\omega L
+$$
 
 $$
 I_0=\frac{V_0}{\sqrt{R^2+\left(\omega L-\dfrac1{\omega C}\right)^2}}
 $$
 
-It is largest when the bracket is zero, exactly at **ω = ω₀ = 1/√(LC)**. Then the voltages of the coil and the capacitor are equal and opposite at every moment. They cancel. Only R is left, I₀ = V₀/R, and the current is in step with the voltage.
+It is largest when the bracket is zero, ωL = 1/ωC, exactly at **ω = ω₀ = 1/√(LC)**. Then the voltages of the coil and the capacitor are equal and opposite at every moment. They cancel. Only R is left, I₀ = V₀/R, and the current is in step with the voltage. If there were no resistance, the current would become infinite at ω₀.
 
 **Physical significance.** At resonance the voltage of the capacitor alone is Q times that of the generator. With Q = 50, a station that gives 1 mV in the antenna gives 50 mV on the capacitor, with no amplifier.
 
-> **SRK's tip:** The **charge** behaves like x, so it peaks at ω′, a little below ω₀. The **current** behaves like v, so it peaks exactly at ω₀. If the exam asks for the resonance frequency of a series circuit, the answer is 1/√(LC).
+> **SRK's tip:** The **charge** behaves like x, so it peaks at ω′, a little below ω₀. The **current** behaves like v, so it peaks exactly at ω₀. The book says “nearly equal to ω′”, which is the same for a small R. If the exam asks for the resonance frequency of a series circuit, the answer is 1/√(LC).
 
 ## 4. Tuning a radio
 

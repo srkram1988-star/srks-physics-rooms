@@ -1,41 +1,61 @@
 ---
 title: "The Q Factor and the Loss of Energy"
-date: 2026-12-29
-order: 16
+date: 2026-12-30
+order: 17
 unit: 13
 ---
 
 Reference: Patrick Hamill, *Intermediate Dynamics*, 2nd edition, section 11.4.5, on the Q factor, and Problem 11.16. This note explains the ideas in my own words.
 
-## 1. The energy of a free, lightly damped oscillator
+## 1. Derivation: the energy left after one period
 
-The amplitude falls as e^(−γt). The energy goes as the square of the amplitude:
+Take an oscillator with no outside force.
+
+**Step 1.** Its amplitude falls as e^(−γt), with γ = b/2m (Eq. 11.15).
+
+**Step 2.** The energy is proportional to the square of the amplitude. So it falls as (e^(−γt))²:
 
 $$
 E(t)=E_0\,e^{-2\gamma t}
 $$
 
-One period is T ≈ 2π/ω₀. After it the energy is
+**Step 3.** Let t grow by one period, T = 2π/ω₁ ≈ 2π/ω₀:
 
 $$
-\frac{E(t+T)}{E(t)}=e^{-2\gamma T}=e^{-2\pi/Q},\qquad Q=\frac{\omega_0}{2\gamma}
+\frac{E(t+T)}{E(t)}=\frac{e^{-2\gamma(t+T)}}{e^{-2\gamma t}}=e^{-2\gamma T}
 $$
 
-**In every period the energy is multiplied by the same number**, and this number depends only on Q.
+**Step 4.** Put in 2γ = b/m, T = 2π/ω₀ and Q = mω₀/b:
+
+$$
+2\gamma T=\frac bm\cdot\frac{2\pi}{\omega_0}=2\pi\,\frac b{m\omega_0}=\frac{2\pi}Q
+$$
+
+$$
+\frac{E(t+T)}{E(t)}=e^{-2\pi/Q}
+$$
+
+**In every period the energy is multiplied by the same number**, and this number depends only on Q. An oscillator with a large Q loses its energy more slowly than one with a small Q.
 
 [[sim:hmring]]
 
 > **SRK's tip:** e^(−2γT) is the part of the energy that is **left** after one period. The part that is **lost** is 1 − e^(−2γT). The book uses the word “loss” for the first number. Read it with care.
 
-## 2. Another definition of Q
+## 2. Derivation of the energy definition of Q (Problem 11.16)
 
-For large Q, e^(−2π/Q) ≈ 1 − 2π/Q. So the energy lost in one period is ΔE ≈ 2πE/Q, and
+The energy lost in one period is ΔE = E(1 − e^(−2π/Q)). For large Q the exponent is small, and e^(−s) ≈ 1 − s:
 
 $$
-Q=2\pi\,\frac{\text{energy stored}}{\text{energy lost in one period}}=\frac{\text{energy stored}}{\text{energy lost in one radian}}
+\Delta E\approx E\left[1-\left(1-\frac{2\pi}Q\right)\right]=\frac{2\pi E}Q
 $$
 
-This definition is the more general one. It can be used for any oscillator, even one without a spring: a cavity full of microwaves, or the vibrating Earth after an earthquake.
+$$
+Q=2\pi\,\frac{\text{energy stored}}{\text{energy lost in one period}}
+$$
+
+One period is 2π radians. So Q is also the energy stored divided by the **energy lost per radian**. This is how the book states it.
+
+This definition can be used for any oscillator, even one without a spring: a cavity full of microwaves, or the vibrating Earth after an earthquake.
 
 ## 3. Two ways, one number
 

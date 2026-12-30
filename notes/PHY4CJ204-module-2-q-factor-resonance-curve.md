@@ -1,7 +1,7 @@
 ---
 title: "The Q Factor and the Resonance Curve"
-date: 2026-12-29
-order: 15
+date: 2026-12-30
+order: 16
 unit: 13
 ---
 
@@ -21,19 +21,57 @@ Q is a pure number. High Q means a narrow, sharp peak.
 
 [[sim:hmq]]
 
-## 2. Q from m, k and b
+## 2. Derivation of Q = mω₀/b (as in the book)
 
-Near ω₀ we may write ω₀² − ω_d² = (ω₀ − ω_d)(ω₀ + ω_d) ≈ 2ω₀(ω₀ − ω_d). Then
+Take small damping, so that ω′ ≈ ω₀.
 
-$$
-A^2\approx\frac{(F_0/2m\omega_0)^2}{(\omega_0-\omega_d)^2+\gamma^2}
-$$
-
-This is half of its largest value when |ω₀ − ω_d| = γ. So the full width is
+**Step 1: the top.** From Eq. 11.27, at ω_d = ω₀,
 
 $$
-\Delta\omega=2\gamma=\frac bm,\qquad Q=\frac{\omega_0}{2\gamma}=\frac{m\omega_0}{b}=\frac{\sqrt{mk}}{b}
+A_0^2=\frac{F_0^2}{\omega_0^2b^2}
 $$
+
+**Step 2: near the top.** For another driving frequency ω,
+
+$$
+A^2=\frac{F_0^2/m^2}{(\omega_0^2-\omega^2)^2+\omega^2b^2/m^2}
+$$
+
+**Step 3: half of the maximum.** Set A² = ½A₀²:
+
+$$
+\frac{2\omega_0^2b^2}{m^2}=(\omega_0^2-\omega^2)^2+\frac{\omega^2b^2}{m^2}
+$$
+
+$$
+\frac{b^2}{m^2}(2\omega_0^2-\omega^2)=(\omega_0^2-\omega^2)^2
+$$
+
+**Step 4: ω is close to ω₀.** So 2ω₀² − ω² ≈ ω₀². Take the root:
+
+$$
+\frac bm\,\omega_0\approx|\omega_0^2-\omega^2|
+$$
+
+**Step 5: the width.** Factorise, with ω₀ + ω ≈ 2ω₀. Call the half width at half maximum Δω_{1/2} = |ω − ω₀|:
+
+$$
+|\omega_0^2-\omega^2|=|\omega_0-\omega|(\omega_0+\omega)\approx2\omega_0\,\Delta\omega_{1/2}
+$$
+
+The full width is Δω = 2Δω_{1/2}. So (b/m)ω₀ = ω₀Δω, and
+
+$$
+\Delta\omega=\frac bm=2\gamma
+$$
+
+**Step 6.**
+
+$$
+Q=\frac{\omega_0}{\Delta\omega}=\frac{\omega_0}{b/m}=\frac{m\omega_0}b
+$$
+
+With ω₀ = √(k/m) this is also Q = √(mk)/b. Q depends only on the oscillator itself, and not on the force.
 
 > **SRK's tip:** At half height of the **A²** curve, the amplitude A itself is 1/√2 = 0.71 of its top, not one half. In sound and electronics the same points are called the −3 dB points.
 

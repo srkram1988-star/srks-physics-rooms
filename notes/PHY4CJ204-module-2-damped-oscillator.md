@@ -1,7 +1,7 @@
 ---
 title: "The Damped Harmonic Oscillator"
-date: 2026-12-29
-order: 6
+date: 2026-12-30
+order: 7
 unit: 11
 ---
 
@@ -19,33 +19,69 @@ b is the **damping constant**, in kg/s (the same as N s/m). This is good for slo
 
 ## 2. The equation
 
-$$
-m\frac{d^2x}{dt^2}+b\frac{dx}{dt}+kx=0\qquad\Rightarrow\qquad\frac{d^2x}{dt^2}+2\gamma\frac{dx}{dt}+\omega_0^2x=0
-$$
-
-with
+Newton's second law with the two forces −kx and −bẋ is mẍ = −kx − bẋ, or
 
 $$
-\gamma=\frac{b}{2m},\qquad\omega_0=\sqrt{\frac km}
+m\ddot x+b\dot x+kx=0\tag{11.6}
 $$
 
-> **SRK's tip:** Look at how γ is defined before you use a formula from another book. Here, as in Hamill, **γ = b/2m**. Some books write γ = b/m, and then every γ changes to γ/2.
-
-## 3. The roots decide
-
-Put x = e^(pt):
+**Why not from L = T − V alone?** The damping force has no potential energy. It must be added. If you use Lagrange's equation, it stands on the right side as the force −bẋ:
 
 $$
-p^2+2\gamma p+\omega_0^2=0\qquad\Rightarrow\qquad p=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}
+\frac{d}{dt}(m\dot x)-(-kx)=-b\dot x
 $$
 
-Everything depends on the sign under the root:
+which is Eq. 11.6 again.
 
-| condition | in m, k, b | roots | motion |
+## 3. Derivation: the roots decide
+
+**Step 1.** Put x = e^(pt), ẋ = pe^(pt), ẍ = p²e^(pt):
+
+$$
+\displaystyle mp^2e^{pt}+bpe^{pt}+ke^{pt}=0
+$$
+
+**Step 2.** Divide by me^(pt). This is the auxiliary equation:
+
+$$
+p^2+\frac bm\,p+\frac km=0
+$$
+
+**Step 3.** Solve the quadratic equation:
+
+$$
+p=\frac12\left[-\frac bm\pm\sqrt{\frac{b^2}{m^2}-\frac{4k}m}\right]
+$$
+
+$$
+p=-\frac b{2m}\pm\sqrt{\left(\frac b{2m}\right)^2-\frac km}\tag{11.11}
+$$
+
+**Step 4.** By Rules 1 and 2 the general solution is
+
+$$
+x(t)=C_1e^{p_1t}+C_2e^{p_2t}\tag{11.12}
+$$
+
+**Step 5.** Use the short names of the book. The natural frequency is ω₀, with ω₀² = k/m. The **damping coefficient** is γ = b/2m. Then
+
+$$
+p=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}\tag{11.13}
+$$
+
+> **SRK's tip:** Look at how γ is defined before you use a formula from another source. Here, as in the book, **γ = b/2m**. Some books write γ = b/m, and then every γ changes to γ/2.
+
+**Step 6.** Look at the sign under the root.
+
+- If (b/2m)² < k/m, the root is imaginary. e^(pt) contains e^(iω₁t) = cos ω₁t + i sin ω₁t, so the system **oscillates**.
+- If (b/2m)² > k/m, the root is real. It is also smaller than b/2m, so both p are negative and x dies away **without** oscillating.
+- If (b/2m)² = k/m, the root is zero and there is only one p.
+
+| name | condition | roots | motion |
 |---|---|---|---|
-| γ < ω₀ | b² < 4mk | complex pair | **underdamped:** swings that die out |
-| γ = ω₀ | b² = 4mk | one double root | **critically damped:** quickest return without swinging |
-| γ > ω₀ | b² > 4mk | two real, negative | **overdamped:** slow creeping back |
+| **underdamped** | (b/2m)² < k/m, γ < ω₀ | complex pair | swings that die out |
+| **critically damped** | (b/2m)² = k/m, γ = ω₀ | one double root | quickest return without swinging |
+| **overdamped** | (b/2m)² > k/m, γ > ω₀ | two real, negative | slow creeping back |
 
 [[sim:hmdamp]]
 
@@ -53,13 +89,21 @@ Everything depends on the sign under the root:
 
 **Physical significance.** γ and ω₀ are both rates. ω₀ tells how quickly the spring tries to bring the body through the centre. γ tells how quickly the resistance takes the motion away. The kind of motion depends only on which of the two wins.
 
-## 4. Energy
+## 4. Derivation of the energy loss
+
+Differentiate E = ½mẋ² + ½kx²:
 
 $$
-\frac{dE}{dt}=\frac{dx}{dt}\left(m\frac{d^2x}{dt^2}+kx\right)=-b\left(\frac{dx}{dt}\right)^2
+\frac{dE}{dt}=m\dot x\ddot x+kx\dot x=\dot x\,(m\ddot x+kx)
 $$
 
-The energy never grows. It is lost as heat, most quickly where the speed is largest.
+Eq. 11.6 says that the bracket is −bẋ. So
+
+$$
+\frac{dE}{dt}=-b\,\dot x^2
+$$
+
+This is never positive. The energy is lost as heat, most quickly where the speed is largest.
 
 ## 5. Where each kind is wanted
 
