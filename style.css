@@ -457,3 +457,4 @@ button.thmeq-half { cursor: pointer; }
 .thmeq-val { color: var(--c); font-weight: 700; font-size: 1.15rem; margin-top: 6px; }
 .thmeq-eq { align-self: center; font-size: 1.8rem; font-weight: 700; }
 .thmeq-hint { margin: 8px 2px 0; font-size: 13.5px; opacity: .85; }
+@media (max-width: 480px) { .thmeq-row { gap: 5px; } .thmeq-half { padding: 10px 4px 12px; } .thmeq-tex { font-size: .8rem; } }

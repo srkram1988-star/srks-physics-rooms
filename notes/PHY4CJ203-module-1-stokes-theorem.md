@@ -36,7 +36,30 @@ Many surfaces share the same edge. Bend a wire into a loop and dip it in soapy w
 
 > **SRK's tip:** A loop around a whirlpool has a large circulation. A loop in a flow without curl has zero circulation, even if the water is moving fast and the loop is large.
 
-Try it below. Choose a flow and place the loop. The loop is coloured green where the flow goes with you (counter-clockwise) and red where it goes against you. The paddle wheels inside spin at ½(∇ × v). The circulation and the total spin inside always agree. In the bathtub vortex, put the loop around the core: you get the full circulation. Move the loop off the core: green and red parts cancel and the circulation drops to zero, and no wheel inside spins.
+### Real life 1: water turning in a pot
+
+Put a pot of water on a turning wheel. After some minutes all the water turns together with the pot, at angular speed ω. (This example is mine, not from Griffiths. His picture for the curl is a small floating paddle wheel, a cork with toothpicks: where it turns, the curl is not zero.)
+
+Take a circle of radius 10 cm on the water, with ω = 2 rad/s:
+
+| | Left-hand side (LHS) | Right-hand side (RHS) |
+|---|---|---|
+| Expression | ∫ (∇ × v) · da | ∮ v · dl |
+| What it is | the **surface integral** of the curl of v | the **line integral** of the function v itself |
+| Added up over | every small patch da of the surface S | every small step dl along the closed line P |
+| In the pot | the total swirl inside the circle | the flow of water along the circle |
+| Calculation | curl 2ω = 4 s⁻¹, times area 0.0314 m² | speed 0.2 m/s, times circumference 0.628 m |
+| Value | 0.126 m²/s | 0.126 m²/s |
+
+> **SRK's tip:** The total swirl inside equals the flow around the edge.
+
+### Real life 2: a soap film on a wire loop
+
+This is the example of Griffiths, described above. In the panel the loop and its film turn together, so v = ω × r at every point. Blow, and the flat film becomes a dome. A half sphere has twice the area of the flat film, but its patches are tilted, and only the part of da along the curl counts. So ∫ (∇ × v) · da stays the same. It must, because ∮ v · dl uses only the wire.
+
+Try it below. The theorem is written under the picture. Press its left side to see the patches da and the curl, and its right side to see the flow along the edge. Move the loop in the pot, then choose the soap film in the list "Example" and blow.
+
+The same list also has four drawn flows. There the loop is green where the flow goes with you (counter-clockwise) and red where it goes against you, and the paddle wheels spin at ½(∇ × v). In the bathtub vortex, put the loop around the core: you get the full circulation. Move the loop off the core: green and red parts cancel, the circulation drops to zero, and no wheel inside spins.
 
 [[sim:stokes]]
 
