@@ -62,9 +62,9 @@
     ['x̂', 'ŷ', 'ẑ'].forEach((u, i) => { const c = Math.abs(v[i]) < 0.005 ? 0 : v[i]; if (!c) return; parts.push((parts.length ? (c < 0 ? ' − ' : ' + ') : (c < 0 ? '−' : '')) + f2(Math.abs(c)) + ' ' + u); });
     return parts.length ? parts.join('') : '0';
   };
-  // Cartesian components of P: coloured bars along the axes, dashed lines that complete them, and value labels.
+  // Cartesian components of P: coloured bars along the axes, dashed lines that complete them, and the conversion equations as labels.
   const XC = '#fb923c', YC = '#a78bfa', ZC = '#f87171', HALO = 'paint-order="stroke" stroke="#070b1a" stroke-width="4" stroke-linejoin="round" font-weight="600"';
-  const tidy = v => Math.abs(v) < 0.005 ? 0 : v, num = v => f2(tidy(v)).replace('-', '−'), fac = v => v < 0 && tidy(v) ? `(${num(v)})` : num(v);
+  const tidy = v => Math.abs(v) < 0.005 ? 0 : v;
   const cartOn = p => p.xyz !== 'no';
   const cartBars = (Pj, P) => {
     const [x, y, z] = P, foot = [x, y, 0], O = [0, 0, 0]; let g = '';
@@ -72,16 +72,16 @@
     [[[x, 0, 0], XC], [[0, y, 0], YC], [[0, 0, z], ZC]].forEach(([e, c]) => { if (Math.hypot(...e) < 0.005) return; const q = Pj(...e); g += seg(Pj, O, e, c, 5) + dot(q[0], q[1], c, 4.5); });
     return g;
   };
-  // Value labels at the tips of the bars. Each takes the clearest of 16 places round its tip, and keeps its last place (mem) unless another is much clearer.
+  // Equation labels at the tips of the bars. Each takes the clearest of 16 places round its tip, and keeps its last place (mem) unless another is much clearer.
   const DIRS = Array.from({ length: 16 }, (_, i) => [Math.cos(i * Math.PI / 8), Math.sin(i * Math.PI / 8)]);
-  const cartLabels = (Pj, P, drawn, lines, mem, width) => {
+  const cartLabels = (Pj, P, eq, drawn, lines, mem, width) => {
     const [x, y, z] = P, o = Pj(0, 0, 0), foot = Pj(x, y, 0), top = Pj(...P), size = Math.max(14.5, Math.min(21, 11 * VW / (width || VW))), boxes = [], pts = [];
     drawn.replace(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*font-size="([\d.]+)" text-anchor="(\w+)"[^>]*>([^<]*)</g, (_, X, Y, f, an, t) => { const w = Math.max(12, t.length * f * 0.56), l = +X - (an === 'end' ? w : an === 'middle' ? w / 2 : 0); boxes.push([l, +Y - f * 0.9, l + w, +Y + f * 0.3]); });
     const tips = [[[x, 0, 0], 'x', x, XC, foot], [[0, y, 0], 'y', y, YC, foot], [[0, 0, z], 'z', z, ZC, top]];
     lines.concat(tips.map(t => [[0, 0, 0], t[0]])).forEach(([A, B]) => { const p = Pj(...A), q = Pj(...B); for (let i = 0; i <= 10; i++) pts.push([p[0] + (q[0] - p[0]) * i / 10, p[1] + (q[1] - p[1]) * i / 10]); });
     return tips.map(([e, n, v, c, from]) => {
       if (!tidy(v)) return '';
-      const q = Pj(...e), s = `${n} = ${num(v)} m`, w = s.length * size * 0.56, h = size * 1.2;
+      const q = Pj(...e), s = eq[n], w = s.length * size * 0.56, h = size * 1.2;
       let dx = q[0] - from[0], dy = q[1] - from[1]; if (Math.hypot(dx, dy) < 6) { dx = q[0] - o[0]; dy = q[1] - o[1]; }
       const m = Math.hypot(dx, dy) || 1;
       const place = DIRS.map(([ux, uy], i) => {
@@ -96,8 +96,14 @@
       return txt(place[2], place[3] + size * 0.35, s, c, size, 'middle', HALO);
     }).join('');
   };
-  const tag = (c, t) => `<span style="color:${c};font-weight:600">${t}</span>`;
-  const XYZ_CTRL = { type: 'select', key: 'xyz', label: 'Cartesian components x, y, z', value: 'yes', options: [['yes', 'Show in the picture'], ['no', 'Hide in the picture']] };
+  // The coordinate transformation equations, both ways, in a box under the picture (symbols only).
+  const eqBox = (ui, rows) => {
+    const tex = t => window.katex ? window.katex.renderToString(t, { throwOnError: false }) : t, box = document.createElement('div');
+    box.className = 'coord-eqs';
+    box.innerHTML = rows.map(([h, eqs]) => `<section><h4>${h}</h4>${eqs.map(([t, c]) => `<p${c ? ` style="color:${c}"` : ''}>${tex(t)}</p>`).join('')}</section>`).join('') + '<small>In φ = tan⁻¹(y/x), the signs of x and y tell you the quadrant of φ.</small>';
+    ui.svg.after(box);
+  };
+  const XYZ_CTRL = { type: 'select', key: 'xyz', label: 'x, y, z and their equations', value: 'yes', options: [['yes', 'Show in the picture'], ['no', 'Hide in the picture']] };
 
   const W_OMEGA = 40; // degrees per second for the moving modes
   const GREEN = C.good, ROSE = '#f472b6';
@@ -106,13 +112,15 @@
   const SM = { unit: 'Unit vectors r̂, θ̂, φ̂ at P', vol: 'Volume element dτ', move: 'Moving bob: the unit vectors turn' };
   window.mountSphCoord = function (el, preset = {}) {
     const ui = shell(el, 'Try it: spherical coordinates (r, θ, φ) in 3D',
-      'P is a point at distance r from the origin. θ is measured down from the z axis, and φ is measured round from the x axis in the xy plane. The see-through sphere has radius r: every point on it has the same r. the gold circle through P is its meridian (φ fixed) and the green circle is its parallel (θ fixed). The orange, violet and red bars on the axes are the Cartesian components x, y and z of P. Choose what to show, change r, θ and φ, and drag the picture to turn it any way you like (double-tap to reset the view).',
+      'P is a point at distance r from the origin. θ is measured down from the z axis, and φ is measured round from the x axis in the xy plane. The see-through sphere has radius r: every point on it has the same r. the gold circle through P is its meridian (φ fixed) and the green circle is its parallel (θ fixed). The orange, violet and red bars on the axes are the Cartesian components x, y and z of P, each with its conversion equation. Choose what to show, change r, θ and φ, and drag the picture to turn it any way you like (double-tap to reset the view).',
       [{ type: 'select', key: 'm', label: 'Show', value: preset.m || 'unit', options: Object.entries(SM) },
        XYZ_CTRL,
        { key: 'r', label: 'Distance r (m)', min: 0.5, max: 2.4, step: 0.1, value: 2 },
        { key: 'th', label: 'Polar angle θ (°)', min: 0, max: 180, step: 5, value: 60 },
        { key: 'ph', label: 'Azimuthal angle φ (°)', min: 0, max: 360, step: 5, value: 80 }]);
     layout(el, ui, 3, 2);
+    eqBox(ui, [['Spherical to Cartesian', [['x = r\\sin\\theta\\cos\\varphi', XC], ['y = r\\sin\\theta\\sin\\varphi', YC], ['z = r\\cos\\theta', ZC]]],
+      ['Cartesian to spherical', [['r = \\sqrt{x^2+y^2+z^2}'], ['\\theta = \\cos^{-1}\\!\\left(\\frac{z}{\\sqrt{x^2+y^2+z^2}}\\right)'], ['\\varphi = \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)']]]]);
     ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '600 / 400';
     const home = () => viewFrom(-100, 32), V = home(), gs = 'gs' + (++gid), mem = {}; let t = 0;
     const paint = () => {
@@ -155,18 +163,17 @@
         ? legend([[C.gold, 'Edge along r̂: dr', 'line'], [C.sky, 'Edge along θ̂: r dθ', 'line'], [GREEN, 'Edge along φ̂: r sinθ dφ', 'line']], 8, 8, 200)
         : legend([[C.gold, 'r̂: straight out from O', 'arrow'], [C.sky, 'θ̂: down the meridian', 'arrow'], [GREEN, 'φ̂: round the parallel', 'arrow'], [ROSE, 'Angle φ (in the xy plane)', 'line']], 8, 8, 200);
       g += txt(VW - 12, 20, 'Drag to turn any way · double-tap to reset', '#9aa4c7', 12, 'end');
-      if (cartOn(ui.p)) g += cartLabels(Pj, P, g, [[[0, 0, 0], P], [foot, P]].concat(m === 'vol' ? [] : [rh, thh, phh].map(u => [P, add(P, mul(u, 0.9))])), mem, ui.svg.clientWidth);
+      if (cartOn(ui.p)) g += cartLabels(Pj, P, { x: 'x = r sinθ cosφ', y: 'y = r sinθ sinφ', z: 'z = r cosθ' }, g, [[[0, 0, 0], P], [foot, P]].concat(m === 'vol' ? [] : [rh, thh, phh].map(u => [P, add(P, mul(u, 0.9))])), mem, ui.svg.clientWidth);
       ui.svg.innerHTML = g;
       // readouts
-      const xyz = [[tag(XC, 'x = r sinθ cosφ'), `${num(r)} × ${num(Math.sin(th))} × ${fac(Math.cos(ph))} = ${num(P[0])} m`], [tag(YC, 'y = r sinθ sinφ'), `${num(r)} × ${num(Math.sin(th))} × ${fac(Math.sin(ph))} = ${num(P[1])} m`], [tag(ZC, 'z = r cosθ'), `${num(r)} × ${fac(Math.cos(th))} = ${num(P[2])} m`]];
       if (m === 'vol') {
         const dr = 0.5, d = 25 * RAD, a = dr, b = r * d, c = r * Math.sin(th) * d;
-        readouts(ui.ro, [...xyz, ['Edge along r̂: dr', f2(a) + ' m'], ['Edge along θ̂: r dθ (dθ = 25°)', f2(b) + ' m'], ['Edge along φ̂: r sinθ dφ (dφ = 25°)', f2(c) + ' m'], ['dτ ≈ r² sinθ dr dθ dφ', f2(a * b * c, 3) + ' m³']]);
+        readouts(ui.ro, [['Edge along r̂: dr', f2(a) + ' m'], ['Edge along θ̂: r dθ (dθ = 25°)', f2(b) + ' m'], ['Edge along φ̂: r sinθ dφ (dφ = 25°)', f2(c) + ' m'], ['dτ ≈ r² sinθ dr dθ dφ', f2(a * b * c, 3) + ' m³']]);
       } else if (m === 'move') {
         const w = W_OMEGA * RAD, opp = sph(1, th, ph + Math.PI);
-        readouts(ui.ro, [...xyz, ['r̂ now', comp(rh)], ['φ̂ now', comp(phh)], ['Speed of the bob: r sinθ (dφ/dt)', f2(r * Math.sin(th) * w) + ' m/s'], ['r̂ at P · r̂ at the opposite point', f2(dotp(rh, opp)).replace('-', '−') + ' (not 1!)']]);
+        readouts(ui.ro, [['r̂ now', comp(rh)], ['φ̂ now', comp(phh)], ['Speed of the bob: r sinθ (dφ/dt)', f2(r * Math.sin(th) * w) + ' m/s'], ['r̂ at P · r̂ at the opposite point', f2(dotp(rh, opp)).replace('-', '−') + ' (not 1!)']]);
       } else {
-        readouts(ui.ro, [...xyz, ['r̂', comp(rh)], ['θ̂', comp(thh)], ['φ̂', comp(phh)], ['r̂ · θ̂, θ̂ · φ̂, φ̂ · r̂', [dotp(rh, thh), dotp(thh, phh), dotp(phh, rh)].map(v => f2(Math.abs(v) < 5e-3 ? 0 : v)).join(', ')]]);
+        readouts(ui.ro, [['r̂', comp(rh)], ['θ̂', comp(thh)], ['φ̂', comp(phh)], ['r̂ · θ̂, θ̂ · φ̂, φ̂ · r̂', [dotp(rh, thh), dotp(thh, phh), dotp(phh, rh)].map(v => f2(Math.abs(v) < 5e-3 ? 0 : v)).join(', ')]]);
       }
     };
     drag3D(ui, V, home, paint);
@@ -178,13 +185,15 @@
   const CM = { unit: 'Unit vectors ŝ, φ̂, ẑ at P', vol: 'Volume element dτ', move: 'Particle on a helix: ŝ and φ̂ turn' };
   window.mountCylCoord = function (el, preset = {}) {
     const ui = shell(el, 'Try it: cylindrical coordinates (s, φ, z) in 3D',
-      'P is a point at distance s from the z axis, at angle φ round from the x axis, and at height z. The see-through cylinder has radius s: every point on it has the same s. The orange, violet and red bars on the axes are the Cartesian components x, y and z of P. Choose what to show, change s, φ and z, and drag the picture to turn it any way you like (double-tap to reset the view).',
+      'P is a point at distance s from the z axis, at angle φ round from the x axis, and at height z. The see-through cylinder has radius s: every point on it has the same s. The orange, violet and red bars on the axes are the Cartesian components x, y and z of P, each with its conversion equation. Choose what to show, change s, φ and z, and drag the picture to turn it any way you like (double-tap to reset the view).',
       [{ type: 'select', key: 'm', label: 'Show', value: preset.m || 'unit', options: Object.entries(CM) },
        XYZ_CTRL,
        { key: 's', label: 'Distance from the z axis s (m)', min: 0.4, max: 2.2, step: 0.1, value: 1.6 },
        { key: 'ph', label: 'Angle φ (°)', min: 0, max: 360, step: 5, value: 50 },
        { key: 'z', label: 'Height z (m)', min: -1.2, max: 1.8, step: 0.1, value: 1.2 }]);
     layout(el, ui, 3, 2);
+    eqBox(ui, [['Cylindrical to Cartesian', [['x = s\\cos\\varphi', XC], ['y = s\\sin\\varphi', YC], ['z = z', ZC]]],
+      ['Cartesian to cylindrical', [['s = \\sqrt{x^2+y^2}'], ['\\varphi = \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)'], ['z = z']]]]);
     ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '600 / 400';
     const home = () => viewFrom(-115, 30), V = home(), gs = 'gc' + (++gid), mem = {}; let t = 0;
     const VZ = 0.25; // rise speed (m/s) on the helix
@@ -230,17 +239,16 @@
         ? legend([[C.gold, 'Edge along ŝ: ds', 'line'], [GREEN, 'Edge along φ̂: s dφ', 'line'], [C.sky, 'Edge along ẑ: dz', 'line']], 8, 8, 190)
         : legend([[C.gold, 'ŝ: straight out from the z axis', 'arrow'], [GREEN, 'φ̂: round the circle', 'arrow'], [C.sky, 'ẑ: straight up', 'arrow'], [ROSE, m === 'move' ? 'Path of the particle (helix)' : 'Angle φ (in the xy plane)', 'line']], 8, 8, 225);
       g += txt(VW - 12, 20, 'Drag to turn any way · double-tap to reset', '#9aa4c7', 12, 'end');
-      if (cartOn(ui.p)) g += cartLabels(Pj, P, g, [[[0, 0, 0], foot], [foot, P]].concat(m === 'vol' ? [] : [sh, phh, zh].map(u => [P, add(P, mul(u, 0.9))])), mem, ui.svg.clientWidth);
+      if (cartOn(ui.p)) g += cartLabels(Pj, P, { x: 'x = s cosφ', y: 'y = s sinφ', z: 'z = z' }, g, [[[0, 0, 0], foot], [foot, P]].concat(m === 'vol' ? [] : [sh, phh, zh].map(u => [P, add(P, mul(u, 0.9))])), mem, ui.svg.clientWidth);
       ui.svg.innerHTML = g;
-      const xyz = [[tag(XC, 'x = s cosφ'), `${num(s)} × ${fac(Math.cos(ph))} = ${num(P[0])} m`], [tag(YC, 'y = s sinφ'), `${num(s)} × ${fac(Math.sin(ph))} = ${num(P[1])} m`], [tag(ZC, 'z = z'), `${num(P[2])} m`]];
       if (m === 'vol') {
         const ds = 0.5, d = 25 * RAD, dz = 0.5;
-        readouts(ui.ro, [...xyz, ['Edge along ŝ: ds', f2(ds) + ' m'], ['Edge along φ̂: s dφ (dφ = 25°)', f2(s * d) + ' m'], ['Edge along ẑ: dz', f2(dz) + ' m'], ['dτ ≈ s ds dφ dz', f2(ds * s * d * dz, 3) + ' m³']]);
+        readouts(ui.ro, [['Edge along ŝ: ds', f2(ds) + ' m'], ['Edge along φ̂: s dφ (dφ = 25°)', f2(s * d) + ' m'], ['Edge along ẑ: dz', f2(dz) + ' m'], ['dτ ≈ s ds dφ dz', f2(ds * s * d * dz, 3) + ' m³']]);
       } else if (m === 'move') {
         const w = W_OMEGA * RAD;
-        readouts(ui.ro, [...xyz, ['ŝ now', comp(sh)], ['φ̂ now', comp(phh)], ['Velocity v = s (dφ/dt) φ̂ + (dz/dt) ẑ', f2(s * w) + ' φ̂ + ' + f2(VZ) + ' ẑ m/s'], ['Speed |v|', f2(Math.hypot(s * w, VZ)) + ' m/s']]);
+        readouts(ui.ro, [['ŝ now', comp(sh)], ['φ̂ now', comp(phh)], ['Velocity v = s (dφ/dt) φ̂ + (dz/dt) ẑ', f2(s * w) + ' φ̂ + ' + f2(VZ) + ' ẑ m/s'], ['Speed |v|', f2(Math.hypot(s * w, VZ)) + ' m/s']]);
       } else {
-        readouts(ui.ro, [...xyz, ['ŝ', comp(sh)], ['φ̂', comp(phh)], ['ẑ', comp(zh)], ['Distance from O: r = √(s² + z²)', f2(Math.hypot(s, z)) + ' m']]);
+        readouts(ui.ro, [['ŝ', comp(sh)], ['φ̂', comp(phh)], ['ẑ', comp(zh)], ['Distance from O: r = √(s² + z²)', f2(Math.hypot(s, z)) + ' m']]);
       }
     };
     drag3D(ui, V, home, paint);
