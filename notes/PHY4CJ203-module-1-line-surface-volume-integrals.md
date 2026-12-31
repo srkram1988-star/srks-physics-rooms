@@ -45,7 +45,30 @@ $$
 
 > **SRK's tip:** In general, a line integral depends on the **path**, not only on the end points. For a special class of forces, the **conservative** forces (gravity, a spring), every path from a to b gives the same work, and the work around any closed loop is zero. Friction is not conservative: a round trip on a rough floor always costs work.
 
-Try it below. Choose a force and two paths from a to b. The part of path 1 already travelled is coloured green where the force helps (F · dl > 0) and red where it opposes. For gravity and the spring, the two paths give the same work and the round trip gives zero. For the whirlpool and the wind, the work depends on the path.
+### Work along a road: W = ∫ F · v dt
+
+Think of a car on a curved village road in Kerala. In a short time dt the car moves by the small step dl = **v** dt. The velocity always points along the road, so dl does too. Put this in the line integral:
+
+$$
+W=\int_{\mathbf a}^{\mathbf b}\mathbf{F}\cdot d\mathbf{l}=\int_{0}^{T}\mathbf{F}\cdot\mathbf{v}\,dt
+$$
+
+F · v is the **power** of the force, so the work is the area under the graph of F · v against time. Each force on the car has its own line integral along the same road:
+
+| Force on the car | Direction compared with v | Work from a up to b |
+|---|---|---|
+| Driving force of the wheels | forwards with the engine, backwards with the brakes | positive with the engine, negative with the brakes |
+| Gravity, m g downwards | partly backwards on the slope | −m g h, for any road and any speed |
+| Rolling friction and air resistance | always opposite to v | always negative |
+| Sideways grip of the tyres in a bend | perpendicular to v | zero |
+
+The car starts from rest and stops at b, so the change of its kinetic energy is zero and the four works add up to zero. For example, take a car of 900 kg and a rise of h = 4 m. Gravity does the work −900 × 9.81 × 4 J = −35.3 kJ. The wheels must supply this energy and also the energy lost to resistance.
+
+The same steps without the dot product give other quantities: ∫ v dt is the displacement from a to b, and ∫ |v| dt is the distance measured along the road. On a curved road the distance is larger.
+
+Try it below. Choose the force F whose work is added up. The travelled road is green where the force helps the motion (F · dl > 0), red where it opposes it, and white where it does no work.
+
+In the list "Example" choose "A force field: compare two paths" to see how the work depends on the path. There, choose a force and two paths from a to b. The part of path 1 already travelled is coloured green where the force helps (F · dl > 0) and red where it opposes. For gravity and the spring, the two paths give the same work and the round trip gives zero. For the whirlpool and the wind, the work depends on the path.
 
 [[sim:workpath]]
 
