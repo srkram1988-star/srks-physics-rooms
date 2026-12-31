@@ -166,6 +166,14 @@ $$
 \nabla\cdot\mathbf v=\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2v_r\right)+\frac{1}{r\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\,v_\theta\right)+\frac{1}{r\sin\theta}\frac{\partial v_\varphi}{\partial\varphi}
 $$
 
+The curl is easiest to remember as a determinant:
+
+$$
+\def\arraystretch{1.6}\nabla\times\mathbf v=\frac{1}{r^2\sin\theta}\begin{vmatrix}\hat{\mathbf r} & r\,\hat{\boldsymbol\theta} & r\sin\theta\,\hat{\boldsymbol\varphi}\\ \dfrac{\partial}{\partial r} & \dfrac{\partial}{\partial\theta} & \dfrac{\partial}{\partial\varphi}\\ v_r & r\,v_\theta & r\sin\theta\,v_\varphi\end{vmatrix}
+$$
+
+The factors 1, r and r sinθ are the ones in dl = dr r̂ + r dθ θ̂ + r sinθ dφ φ̂. They multiply the unit vectors in the first row and the components of **v** in the third row, and their product r² sinθ stands below the 1 in front. Expanding the determinant along the first row gives the full equation:
+
 $$
 \begin{aligned}
 \nabla\times\mathbf v={}&\frac{1}{r\sin\theta}\left[\frac{\partial}{\partial\theta}\left(\sin\theta\,v_\varphi\right)-\frac{\partial v_\theta}{\partial\varphi}\right]\hat{\mathbf r}+\frac1r\left[\frac{1}{\sin\theta}\frac{\partial v_r}{\partial\varphi}-\frac{\partial}{\partial r}\left(r v_\varphi\right)\right]\hat{\boldsymbol\theta}\\
