@@ -1,6 +1,6 @@
 {
   // Modules with full concept lessons. Add data/<CODE>-<moduleIndex>.json and list it here.
-  const CHAPTERS = ['PHY3CJ202-0', 'PHY4CJ203-0', 'PHY4CJ203-1', 'PHY4CJ203-2', 'PHY4CJ203-3', 'PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3', 'PHY4CJ205-0', 'PHY4CJ205-1', 'PHY4CJ205-2', 'PHY4CJ205-3', 'PHY6EJ301-0', 'PHY6EJ301-1'];
+  const CHAPTERS = ['PHY3CJ202-0', 'PHY3CJ202-1', 'PHY4CJ203-0', 'PHY4CJ203-1', 'PHY4CJ203-2', 'PHY4CJ203-3', 'PHY4CJ204-0', 'PHY4CJ204-1', 'PHY4CJ204-2', 'PHY4CJ204-3', 'PHY4CJ205-0', 'PHY4CJ205-1', 'PHY4CJ205-2', 'PHY4CJ205-3', 'PHY6EJ301-0', 'PHY6EJ301-1'];
   const SEMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   const CFG = window.PHYSICS_ROOMS || {};
   const REPO = CFG.repo || 'srkram1988-star/srks-physics-rooms', BRANCH = CFG.branch || 'main';
@@ -29,7 +29,8 @@
   let uqCache = null;
   const getUQ = async () => uqCache || (uqCache = await fetch(`data/univq.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})));
   const UQEMPTY = `<div class="glass pad empty"><h3>University questions for this module are coming</h3><p class="meta">Questions from University of Calicut examinations will appear here, grouped by syllabus unit, each with its exam, year and marks.</p></div>`;
-  const rich = s => window.SolverKit.subsup(esc(s));   // a_b and x^{…} as real subscripts and superscripts
+  const CODE = /(```[\s\S]+?```|`[^`]+`)/;   // program text between backticks stays exactly as typed
+  const rich = s => esc(s).split(CODE).map((p, i) => !(i % 2) ? window.SolverKit.subsup(p) : p.startsWith('```') ? `<code class="cblk">${p.slice(3, -3).replace(/^\n|\n$/g, '')}</code>` : `<code>${p.slice(1, -1)}</code>`).join('');   // a_b and x^{…} as real subscripts and superscripts
   const UQCARD = q => `<div class="problem uq"><div class="unit"><span class="pyq${/^model/i.test(q.exam || '') ? ' model' : ''}">${esc(q.exam)}</span>${q.marks ? ` · ${esc(q.marks)} mark${+q.marks === 1 ? '' : 's'}` : ''}</div><p>${rich(q.question)}</p>${q.hint ? `<details class="uqhint"><summary>Answer</summary><p>${rich(q.hint)}</p></details>` : ''}</div>`;
   const getChapter = async k => chapterCache[k] || (chapterCache[k] = await fetch(`data/${k}.json?v=${DATA_V}`, { cache: 'no-cache' }).then(r => r.json()));
 
@@ -61,6 +62,7 @@
     dos: `<path d="M25 95 H185 M25 95 V12" stroke="#9aa4c7" stroke-width="2"/><path d="M25 95 Q60 45 180 22" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4"/><path d="M42 95 V73 H84 V50 H150 V28 H180" fill="none" stroke="#38bdf8" stroke-width="2.5"/>`,
   };
   const SIMS = [
+    ...(window.PY_SIMS || []),
     { id: 'ctargument', title: 'Test an argument with circles', type: 'ctsets', preset: {}, k: 'PHY3CJ202-0', lesson: 0, pic: T.sets,
       blurb: 'Is the conclusion certain? Drag a magnet over two circles and look for a counterexample.', tries: ['Socrates: try every point of the small circle.', 'The Earth is a tennis ball: find the place that breaks the argument.', 'Missie: which premise is false?'] },
     { id: 'ctjar', title: 'Inductive argument: balls from a jar', type: 'ctjar', preset: {}, k: 'PHY3CJ202-0', lesson: 0, pic: T.dot,
@@ -488,12 +490,12 @@
   };
   function inline(s, base) {
     const keep = [];
+    s = s.replace(/`([^`]+)`/g, (_, c) => { keep.push(`<code>${c}</code>`); return '\u0000' + (keep.length - 1) + '\u0000'; });   // nothing inside backticks is changed
     s = s.replace(/(^|[^\\$])\$([^$\n]+?)\$(?!\$)/g, (m, pre, body) => { const h = tex(body, false); if (!h) return m; keep.push(h); return pre + '\u0000' + (keep.length - 1) + '\u0000'; });
     return inline0(s, base).replace(/\u0000(\d+)\u0000/g, (_, i) => keep[+i]);
   }
   function inline0(s, base) {
     return window.SolverKit.subsup(s
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img alt="${a}" src="${safeUrl(u, base)}" loading="lazy">`)
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${safeUrl(u, base)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
@@ -521,6 +523,12 @@
         if (th) { out += `<div class="formula tex">${th}</div>`; continue; }
         out += end === '$$' ? `<div class="formula">${body.join('<br>').replace(/\[\[(det|mat)\s+([^\]]+)\]\]/g, (_, k, b) => { const rows = b.split(';').map(r => r.split(',').map(c => c.trim())); return `<span class="mx ${k}" style="--c:${rows[0].length}">${rows.map(r => r.map(c => `<span>${c}</span>`).join('')).join('')}</span>`; }).replace(/([A-Za-zθφψ)∫∮])_([A-Za-z0-9])(?![a-z0-9])/g, '$1<sub>$2</sub>')}</div>` : `<pre><code>${body.join('\n')}</code></pre>`;
         continue;
+      }
+      if (/^```python\b/.test(t)) {   // a program that the student can change and run (pycell.js), with its saved output
+        flush(); const code = [], out0 = [];
+        while (++i < lines.length && lines[i].trim() !== '```') code.push(lines[i]);
+        if ((lines[i + 1] || '').trim() === '```output') { i++; while (++i < lines.length && lines[i].trim() !== '```') out0.push(lines[i]); }
+        out += simBox('pycell', { code: unesc(code.join('\n')), out: unesc(out0.join('\n')), base: base || '' }); continue;
       }
       if (!t) { flush(); continue; }
       let sm;

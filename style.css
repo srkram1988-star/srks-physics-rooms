@@ -474,3 +474,38 @@ button.thmeq-half { cursor: pointer; }
 .ct-vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ct-vars div{min-width:64px;text-align:center;padding:6px 12px 8px;border-radius:10px;border:2px solid #475569;background:#111a30}.ct-vars span{display:block;font-size:13px;color:#c7d0ee}.ct-vars b{font-size:19px;font-variant-numeric:tabular-nums}.ct-vars .new{border-color:#fbbf24;background:rgba(251,191,36,.14)}
 .ct-arg ol{margin:0 0 12px;padding-left:24px;font-size:17px}.ct-arg li{padding:8px 10px;margin:6px 0;border-radius:8px;border-left:4px solid #f87171;background:rgba(248,113,113,.1)}.ct-arg li.true{border-color:#34d399;background:rgba(52,211,153,.1)}.ct-arg li.end{list-style:none;font-weight:600}
 .ct .mdtable tr.on td{background:rgba(251,191,36,.2)}.ct .ct-graph{margin:0}.ct-venn{margin-top:10px}.ct-trace{margin:6px 0 10px}.ct-trace summary{cursor:pointer;color:var(--sky);min-height:36px}.ct-btns .btn:disabled{opacity:.45;cursor:default}
+/* Python panels (pycell.js) */
+.sim.py{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;padding:14px;border-color:rgba(56,189,248,.28)}
+.sim.pylab{border-color:rgba(167,139,250,.5);background:#080c1f}
+.py-ed{display:grid;grid-template-columns:auto minmax(0,1fr);background:#0b1124;border:1px solid var(--line2);border-radius:12px;overflow:hidden;font:15px/24px var(--mono);font-variant-ligatures:none}
+.py-ed:focus-within{border-color:var(--sky)}
+.py-nums{padding:12px 10px 12px 12px;text-align:right;color:#66719a;white-space:pre;user-select:none;border-right:1px solid var(--line);background:rgba(255,255,255,.02)}
+.py-area{position:relative}
+.py-area .py-hl,.py-area textarea{margin:0;padding:12px 14px;border:0;border-radius:0;background:none;font:inherit;letter-spacing:0;tab-size:4;white-space:pre;overflow-wrap:normal;word-break:normal}
+.py-area .py-hl{position:absolute;inset:0;overflow:hidden;color:#dbe4ff;pointer-events:none}
+.py-area textarea{position:relative;display:block;width:100%;resize:none;overflow-x:auto;overflow-y:hidden;color:transparent;caret-color:#fff;outline:0;min-height:48px;scrollbar-width:thin}
+.py-area textarea::selection{background:rgba(56,189,248,.35)}
+.py-mark{position:absolute;left:0;right:0;height:24px;top:calc(12px + var(--l)*24px);border-left:4px solid #fbbf24;background:rgba(251,191,36,.16)}.py-mark.bad{border-color:var(--bad);background:rgba(248,113,113,.2)}
+.sim.py i[class^=t-]{font-style:normal}.t-k{color:#c4b5fd}.t-b{color:#7dd3fc}.t-s{color:#86efac}.t-n{color:#fbbf24}.t-c{color:#8a96bf}.t-f{color:#f9a8d4}
+.py-keys{display:none;gap:6px;overflow-x:auto;padding:8px 0 0}.py-keys button{flex:0 0 auto;min-width:44px;min-height:40px;border:1px solid var(--line2);border-radius:9px;background:var(--glass2);color:var(--ink);font-family:var(--mono);font-size:15px}
+@media(pointer:coarse){.py-keys{display:flex}}
+.py-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.py-bar .btn{min-height:42px;padding:0 16px;font-size:14px}.py-bar .btn:hover{transform:none}.py-bar .btn:disabled{opacity:.45;cursor:default}.py-bar .py-run{background:var(--good);border-color:var(--good);min-width:96px;justify-content:center}.py-bar .py-run.stop{background:var(--bad);border-color:var(--bad)}.py-bar .py-check{background:var(--violet);border-color:var(--violet)}.py-bar [hidden]{display:none}
+.py-stat{font-size:14px;color:var(--muted)}
+.py-cap{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:0 0 5px}
+.py-out .py-con,.py-task .py-con,.py-sol .py-con{margin:0 0 8px;padding:10px 14px;border-radius:10px;background:#02040d;border:1px solid var(--line);font:14.5px/1.55 var(--mono);color:#e8ecff;white-space:pre;overflow:auto;max-height:420px}
+.py-con .o-in{color:#fbbf24}.py-con .o-err{color:#fca5a5}
+.sim.py .py-empty{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.sim.py .py-img{display:block;max-width:min(100%,640px);height:auto;border-radius:10px;background:#fff;margin:0 0 8px}
+.py-err{border:1px solid rgba(248,113,113,.5);border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:10px;padding:10px 14px;margin:0 0 8px;font-size:15px}.py-err>b{color:#fca5a5}.py-err pre{margin:6px 0;padding:0;border:0;background:none;font:14px/1.5 var(--mono);color:#ffe4e4;white-space:pre;overflow-x:auto}.sim.py .py-err p{margin:4px 0 0;color:var(--ink)}
+.py-ask{display:flex;gap:8px;margin:0 0 8px}.py-ask input{flex:1;max-width:380px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #fbbf24;background:#0b1124;color:var(--ink);font:16px var(--mono)}.py-ask .btn{min-height:44px;padding:0 18px}
+.py-verdict{padding:10px 14px;border-radius:10px;margin:0 0 8px;font-weight:600}.py-verdict.ok{background:var(--good-soft);border:1px solid var(--good)}.py-verdict.no{background:rgba(251,191,36,.12);border:1px solid #fbbf24}
+.py-files{font-size:14px;margin-top:4px}.py-files summary{cursor:pointer;color:var(--sky);min-height:32px}.py-files pre{margin:4px 0 12px;font:13.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.py-steprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}.py-steprow .btn{min-height:42px;padding:0 14px;font-size:14px}.py-steprow .btn:disabled{opacity:.45}.py-steprow input{flex:1 1 180px;width:auto}
+.py-vars{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.py-vars div{border:2px solid #475569;background:#111a30;border-radius:10px;padding:5px 12px 7px;max-width:100%}.py-vars .new{border-color:#fbbf24;background:rgba(251,191,36,.14)}.py-vars span{display:block;font-size:13px;color:#c7d0ee}.py-vars code{background:none;padding:0;font:15px var(--mono);overflow-wrap:anywhere}
+.py-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:8px}.py-head h3{margin:0!important;font-size:18px!important;text-align:left!important}.py-head label{font-size:14px;color:var(--muted);max-width:100%}.py-head select{max-width:100%}.py-done{font-size:14px;color:var(--good)}
+.py-task p{margin:4px 0 10px}.py-help:empty{display:none}.sim.py .py-hint{padding:10px 14px;border-radius:10px;background:rgba(56,189,248,.1);margin:8px 0 0}.py-sol{margin-top:8px}.py-sol b{font-size:14px}
+.notebody img[src*="/py-"]{display:block;margin:0 auto;max-width:min(100%,680px)}
+@media(max-width:600px){.py-ed{font-size:16px}.py-nums{padding-left:8px;padding-right:6px;font-size:13px}.sim.py{padding:10px}.py-area .py-hl,.py-area textarea{padding-left:10px}}
+
+.notebody code,.problem code{white-space:pre-wrap;overflow-wrap:anywhere}
+code.cblk{display:block;white-space:pre;overflow-x:auto;overflow-wrap:normal;text-align:left;margin:10px 0 4px;padding:12px 14px;border-radius:10px;background:#050a16;border:1px solid rgba(255,255,255,.12);line-height:1.55;font-size:14px}
