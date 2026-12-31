@@ -53,9 +53,11 @@ Take a circle of radius 10 cm on the water, with ω = 2 rad/s:
 
 > **SRK's tip:** The total swirl inside equals the flow around the edge.
 
+**Look at the spinning wheels.** In the panel, small paddle wheels are held at five places inside the circle. All of them spin, and all at the same speed. A wheel spins at half the curl, ½(∇ × v) = ω. So the curl is not zero anywhere inside the closed line, and it is the same everywhere. The left-hand side adds up this swirl over the whole surface.
+
 ### Real life 2: a soap film on a wire loop
 
-This is the example of Griffiths, described above. In the panel the loop and its film turn together, so v = ω × r at every point. Blow, and the flat film becomes a dome. A half sphere has twice the area of the flat film, but its patches are tilted, and only the part of da along the curl counts. So ∫ (∇ × v) · da stays the same. It must, because ∮ v · dl uses only the wire.
+This is the example of Griffiths, described above. In the panel the loop and its film turn together, so v = ω × r at every point. Blow, and the flat film becomes a dome. A half sphere has twice the area of the flat film, but its patches are tilted, and only the part of da along the curl counts. The paddle wheels show this too: at the top of the dome a wheel spins as fast as before, but on the slope the wheels spin more slowly. So ∫ (∇ × v) · da stays the same. It must, because ∮ v · dl uses only the wire.
 
 Try it below. The theorem is written under the picture. Press its left side to see the patches da and the curl, and its right side to see the flow along the edge. Move the loop in the pot, then choose the soap film in the list "Example" and blow.
 
