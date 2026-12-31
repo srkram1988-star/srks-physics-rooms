@@ -63,7 +63,7 @@
     return parts.length ? parts.join('') : '0';
   };
   // Cartesian components of P: coloured bars along the axes, dashed lines that complete them, and the conversion equations as labels.
-  const XC = '#fb923c', YC = '#a78bfa', ZC = '#f87171', HALO = 'paint-order="stroke" stroke="#070b1a" stroke-width="4" stroke-linejoin="round" font-weight="600"';
+  const XC = '#fb923c', YC = '#a78bfa', ZC = '#f87171', HALO = 'paint-order="stroke" stroke="#070b1a" stroke-width="3" stroke-linejoin="round" font-weight="600"';
   const tidy = v => Math.abs(v) < 0.005 ? 0 : v;
   const cartOn = p => p.xyz !== 'no';
   const cartBars = (Pj, P) => {
@@ -75,7 +75,7 @@
   // Equation labels at the tips of the bars. Each takes the clearest of 16 places round its tip, and keeps its last place (mem) unless another is much clearer.
   const DIRS = Array.from({ length: 16 }, (_, i) => [Math.cos(i * Math.PI / 8), Math.sin(i * Math.PI / 8)]);
   const cartLabels = (Pj, P, eq, drawn, lines, mem, width) => {
-    const [x, y, z] = P, o = Pj(0, 0, 0), foot = Pj(x, y, 0), top = Pj(...P), size = Math.max(14.5, Math.min(21, 11 * VW / (width || VW))), boxes = [], pts = [];
+    const [x, y, z] = P, o = Pj(0, 0, 0), foot = Pj(x, y, 0), top = Pj(...P), size = Math.max(10, Math.min(15, 8 * VW / (width || VW))), boxes = [], pts = [];
     drawn.replace(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*font-size="([\d.]+)" text-anchor="(\w+)"[^>]*>([^<]*)</g, (_, X, Y, f, an, t) => { const w = Math.max(12, t.length * f * 0.56), l = +X - (an === 'end' ? w : an === 'middle' ? w / 2 : 0); boxes.push([l, +Y - f * 0.9, l + w, +Y + f * 0.3]); });
     const tips = [[[x, 0, 0], 'x', x, XC, foot], [[0, y, 0], 'y', y, YC, foot], [[0, 0, z], 'z', z, ZC, top]];
     lines.concat(tips.map(t => [[0, 0, 0], t[0]])).forEach(([A, B]) => { const p = Pj(...A), q = Pj(...B); for (let i = 0; i <= 10; i++) pts.push([p[0] + (q[0] - p[0]) * i / 10, p[1] + (q[1] - p[1]) * i / 10]); });
