@@ -119,6 +119,14 @@ $$
 \nabla\cdot\mathbf v=\frac1s\frac{\partial}{\partial s}\left(s\,v_s\right)+\frac1s\frac{\partial v_\varphi}{\partial\varphi}+\frac{\partial v_z}{\partial z}
 $$
 
+The curl is easiest to remember as a determinant:
+
+$$
+\def\arraystretch{1.6}\nabla\times\mathbf v=\frac1s\begin{vmatrix}\hat{\mathbf s} & s\,\hat{\boldsymbol\varphi} & \zh\\ \dfrac{\partial}{\partial s} & \dfrac{\partial}{\partial\varphi} & \dfrac{\partial}{\partial z}\\ v_s & s\,v_\varphi & v_z\end{vmatrix}
+$$
+
+The factors 1, s and 1 are the ones in dl = ds ŝ + s dφ φ̂ + dz ẑ. They multiply the unit vectors in the first row and the components of **v** in the third row, and their product s stands below the 1 in front. Expanding the determinant along the first row gives the full equation:
+
 $$
 \nabla\times\mathbf v=\left[\frac1s\frac{\partial v_z}{\partial\varphi}-\frac{\partial v_\varphi}{\partial z}\right]\hat{\mathbf s}+\left[\frac{\partial v_s}{\partial z}-\frac{\partial v_z}{\partial s}\right]\hat{\boldsymbol\varphi}+\frac1s\left[\frac{\partial}{\partial s}\left(s\,v_\varphi\right)-\frac{\partial v_s}{\partial\varphi}\right]\zh
 $$
