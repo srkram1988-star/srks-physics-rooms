@@ -34,14 +34,27 @@ $$
 
 > **SRK's tip:** The surface integral on the right only needs v **on the surface**. So you can find the total strength of all the sources inside just by standing on the boundary and measuring the outflow, without looking inside.
 
-Try it below. The panel shows this example: a glass tank full of water with three taps in it, and a box in the water as the boundary.
+**The simplest case: one tap in a full glass box.** A glass box is full of water to the brim. A pipe brings water to one tap inside it, and the tap gives 10 litres every minute. The box is already full and water cannot be squeezed, so 10 litres must spill over the rim every minute. The spilled water is collected in a jar outside.
 
-- **Count (a):** the panel goes round the taps inside the box and adds what each one gives.
-- **Count (b):** it then goes round the six sides of the box and adds the flow through every patch. Red patches let water out (+), blue patches let water in (−).
+| In the glass box | In the theorem |
+|---|---|
+| The tap, the place where water appears | the divergence, ∇ · v |
+| What the tap gives: 10 litres per minute | ∫ (∇ · v) dτ |
+| The surface of the water: four sides, bottom and open top | the boundary S |
+| What flows out through this surface: 10 litres per minute | ∮ v · da |
 
-Both sums end at the same value. Now drag tap 3 into the box: both sums grow by exactly what tap 3 gives. A tap outside the box adds nothing, because its water goes in through some patches and comes out through others.
+- **Tap open:** 10 L/min inside, 10 L/min out. The jar fills by 10 litres in one minute.
+- **Tap closed:** 0 inside, 0 out. There is no source, so the spilling stops, although the box is still full of water.
 
-In the list "Flow" you can also choose the smooth flows (source, sink, uniform flow and others), with a sphere or a box as the boundary. There, too, the two numbers always agree.
+Here all the water leaves through the open top. No water passes through the glass sides and the bottom, so they add zero to ∮ v · da. (We count the tap as the place where water appears, and do not follow the pipe behind it.)
+
+> **SRK's tip:** What is produced inside must come out through the surface.
+
+Try it below. Open and close the tap with the button, and compare what the tap gives with what is collected in the jar. The last few drops need a moment to run down to the jar, so close the tap and wait: the two totals become equal.
+
+**Next step: three taps.** In the list "Flow", choose "Three taps in a tank of water". Now the boundary is an imaginary box inside the water. The panel adds the taps inside the box, then the flow through its six sides (red patches let water out, blue patches let water in), and both sums agree. A tap outside the box adds nothing, because its water goes in through some patches and comes out through others.
+
+The same list also has smooth flows (source, sink, uniform flow and others), with a sphere or a box as the boundary. There, too, the two numbers always agree.
 
 [[sim:divthm]]
 
