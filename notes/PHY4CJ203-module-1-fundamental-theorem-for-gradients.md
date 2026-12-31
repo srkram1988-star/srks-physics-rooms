@@ -17,9 +17,28 @@ $$
 
 This is the **fundamental theorem for gradients**. Like the ordinary fundamental theorem, it says: the integral (here a line integral) of a derivative (here the gradient) equals the values of the function at the boundary (here the two end points a and b).
 
-## 2. Geometrical interpretation: climbing a hill
+## 2. Geometrical interpretation: climbing a hill or a tower
 
-Suppose you want to know how much higher the top of a hill is than its foot. You could walk up a path with a measuring rod, noting the rise or fall at every step and adding them all up: that is the left side. Or you could read an altimeter at the bottom and at the top and subtract: that is the right side. You must get the same answer either way. Griffiths uses the Eiffel Tower: climb the stairs measuring each step, or subtract two altimeter readings.
+Suppose you want to know how much higher the top of a hill is than its foot. You could walk up a path with a measuring rod, noting the rise or fall at every step and adding them all up: that is the left side. Or you could read an altimeter at the bottom and at the top and subtract: that is the right side. You must get the same answer either way.
+
+### The Eiffel Tower
+
+Griffiths uses the Eiffel Tower to explain this. Suppose you want to find how high a floor of the tower is above the ground. There are two ways:
+
+1. **Climb the stairs with a ruler.** Measure the rise of each step and add all the rises. Here T is the height h, and ∇h = ẑ points straight up. A small step dl along the stairs gives dh = ∇h · dl, which is only the vertical part of dl. The sum of all the rises is the left side, ∫ (∇h) · dl.
+2. **Use two altimeters.** Read one on the ground at a and one on the floor at b, and subtract the readings. This is the right side, h(b) − h(a).
+
+| Way to the second floor | How the height adds up | ∫ ∇h · dl |
+|---|---|---|
+| Stairs | 327 steps up to 57 m, then 347 steps up to 115 m | 115 m |
+| Lifts | no steps, a much shorter way | 115 m |
+| Detour | up to the top at 276 m, then 161 m down again | 276 − 161 = 115 m |
+
+If you go up by the stairs and come back to a in the lifts, the total is zero.
+
+The heights and the numbers of steps are the usual rounded values for the real tower. The stairs above the second floor are closed to visitors, but they are included here for the comparison.
+
+### Two results
 
 The right side, T(b) − T(a), says **nothing about the path**. This gives two important results:
 
@@ -29,6 +48,8 @@ The right side, T(b) − T(a), says **nothing about the path**. This gives two i
 > **SRK's tip:** A winding path up a hill may climb a lot and descend a lot, but "total climbed minus total descended" is always the same: the height of the finish minus the height of the start.
 
 Try it below. Choose a route over the hill and move the waypoint w. The route is coloured gold where it goes uphill and blue where it goes downhill. The readouts show the total climbed, the total descended, and their difference, the line integral of ∇h. However you change the route, it equals h(b) − h(a). Choose the closed loop: the answer is zero.
+
+Then choose **The Eiffel Tower (Griffiths)** in the list "Landscape". Send the climber up by the stairs, in the lifts, or on a detour, and compare the sum with the two altimeters. The view "The ruler on one step" shows the rise of a single step.
 
 [[sim:gradpath]]
 

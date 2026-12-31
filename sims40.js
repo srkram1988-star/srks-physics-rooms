@@ -185,10 +185,11 @@
 
   /* ---------- 1.3.3 the gradient theorem: a walk over the hill ---------- */
   const flatPath = window.mountGradPath, RT = { straight: 'Straight line from a to b', via: 'Through the waypoint w', zig: 'Zig-zag route through w', loop: 'Closed loop: a to b and back to a' };
+  window.GRADPATH_PLACES = [['hill', LAND.hill.label], ['two', LAND.two.label], ['tower', 'The Eiffel Tower (Griffiths)']]; // the tower is in sims45.js
   window.mountGradPath = function (el, preset = {}) {
     const ui = shell(el, 'Try it: the climb depends only on where you start and finish (3D)',
       'A hiker walks over the hill from a to b along the route you choose. At each small step dl, the height changes by dh = ∇h · dl. Adding up all the small rises and falls along the route (the line integral of ∇h) always gives the same answer, h(b) − h(a), however winding the route. Around a closed loop it gives zero. Drag the waypoint w over the ground to change the route; drag the picture to turn it.',
-      [{ type: 'select', key: 'ls', label: 'Landscape', value: preset.ls || 'hill', options: ['hill', 'two'].map(k => [k, LAND[k].label]) },
+      [{ type: 'select', key: 'ls', label: 'Landscape', value: preset.ls || 'hill', options: window.GRADPATH_PLACES },
        { type: 'select', key: 'rt', label: 'Route', value: preset.rt || 'via', options: Object.entries(RT) },
        { key: 'wx', label: 'Waypoint x (m)', min: -160, max: 160, step: 1, value: -20 },
        { key: 'wy', label: 'Waypoint y (m)', min: -105, max: 105, step: 1, value: 80 }]);
@@ -204,7 +205,7 @@
       frame(S) { S.land.U.uPx.value = S.R.getPixelRatio(); } });
     S.chip('con', 'Contours', '#c9b28a', true, v => { S.land.U.uCon.value = v ? 1 : 0; }); S.chip('tree', 'Trees', '#4c8a3a', true, v => { S.wood.show(v); S.R.shadowMap.needsUpdate = true; }); S.tools();
     const show3 = () => { const f = LAND[p.ls].f, W = now.W; if (was !== p.ls) { was = p.ls; S.land.set(LAND[p.ls]); S.wood.set(LAND[p.ls]); S.air.dark(false); } S.fa.position.set(a[0], a[1], f(...a)); S.fb.position.set(b[0], b[1], f(...b)); S.w.visible = p.rt !== 'straight'; S.w.position.set(p.wx, p.wy, f(p.wx, p.wy) + RB); S.land.U.uBall.value.set(S.w.visible ? p.wx : 1e4, p.wy); [S.way, S.ghost].forEach(k => k.set(W.map(q => [q[0], q[1], f(...q) + 1.2]), i => (f(...W[i + 1]) >= f(...W[i]) ? COL.gold : COL.sky))); };
-    const draw = () => { const f = LAND[p.ls].f, W = route(); let sum = 0, up = 0, down = 0, len = 0; for (let i = 0; i < W.length - 1; i++) { const m = [(W[i][0] + W[i + 1][0]) / 2, (W[i][1] + W[i + 1][1]) / 2], dl = [W[i + 1][0] - W[i][0], W[i + 1][1] - W[i][1]], dh = dX(f, ...m) * dl[0] + dY(f, ...m) * dl[1]; sum += dh; if (dh > 0) up += dh; else down -= dh; len += hypot(...dl); } const loop = p.rt === 'loop', diff = f(...(loop ? a : b)) - f(...a); now = { W, sum, diff, up, down };
+    const draw = () => { if (p.ls === 'tower') { window.TowerSwap(el, 'tower', preset); return; } const f = LAND[p.ls].f, W = route(); let sum = 0, up = 0, down = 0, len = 0; for (let i = 0; i < W.length - 1; i++) { const m = [(W[i][0] + W[i + 1][0]) / 2, (W[i][1] + W[i + 1][1]) / 2], dl = [W[i + 1][0] - W[i][0], W[i + 1][1] - W[i][1]], dh = dX(f, ...m) * dl[0] + dY(f, ...m) * dl[1]; sum += dh; if (dh > 0) up += dh; else down -= dh; len += hypot(...dl); } const loop = p.rt === 'loop', diff = f(...(loop ? a : b)) - f(...a); now = { W, sum, diff, up, down };
       readouts(ui.ro, [['Route length (on the map)', f2(len, 0) + ' m'], ['Total climbed', f2(up, 1) + ' m'], ['Total descended', f2(down, 1) + ' m'], ['∫ ∇h · dl (climbed − descended)', f2(sum, 1) + ' m'], [loop ? 'h(a) − h(a)' : 'h(b) − h(a)', f2(diff, 1) + ' m']]); S.legend(); S.ready(show3); S.dirty(); };
     ui.onChange(draw); draw(); el.fs = { S, get now() { return now; }, p };
   };
