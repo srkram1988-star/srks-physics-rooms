@@ -274,6 +274,10 @@ pre code{background:none;padding:0}
 @media(max-width:600px){.lesson.srknote>summary h2{font-size:25px}.notebody>h2,.notebody>h3{font-size:21.5px;margin:32px 0 12px}.notebody>h4{font-size:17px}}
 .notebody p,.notebody li{color:#cdd3ee}
 .notebody img{max-width:100%;border-radius:12px}
+/* pictures written one after another in a line stand side by side; a click opens the large one */
+.notebody p:has(>img+img){display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.notebody p:has(>img+img)>img{flex:1 1 0;min-width:0;max-width:360px;height:auto;cursor:zoom-in}
+@media (max-width:600px){.notebody p:has(>img+img){gap:8px}}
 .note-tip::before{content:"SRK's tip"}
 .notepage{}
 .pdfbox object{width:100%;height:70vh;border-radius:12px;background:#fff;margin:12px 0}
