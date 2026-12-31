@@ -24,10 +24,11 @@
   };
   const FACES = [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]];
   const flatDiv = window.mountDivFlow;
+  window.DIVTHM_FLOWS = [['taps', 'Taps in a tank of water (Griffiths)'], ...Object.entries(DIVF).map(([k, v]) => [k, v.label])]; // the taps are in sims46.js
   window.mountDivFlow = function (el, preset = {}) {
     const ui = shell(el, preset.thm ? 'Try it: the divergence theorem, sources inside = flow out (3D)' : 'Try it: divergence as flow through a closed surface (3D)',
       'The gold beads are tiny particles carried by the flow; the arrows show the velocity v. The closed surface is a small box for the straight flows, and a sphere for the flows with spherical symmetry (source, sink, point source). Each part of the surface is coloured by the flow through it: red where the flow comes out, blue where it goes in, and clear where the flow runs along the surface (no flow crosses it). Only the part of v perpendicular to the surface carries flow through it: flux = v · da. Add up the flux over the whole surface and divide by the volume inside: that is the divergence. Drag the surface to move it; drag the picture to turn and tilt it.',
-      [{ type: 'select', key: 'f', label: 'Flow', value: preset.f || 'source', options: Object.entries(DIVF).map(([k, v]) => [k, v.label]) },
+      [{ type: 'select', key: 'f', label: 'Flow', value: preset.f || 'source', options: preset.thm ? window.DIVTHM_FLOWS : Object.entries(DIVF).map(([k, v]) => [k, v.label]) },
        { key: 'px', label: 'Box x (m)', min: -1.4, max: 1.4, step: 0.05, value: preset.px ?? 0 },
        { key: 'py', label: 'Box y (m)', min: -1.4, max: 1.4, step: 0.05, value: preset.py ?? 0 },
        { key: 'pz', label: 'Box z (m)', min: -1.4, max: 1.4, step: 0.05, value: preset.pz ?? 0 },
@@ -63,7 +64,7 @@
     const put = () => { P.forEach((b, i) => S.beads.put(i, ...b.q, min(1, b.age / 0.06 + 0.05, b.life ? max(0.02, (b.life - b.age) / 0.06) : 1))); S.beads.done(); };
     const fill = D => Array.from({ length: NB }, () => { let q = [any(), any(), any()]; if (D === DIVF.point) while (hypot(...q) < R0) q = [any(), any(), any()]; return { q, age: 1, life: D.life ? 1 + D.life() : 0 }; });
     const step = dt => { const D = DIVF[p.f], t = dt * D.k; for (const b of P) { D.go(b.q, t); b.age += t; if (!inRod(b.q) || (b.life && b.age >= b.life)) { b.q = D.born(); b.age = 0; b.life = D.life ? D.life() : 0; } } S.ready(put); S.dirty(); };
-    const draw = () => { if (key !== p.f) { const was = key && !!DIVF[key].sphere, now = !!DIVF[p.f].sphere; if (key && was !== now) { const d = now ? [0, 0, 0, 0.9] : [0.9, 0.6, 0.7, 0.55]; ['px', 'py', 'pz', 'h'].forEach((k, i) => setSlider(el, ui, k, d[i])); } key = p.f; P = fill(DIVF[key]); } compute(); S.legend(); S.ready(show3); S.dirty(); };
+    const draw = () => { if (p.f === 'taps') { window.TapSwap(el, 'taps', preset); return; } if (key !== p.f) { const was = key && !!DIVF[key].sphere, now = !!DIVF[p.f].sphere; if (key && was !== now) { const d = now ? [0, 0, 0, 0.9] : [0.9, 0.6, 0.7, 0.55]; ['px', 'py', 'pz', 'h'].forEach((k, i) => setSlider(el, ui, k, d[i])); } key = p.f; P = fill(DIVF[key]); } compute(); S.legend(); S.ready(show3); S.dirty(); };
     ui.onChange(draw); draw(); loop(el, step); el.fs = { S, p, get info() { return info; }, get P() { return P; }, step, DIVF };
   };
   window.mountDivThm = (el, preset = {}) => window.mountDivFlow(el, Object.assign({ thm: true }, preset));
