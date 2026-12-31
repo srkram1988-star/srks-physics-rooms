@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" role="img" aria-label="Cube of side 2 with one corner at the origin"><title>Cube of side 2 with one corner at the origin</title><desc>The axes x, y and z, the eight corner points, and the five coloured faces: orange for x = 0 and x = 2, blue for y = 0 and y = 2, green for z = 2. The bottom face z = 0 has no colour.</desc><rect width="760" height="640" rx="16" fill="#0d1328"/>
+<polygon points="330.0,345.0 560.4,388.5 560.4,142.8 330.0,99.2" fill="#ff9f43" fill-opacity="0.8" stroke="#ff9f43" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="330.0,345.0 171.3,452.5 171.3,206.8 330.0,99.2" fill="#38a6ff" fill-opacity="0.8" stroke="#38a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="330.0,99.2 171.3,206.8 401.7,250.3 560.4,142.8" fill="#3ddc97" fill-opacity="1" stroke="#3ddc97" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="171.3,452.5 401.7,496.0 401.7,250.3 171.3,206.8" fill="#ff9f43" fill-opacity="1" stroke="#ff9f43" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="560.4,388.5 401.7,496.0 401.7,250.3 560.4,142.8" fill="#38a6ff" fill-opacity="1" stroke="#38a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="330.0" y1="99.2" x2="171.3" y2="206.8" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="171.3" y1="206.8" x2="401.7" y2="250.3" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="401.7" y1="250.3" x2="560.4" y2="142.8" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="560.4" y1="142.8" x2="330.0" y2="99.2" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="171.3" y1="452.5" x2="401.7" y2="496.0" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="401.7" y1="496.0" x2="401.7" y2="250.3" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="401.7" y1="250.3" x2="171.3" y2="206.8" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="171.3" y1="206.8" x2="171.3" y2="452.5" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="560.4" y1="388.5" x2="401.7" y2="496.0" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="401.7" y1="496.0" x2="401.7" y2="250.3" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="401.7" y1="250.3" x2="560.4" y2="142.8" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="560.4" y1="142.8" x2="560.4" y2="388.5" stroke="#eef3ff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="330.0" y1="345.0" x2="171.3" y2="452.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"/>
+<line x1="330.0" y1="345.0" x2="560.4" y2="388.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"/>
+<line x1="330.0" y1="345.0" x2="330.0" y2="99.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 7"/>
+<line x1="171.3" y1="452.5" x2="104.3" y2="497.9" stroke="#fff" stroke-width="3"/><polygon points="91.9,506.3 100.8,492.7 107.9,503.1" fill="#fff"/>
+<line x1="560.4" y1="388.5" x2="632.1" y2="402.1" stroke="#fff" stroke-width="3"/><polygon points="646.8,404.8 630.9,408.2 633.2,395.9" fill="#fff"/>
+<line x1="330.0" y1="99.2" x2="330.0" y2="38.1" stroke="#fff" stroke-width="3"/><polygon points="330.0,23.1 336.3,38.1 323.7,38.1" fill="#fff"/>
+<text x="75.9" y="516.3" fill="#fff" font-size="30" font-weight="600" text-anchor="middle" font-family="Sora,Segoe UI,Arial,sans-serif" font-style="italic" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="664.8" y="414.8" fill="#fff" font-size="30" font-weight="600" text-anchor="middle" font-family="Sora,Segoe UI,Arial,sans-serif" font-style="italic" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="352.0" y="31.1" fill="#fff" font-size="30" font-weight="600" text-anchor="middle" font-family="Sora,Segoe UI,Arial,sans-serif" font-style="italic" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">z</text>
+<circle cx="330.0" cy="345.0" r="6" fill="#fff" stroke="#0d1328" stroke-width="2"/>
+<text x="340.0" y="331.0" fill="#fff" font-size="21" font-weight="600" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(0, 0, 0)</text>
+<circle cx="171.3" cy="452.5" r="6" fill="#fff" stroke="#0d1328" stroke-width="2"/>
+<text x="157.3" y="442.5" fill="#fff" font-size="21" font-weight="600" text-anchor="end" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(2, 0, 0)</text>
+<circle cx="560.4" cy="388.5" r="6" fill="#fff" stroke="#0d1328" stroke-width="2"/>
+<text x="572.4" y="372.5" fill="#fff" font-size="21" font-weight="600" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(0, 2, 0)</text>
+<circle cx="401.7" cy="496.0" r="6" fill="#fff" stroke="#0d1328" stroke-width="2"/>
+<text x="415.7" y="522.0" fill="#fff" font-size="21" font-weight="600" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(2, 2, 0)</text>
+<circle cx="330.0" cy="99.2" r="6" fill="#fff" stroke="#0d1328" stroke-width="2"/>
+<text x="318.0" y="85.2" fill="#fff" font-size="21" font-weight="600" text-anchor="end" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(0, 0, 2)</text>
+<circle cx="171.3" cy="206.8" r="6" fill="#fff" stroke="#0d1328" stroke-width="2"/>
+<text x="157.3" y="210.8" fill="#fff" font-size="21" font-weight="600" text-anchor="end" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(2, 0, 2)</text>
+<circle cx="560.4" cy="142.8" r="6" fill="#fff" stroke="#0d1328" stroke-width="2"/>
+<text x="572.4" y="134.8" fill="#fff" font-size="21" font-weight="600" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(0, 2, 2)</text>
+<circle cx="401.7" cy="250.3" r="6" fill="#fff" stroke="#0d1328" stroke-width="2"/>
+<text x="413.7" y="280.3" fill="#fff" font-size="21" font-weight="600" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(2, 2, 2)</text>
+<text x="286.5" y="408.6" fill="#fff" font-size="23" font-weight="600" text-anchor="middle" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">x = 2</text>
+<text x="504.8" y="342.0" fill="#fff" font-size="23" font-weight="600" text-anchor="middle" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">y = 2</text>
+<text x="365.8" y="182.8" fill="#fff" font-size="23" font-weight="600" text-anchor="middle" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">z = 2</text>
+<rect x="40" y="595" width="22" height="20" rx="4" fill="#ff9f43"/>
+<text x="70.0" y="612.0" fill="#fff" font-size="19" font-weight="500" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">x = 0 and x = 2</text>
+<rect x="270" y="595" width="22" height="20" rx="4" fill="#38a6ff"/>
+<text x="300.0" y="612.0" fill="#fff" font-size="19" font-weight="500" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">y = 0 and y = 2</text>
+<rect x="500" y="595" width="22" height="20" rx="4" fill="#3ddc97"/>
+<text x="530.0" y="612.0" fill="#fff" font-size="19" font-weight="500" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">z = 2</text>
+<rect x="610" y="595" width="22" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="640.0" y="612.0" fill="#fff" font-size="19" font-weight="500" text-anchor="start" font-family="Sora,Segoe UI,Arial,sans-serif" stroke="#0d1328" stroke-width="5" stroke-linejoin="round" paint-order="stroke">z = 0</text>
+</svg>
