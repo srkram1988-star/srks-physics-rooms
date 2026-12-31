@@ -208,6 +208,6 @@
       readouts(ui.ro, [['Route length (on the map)', f2(len, 0) + ' m'], ['Total climbed', f2(up, 1) + ' m'], ['Total descended', f2(down, 1) + ' m'], ['∫ ∇h · dl (climbed − descended)', f2(sum, 1) + ' m'], [loop ? 'h(a) − h(a)' : 'h(b) − h(a)', f2(diff, 1) + ' m']]); S.legend(); S.ready(show3); S.dirty(); };
     ui.onChange(draw); draw(); el.fs = { S, get now() { return now; }, p };
   };
-  window.FieldView = { stage, lay, mat, arrow, arrows, join, tile, near, rand, COL };
+  window.FieldView = { stage, lay, mat, arrow, arrows, join, tile, near, rand, COL, rope, outdoors, noise };
   Object.assign(window.EXTRA_SIMS, { gradhill: window.mountGradHill, gradpath: window.mountGradPath });
 }
