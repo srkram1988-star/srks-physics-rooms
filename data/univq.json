@@ -5530,5 +5530,637 @@
    "question": "Discuss resonance in a series RLC circuit with the help of the mechanical comparison. Obtain the resonance frequency, the current and the Q factor, and describe one use.",
    "topic": 18
   }
+ ],
+ "PHY3CJ202-0": [
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is computational thinking?",
+   "topic": 1,
+   "hint": "A way of solving problems with ideas from computer science, so that the solution can be carried out by a computer."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between logic and an algorithm.",
+   "topic": 1,
+   "hint": "Logic decides whether statements are true and conclusions follow. An algorithm carries out steps in order, and uses logic for its decisions."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain why logic and algorithms are the foundations of computational thinking. Why is intuition alone not enough?",
+   "topic": 1,
+   "hint": "Definition of each, their connection, one example; both have exact rules, everyday words such as “or” have more than one meaning."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between deductive and inductive arguments.",
+   "topic": 2,
+   "hint": "Deductive: the conclusion must follow, it is certain. Inductive: it is only probable. One example of each."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a premise? Can a question be a premise?",
+   "topic": 2,
+   "hint": "A statement with a truth value. No, a question is neither true nor false."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In which two ways can a deductive argument fail? Explain with examples.",
+   "topic": 2,
+   "hint": "A false premise (Missie the dog); a conclusion that does not follow (the Earth and the tennis ball)."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Examine the argument: “All metals conduct electricity. Graphite conducts electricity. Therefore graphite is a metal.”",
+   "topic": 2,
+   "hint": "Form: all As are B, C is B, so C is an A. Invalid, although both premises are true."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss logical reasoning in computational thinking. Explain premises, conclusions, deductive and inductive arguments with examples, and the duties of a person who automates reasoning with a computer.",
+   "topic": 2,
+   "hint": "Definitions; Socrates; two ways to fail; the bag of balls; valid reasoning, reliable input, correct reading of the result."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a proposition? Give one example and one counterexample.",
+   "topic": 3,
+   "hint": "A statement that is either true or false. “5 > 3” is one, “Close the door” is not."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is Boolean logic suitable for computers?",
+   "topic": 3,
+   "hint": "Their parts have two states, which match true and false."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "State and explain the properties of a proposition in Boolean logic.",
+   "topic": 3,
+   "hint": "One value at a time; clear and unambiguous meaning; can be combined into compound propositions. An example for each."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between implication and biconditional.",
+   "topic": 4,
+   "hint": "P → Q cannot be read backwards. P ↔ Q can: both have the same value."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the logical OR differ from the “or” in “tea or coffee”?",
+   "topic": 4,
+   "hint": "Logical OR is also true when both are true."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain any four logical operators with examples.",
+   "topic": 4,
+   "hint": "AND, OR, NOT, IMPLIES (or IF AND ONLY IF): name, rule, one example each."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Draw circuits with switches and a lamp that work like AND and OR. Explain.",
+   "topic": 4,
+   "hint": "Series for AND, parallel for OR."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the logical operators AND, OR, NOT, IMPLIES and IF AND ONLY IF. Give the technical name, the truth table and an example of each.",
+   "topic": 4,
+   "hint": "Conjunction, disjunction, negation, implication, biconditional, with their tables."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the truth table of P → Q.",
+   "topic": 5,
+   "hint": "T T: T; T F: F; F T: T; F F: T."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the advantage of symbolic logic over natural language?",
+   "topic": 5,
+   "hint": "Shorter, exact, without double meanings."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show with a truth table that P → Q and ¬P ∨ Q are equivalent.",
+   "topic": 5,
+   "hint": "Both columns: T, F, T, T."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Prove with a truth table that ¬(P ∨ Q) = ¬P ∧ ¬Q.",
+   "topic": 5,
+   "hint": "Both columns: F, F, F, T."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Construct the truth table of (P ∧ Q) ∨ ¬R.",
+   "topic": 5,
+   "hint": "8 rows. True when P and Q are true, or R is false: 5 rows."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "What is a truth table? Give the truth tables and Venn diagrams of conjunction, disjunction, negation, implication and biconditional. Explain why an implication with a false antecedent is taken as true.",
+   "topic": 5,
+   "hint": "Tables and diagrams; no case with a false antecedent contradicts the statement."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define an algorithm.",
+   "topic": 6,
+   "hint": "A finite sequence of clear, unambiguous steps with a definite start and end."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by the definiteness of an algorithm?",
+   "topic": 6,
+   "hint": "Every step has one and only one meaning."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is pseudocode?",
+   "topic": 6,
+   "hint": "An informal way to write an algorithm for people, close to a programming language."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Define algorithm. Explain in detail any five of its properties.",
+   "topic": 6,
+   "hint": "Finite sequence of unambiguous steps. Input, output, definiteness, finiteness, effectiveness (or sequence, generality), with one example each."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show with an example that the order of the steps of an algorithm matters.",
+   "topic": 6,
+   "hint": "3, × 2, + 5 gives 11; 3, + 5, × 2 gives 16."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "What is algorithmic thinking? Explain the properties of an algorithm and the different ways of writing one, with a suitable example.",
+   "topic": 6,
+   "hint": "Definition; properties; numbered steps, pseudocode, flowchart; for example the mean of n readings."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by the state of a program?",
+   "topic": 7,
+   "hint": "The values of all things it keeps track of at one instant."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does a variable in an algorithm differ from a variable in mathematics?",
+   "topic": 7,
+   "hint": "It is a place that holds a value and can be given a new one; x = x + 1 is allowed."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is assignment?",
+   "topic": 7,
+   "hint": "Writing a value into a variable. The old value is replaced."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm to exchange the values of two variables. Trace it for a = 3 and b = 8.",
+   "topic": 7,
+   "hint": "temp = a; a = b; b = temp. States: (3, 8), temp 3; (8, 8); (8, 3)."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Trace the steps: x = 2, y = 5, x = x + y, y = x − y, x = x − y. What does the algorithm do?",
+   "topic": 7,
+   "hint": "(7, 5), (7, 2), (5, 2). It exchanges x and y."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain the selection method of controlling algorithm execution.",
+   "topic": 8,
+   "hint": "A condition on the present value of a variable is tested. If it is true, one set of steps is carried out, otherwise another (if–then–else). It also decides whether a loop is repeated."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an infinite loop? Give an example.",
+   "topic": 8,
+   "hint": "A loop whose condition never becomes false: X = 5; repeat print X while X > 0."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is iteration?",
+   "topic": 8,
+   "hint": "Repeating a set of steps, controlled by a variable and a condition."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain iteration and selection as methods of controlling the execution of an algorithm.",
+   "topic": 8,
+   "hint": "Loop with a variable and an end condition; conditional; the bottle song uses both."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A ball is dropped from 2 m and rises to 60 % of its height after each bounce. Write an algorithm to find the number of bounces after which the height is less than 0.1 m. Trace it.",
+   "topic": 8,
+   "hint": "Loop: h = 0.6h, count + 1, while h ≥ 0.1. Answer 6."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between a loop with the test at the start and one with the test at the end.",
+   "topic": 8,
+   "hint": "Zero or more rounds; one or more rounds."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain sequence, iteration and selection. Write an algorithm in pseudocode for the game of noughts and crosses and point out these three in it.",
+   "topic": 8,
+   "hint": "Ten lines: start, loop, choose, place, check, won, drawn, change player, exit condition, game over."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the order of precedence of the logical operators.",
+   "topic": 9,
+   "hint": "Brackets, NOT, comparisons, AND, OR."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does an algorithm need the else part of a selection?",
+   "topic": 9,
+   "hint": "Without it nothing is done when the condition is false."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An ordinary pass is given for scores from 51 to 80. Show that the condition ¬ score < 51 ∨ score > 80 is wrong for a score of 85, and correct it.",
+   "topic": 9,
+   "hint": "true ∨ true = true. Correct: ¬(score < 51 ∨ score > 80), which gives false."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm that gives the grade fail (up to 50), pass (above 50 up to 80) or distinction (above 80).",
+   "topic": 9,
+   "hint": "if score > 80 …, else if score > 50 …, else fail."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write an algorithm to find the sum of two numbers.",
+   "topic": 10,
+   "hint": "Start; read A, B; S = A + B; print S; stop."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Draw the symbols used in a flowchart and state their use.",
+   "topic": 10,
+   "hint": "Oval, parallelogram, rectangle, diamond, arrow."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm and draw a flowchart to find the sum and the mean of n numbers.",
+   "topic": 10,
+   "hint": "S = 0; repeat n times: read x, S = S + x; mean = S/n; print."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the steps of an algorithm to find the factorial of a number.",
+   "topic": 11,
+   "hint": "f = 1, i = 1; while i ≤ n: f = f × i, i = i + 1; print f."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the variable that holds a product set to 1 at the start?",
+   "topic": 11,
+   "hint": "Multiplying by 1 changes nothing; starting with 0 the product stays 0."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm and corresponding Python program to compute factorial of a number.",
+   "topic": 11,
+   "hint": "Algorithm: read n; f = 1; for i = 1 to n: f = f × i; print f. Python: n = int(input()); f = 1; for i in range(1, n + 1): f = f * i; print(f)."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Draw a flowchart for the factorial of n and trace it for n = 4.",
+   "topic": 11,
+   "hint": "f = 1, 2, 6, 24."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write an algorithm for the factorial of a number. Explain the initial values, the loop, the case n = 0 and negative input. Use it to find the number of ways to choose r objects from n.",
+   "topic": 11,
+   "hint": "n!/(r!(n − r)!)."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the principle of bubble sort?",
+   "topic": 12,
+   "hint": "Compare neighbours and exchange them if they are in the wrong order; repeat until sorted."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How many comparisons does bubble sort need for 10 numbers in the worst case?",
+   "topic": 12,
+   "hint": "45."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm for bubble sort.",
+   "topic": 12,
+   "hint": "Two nested loops: pass = 1 to n − 1, j = 1 to n − pass, exchange if A[j] > A[j + 1]."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Sort 7, 3, 9, 1 with bubble sort. Show the list after each pass.",
+   "topic": 12,
+   "hint": "3, 7, 1, 9; 3, 1, 7, 9; 1, 3, 7, 9."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the bubble sort algorithm with the example 5, 1, 4, 2, 8. Derive the number of comparisons and explain how the algorithm can stop early.",
+   "topic": 12,
+   "hint": "Passes; n(n − 1)/2 = 10; a “swapped” variable stops it after pass 3 with 9 comparisons."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the first ten terms of the Fibonacci series and the rule for the next term.",
+   "topic": 13,
+   "hint": "0, 1, 1, 2, 3, 5, 8, 13, 21, 34; the sum of the last two."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "In the Fibonacci algorithm, why must a = b come before b = c?",
+   "topic": 13,
+   "hint": "Otherwise the old value of b is lost."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm to print the Fibonacci series up to a given term.",
+   "topic": 13,
+   "hint": "a = 0, b = 1; repeat n times: print a; c = a + b; a = b; b = c."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm to print all Fibonacci numbers that are not larger than N. Trace it for N = 20.",
+   "topic": 13,
+   "hint": "while a ≤ N. Output 0, 1, 1, 2, 3, 5, 8, 13."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write the algorithm, the flowchart and a trace table for the first six terms of the Fibonacci series. Explain the use of the variables.",
+   "topic": 13,
+   "hint": "0, 1, 1, 2, 3, 5; a and b hold the last two terms, c the next."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write down the algorithm to check if the number entered by the user is an odd number or an even number.",
+   "topic": 14,
+   "hint": "Read n; r = n mod 2; if r = 0, print even, else print odd."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write an algorithm to find the largest among three numbers.",
+   "topic": 14,
+   "hint": "Read a, b, c; max = a; if b > max, max = b; if c > max, max = c; print max."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write an algorithm to find the sum of the digits of a number.",
+   "topic": 14,
+   "hint": "Repeat while n > 0: s = s + n mod 10; n = whole part of n/10."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write down the algorithm to check if a number is prime or not.",
+   "topic": 14,
+   "hint": "Read n; if n < 2, not prime; for i = 2 while i × i ≤ n: if n mod i = 0, not prime, stop; otherwise prime."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm to find the roots of a quadratic equation. Consider all cases.",
+   "topic": 14,
+   "hint": "D = b² − 4ac; D > 0, D = 0, D < 0."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write an algorithm to print the distance fallen by a stone after 0, 1, 2, …, T seconds.",
+   "topic": 14,
+   "hint": "t = 0; while t ≤ T: s = ½gt², print, t = t + 1."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write Euclid’s algorithm for the greatest common divisor and trace it for 84 and 36.",
+   "topic": 14,
+   "hint": "12, 0. Answer 12."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write algorithms for (a) the largest of n numbers and (b) testing whether a number is prime. Draw the flowchart of one of them and trace both with examples.",
+   "topic": 14,
+   "hint": "(a) max and a loop; (b) divisors up to √n."
+  }
  ]
 }

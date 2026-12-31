@@ -1,0 +1,2861 @@
+{
+ "courseCode": "PHY3CJ202",
+ "moduleIndex": 0,
+ "title": "The Computational Thinking",
+ "summary": "Logical and algorithmic thinking: arguments, Boolean logic, truth tables, the building blocks of algorithms, and how to write them, from the sum of two numbers to bubble sort.",
+ "unitNames": {
+  "1": "Approach, Logical and Algorithmic Thinking",
+  "2": "Writing Algorithms"
+ },
+ "lessons": [
+  {
+   "unit": "Unit 1",
+   "title": "Approach, logical thinking, algorithmic thinking",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Computational thinking means solving a problem in a form that a computer can carry out. It stands on logic (what is true) and algorithms (what to do, in which order)."
+    },
+    {
+     "kind": "text",
+     "text": "A deductive argument with true premises and a valid form gives a certain conclusion. An inductive argument gives a probable one."
+    },
+    {
+     "kind": "sim",
+     "type": "ctsets",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "ctargs"
+    },
+    {
+     "kind": "text",
+     "text": "Boolean logic knows only true and false. Propositions are joined by the operators AND, OR, NOT, IMPLIES and IF AND ONLY IF."
+    },
+    {
+     "kind": "formula",
+     "text": "P ∧ Q     P ∨ Q     ¬P     P → Q     P ↔ Q"
+    },
+    {
+     "kind": "sim",
+     "type": "ctlogic",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cttable"
+    },
+    {
+     "kind": "tip",
+     "text": "An implication is false in one case only: the first part is true and the second is false."
+    },
+    {
+     "kind": "text",
+     "text": "An algorithm is a finite sequence of clear steps with a start and an end. The order of the steps matters."
+    },
+    {
+     "kind": "sim",
+     "type": "ctrobot",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "The state is the set of all values at one instant. Variables keep the values that will be needed later."
+    },
+    {
+     "kind": "sim",
+     "type": "ctstate",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "Iteration repeats steps. Selection chooses between steps. Together with sequence they build every algorithm."
+    },
+    {
+     "kind": "sim",
+     "type": "ctloop",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "ctrounds"
+    },
+    {
+     "kind": "text",
+     "text": "NOT is worked out before AND, and AND before OR. Write brackets when a condition has several parts."
+    },
+    {
+     "kind": "sim",
+     "type": "ctprec",
+     "preset": {}
+    }
+   ]
+  },
+  {
+   "unit": "Unit 2",
+   "title": "Writing algorithms",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Find the input, the output and the steps between them. The sum of two numbers is a pure sequence."
+    },
+    {
+     "kind": "sim",
+     "type": "ctrun",
+     "preset": {
+      "a": "sum"
+     }
+    },
+    {
+     "kind": "text",
+     "text": "For the factorial, start with f = 1 and multiply in a loop."
+    },
+    {
+     "kind": "formula",
+     "text": "n! = n × (n − 1)!     0! = 1"
+    },
+    {
+     "kind": "solver",
+     "id": "ctfactor"
+    },
+    {
+     "kind": "tip",
+     "text": "A sum starts with 0, a product starts with 1."
+    },
+    {
+     "kind": "text",
+     "text": "Bubble sort compares neighbours and exchanges them if needed. After each pass the largest of the rest is in its place."
+    },
+    {
+     "kind": "formula",
+     "text": "comparisons = n(n − 1)/2"
+    },
+    {
+     "kind": "sim",
+     "type": "ctsort",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "ctbub"
+    },
+    {
+     "kind": "text",
+     "text": "In the Fibonacci series each term is the sum of the last two. Two variables move along the series."
+    },
+    {
+     "kind": "formula",
+     "text": "0, 1, 1, 2, 3, 5, 8, 13, …"
+    },
+    {
+     "kind": "sim",
+     "type": "ctfib",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "ctfibn"
+    },
+    {
+     "kind": "text",
+     "text": "Other algorithms are asked too: largest of three, odd or even, prime numbers."
+    },
+    {
+     "kind": "solver",
+     "id": "ctprim"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "cp1t1q1",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Computational thinking is best described as",
+   "options": [
+    "the study of computer hardware",
+    "thinking exactly like a machine at all times",
+    "an approach to problem-solving whose solution can be carried out by a computer",
+    "the skill of typing programs quickly"
+   ],
+   "answer": 2,
+   "solution": [
+    "It uses ideas of computer science to form a solution that a computer can execute."
+   ]
+  },
+  {
+   "id": "cp1t1q2",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The two foundations of computational thinking treated in this module are",
+   "options": [
+    "Python and C",
+    "speed and memory",
+    "hardware and software",
+    "logic and algorithms"
+   ],
+   "answer": 3,
+   "solution": [
+    "Logic decides what is true. Algorithms say what to do and in which order."
+   ]
+  },
+  {
+   "id": "cp1t1q3",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Why can we not rely on intuition alone when we work with logic and algorithms?",
+   "options": [
+    "Computers forbid it",
+    "They are mathematical ideas with exact rules",
+    "Intuition is never right",
+    "They have no connection with daily life"
+   ],
+   "answer": 1,
+   "solution": [
+    "Intuition is a useful start, but it does not always agree with the exact rules."
+   ]
+  },
+  {
+   "id": "cp1t1q4",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Which task belongs to logic rather than to an algorithm?",
+   "options": [
+    "Deciding whether a conclusion follows from the premises",
+    "Printing a table",
+    "Reading ten numbers one after another",
+    "Repeating a measurement five times"
+   ],
+   "answer": 0,
+   "solution": [
+    "The other three are actions that are carried out in order."
+   ]
+  },
+  {
+   "id": "cp1t1q5",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Who can make use of computational thinking?",
+   "options": [
+    "Only mathematicians",
+    "Only people who own a computer",
+    "Only professional programmers",
+    "People in many fields, for example scientists, engineers and linguists"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is a way of solving problems, not only of programming."
+   ]
+  },
+  {
+   "id": "cp1t1q6",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A program prints a wrong answer. The most likely reason is that",
+   "options": [
+    "the instructions do not say what the author meant",
+    "the computer misunderstood the author’s intention",
+    "the computer was tired",
+    "logic does not apply to programs"
+   ],
+   "answer": 0,
+   "solution": [
+    "A computer carries out what is written."
+   ]
+  },
+  {
+   "id": "cp1t1q7",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "“If the net force is zero, the acceleration is zero” is",
+   "options": [
+    "an algorithm with one step",
+    "a command",
+    "a logical statement",
+    "an input"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is a statement that is true or false. It does not order any action."
+   ]
+  },
+  {
+   "id": "cp1t1q8",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "“Read u, a and t. Compute v = u + at. Print v.” is",
+   "options": [
+    "a proposition",
+    "an algorithm",
+    "a truth table",
+    "a premise"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is a list of steps in a definite order."
+   ]
+  },
+  {
+   "id": "cp1t1q9",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Which instruction is fit for a computer?",
+   "options": [
+    "Heat it well",
+    "Heat it until it looks hot",
+    "Heat until the temperature is 80 °C or more",
+    "Heat it for a while"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the first has a clear condition for the end."
+   ]
+  },
+  {
+   "id": "cp1t1q10",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Algorithms use logic because",
+   "options": [
+    "logic makes them shorter",
+    "they must take decisions at certain points",
+    "logic replaces the input",
+    "every algorithm is a truth table"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each decision tests a statement that is true or false."
+   ]
+  },
+  {
+   "id": "cp1t2q1",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "In logic, an argument is",
+   "options": [
+    "an input of a function only",
+    "a chain of reasoning that ends in a conclusion",
+    "a quarrel between two people",
+    "a list of commands"
+   ],
+   "answer": 1,
+   "solution": [
+    "Premises lead to a conclusion."
+   ]
+  },
+  {
+   "id": "cp1t2q2",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Which of these can be a premise?",
+   "options": [
+    "The mass of the body is 2 kg.",
+    "Please bring the mass.",
+    "What is the mass?",
+    "Measure the mass!"
+   ],
+   "answer": 0,
+   "solution": [
+    "A premise must have a truth value. Questions and commands have none."
+   ]
+  },
+  {
+   "id": "cp1t2q3",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "In a valid deductive argument with true premises the conclusion is",
+   "options": [
+    "false",
+    "unknown",
+    "probable",
+    "certain"
+   ],
+   "answer": 3,
+   "solution": [
+    "This is why deduction is the strongest form of reasoning."
+   ]
+  },
+  {
+   "id": "cp1t2q4",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "“All tennis balls are round. The Earth is round. So the Earth is a tennis ball.” This argument fails because",
+   "options": [
+    "it has only two premises",
+    "the first premise is false",
+    "the conclusion does not follow from the premises",
+    "the second premise is false"
+   ],
+   "answer": 2,
+   "solution": [
+    "The form “all As are B; C is B; so C is an A” is invalid."
+   ]
+  },
+  {
+   "id": "cp1t2q5",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "“Missie is a dog. All dogs are brown. So Missie is brown.” The fault is",
+   "options": [
+    "too many premises",
+    "a missing conclusion",
+    "a false premise",
+    "an invalid form"
+   ],
+   "answer": 2,
+   "solution": [
+    "The form is the same as in the Socrates example, but not all dogs are brown."
+   ]
+  },
+  {
+   "id": "cp1t2q6",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "“Garbage in, garbage out” means that",
+   "options": [
+    "old programs must be deleted",
+    "computers produce waste heat",
+    "every output is wrong",
+    "false premises or bad input give unreliable conclusions"
+   ],
+   "answer": 3,
+   "solution": [
+    "Good reasoning cannot repair bad input."
+   ]
+  },
+  {
+   "id": "cp1t2q7",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "An inductive argument gives a conclusion that is",
+   "options": [
+    "probable",
+    "without any premise",
+    "always false",
+    "certain"
+   ],
+   "answer": 0,
+   "solution": [
+    "The premises support the conclusion but do not force it."
+   ]
+  },
+  {
+   "id": "cp1t2q8",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "A box has 45 good and 5 bad diodes. “The diode I take will be good” is right with probability",
+   "options": [
+    "0.45",
+    "0.90",
+    "0.95",
+    "0.10"
+   ],
+   "answer": 1,
+   "solution": [
+    "45/50 = 0.90."
+   ]
+  },
+  {
+   "id": "cp1t2q9",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "A bag has 9 red balls and 1 black ball. The ball is put back after each draw. The chance that three draws all give red is",
+   "options": [
+    "0.27",
+    "0.271",
+    "0.729",
+    "0.9"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.9³ = 0.729."
+   ]
+  },
+  {
+   "id": "cp1t2q10",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "“The spring obeyed Hooke’s law for ten loads, so it will obey it for the next load.” This is",
+   "options": [
+    "inductive reasoning",
+    "deductive reasoning",
+    "not reasoning at all",
+    "a biconditional"
+   ],
+   "answer": 0,
+   "solution": [
+    "The next load may pass the elastic limit. The conclusion is only probable."
+   ]
+  },
+  {
+   "id": "cp1t2q11",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "“If P then Q. Q is false. So P is false.” This form is",
+   "options": [
+    "invalid",
+    "valid only if P is true",
+    "inductive",
+    "valid"
+   ],
+   "answer": 3,
+   "solution": [
+    "If P were true, Q would be true too. This form is known as modus tollens."
+   ]
+  },
+  {
+   "id": "cp1t2q12",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "“If it rained, the road is wet. The road is wet. So it rained.” This form is",
+   "options": [
+    "valid, because both premises are true",
+    "invalid, because the road can be wet for another reason",
+    "invalid, because roads are never wet",
+    "valid, because rain makes roads wet"
+   ],
+   "answer": 1,
+   "solution": [
+    "Going backwards through an implication is not allowed."
+   ]
+  },
+  {
+   "id": "cp1t2q13",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "To prove that the form of an argument is invalid it is enough to find",
+   "options": [
+    "many cases with false premises",
+    "one case with a true conclusion",
+    "one case with a false premise",
+    "one case with true premises and a false conclusion"
+   ],
+   "answer": 3,
+   "solution": [
+    "Such a case is called a counterexample."
+   ]
+  },
+  {
+   "id": "cp1t3q1",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Boolean logic allows a statement to have",
+   "options": [
+    "any value from 0 to 1",
+    "one of only two values",
+    "three values",
+    "no value"
+   ],
+   "answer": 1,
+   "solution": [
+    "True or false."
+   ]
+  },
+  {
+   "id": "cp1t3q2",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Boolean logic suits computers because",
+   "options": [
+    "it deals with probabilities",
+    "it needs no rules",
+    "their parts have two states",
+    "computers understand English"
+   ],
+   "answer": 2,
+   "solution": [
+    "On and off, high and low, 1 and 0."
+   ]
+  },
+  {
+   "id": "cp1t3q3",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Which is a proposition?",
+   "options": [
+    "Find the prime numbers.",
+    "Is 9 prime?",
+    "Prime numbers, please.",
+    "9 is a prime number."
+   ],
+   "answer": 3,
+   "solution": [
+    "It is false, but it has a truth value."
+   ]
+  },
+  {
+   "id": "cp1t3q4",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "“It is travelling fast” is a poor proposition because",
+   "options": [
+    "“fast” is ambiguous",
+    "speed cannot be measured",
+    "it is a command",
+    "it is always false"
+   ],
+   "answer": 0,
+   "solution": [
+    "State a limit, for example 70 miles per hour or more."
+   ]
+  },
+  {
+   "id": "cp1t3q5",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "At one instant a proposition can be",
+   "options": [
+    "true and false together",
+    "neither true nor false",
+    "either true or false, not both",
+    "70 % true"
+   ],
+   "answer": 2,
+   "solution": [
+    "It has exactly one value at a time."
+   ]
+  },
+  {
+   "id": "cp1t3q6",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "“The shirt is red and it is cotton” is",
+   "options": [
+    "not a proposition",
+    "a question",
+    "a single proposition without operators",
+    "a compound proposition"
+   ],
+   "answer": 3,
+   "solution": [
+    "Two propositions are joined by AND."
+   ]
+  },
+  {
+   "id": "cp1t3q7",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Limit for “fast”: 20 m/s or more. A car moves at 70 km/h. “The car is fast” is",
+   "options": [
+    "false",
+    "ambiguous",
+    "true",
+    "not a proposition"
+   ],
+   "answer": 0,
+   "solution": [
+    "70 km/h = 70/3.6 = 19.4 m/s, which is less than 20 m/s."
+   ]
+  },
+  {
+   "id": "cp1t3q8",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "Which statement about two readings is a clear proposition?",
+   "options": [
+    "They look fine.",
+    "They differ by less than 0.05 s.",
+    "They agree quite well.",
+    "They are almost the same."
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the first one has a limit."
+   ]
+  },
+  {
+   "id": "cp1t3q9",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "The pair of values that can NOT stand for true and false in Boolean logic is",
+   "options": [
+    "on and off",
+    "perhaps and probably",
+    "high and low",
+    "1 and 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "The two values must be opposite and exact."
+   ]
+  },
+  {
+   "id": "cp1t3q10",
+   "unit": "Unit 1",
+   "topic": 3,
+   "question": "“The ball is above the ground” was true and is now false. This shows that",
+   "options": [
+    "logic does not apply to motion",
+    "it was never a proposition",
+    "the value of a proposition can change with time",
+    "it had both values at once"
+   ],
+   "answer": 2,
+   "solution": [
+    "At each instant it has one value."
+   ]
+  },
+  {
+   "id": "cp1t4q1",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The technical name of the operator AND is",
+   "options": [
+    "conjunction",
+    "disjunction",
+    "negation",
+    "implication"
+   ],
+   "answer": 0,
+   "solution": [
+    "OR is disjunction, NOT is negation."
+   ]
+  },
+  {
+   "id": "cp1t4q2",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The technical name of the operator OR is",
+   "options": [
+    "biconditional",
+    "disjunction",
+    "conjunction",
+    "negation"
+   ],
+   "answer": 1,
+   "solution": [
+    "It needs at least one true part."
+   ]
+  },
+  {
+   "id": "cp1t4q3",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "P OR Q is false only when",
+   "options": [
+    "Q is false",
+    "P is false",
+    "both P and Q are false",
+    "both are true"
+   ],
+   "answer": 2,
+   "solution": [
+    "One true part is enough to make it true."
+   ]
+  },
+  {
+   "id": "cp1t4q4",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "P AND Q is true only when",
+   "options": [
+    "P is true",
+    "both have the same value",
+    "at least one is true",
+    "both are true"
+   ],
+   "answer": 3,
+   "solution": [
+    "It fails if any part is false."
+   ]
+  },
+  {
+   "id": "cp1t4q5",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "Two switches in series with a lamp act like",
+   "options": [
+    "IMPLIES",
+    "OR",
+    "NOT",
+    "AND"
+   ],
+   "answer": 3,
+   "solution": [
+    "The current needs both switches closed."
+   ]
+  },
+  {
+   "id": "cp1t4q6",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "Two switches in parallel act like",
+   "options": [
+    "NOT",
+    "IF AND ONLY IF",
+    "OR",
+    "AND"
+   ],
+   "answer": 2,
+   "solution": [
+    "One closed path is enough."
+   ]
+  },
+  {
+   "id": "cp1t4q7",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "“If a player has a row, the game is over.” The game is over. We can conclude that",
+   "options": [
+    "a player has a row",
+    "nothing certain about a row",
+    "the game was a draw",
+    "no player has a row"
+   ],
+   "answer": 1,
+   "solution": [
+    "It may be a win or a draw. An implication does not work backwards."
+   ]
+  },
+  {
+   "id": "cp1t4q8",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The operator that allows us to reason in both directions is",
+   "options": [
+    "IF AND ONLY IF",
+    "AND",
+    "IMPLIES",
+    "OR"
+   ],
+   "answer": 0,
+   "solution": [
+    "Both parts always have the same value."
+   ]
+  },
+  {
+   "id": "cp1t4q9",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "The menu says “soup or salad”, and you can have only one. This “or” is",
+   "options": [
+    "the logical AND",
+    "not the logical OR, because that also allows both",
+    "exactly the logical OR",
+    "a negation"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is the exclusive or."
+   ]
+  },
+  {
+   "id": "cp1t4q10",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "P: v > 2 m/s. Q: m > 5 kg. A body has v = 3 m/s and m = 2 kg. Which is true?",
+   "options": [
+    "P IMPLIES Q",
+    "NOT P",
+    "P OR Q",
+    "P AND Q"
+   ],
+   "answer": 2,
+   "solution": [
+    "P is true and Q is false. Only OR gives true."
+   ]
+  },
+  {
+   "id": "cp1t4q11",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "NOT (NOT P) is the same as",
+   "options": [
+    "always true",
+    "NOT P",
+    "always false",
+    "P"
+   ],
+   "answer": 3,
+   "solution": [
+    "Two reversals cancel."
+   ]
+  },
+  {
+   "id": "cp1t4q12",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "P IMPLIES Q is false when",
+   "options": [
+    "P is true and Q is false",
+    "P is false and Q is true",
+    "both are false",
+    "both are true"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is the only case that breaks the rule."
+   ]
+  },
+  {
+   "id": "cp1t4q13",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "“A number is even if and only if its remainder on division by 2 is 0.” The statement has the form",
+   "options": [
+    "P → Q only",
+    "P ↔ Q",
+    "¬P",
+    "P ∧ Q"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each part follows from the other."
+   ]
+  },
+  {
+   "id": "cp1t5q1",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "The symbol ∧ stands for",
+   "options": [
+    "OR",
+    "NOT",
+    "IMPLIES",
+    "AND"
+   ],
+   "answer": 3,
+   "solution": [
+    "∨ stands for OR."
+   ]
+  },
+  {
+   "id": "cp1t5q2",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "How many rows has the truth table of a statement with three propositions?",
+   "options": [
+    "6",
+    "8",
+    "3",
+    "9"
+   ],
+   "answer": 1,
+   "solution": [
+    "2³ = 8."
+   ]
+  },
+  {
+   "id": "cp1t5q3",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "The statement P → Q is true when P is false because",
+   "options": [
+    "nothing contradicts the rule",
+    "Q must be true",
+    "false statements are ignored in logic",
+    "P causes Q"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only “P true, Q false” contradicts it."
+   ]
+  },
+  {
+   "id": "cp1t5q4",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "In “if it is raining, then the grass is wet”, “it is raining” is the",
+   "options": [
+    "conjunction",
+    "consequent",
+    "antecedent",
+    "negation"
+   ],
+   "answer": 2,
+   "solution": [
+    "The second part is the consequent."
+   ]
+  },
+  {
+   "id": "cp1t5q5",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "¬(P ∨ Q) is equivalent to",
+   "options": [
+    "P ∧ Q",
+    "¬P ∧ ¬Q",
+    "¬P ∨ Q",
+    "¬P ∨ ¬Q"
+   ],
+   "answer": 1,
+   "solution": [
+    "De Morgan’s law: NOT changes OR to AND."
+   ]
+  },
+  {
+   "id": "cp1t5q6",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "P → Q is equivalent to",
+   "options": [
+    "Q → P",
+    "¬P ∧ Q",
+    "P ∨ ¬Q",
+    "¬P ∨ Q"
+   ],
+   "answer": 3,
+   "solution": [
+    "Both are false only for P true, Q false."
+   ]
+  },
+  {
+   "id": "cp1t5q7",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "Which statement is equivalent to P → Q?",
+   "options": [
+    "P ∧ Q",
+    "Q → P",
+    "¬Q → ¬P",
+    "¬P → ¬Q"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is the contrapositive. If Q fails, P must have failed."
+   ]
+  },
+  {
+   "id": "cp1t5q8",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "P ∨ ¬P is",
+   "options": [
+    "always true",
+    "always false",
+    "true only if P is false",
+    "true only if P is true"
+   ],
+   "answer": 0,
+   "solution": [
+    "A statement that is true in every row is a tautology."
+   ]
+  },
+  {
+   "id": "cp1t5q9",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "P ∧ ¬P is",
+   "options": [
+    "always true",
+    "equal to ¬P",
+    "always false",
+    "equal to P"
+   ],
+   "answer": 2,
+   "solution": [
+    "A proposition cannot be true and false together."
+   ]
+  },
+  {
+   "id": "cp1t5q10",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "In the Venn diagram, P ∧ Q is shown by",
+   "options": [
+    "the overlap of the circles",
+    "everything outside both",
+    "everything inside the circles",
+    "everything outside P"
+   ],
+   "answer": 0,
+   "solution": [
+    "Both are true only in the overlap."
+   ]
+  },
+  {
+   "id": "cp1t5q11",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "In how many of the 4 rows is P ↔ Q true?",
+   "options": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 3,
+   "solution": [
+    "Both true, or both false."
+   ]
+  },
+  {
+   "id": "cp1t5q12",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "P = 1, Q = 0, R = 1. The value of (P ∧ Q) ∨ R is",
+   "options": [
+    "undefined",
+    "1",
+    "2",
+    "0"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 ∧ 0 = 0, and 0 ∨ 1 = 1."
+   ]
+  },
+  {
+   "id": "cp1t5q13",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "P = 1, Q = 0. The value of ¬P ∨ (P ∧ ¬Q) is",
+   "options": [
+    "−1",
+    "undefined",
+    "0",
+    "1"
+   ],
+   "answer": 3,
+   "solution": [
+    "¬P = 0. P ∧ ¬Q = 1 ∧ 1 = 1. 0 ∨ 1 = 1."
+   ]
+  },
+  {
+   "id": "cp1t5q14",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "In how many rows of its truth table is (P ∨ Q) ∧ R true?",
+   "options": [
+    "4",
+    "6",
+    "3",
+    "1"
+   ],
+   "answer": 2,
+   "solution": [
+    "R must be true, and P ∨ Q is true in 3 of the 4 cases."
+   ]
+  },
+  {
+   "id": "cp1t6q1",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "An algorithm is",
+   "options": [
+    "a finite sequence of clearly defined steps with a start and an end",
+    "a list of facts",
+    "a machine that solves problems",
+    "any computer program with errors"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each step must have only one meaning."
+   ]
+  },
+  {
+   "id": "cp1t6q2",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "“Every step has one and only one meaning.” This property is called",
+   "options": [
+    "iteration",
+    "definiteness",
+    "generality",
+    "finiteness"
+   ],
+   "answer": 1,
+   "solution": [
+    "Finiteness means that it ends."
+   ]
+  },
+  {
+   "id": "cp1t6q3",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "“Add some sugar” breaks the property of",
+   "options": [
+    "output",
+    "finiteness",
+    "sequence",
+    "definiteness"
+   ],
+   "answer": 3,
+   "solution": [
+    "“Some” has no exact meaning."
+   ]
+  },
+  {
+   "id": "cp1t6q4",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "Start with 4. Multiply by 2, then add 5. The result is",
+   "options": [
+    "18",
+    "11",
+    "13",
+    "22"
+   ],
+   "answer": 2,
+   "solution": [
+    "8 + 5 = 13. In the other order (4 + 5) × 2 = 18."
+   ]
+  },
+  {
+   "id": "cp1t6q5",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "Start with 4. Add 5, then multiply by 2. The result is",
+   "options": [
+    "11",
+    "13",
+    "18",
+    "14"
+   ],
+   "answer": 2,
+   "solution": [
+    "9 × 2 = 18."
+   ]
+  },
+  {
+   "id": "cp1t6q6",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "“1. n = 1. 2. Add 1 to n. 3. Go to step 2.” This is not an algorithm because it",
+   "options": [
+    "never ends",
+    "has no numbers",
+    "uses a variable",
+    "has too few steps"
+   ],
+   "answer": 0,
+   "solution": [
+    "It lacks finiteness."
+   ]
+  },
+  {
+   "id": "cp1t6q7",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "Compared with logic, an algorithm in addition",
+   "options": [
+    "needs premises",
+    "deals with truth tables",
+    "uses the values true and false",
+    "carries out actions in an order"
+   ],
+   "answer": 3,
+   "solution": [
+    "Logic decides, an algorithm also acts."
+   ]
+  },
+  {
+   "id": "cp1t6q8",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "Pseudocode is",
+   "options": [
+    "a programming language with strict grammar",
+    "an informal way to write an algorithm for human readers",
+    "a wrong program",
+    "the machine code of a processor"
+   ],
+   "answer": 1,
+   "solution": [
+    "It looks like a program and is easy to translate into one."
+   ]
+  },
+  {
+   "id": "cp1t6q9",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "An algorithm for the mean must work for any list of readings, not only for one list. This property is",
+   "options": [
+    "generality",
+    "definiteness",
+    "sequence",
+    "negation"
+   ],
+   "answer": 0,
+   "solution": [
+    "It solves all problems of one kind."
+   ]
+  },
+  {
+   "id": "cp1t6q10",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "Which is NOT required of an algorithm?",
+   "options": [
+    "It must give a result",
+    "It must end",
+    "Its steps must be clear",
+    "It must be written in Python"
+   ],
+   "answer": 3,
+   "solution": [
+    "An algorithm does not depend on a language."
+   ]
+  },
+  {
+   "id": "cp1t6q11",
+   "unit": "Unit 1",
+   "topic": 6,
+   "question": "F = 1.8 × C + 32 is used in an algorithm with C = 25. The output is",
+   "options": [
+    "57",
+    "77",
+    "45",
+    "102.6"
+   ],
+   "answer": 1,
+   "solution": [
+    "1.8 × 25 = 45, and 45 + 32 = 77."
+   ]
+  },
+  {
+   "id": "cp1t7q1",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "The state of a program is",
+   "options": [
+    "the country where it runs",
+    "the values of all things it keeps track of at one instant",
+    "its final output only",
+    "the number of its lines"
+   ],
+   "answer": 1,
+   "solution": [
+    "It changes from step to step."
+   ]
+  },
+  {
+   "id": "cp1t7q2",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "x = 5, then x = x + 1. The value of x is",
+   "options": [
+    "5",
+    "The step is impossible",
+    "1",
+    "6"
+   ],
+   "answer": 3,
+   "solution": [
+    "The right side is worked out first: 5 + 1 = 6."
+   ]
+  },
+  {
+   "id": "cp1t7q3",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "a = 3, b = 8, then a = b, then b = a. Now a and b are",
+   "options": [
+    "8 and 8",
+    "8 and 3",
+    "3 and 8",
+    "3 and 3"
+   ],
+   "answer": 0,
+   "solution": [
+    "The value 3 is lost in the first step."
+   ]
+  },
+  {
+   "id": "cp1t7q4",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "To exchange a and b with simple assignments and no arithmetic one needs",
+   "options": [
+    "a loop",
+    "two inputs more",
+    "a third variable",
+    "a truth table"
+   ],
+   "answer": 2,
+   "solution": [
+    "temp = a, a = b, b = temp."
+   ]
+  },
+  {
+   "id": "cp1t7q5",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "x = 2, y = 3, x = x × y, y = x − y. The final value of y is",
+   "options": [
+    "0",
+    "3",
+    "−1",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "x = 6, then y = 6 − 3 = 3."
+   ]
+  },
+  {
+   "id": "cp1t7q6",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "Assignment means",
+   "options": [
+    "writing a value into a variable",
+    "ending the algorithm",
+    "comparing two values",
+    "asking for input only"
+   ],
+   "answer": 0,
+   "solution": [
+    "The old value is replaced."
+   ]
+  },
+  {
+   "id": "cp1t7q7",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "After a step is finished, the computer",
+   "options": [
+    "looks at all steps together",
+    "remembers every step for ever",
+    "remembers only what is kept in variables",
+    "starts from the first step again"
+   ],
+   "answer": 2,
+   "solution": [
+    "There is no global view."
+   ]
+  },
+  {
+   "id": "cp1t7q8",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "a = 11, b = 4. Then a = a + b, b = a − b, a = a − b. The result is",
+   "options": [
+    "a = 7, b = 11",
+    "a = 15, b = 11",
+    "a = 11, b = 4",
+    "a = 4, b = 11"
+   ],
+   "answer": 3,
+   "solution": [
+    "15, then 15 − 4 = 11, then 15 − 11 = 4."
+   ]
+  },
+  {
+   "id": "cp1t7q9",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "A trace table shows",
+   "options": [
+    "the shape of a flowchart",
+    "all truth values of a statement",
+    "the speed of the computer",
+    "the values of the variables after each step"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is made by hand to follow or to test an algorithm."
+   ]
+  },
+  {
+   "id": "cp1t7q10",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "The statement n = n + 1 is",
+   "options": [
+    "correct in an algorithm, impossible as an equation",
+    "wrong in both",
+    "correct in both",
+    "an equation with the solution n = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "In an algorithm “=” is an action."
+   ]
+  },
+  {
+   "id": "cp1t7q11",
+   "unit": "Unit 1",
+   "topic": 7,
+   "question": "x = 10. In each of 3 rounds x = x − 2, then x = x × 2. The final value of x is",
+   "options": [
+    "116",
+    "52",
+    "20",
+    "32"
+   ],
+   "answer": 1,
+   "solution": [
+    "10 → 8 → 16; 14 → 28; 26 → 52."
+   ]
+  },
+  {
+   "id": "cp1t8q1",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "The three building blocks of every algorithm are",
+   "options": [
+    "start, middle, stop",
+    "input, output, memory",
+    "AND, OR, NOT",
+    "sequence, iteration, selection"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every algorithm can be built from them."
+   ]
+  },
+  {
+   "id": "cp1t8q2",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "Repeating a series of steps is called",
+   "options": [
+    "selection",
+    "negation",
+    "iteration",
+    "assignment"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is also called looping."
+   ]
+  },
+  {
+   "id": "cp1t8q3",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "“If … then … else …” is an example of",
+   "options": [
+    "sequence only",
+    "selection",
+    "iteration",
+    "assignment"
+   ],
+   "answer": 1,
+   "solution": [
+    "It chooses between two parts."
+   ]
+  },
+  {
+   "id": "cp1t8q4",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "X = 5; loop: X = X − 1; repeat if X > 0. The steps of the loop run",
+   "options": [
+    "5 times",
+    "6 times",
+    "without end",
+    "4 times"
+   ],
+   "answer": 0,
+   "solution": [
+    "X = 4, 3, 2, 1, 0. The fifth test is false."
+   ]
+  },
+  {
+   "id": "cp1t8q5",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "X = 20; loop: X = X − 6; repeat if X > 0. The number of rounds is",
+   "options": [
+    "4",
+    "3",
+    "20",
+    "5"
+   ],
+   "answer": 0,
+   "solution": [
+    "14, 8, 2, −4."
+   ]
+  },
+  {
+   "id": "cp1t8q6",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "A loop never ends if",
+   "options": [
+    "its condition is tested at the end",
+    "it has a variable",
+    "its condition always stays true",
+    "it has only one step"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is an infinite loop."
+   ]
+  },
+  {
+   "id": "cp1t8q7",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "A loop with the condition tested at the start may run",
+   "options": [
+    "at least once in every case",
+    "zero times",
+    "exactly once",
+    "only an even number of times"
+   ],
+   "answer": 1,
+   "solution": [
+    "If the condition is false at once, the loop is skipped."
+   ]
+  },
+  {
+   "id": "cp1t8q8",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "In the noughts and crosses algorithm the player chooses an occupied square. The simple version",
+   "options": [
+    "ends the game",
+    "removes the old symbol",
+    "asks the same player again",
+    "puts nothing there and gives the turn to the other player"
+   ],
+   "answer": 3,
+   "solution": [
+    "The “if” does nothing, and the next lines are carried out as usual."
+   ]
+  },
+  {
+   "id": "cp1t8q9",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "In that algorithm the variable “game” can have the values",
+   "options": [
+    "true, false",
+    "X, O",
+    "1 to 9",
+    "started, won, drawn"
+   ],
+   "answer": 3,
+   "solution": [
+    "The loop ends when it is won or drawn."
+   ]
+  },
+  {
+   "id": "cp1t8q10",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "s = 0; for i = 1 to 4: s = s + i × i. The output s is",
+   "options": [
+    "10",
+    "100",
+    "30",
+    "16"
+   ],
+   "answer": 2,
+   "solution": [
+    "1 + 4 + 9 + 16 = 30."
+   ]
+  },
+  {
+   "id": "cp1t8q11",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "A ball rises to half of its height after each bounce. It starts from 8 m. After how many bounces is the height below 1 m?",
+   "options": [
+    "8",
+    "4",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "solution": [
+    "4, 2, 1, 0.5. After the third bounce it is 1 m, which is not below 1 m."
+   ]
+  },
+  {
+   "id": "cp1t8q12",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "k = 1; while k < 100: k = k × 3. The final value of k is",
+   "options": [
+    "243",
+    "99",
+    "100",
+    "81"
+   ],
+   "answer": 0,
+   "solution": [
+    "1, 3, 9, 27, 81, 243. The test fails at 243."
+   ]
+  },
+  {
+   "id": "cp1t8q13",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "for i = 1 to 3: for j = 1 to 4: print “*”. The number of stars is",
+   "options": [
+    "3",
+    "7",
+    "12",
+    "4"
+   ],
+   "answer": 2,
+   "solution": [
+    "The inner loop runs 4 times in each of 3 rounds."
+   ]
+  },
+  {
+   "id": "cp1t9q1",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "In a logical expression the operator that is worked out first (after brackets) is",
+   "options": [
+    "none, it goes from left to right",
+    "OR",
+    "AND",
+    "NOT"
+   ],
+   "answer": 3,
+   "solution": [
+    "Order: brackets, NOT, comparisons, AND, OR."
+   ]
+  },
+  {
+   "id": "cp1t9q2",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "P ∨ Q ∧ R means",
+   "options": [
+    "P ∨ (Q ∧ R)",
+    "(P ∧ Q) ∨ R",
+    "¬P ∨ Q",
+    "(P ∨ Q) ∧ R"
+   ],
+   "answer": 0,
+   "solution": [
+    "AND comes before OR."
+   ]
+  },
+  {
+   "id": "cp1t9q3",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "With P = true, Q = true, R = false, the value of P ∨ Q ∧ R is",
+   "options": [
+    "false",
+    "true",
+    "undefined",
+    "it depends on the computer"
+   ],
+   "answer": 1,
+   "solution": [
+    "Q ∧ R = false. true ∨ false = true."
+   ]
+  },
+  {
+   "id": "cp1t9q4",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "The value of 9 − 3 × 4 is",
+   "options": [
+    "3",
+    "24",
+    "−3",
+    "−24"
+   ],
+   "answer": 2,
+   "solution": [
+    "Multiplication first: 9 − 12."
+   ]
+  },
+  {
+   "id": "cp1t9q5",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "The condition ¬ score < 51 ∨ score > 80 is meant to select ordinary passes (51 to 80). For a score of 85 it gives",
+   "options": [
+    "true, which is wrong",
+    "false, which is wrong",
+    "true, which is right",
+    "false, which is right"
+   ],
+   "answer": 0,
+   "solution": [
+    "¬(85 < 51) is true, so the OR is true. But 85 is a distinguished pass."
+   ]
+  },
+  {
+   "id": "cp1t9q6",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "The correct condition for an ordinary pass (51 to 80) is",
+   "options": [
+    "¬score < 51 ∨ score > 80",
+    "score < 51 ∧ score > 80",
+    "score > 50 ∨ score ≤ 80",
+    "¬(score < 51 ∨ score > 80)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The brackets make NOT act on the whole OR."
+   ]
+  },
+  {
+   "id": "cp1t9q7",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "“Everyone whose surname begins with A and B goes to group 1.” Read by a computer, group 1",
+   "options": [
+    "has all names with A or B",
+    "has everybody",
+    "is always empty",
+    "has only names with A"
+   ],
+   "answer": 2,
+   "solution": [
+    "No name has two different first letters."
+   ]
+  },
+  {
+   "id": "cp1t9q8",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "“If score > 50, then grade = pass.” For a score of 40 the computer",
+   "options": [
+    "writes fail",
+    "does nothing",
+    "asks the teacher",
+    "writes pass"
+   ],
+   "answer": 1,
+   "solution": [
+    "There is no else part."
+   ]
+  },
+  {
+   "id": "cp1t9q9",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "Which condition is true for every wavelength λ?",
+   "options": [
+    "λ < 400 ∧ λ > 700",
+    "λ ≥ 400 ∧ λ ≤ 700",
+    "λ ≥ 400 ∨ λ ≤ 700",
+    "λ < 400 ∨ λ > 700"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every number satisfies at least one of the two parts."
+   ]
+  },
+  {
+   "id": "cp1t9q10",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "if t > 0 then “A”; else if t > 100 then “B”; else “C”. For t = 150 the output is",
+   "options": [
+    "A",
+    "A and B",
+    "B",
+    "C"
+   ],
+   "answer": 0,
+   "solution": [
+    "The first test is already true. The stricter test should stand first."
+   ]
+  },
+  {
+   "id": "cp1t9q11",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "In an algorithm “if X, then Y” means",
+   "options": [
+    "Y is the cause of X",
+    "carry out step Y only if X is true",
+    "carry out Y in any case",
+    "X and Y are both true"
+   ],
+   "answer": 1,
+   "solution": [
+    "In logic, X → Y is a statement. In an algorithm it controls a step."
+   ]
+  },
+  {
+   "id": "cp1t9q12",
+   "unit": "Unit 1",
+   "topic": 9,
+   "question": "¬(v > 10 ∧ m > 2) is the same as",
+   "options": [
+    "v ≤ 10 ∧ m ≤ 2",
+    "v < 10 ∨ m < 2",
+    "v > 10 ∨ m > 2",
+    "v ≤ 10 ∨ m ≤ 2"
+   ],
+   "answer": 3,
+   "solution": [
+    "De Morgan’s law. The opposite of “>” is “≤”."
+   ]
+  },
+  {
+   "id": "cp1t10q1",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "In the algorithm for the sum of two numbers, the step S = A + B is",
+   "options": [
+    "a process",
+    "a decision",
+    "an output",
+    "an input"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is drawn as a rectangle."
+   ]
+  },
+  {
+   "id": "cp1t10q2",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "In a flowchart a decision is drawn as a",
+   "options": [
+    "oval",
+    "diamond",
+    "rectangle",
+    "parallelogram"
+   ],
+   "answer": 1,
+   "solution": [
+    "It has one exit for Yes and one for No."
+   ]
+  },
+  {
+   "id": "cp1t10q3",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "Input and output are drawn as a",
+   "options": [
+    "diamond",
+    "rectangle",
+    "circle",
+    "parallelogram"
+   ],
+   "answer": 3,
+   "solution": [
+    "Ovals are for start and stop."
+   ]
+  },
+  {
+   "id": "cp1t10q4",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The algorithm for the sum of two numbers uses",
+   "options": [
+    "sequence and iteration",
+    "all three blocks",
+    "sequence only",
+    "selection only"
+   ],
+   "answer": 2,
+   "solution": [
+    "No loop and no decision are needed."
+   ]
+  },
+  {
+   "id": "cp1t10q5",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "To add n numbers in a loop, the variable S must first be set to",
+   "options": [
+    "0",
+    "n",
+    "the last number",
+    "1"
+   ],
+   "answer": 0,
+   "solution": [
+    "Adding to 0 changes nothing."
+   ]
+  },
+  {
+   "id": "cp1t10q6",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "input x; S = S + x is repeated for 4, 7, 9, starting with S = 0. The values of S are",
+   "options": [
+    "4, 7, 9",
+    "0, 4, 11",
+    "20, 20, 20",
+    "4, 11, 20"
+   ],
+   "answer": 3,
+   "solution": [
+    "The accumulator grows in every round."
+   ]
+  },
+  {
+   "id": "cp1t10q7",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "A student writes: 1. S = A + B. 2. Input A, B. 3. Print S. The mistake is in the",
+   "options": [
+    "selection",
+    "output",
+    "sequence",
+    "iteration"
+   ],
+   "answer": 2,
+   "solution": [
+    "A and B are not known when S is computed."
+   ]
+  },
+  {
+   "id": "cp1t10q8",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "Input u = 5, a = 2, t = 3. The step v = u + a × t gives",
+   "options": [
+    "10",
+    "11",
+    "21",
+    "16"
+   ],
+   "answer": 1,
+   "solution": [
+    "Multiplication first: 5 + 6."
+   ]
+  },
+  {
+   "id": "cp1t10q9",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "In Python, input() gives a text. If A = \"7\" and B = \"5\", then A + B is",
+   "options": [
+    "an error",
+    "\"75\"",
+    "12",
+    "\"12\""
+   ],
+   "answer": 1,
+   "solution": [
+    "Two texts are joined. Use int() or float() to get numbers."
+   ]
+  },
+  {
+   "id": "cp1t10q10",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "The first question to ask before you write an algorithm is",
+   "options": [
+    "How long is the program?",
+    "Which computer is used?",
+    "Which font is best?",
+    "What are the input and the output?"
+   ],
+   "answer": 3,
+   "solution": [
+    "The steps must lead from the input to the output."
+   ]
+  },
+  {
+   "id": "cp1t10q11",
+   "unit": "Unit 2",
+   "topic": 10,
+   "question": "S = 0; for i = 1 to 5: S = S + 2. The value of S is",
+   "options": [
+    "10",
+    "15",
+    "7",
+    "30"
+   ],
+   "answer": 0,
+   "solution": [
+    "2 is added five times."
+   ]
+  },
+  {
+   "id": "cp1t11q1",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "In the factorial algorithm the variable f must start with",
+   "options": [
+    "1",
+    "n",
+    "0",
+    "any number"
+   ],
+   "answer": 0,
+   "solution": [
+    "A product that starts with 0 stays 0."
+   ]
+  },
+  {
+   "id": "cp1t11q2",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The value of 0! is",
+   "options": [
+    "undefined",
+    "1",
+    "∞",
+    "0"
+   ],
+   "answer": 1,
+   "solution": [
+    "There is one way to arrange nothing. The loop is skipped and f stays 1."
+   ]
+  },
+  {
+   "id": "cp1t11q3",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "How often does the loop run for n = 6?",
+   "options": [
+    "720 times",
+    "5 times",
+    "7 times",
+    "6 times"
+   ],
+   "answer": 3,
+   "solution": [
+    "i = 1, 2, …, 6."
+   ]
+  },
+  {
+   "id": "cp1t11q4",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "After the third round of the loop (f = f × i, i from 1) the value of f is",
+   "options": [
+    "3",
+    "9",
+    "6",
+    "24"
+   ],
+   "answer": 2,
+   "solution": [
+    "1 × 2 × 3."
+   ]
+  },
+  {
+   "id": "cp1t11q5",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "6!/4! is",
+   "options": [
+    "2",
+    "1.5",
+    "30",
+    "24"
+   ],
+   "answer": 2,
+   "solution": [
+    "6 × 5."
+   ]
+  },
+  {
+   "id": "cp1t11q6",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The number of ways to put 4 different books on a shelf is",
+   "options": [
+    "16",
+    "4",
+    "10",
+    "24"
+   ],
+   "answer": 3,
+   "solution": [
+    "4! = 24."
+   ]
+  },
+  {
+   "id": "cp1t11q7",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The recurrence behind the algorithm is",
+   "options": [
+    "n! = n × (n − 1)!",
+    "n! = 2 × (n − 1)!",
+    "n! = (n + 1)!/n",
+    "n! = n + (n − 1)!"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each factorial comes from the last one."
+   ]
+  },
+  {
+   "id": "cp1t11q8",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "For i = 1 to n: i is changed before the multiplication f = f × i, and the test is i ≤ n at the start. The output is",
+   "options": [
+    "0",
+    "(n + 1)!",
+    "n!",
+    "(n − 1)!"
+   ],
+   "answer": 1,
+   "solution": [
+    "The factors are 2, 3, …, n + 1."
+   ]
+  },
+  {
+   "id": "cp1t11q9",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "In Python, range(1, n) is used in place of range(1, n + 1). For n = 5 the result is",
+   "options": [
+    "120",
+    "5",
+    "24",
+    "720"
+   ],
+   "answer": 2,
+   "solution": [
+    "The factors are 1 to 4 only."
+   ]
+  },
+  {
+   "id": "cp1t11q10",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The number of zeros at the end of 25! is",
+   "options": [
+    "6",
+    "4",
+    "2",
+    "5"
+   ],
+   "answer": 0,
+   "solution": [
+    "25/5 = 5 and 25/25 = 1. Together 6 factors of five."
+   ]
+  },
+  {
+   "id": "cp1t11q11",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "term = 1; for i = 1 to 3: term = term × 2/i. The final term is",
+   "options": [
+    "1/6",
+    "4/3",
+    "8",
+    "2/3"
+   ],
+   "answer": 1,
+   "solution": [
+    "2³/3! = 8/6."
+   ]
+  },
+  {
+   "id": "cp1t11q12",
+   "unit": "Unit 2",
+   "topic": 11,
+   "question": "The smallest n for which n! is larger than 1000 is",
+   "options": [
+    "6",
+    "8",
+    "10",
+    "7"
+   ],
+   "answer": 3,
+   "solution": [
+    "6! = 720, 7! = 5040."
+   ]
+  },
+  {
+   "id": "cp1t12q1",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "In each step bubble sort compares",
+   "options": [
+    "the first and the last number",
+    "all numbers together",
+    "two neighbours",
+    "each number with the mean"
+   ],
+   "answer": 2,
+   "solution": [
+    "It exchanges them if the order is wrong."
+   ]
+  },
+  {
+   "id": "cp1t12q2",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "After the first pass (ascending order) the number in its final place is",
+   "options": [
+    "the largest",
+    "the first",
+    "the median",
+    "the smallest"
+   ],
+   "answer": 0,
+   "solution": [
+    "It moves to the right end."
+   ]
+  },
+  {
+   "id": "cp1t12q3",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "The largest number of passes needed for n numbers is",
+   "options": [
+    "n/2",
+    "n − 1",
+    "n²",
+    "n"
+   ],
+   "answer": 1,
+   "solution": [
+    "When n − 1 are in place, the last is too."
+   ]
+  },
+  {
+   "id": "cp1t12q4",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "The number of comparisons without early stop for n = 6 is",
+   "options": [
+    "30",
+    "36",
+    "6",
+    "15"
+   ],
+   "answer": 3,
+   "solution": [
+    "6 × 5/2."
+   ]
+  },
+  {
+   "id": "cp1t12q5",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "The list 5, 1, 4, 2, 8 after one pass is",
+   "options": [
+    "1, 5, 4, 2, 8",
+    "1, 4, 5, 2, 8",
+    "1, 2, 4, 5, 8",
+    "1, 4, 2, 5, 8"
+   ],
+   "answer": 3,
+   "solution": [
+    "5 moves right past 1, 4 and 2. Then 5 < 8."
+   ]
+  },
+  {
+   "id": "cp1t12q6",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "The list 6, 2, 9, 4 after the first pass is",
+   "options": [
+    "2, 6, 9, 4",
+    "2, 4, 6, 9",
+    "2, 6, 4, 9",
+    "6, 2, 4, 9"
+   ],
+   "answer": 2,
+   "solution": [
+    "6, 2 exchange; 6, 9 stay; 9, 4 exchange."
+   ]
+  },
+  {
+   "id": "cp1t12q7",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "The number of exchanges needed to sort 4, 3, 2, 1 is",
+   "options": [
+    "6",
+    "4",
+    "10",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "All 4 × 3/2 pairs are in the wrong order."
+   ]
+  },
+  {
+   "id": "cp1t12q8",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "A list is already sorted. With the “swapped” variable the algorithm makes",
+   "options": [
+    "no comparison",
+    "n − 1 comparisons",
+    "n² comparisons",
+    "n(n − 1)/2 comparisons"
+   ],
+   "answer": 1,
+   "solution": [
+    "One pass without an exchange is enough."
+   ]
+  },
+  {
+   "id": "cp1t12q9",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "If the list becomes 10 times as long, the work in the worst case grows about",
+   "options": [
+    "20 times",
+    "1000 times",
+    "100 times",
+    "10 times"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is of order n²."
+   ]
+  },
+  {
+   "id": "cp1t12q10",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "To sort in descending order, exchange when",
+   "options": [
+    "j > n",
+    "A[j] > A[j + 1]",
+    "A[j] = A[j + 1]",
+    "A[j] < A[j + 1]"
+   ],
+   "answer": 3,
+   "solution": [
+    "The smaller number then moves to the right."
+   ]
+  },
+  {
+   "id": "cp1t12q11",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "In pass p the inner loop runs from j = 1 to",
+   "options": [
+    "p",
+    "n − p",
+    "n",
+    "n + p"
+   ],
+   "answer": 1,
+   "solution": [
+    "The last p − 1 numbers are already in place, and j + 1 must not pass the end."
+   ]
+  },
+  {
+   "id": "cp1t12q12",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "A loop inside another loop is called",
+   "options": [
+    "nested",
+    "infinite",
+    "conditional",
+    "parallel"
+   ],
+   "answer": 0,
+   "solution": [
+    "Bubble sort has two nested loops."
+   ]
+  },
+  {
+   "id": "cp1t12q13",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "3, 1, 2 is sorted by bubble sort. The number of exchanges is",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "3 passes 1 and then 2."
+   ]
+  },
+  {
+   "id": "cp1t13q1",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "In the Fibonacci series each term (from the third) is",
+   "options": [
+    "the sum of the two terms before it",
+    "the product of the two terms before it",
+    "twice the term before it",
+    "one more than the term before it"
+   ],
+   "answer": 0,
+   "solution": [
+    "0, 1, 1, 2, 3, 5, …"
+   ]
+  },
+  {
+   "id": "cp1t13q2",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "The series starts with 0, 1. The eighth term is",
+   "options": [
+    "34",
+    "13",
+    "21",
+    "8"
+   ],
+   "answer": 1,
+   "solution": [
+    "0, 1, 1, 2, 3, 5, 8, 13."
+   ]
+  },
+  {
+   "id": "cp1t13q3",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "After c = a + b, the correct way to move on is",
+   "options": [
+    "a = c, then b = c",
+    "b = c, then a = b",
+    "a = c, then b = a",
+    "a = b, then b = c"
+   ],
+   "answer": 3,
+   "solution": [
+    "The old b must be copied before it is replaced."
+   ]
+  },
+  {
+   "id": "cp1t13q4",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "The steps are written as c = a + b, b = c, a = b, starting with a = 0, b = 1, and a is printed first in each round. The output is",
+   "options": [
+    "0, 0, 0, 0, 0",
+    "1, 2, 3, 5, 8",
+    "0, 1, 2, 4, 8",
+    "0, 1, 1, 2, 3"
+   ],
+   "answer": 2,
+   "solution": [
+    "The old b is lost, so a and b are always equal and the terms double."
+   ]
+  },
+  {
+   "id": "cp1t13q5",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "How many variables are needed to hold the terms (without the counter) in the standard algorithm?",
+   "options": [
+    "n",
+    "1",
+    "2n",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "a, b and c. The rest of the series need not be kept."
+   ]
+  },
+  {
+   "id": "cp1t13q6",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "The ratio of neighbouring terms approaches",
+   "options": [
+    "1.618",
+    "3.142",
+    "1.414",
+    "2"
+   ],
+   "answer": 0,
+   "solution": [
+    "The golden ratio (1 + √5)/2."
+   ]
+  },
+  {
+   "id": "cp1t13q7",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "“Print the Fibonacci terms not larger than 50.” The loop condition is",
+   "options": [
+    "i ≤ 50",
+    "c = 50",
+    "a ≤ 50",
+    "a ≥ 50"
+   ],
+   "answer": 2,
+   "solution": [
+    "The limit is a value, not a number of terms."
+   ]
+  },
+  {
+   "id": "cp1t13q8",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "How many terms of 0, 1, 1, 2, … are not larger than 50?",
+   "options": [
+    "11",
+    "10",
+    "50",
+    "9"
+   ],
+   "answer": 1,
+   "solution": [
+    "0, 1, 1, 2, 3, 5, 8, 13, 21, 34."
+   ]
+  },
+  {
+   "id": "cp1t13q9",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "The sum of the first six terms (0, 1, 1, 2, 3, 5) is",
+   "options": [
+    "12",
+    "13",
+    "20",
+    "8"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is the eighth term minus 1: 13 − 1."
+   ]
+  },
+  {
+   "id": "cp1t13q10",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "A series starts with 2, 5 and follows the same rule. The fifth term is",
+   "options": [
+    "12",
+    "19",
+    "17",
+    "31"
+   ],
+   "answer": 1,
+   "solution": [
+    "2, 5, 7, 12, 19."
+   ]
+  },
+  {
+   "id": "cp1t13q11",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "Two neighbouring terms are 55 and 89. The term before 55 is",
+   "options": [
+    "21",
+    "44",
+    "34",
+    "33"
+   ],
+   "answer": 2,
+   "solution": [
+    "89 − 55 = 34."
+   ]
+  },
+  {
+   "id": "cp1t13q12",
+   "unit": "Unit 2",
+   "topic": 13,
+   "question": "In Python, a, b = b, a + b needs no third variable because",
+   "options": [
+    "a and b are equal",
+    "Python forgets a",
+    "b is not changed",
+    "the whole right side is worked out before anything is stored"
+   ],
+   "answer": 3,
+   "solution": [
+    "The old values of a and b are used for both results."
+   ]
+  },
+  {
+   "id": "cp1t14q1",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "max = a; if b > max, then max = b; if c > max, then max = c. For 12, 31, 25 the values of max are",
+   "options": [
+    "12, 31, 31",
+    "12, 31, 25",
+    "31, 31, 25",
+    "12, 25, 31"
+   ],
+   "answer": 0,
+   "solution": [
+    "25 > 31 is false, so max stays."
+   ]
+  },
+  {
+   "id": "cp1t14q2",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "How many comparisons are needed to find the largest of n numbers in this way?",
+   "options": [
+    "n",
+    "n(n − 1)/2",
+    "n − 1",
+    "2n"
+   ],
+   "answer": 2,
+   "solution": [
+    "The first number is taken without a comparison."
+   ]
+  },
+  {
+   "id": "cp1t14q3",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "n mod 2 = 1 means that n is",
+   "options": [
+    "even",
+    "prime",
+    "zero",
+    "odd"
+   ],
+   "answer": 3,
+   "solution": [
+    "The remainder on division by 2 is 1."
+   ]
+  },
+  {
+   "id": "cp1t14q4",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "To test whether 97 is prime it is enough to try divisors up to",
+   "options": [
+    "50",
+    "9",
+    "48",
+    "96"
+   ],
+   "answer": 1,
+   "solution": [
+    "√97 = 9.85."
+   ]
+  },
+  {
+   "id": "cp1t14q5",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "Which number is NOT prime?",
+   "options": [
+    "89",
+    "83",
+    "91",
+    "97"
+   ],
+   "answer": 2,
+   "solution": [
+    "91 = 7 × 13."
+   ]
+  },
+  {
+   "id": "cp1t14q6",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "The prime test must first check n < 2 because",
+   "options": [
+    "0 and 1 are not prime, but the loop would find no divisor",
+    "2 is not prime",
+    "the square root does not exist",
+    "the loop would never end"
+   ],
+   "answer": 0,
+   "solution": [
+    "For n = 1 the loop is skipped and “prime” would be printed."
+   ]
+  },
+  {
+   "id": "cp1t14q7",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "Euclid’s algorithm with 48 and 18 gives",
+   "options": [
+    "3",
+    "6",
+    "2",
+    "12"
+   ],
+   "answer": 1,
+   "solution": [
+    "48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0."
+   ]
+  },
+  {
+   "id": "cp1t14q8",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "s = 0; while n > 0: s = s + n mod 10; n = whole part of n ÷ 10. For n = 482 the output s is",
+   "options": [
+    "3",
+    "482",
+    "284",
+    "14"
+   ],
+   "answer": 3,
+   "solution": [
+    "2 + 8 + 4."
+   ]
+  },
+  {
+   "id": "cp1t14q9",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "A quadratic equation has a = 1, b = −4, c = 5. The algorithm prints",
+   "options": [
+    "4 and 1",
+    "2 and 2",
+    "no real roots",
+    "5 and −1"
+   ],
+   "answer": 2,
+   "solution": [
+    "D = 16 − 20 = −4 < 0."
+   ]
+  },
+  {
+   "id": "cp1t14q10",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "while t ≤ 3, with t = 0 at the start and t = t + 1 in the loop: a table of free fall has",
+   "options": [
+    "3 rows",
+    "2 rows",
+    "5 rows",
+    "4 rows"
+   ],
+   "answer": 3,
+   "solution": [
+    "t = 0, 1, 2, 3."
+   ]
+  },
+  {
+   "id": "cp1t14q11",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "rev = 0; while n > 0: rev = rev × 10 + n mod 10; n = whole part of n ÷ 10. For n = 305 the output rev is",
+   "options": [
+    "503",
+    "8",
+    "305",
+    "53"
+   ],
+   "answer": 0,
+   "solution": [
+    "5, then 50, then 503."
+   ]
+  },
+  {
+   "id": "cp1t14q12",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "c = 0; for i = 1 to 12: if 12 mod i = 0, then c = c + 1. The output c is",
+   "options": [
+    "12",
+    "6",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "solution": [
+    "The divisors are 1, 2, 3, 4, 6, 12."
+   ]
+  },
+  {
+   "id": "cp1t14q13",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "The best input to test the “largest of three” algorithm for hidden mistakes is",
+   "options": [
+    "three large numbers",
+    "1, 2, 3 only",
+    "three small numbers",
+    "one with two equal largest numbers"
+   ],
+   "answer": 3,
+   "solution": [
+    "Equal numbers show whether > and ≥ were used correctly."
+   ]
+  }
+ ]
+}
