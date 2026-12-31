@@ -265,6 +265,13 @@ pre code{background:none;padding:0}
 .unitbtn span{color:var(--sky);font-size:13px;font-weight:600;flex:none}
 .unitbtn:hover{border-color:var(--sky)}
 .notebody h2,.notebody h3,.notebody h4{margin:22px 0 8px}
+/* SRK's Notes: topic titles and sections (## in the note) centred and large; subheadings (###) left, smaller, italic */
+.srknote>summary>div{flex:1;min-width:0;text-align:center;padding-left:54px}
+.lesson.srknote>summary h2{font-size:30px;line-height:1.2}
+.notepage>.unit,.notepage>.page-title{text-align:center}
+.notebody>h2,.notebody>h3{text-align:center;font-size:25px;line-height:1.25;margin:38px 0 14px;text-wrap:balance}
+.notebody>h4{text-align:left;font-size:18px;line-height:1.35;font-style:italic;font-weight:600;letter-spacing:0;margin:24px 0 8px}
+@media(max-width:600px){.srknote>summary>div{padding-left:0}.lesson.srknote>summary h2{font-size:25px}.notebody>h2,.notebody>h3{font-size:21.5px;margin:32px 0 12px}.notebody>h4{font-size:17px}}
 .notebody p,.notebody li{color:#cdd3ee}
 .notebody img{max-width:100%;border-radius:12px}
 .note-tip::before{content:"SRK's tip"}

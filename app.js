@@ -953,7 +953,7 @@
         return UFOLD(u, `${ts.length ? `${ts.length} topic${ts.length === 1 ? '' : 's'} · ` : ''}${cnt} questions`, body);
       }).join('');
     };
-    const NOTEFOLD = n => `<details class="lesson notefold"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`;
+    const NOTEFOLD = n => `<details class="lesson notefold srknote"><summary><div><div class="unit">${esc(noteMeta(n))}</div><h2>${esc(n.title)}</h2></div><span class="fold-btn" aria-hidden="true"></span></summary><div class="foldbody">${noteBody(n)}</div></details>`;
     const panel = () => {
       if (tab === 'notes') return notes.length
         ? (notes.some(n => n.unit) ? byUnit(notes, n => +n.unit || 99, NOTEFOLD, 'topic') : notes.map(NOTEFOLD).join(''))
