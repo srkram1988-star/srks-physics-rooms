@@ -86,10 +86,10 @@ If v is the velocity of water, then v · da is the volume of water passing throu
 
 ### Physical example: electrons in a metal
 
-When a battery is connected to a copper rod, the free electrons drift along the rod with an average velocity v. Take a surface straight across the rod. Its **total area** A = πr² is perpendicular to the flow. Divide it into many small elements. Each element has a vector da that points along the rod, parallel to v, so v · da = v da. Adding all the elements gives the flux:
+When a battery is connected to a copper bar with a rectangular cross-section, the free electrons drift along the bar with an average velocity v. Take a surface straight across the bar. Its **total area** A = width × height is perpendicular to the flow. Let the bar lie along x and divide the surface into many small rectangles of area da = dy dz. Each element has a vector da that points along the bar, parallel to v, so v · da = v da. Adding all the elements gives the flux:
 
 $$
-\int\mathbf{v}\cdot d\mathbf{a}=v\int da=vA
+\int\mathbf{v}\cdot d\mathbf{a}=v\iint dy\,dz=vA
 $$
 
 If there are n free electrons per m³, then n v A of them cross the surface each second, and the current is
@@ -98,11 +98,11 @@ $$
 I=n\,e\,vA
 $$
 
-For copper n = 8.49 × 10²⁸ per m³. With I = 0.30 A in a rod of radius 1.7 cm, v = I/(n e A) = 2.4 × 10⁻⁸ m/s: less than a tenth of a millimetre in an hour. The current is still large enough to notice, because so many electrons move together. The electrons drift from the negative end to the positive end; the current I is taken in the opposite direction, because their charge is negative.
+For copper n = 8.49 × 10²⁸ per m³. With I = 0.30 A in a bar 3.5 cm wide and 2.5 cm high, A = 8.75 cm² and v = I/(n e A) = 2.5 × 10⁻⁸ m/s: less than a tenth of a millimetre in an hour. The current is still large enough to notice, because so many electrons move together. The electrons drift from the negative end to the positive end; the current I is taken in the opposite direction, because their charge is negative.
 
 Try it below.
 
-- **Electrons in a copper rod:** add the elements da one by one until they cover the total area A. The sum becomes the flux v A.
+- **Electrons in a copper bar:** add the elements da one by one until they cover the total area A. The sum becomes the flux v A.
 - **Water:** tilt the frame and watch the drops or beads that pass through it change colour. In the spray from the garden hose, v changes from place to place, so the flux has to be added up patch by patch.
 
 [[sim:fluxframe]]
