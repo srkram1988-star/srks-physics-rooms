@@ -137,6 +137,20 @@ $$
 M=\int_{\mathcal V}\rho\,d\tau
 $$
 
+**Two boxes of different materials.** Take two rectangular boxes of the same size, 14 cm × 10 cm × 10 cm, one of pine wood (ρ = 500 kg/m³) and one of iron (ρ = 7870 kg/m³). In each box ρ is the same everywhere, so it comes outside the integral:
+
+$$
+M=\int_0^c\!\int_0^b\!\int_0^a\rho\,dx\,dy\,dz=\rho\,abc
+$$
+
+The volume is abc = 1400 cm³ = 1.4 × 10⁻³ m³. The wooden box has M = 500 × 1.4 × 10⁻³ = **0.70 kg** and the iron box has M = 7870 × 1.4 × 10⁻³ = **11.02 kg**. The elements dτ are the same; only ρ is different.
+
+**One box made of two layers.** If the lower layer has height h₁ and density ρ₁, and the upper layer has height h₂ and density ρ₂, then ρ depends on z. Split the integral at the boundary: M = (ρ₁h₁ + ρ₂h₂) ab.
+
+Try it below. The boxes are built from elements dτ, and the scales add up ρ dτ. Choose the materials, the size and the number of elements.
+
+[[sim:volint]]
+
 The same idea gives the **centre of mass**, R = (1/M) ∫ r ρ dτ. This is a volume integral of a **vector** function. Because x̂, ŷ and ẑ are constants, they come outside: ∫ v dτ = x̂ ∫ v_x dτ + ŷ ∫ v_y dτ + ẑ ∫ v_z dτ.
 
 ### Worked example (Griffiths Example 1.8)
