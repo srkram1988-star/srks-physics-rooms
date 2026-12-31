@@ -48,6 +48,8 @@
     gl.addEventListener('touchmove', e => { if (held || dn.size > 1) e.preventDefault(); }, { passive: false });
     gl.addEventListener('webglcontextlost', e => e.preventDefault()); gl.addEventListener('webglcontextrestored', dirty);
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!gl.isConnected) { ro.disconnect(); stop(); } else dirty(); }); ro.observe(gl); }
+    // a new starting view, for panels with more than one scene
+    S.home = h => { Object.assign(home, h); Object.assign(view, h); dirty(); };
     S.ready = f => { if (R) f(S); else make.push(f); };
     const wait = t => { over.innerHTML = `<text x="300" y="205" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" fill="#fff">${t}</text>`; }; wait('Loading the 3D picture');
     (async () => {
