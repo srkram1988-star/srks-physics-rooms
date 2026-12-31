@@ -119,8 +119,8 @@
        { key: 'th', label: 'Polar angle θ (°)', min: 0, max: 180, step: 5, value: 60 },
        { key: 'ph', label: 'Azimuthal angle φ (°)', min: 0, max: 360, step: 5, value: 80 }]);
     layout(el, ui, 3, 2);
-    eqBox(ui, [['Spherical to Cartesian', [['x = r\\sin\\theta\\cos\\varphi', XC], ['y = r\\sin\\theta\\sin\\varphi', YC], ['z = r\\cos\\theta', ZC]]],
-      ['Cartesian to spherical', [['r = \\sqrt{x^2+y^2+z^2}'], ['\\theta = \\cos^{-1}\\!\\left(\\frac{z}{\\sqrt{x^2+y^2+z^2}}\\right)'], ['\\varphi = \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)']]]]);
+    eqBox(ui, [['Transformation: spherical to Cartesian', [['x = r\\sin\\theta\\cos\\varphi', XC], ['y = r\\sin\\theta\\sin\\varphi', YC], ['z = r\\cos\\theta', ZC]]],
+      ['Inverse transformation: Cartesian to spherical', [['r = \\sqrt{x^2+y^2+z^2}'], ['\\theta = \\cos^{-1}\\!\\left(\\dfrac{z}{\\sqrt{x^2+y^2+z^2}}\\right)'], ['\\varphi = \\tan^{-1}\\!\\left(\\dfrac{y}{x}\\right)']]]]);
     ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '600 / 400';
     const home = () => viewFrom(-100, 32), V = home(), gs = 'gs' + (++gid), mem = {}; let t = 0;
     const paint = () => {
@@ -192,8 +192,8 @@
        { key: 'ph', label: 'Angle φ (°)', min: 0, max: 360, step: 5, value: 50 },
        { key: 'z', label: 'Height z (m)', min: -1.2, max: 1.8, step: 0.1, value: 1.2 }]);
     layout(el, ui, 3, 2);
-    eqBox(ui, [['Cylindrical to Cartesian', [['x = s\\cos\\varphi', XC], ['y = s\\sin\\varphi', YC], ['z = z', ZC]]],
-      ['Cartesian to cylindrical', [['s = \\sqrt{x^2+y^2}'], ['\\varphi = \\tan^{-1}\\!\\left(\\frac{y}{x}\\right)'], ['z = z']]]]);
+    eqBox(ui, [['Transformation: cylindrical to Cartesian', [['x = s\\cos\\varphi', XC], ['y = s\\sin\\varphi', YC], ['z = z', ZC]]],
+      ['Inverse transformation: Cartesian to cylindrical', [['s = \\sqrt{x^2+y^2}'], ['\\varphi = \\tan^{-1}\\!\\left(\\dfrac{y}{x}\\right)'], ['z = z']]]]);
     ui.svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); ui.svg.style.aspectRatio = '600 / 400';
     const home = () => viewFrom(-115, 30), V = home(), gs = 'gc' + (++gid), mem = {}; let t = 0;
     const VZ = 0.25; // rise speed (m/s) on the helix
