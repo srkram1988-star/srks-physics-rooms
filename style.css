@@ -442,3 +442,18 @@ p .katex,li .katex,td .katex{font-size:1.05em}
 .fs-bar{margin:10px 0 6px}.fs-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 12px;font-size:.85rem;color:#dbe2f7;line-height:1.35}.fs-legend span{display:inline-flex;align-items:center;gap:8px}
 .fs-legend i{flex:none;width:26px;height:3px;border-radius:2px;background:var(--c);position:relative}.fs-legend i.line{height:2.5px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}.fs-legend i.arrow::after{content:"";position:absolute;right:-3px;top:-3.5px;border-left:9px solid var(--c);border-top:5px solid transparent;border-bottom:5px solid transparent}.fs-legend i.box{width:20px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.45)}.fs-legend i.dot{width:11px;height:11px;border-radius:50%}
 .fs-tool::before{display:none!important}.fs-what{margin:6px 0 8px;font-size:.95rem;line-height:1.5;color:#e8ecff}
+
+/* the divergence theorem written out under its panel */
+.thmeq { margin-top: 10px; }
+.thmeq-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.thmeq-half { --c: #ffd257; font: inherit; color: inherit; text-align: center; padding: 10px 8px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 8%, transparent); }
+.thmeq-r { --c: #ff8a7a; }
+button.thmeq-half { cursor: pointer; }
+.thmeq-half[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); }
+.thmeq-side { color: var(--c); font-weight: 700; font-size: 14px; }
+.thmeq-tex { font-size: 1.1rem; margin: 6px 0; } .thmeq-tex .katex-display { margin: 0; }
+.thmeq-name { font-weight: 600; font-size: 14px; }
+.thmeq-say { font-size: 12.5px; opacity: .75; margin-top: 3px; }
+.thmeq-val { color: var(--c); font-weight: 700; font-size: 1.15rem; margin-top: 6px; }
+.thmeq-eq { align-self: center; font-size: 1.8rem; font-weight: 700; }
+.thmeq-hint { margin: 8px 2px 0; font-size: 13.5px; opacity: .85; }

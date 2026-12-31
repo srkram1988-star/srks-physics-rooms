@@ -36,12 +36,15 @@ $$
 
 **The simplest case: one tap in a full glass box.** A glass box is full of water to the brim. A pipe brings water to one tap inside it, and the tap gives 10 litres every minute. The box is already full and water cannot be squeezed, so 10 litres must spill over the rim every minute. The spilled water is collected in a jar outside.
 
-| In the glass box | In the theorem |
-|---|---|
-| The tap, the place where water appears | the divergence, ∇ · v |
-| What the tap gives: 10 litres per minute | ∫ (∇ · v) dτ |
-| The surface of the water: four sides, bottom and open top | the boundary S |
-| What flows out through this surface: 10 litres per minute | ∮ v · da |
+| | Left-hand side (LHS) | Right-hand side (RHS) |
+|---|---|---|
+| Expression | ∫ (∇ · v) dτ | ∮ v · da |
+| What it is | the **volume integral** of the divergence of v | the **surface integral** of the function v itself |
+| Added up over | every small volume dτ inside V | every small patch da of the closed surface S |
+| In the glass box | what the tap inside the water gives | what flows out through the surface of the water |
+| Value | 10 litres per minute | 10 litres per minute |
+
+The surface S is the whole surface of the water: four sides, the bottom and the open top.
 
 - **Tap open:** 10 L/min inside, 10 L/min out. The jar fills by 10 litres in one minute.
 - **Tap closed:** 0 inside, 0 out. There is no source, so the spilling stops, although the box is still full of water.
@@ -50,7 +53,7 @@ Here all the water leaves through the open top. No water passes through the glas
 
 > **SRK's tip:** What is produced inside must come out through the surface.
 
-Try it below. Open and close the tap with the button, and compare what the tap gives with what is collected in the jar. The last few drops need a moment to run down to the jar, so close the tap and wait: the two totals become equal.
+Try it below. The theorem is written under the picture. Press its left side to see the volume cut into small pieces dτ, and its right side to see the surface cut into small patches da. Open and close the tap with the button, and compare what the tap gives with what is collected in the jar. The last few drops need a moment to run down to the jar, so close the tap and wait: the two totals become equal.
 
 **Next step: three taps.** In the list "Flow", choose "Three taps in a tank of water". Now the boundary is an imaginary box inside the water. The panel adds the taps inside the box, then the flow through its six sides (red patches let water out, blue patches let water in), and both sums agree. A tap outside the box adds nothing, because its water goes in through some patches and comes out through others.
 
