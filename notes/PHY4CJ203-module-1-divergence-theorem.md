@@ -34,7 +34,14 @@ $$
 
 > **SRK's tip:** The surface integral on the right only needs v **on the surface**. So you can find the total strength of all the sources inside just by standing on the boundary and measuring the outflow, without looking inside.
 
-Try it below. The readouts show both sides of the theorem: the sources inside, ∫ (∇ · v) dτ (added up through the volume), and the net outflow, ∮ v · da (added up over the surface). Change the size and position of the sphere or box: the two numbers always agree.
+Try it below. The panel shows this example: a glass tank full of water with three taps in it, and a box in the water as the boundary.
+
+- **Count (a):** the panel goes round the taps inside the box and adds what each one gives.
+- **Count (b):** it then goes round the six sides of the box and adds the flow through every patch. Red patches let water out (+), blue patches let water in (−).
+
+Both sums end at the same value. Now drag tap 3 into the box: both sums grow by exactly what tap 3 gives. A tap outside the box adds nothing, because its water goes in through some patches and comes out through others.
+
+In the list "Flow" you can also choose the smooth flows (source, sink, uniform flow and others), with a sphere or a box as the boundary. There, too, the two numbers always agree.
 
 [[sim:divthm]]
 
