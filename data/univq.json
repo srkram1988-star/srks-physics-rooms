@@ -6162,5 +6162,907 @@
    "topic": 14,
    "hint": "(a) max and a loop; (b) divisors up to √n."
   }
+ ],
+ "PHY3CJ202-1": [
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the use of `sep` and `end` in the `print()` function?",
+   "topic": 1,
+   "hint": "`sep` is the text put between the values (a space if not given). `end` is the text put after the last value (a line break if not given).\n```\nprint(1, 2, 3, sep=\"-\", end=\" stop\")   # 1-2-3 stop\n```"
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a comment? How is it written in Python?",
+   "topic": 1,
+   "hint": "A note for the reader that Python ignores. It begins with `#` and goes to the end of the line."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the `print()` function with examples: strings, several arguments, `sep`, `end` and the characters `\\n` and `\\t`.",
+   "topic": 1,
+   "hint": "Text in quotation marks is printed as it stands, an expression is worked out first. Arguments are separated by commas.\n```\nprint(\"Force\", 5 * 9.8, \"N\")\nprint(\"a\", \"b\", sep=\", \")\nprint(\"x\", end=\" \")\nprint(\"y\")\nprint(\"t\\tv\\n0\\t0\\n1\\t9.8\")\n```"
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are the rules for the names of variables in Python?",
+   "topic": 2,
+   "hint": "Letters, digits and underscore only; not a digit at the beginning; no keyword; capital and small letters are different."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by dynamic typing?",
+   "topic": 2,
+   "hint": "The type belongs to the value, and is found when the program runs. No declaration is needed, and the same name may later hold a value of another type: `x = 5`, then `x = \"five\"`."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between mutable and immutable data types. Give two examples of each.",
+   "topic": 2,
+   "hint": "Mutable objects can be changed in place: list, dictionary, set. Immutable objects cannot: int, float, str, tuple.\n```\na = [1, 2]\na[0] = 9        # allowed\nt = (1, 2)\n# t[0] = 9      # TypeError\n```"
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the data type classification in python in detail.",
+   "topic": 2,
+   "hint": "Numbers: int, float, complex, and bool. Sequences: str, list, tuple. Set types: set. Mapping: dict. NoneType. For each: meaning, an example, ordered or not, mutable or not.\n```\nfor v in (5, 9.8, 2+3j, True, \"g\", [1, 2], (1, 2), {1, 2}, {\"m\": 5}, None):\n    print(v, type(v).__name__)\n```\nMutable: list, set, dict. Immutable: the numbers, str, tuple. End with type conversion, for example `int(\"5\")`, `list((1, 2))`."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain the role of eval() in Python with an example.",
+   "topic": 3,
+   "hint": "`eval()` takes a string, works it out as a Python expression and returns the value.\n```\nx = 3\nprint(eval(\"x**2 + 1\"))   # 10\n```\n`eval(input())` accepts a number or an expression such as `2*3.14`, but it runs whatever is typed, so use it only with text you trust."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Differentiate between input() and input.split() functions in python.",
+   "topic": 3,
+   "hint": "`input()` reads one whole line and returns it as one string. `input().split()` cuts this line at the spaces and returns a list of strings, so several values can be read from one line.\n```\nvalues = input().split()     # 1 5 6 gives ['1', '5', '6']\nnumbers = list(map(float, values))\n```"
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is type casting? Why is it needed after `input()`?",
+   "topic": 3,
+   "hint": "Conversion of a value to another type with `int()`, `float()`, `str()`. `input()` always returns a string, and with strings `\"2\" + \"3\"` gives `\"23\"`."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program that reads the initial velocity, the acceleration and the time, and prints the final velocity and the displacement.",
+   "topic": 3,
+   "hint": "v = u + at, s = ut + ½at².\n```\nu = float(input(\"u (m/s): \"))\na = float(input(\"a (m/s^2): \"))\nt = float(input(\"t (s): \"))\nprint(\"v =\", u + a*t, \"m/s\")\nprint(\"s =\", u*t + 0.5*a*t**2, \"m\")\n```"
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is slicing of a string? Write the output of `\"Mechanics\"[0:4]` and `\"Mechanics\"[::-1]`.",
+   "topic": 4,
+   "hint": "`s[start:stop:step]` takes the characters from start up to, but not including, stop. Outputs: `Mech` and `scinahceM`."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does `s[0] = \"P\"` give an error for a string s?",
+   "topic": 4,
+   "hint": "Strings are immutable, so their characters cannot be replaced in place (TypeError). A new string is made: `s = \"P\" + s[1:]`."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain any six methods or operations on strings with examples.",
+   "topic": 4,
+   "hint": "Concatenation, repetition, index, slice, and methods:\n```\ns = \"simple harmonic motion\"\nprint(len(s), s.upper(), s.title())\nprint(s.find(\"harmonic\"), s.count(\"o\"))\nprint(s.replace(\"simple\", \"damped\"))\nprint(s.split())\nprint(\"-\".join(s.split()))\n```"
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to check whether a word is a palindrome.",
+   "topic": 4,
+   "hint": "Compare the word with its reverse.\n```\nw = input(\"Word: \").lower()\nprint(\"Palindrome\" if w == w[::-1] else \"Not a palindrome\")\n```"
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between the operators `/`, `//` and `%`.",
+   "topic": 5,
+   "hint": "`/` gives the exact quotient as a float, `//` the floor of the quotient, `%` the remainder. `17/5 = 3.4`, `17//5 = 3`, `17%5 = 2`."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the difference between `=` and `==`?",
+   "topic": 5,
+   "hint": "`=` stores a value under a name. `==` compares two values and gives True or False."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the various arithmetic operators.",
+   "topic": 5,
+   "hint": "Seven operators: `+  -  *  /  //  %  **`, each with its meaning and an example.\n```\na, b = 17, 5\nprint(a + b, a - b, a * b)     # 22 12 85\nprint(a / b, a // b, a % b)    # 3.4 3 2\nprint(a ** 2)                  # 289\n```\nThe order is `**`, then `* / // %`, then `+ -`. Brackets come first."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain relational,logical and assignment operators.",
+   "topic": 5,
+   "hint": "Relational: `==  !=  >  <  >=  <=`, the result is True or False. Logical: `and`, `or`, `not`, they join conditions. Assignment: `=` and the short forms `+=  -=  *=  /=  //=  %=  **=`.\n```\nx = 7\nprint(x > 5, x == 5)              # True False\nprint(x > 5 and x < 6, not x > 5)  # False False\nx += 3\nprint(x)                          # 10\n```"
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the difference between an expression and a statement?",
+   "topic": 6,
+   "hint": "An expression has a value: `m * a`. A statement does something: `F = m * a`, `import math`, `if F > 0:`. An expression may be a part of a statement."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the value of `2 + 3 * 2 ** 2 - 8 / 4`.",
+   "topic": 6,
+   "hint": "`2 ** 2 = 4`, `3 * 4 = 12`, `8 / 4 = 2.0`, so 2 + 12 − 2.0 = `12.0`."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain operator precedence and associativity in Python with examples.",
+   "topic": 6,
+   "hint": "Order: brackets; `**`; sign; `* / // %`; `+ -`; comparisons; `not`; `and`; `or`. Operators of equal rank run from left to right, but `**` runs from right to left.\n```\nprint(2 + 3 * 4)       # 14\nprint(100 / 10 * 2)    # 20.0\nprint(2 ** 3 ** 2)     # 512\nprint(-3 ** 2)         # -9\n```"
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an f-string? Give an example.",
+   "topic": 7,
+   "hint": "A string with the letter f before the quotation mark. Expressions in braces are replaced by their values, with a format after a colon.\n```\ng = 9.80665\nprint(f\"g = {g:.2f} m/s2\")   # g = 9.81 m/s2\n```"
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What do the formats `:.3f`, `:8.2f` and `:.2e` mean?",
+   "topic": 7,
+   "hint": "Three decimals; field of width 8 with two decimals; powers of ten with two decimals."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Calicut November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Using formatted printing in Python, display the following: Name: Alan, Age: 20, Score: 85.50",
+   "topic": 7,
+   "hint": "Store the values and give the score two decimals. The three usual ways:\n```\nname, age, score = \"Alan\", 20, 85.5\nprint(f\"Name: {name}, Age: {age}, Score: {score:.2f}\")\nprint(\"Name: {}, Age: {}, Score: {:.2f}\".format(name, age, score))\nprint(\"Name: %s, Age: %d, Score: %.2f\" % (name, age, score))\n```\nWithout `.2f` the score would be printed as 85.5."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program that prints a table of t and s = ½gt² for t = 0 to 5 s, in columns with two decimals.",
+   "topic": 7,
+   "hint": "```\ng = 9.8\nprint(f\"{'t (s)':>6}{'s (m)':>10}\")\nfor t in range(6):\n    print(f\"{t:6d}{0.5*g*t**2:10.2f}\")\n```"
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the output of the following: x = [2, 4, 6]; print(x*2)",
+   "topic": 8,
+   "hint": "`[2, 4, 6, 2, 4, 6]`. A list multiplied by 2 is repeated; the elements are not doubled. To double them: `[2*i for i in x]`."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between `append()`, `insert()` and `extend()`.",
+   "topic": 8,
+   "hint": "`append(x)` adds one element at the end, `insert(i, x)` puts it at index i, `extend(list)` adds all elements of another list."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain list comprehension. Write a comprehension that gives the squares of the even numbers from 1 to 10.",
+   "topic": 8,
+   "hint": "`[expression for element in sequence if condition]` makes a new list in one line.\n```\nprint([n**2 for n in range(1, 11) if n % 2 == 0])   # [4, 16, 36, 64, 100]\n```"
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "What is a list in Python? Explain creation, index, slice, change, and any six methods with examples.",
+   "topic": 8,
+   "hint": "Ordered, mutable, any types, equal elements allowed.\n```\na = [5, 2, 9]\nprint(a[0], a[-1], a[0:2])\na[1] = 7\na.append(4); a.insert(0, 1); a.extend([9, 9])\na.remove(5); last = a.pop(); a.sort()\nprint(a, last, a.count(9), a.index(7), len(a))\n```\nMention nested lists, and `b = a` against `b = a.copy()`."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define sets in python and any 3 functions associated with it.",
+   "topic": 9,
+   "hint": "A set is an unordered collection without repeated elements, written in braces: `s = {1, 2, 3}`. The empty set is `set()`. `s.add(x)` adds an element, `s.remove(x)` removes one (KeyError if it is missing), `a.union(b)` or `a | b` joins two sets. Others: `discard()`, `intersection()`, `difference()`."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can repeated values be removed from a list?",
+   "topic": 9,
+   "hint": "Convert it to a set and back: `list(set(a))`. The order may change."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain union, intersection, difference and symmetric difference of sets with examples.",
+   "topic": 9,
+   "hint": "```\nA = {1, 2, 3, 4}\nB = {3, 4, 5}\nprint(A | B)   # {1, 2, 3, 4, 5}\nprint(A & B)   # {3, 4}\nprint(A - B)   # {1, 2}\nprint(A ^ B)   # {1, 2, 5}\n```\nDraw the Venn diagrams."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "List any three differences between Tuple and List in Python.",
+   "topic": 10,
+   "hint": "1. A list is mutable, a tuple is immutable. 2. A list is written with `[ ]`, a tuple with `( )`. 3. A list has methods such as `append()` and `sort()`, a tuple has only `count()` and `index()`. Also: a tuple of immutable values can be a key of a dictionary, a list cannot."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How is a tuple with one element written? Why?",
+   "topic": 10,
+   "hint": "`(5,)`. Without the comma, `(5)` is only the number 5 in brackets."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain in detail about the data type tuple. How do they differ from lists?",
+   "topic": 10,
+   "hint": "An ordered, immutable sequence. Creation, index, slice, packing and unpacking, `count()`, `index()`.\n```\nr = (3, 4, 12)\nprint(r[0], r[-1], r[1:])\nx, y, z = r\nprint((x**2 + y**2 + z**2) ** 0.5)   # 13.0\nprint(r + (1,), r * 2, r.count(4), r.index(12))\n```\nDifferences from a list: it cannot be changed, it has fewer methods, it can be a key of a dictionary, and it suits data that belong together, such as the components of a vector."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a dictionary? How do you add and remove an element?",
+   "topic": 11,
+   "hint": "A collection of pairs key: value. `d[\"m\"] = 5` adds or changes a pair, `del d[\"m\"]` or `d.pop(\"m\")` removes it."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the difference between `d[\"k\"]` and `d.get(\"k\")`?",
+   "topic": 11,
+   "hint": "For a missing key, `d[\"k\"]` gives a KeyError and `d.get(\"k\")` gives None, or a second argument if one is given."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the dictionary with examples of access, change, and loops with `keys()`, `values()` and `items()`.",
+   "topic": 11,
+   "hint": "```\nd = {\"g\": 9.8, \"c\": 3e8}\nd[\"h\"] = 6.626e-34\nprint(d[\"g\"], len(d), \"c\" in d)\nprint(list(d.keys()))\nprint(list(d.values()))\nfor name, value in d.items():\n    print(name, \"=\", value)\n```\nKeys are unique and immutable."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Compare list, tuple, set and dictionary. Give an example and a use of each in physics.",
+   "topic": 11,
+   "hint": "Table with brackets, order, mutable or not, repeated elements, access. List: readings of an experiment. Tuple: a position vector. Set: the different elements in samples. Dictionary: constants with their names.\n```\nreadings = [9.78, 9.81, 9.80]\nr = (1.0, 2.0, 0.5)\nelements = {\"Cu\", \"Fe\", \"Cu\"}\nconstants = {\"g\": 9.8, \"c\": 3e8}\nprint(readings[0], r[2], len(elements), constants[\"g\"])\n```"
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the syntax of the flow of control statements (simple if, if-else, nested if) with example",
+   "topic": 12,
+   "hint": "Each condition ends with a colon and each block is indented.\n```\nx = 5\nif x > 0:                 # simple if\n    print(\"positive\")\n\nif x % 2 == 0:            # if-else\n    print(\"even\")\nelse:\n    print(\"odd\")\n\nif x > 0:                 # nested if\n    if x < 10:\n        print(\"one digit\")\n```"
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the role of indentation in Python?",
+   "topic": 12,
+   "hint": "It marks which lines belong to a block. All lines of a block have the same indentation, normally four spaces. A wrong one gives an IndentationError."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to find the solution of a quadratic equation using ladder if structure.",
+   "topic": 12,
+   "hint": "Decide with the discriminant D = b² − 4ac.\n```\na, b, c = map(float, input(\"a b c: \").split())\nD = b**2 - 4*a*c\nif D > 0:\n    print(\"Real roots:\", (-b + D**0.5)/(2*a), (-b - D**0.5)/(2*a))\nelif D == 0:\n    print(\"Equal roots:\", -b/(2*a))\nelse:\n    print(\"Complex roots:\", -b/(2*a), \"±\", (-D)**0.5/(2*a), \"i\")\n```\nHere a must not be zero."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the various selection constructs in python with examples and codes of python.",
+   "topic": 12,
+   "hint": "Simple `if`, `if-else`, ladder `if-elif-else`, nested `if`, with a flowchart, the syntax and a program for each. The conditional expression and `match` (Python 3.10) may be added.\n```\nT = 45\nif T < 0:\n    print(\"ice\")\nelif T < 100:\n    print(\"water\")\nelse:\n    print(\"steam\")\n\nprint(\"hot\" if T > 40 else \"not hot\")\n\nmatch T // 50:\n    case 0:\n        print(\"below 50\")\n    case _:\n        print(\"50 or more\")\n```\nOnly the first true branch of a ladder is executed."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between `for` and `while` loops.",
+   "topic": 13,
+   "hint": "`for` runs over the elements of a sequence, so the number of rounds is known. `while` runs as long as its condition is true."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the values given by `range(5)`, `range(2, 6)` and `range(10, 0, -3)`.",
+   "topic": 13,
+   "hint": "0, 1, 2, 3, 4; 2, 3, 4, 5; 10, 7, 4, 1. The end value is never included."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to find the factorial of a number with a loop.",
+   "topic": 13,
+   "hint": "```\nn = int(input(\"n: \"))\nf = 1\nfor i in range(1, n + 1):\n    f *= i\nprint(f)\n```"
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program that prints the first n terms of the Fibonacci series.",
+   "topic": 13,
+   "hint": "```\nn = int(input(\"n: \"))\na, b = 0, 1\nfor i in range(n):\n    print(a, end=\" \")\n    a, b = b, a + b\n```"
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the looping constructs of Python with syntax, flowcharts and examples. Include nested loops, and `break` and `continue`.",
+   "topic": 13,
+   "hint": "`while` with a counter, `for` with `range()` and with a list, a nested loop, and the two jump statements.\n```\ni = 1\nwhile i <= 3:\n    print(i)\n    i += 1\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\"\\t\")\n    print()\nfor n in range(1, 10):\n    if n == 7:\n        break\n    if n % 2 == 0:\n        continue\n    print(n)      # 1 3 5\n```"
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between `break` and `continue`.",
+   "topic": 14,
+   "hint": "`break` ends the whole loop. `continue` skips the rest of the present round and goes to the next one."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When is the `else` part of a loop executed?",
+   "topic": 14,
+   "hint": "When the loop ends normally, not through `break`. It is useful in a search."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to test whether a number is prime. Use `break`.",
+   "topic": 14,
+   "hint": "Try the divisors up to √n.\n```\nn = int(input(\"n: \"))\nfor d in range(2, int(n**0.5) + 1):\n    if n % d == 0:\n        print(\"not prime, divisible by\", d)\n        break\nelse:\n    print(\"prime\" if n > 1 else \"not prime\")\n```"
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are the modes `r`, `w` and `a` of `open()`?",
+   "topic": 15,
+   "hint": "r: read, the file must exist. w: write, old contents are lost. a: append at the end. With b (`rb`, `wb`) the file is binary."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is `with open(...)` preferred to `open()` and `close()`?",
+   "topic": 15,
+   "hint": "The file is closed at the end of the block, even if an error occurs."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between `read()`, `readline()` and `readlines()` with an example.",
+   "topic": 15,
+   "hint": "One string with all the text; the next line; a list of all lines.\n```\nwith open(\"a.txt\", \"w\") as f:\n    f.write(\"one\\ntwo\\n\")\nwith open(\"a.txt\") as f:\n    print(repr(f.readline()))    # 'one\\n'\n    print(f.readlines())         # ['two\\n']\n```"
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A file data.txt has a time and a distance in each line. Write a program that prints the average speed for each line.",
+   "topic": 15,
+   "hint": "```\nwith open(\"data.txt\", \"w\") as f:       # sample data\n    f.write(\"2 10\\n4 30\\n\")\nwith open(\"data.txt\") as f:\n    for line in f:\n        t, s = map(float, line.split())\n        print(t, s, s / t)\n```"
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Calicut November 2025",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain different file handling operations in Python with examples. Write a program to save and load student records.",
+   "topic": 15,
+   "hint": "Open, write, append, read, close; the modes r, w, a; the statement `with`.\n```\nrecords = [(\"Alan\", 20, 85.5), (\"Devi\", 19, 91.0)]\nwith open(\"students.txt\", \"w\") as f:          # save\n    for name, age, score in records:\n        f.write(f\"{name},{age},{score}\\n\")\nwith open(\"students.txt\", \"a\") as f:          # append\n    f.write(\"Ravi,20,78.5\\n\")\nwith open(\"students.txt\") as f:               # load\n    for line in f:\n        name, age, score = line.strip().split(\",\")\n        print(name, int(age), float(score))\n```\nThe same can be done with the pickle module."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write a short note on pickle module.",
+   "topic": 16,
+   "hint": "It converts a Python object into bytes and stores it in a file (pickling), and rebuilds it later (unpickling). `pickle.dump(obj, f)` with mode wb, `pickle.load(f)` with mode rb. The types are kept. Load only files that you trust."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between pickling and unpickling.",
+   "topic": 16,
+   "hint": "Pickling: object to bytes, `dump()`. Unpickling: bytes to object, `load()`."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program that stores a dictionary of physical constants with pickle and reads it again.",
+   "topic": 16,
+   "hint": "```\nimport pickle\nconst = {\"g\": 9.8, \"c\": 3e8, \"h\": 6.626e-34}\nwith open(\"const.pkl\", \"wb\") as f:\n    pickle.dump(const, f)\nwith open(\"const.pkl\", \"rb\") as f:\n    d = pickle.load(f)\nprint(d[\"c\"], d == const)\n```"
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a lambda function? Give an example.",
+   "topic": 17,
+   "hint": "A function without a name, written in one line with one expression.\n```\nf = lambda x: x**2 + 1\nprint(f(3))   # 10\n```"
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between local and global variables.",
+   "topic": 17,
+   "hint": "A local variable is made inside a function and exists only there. A global variable is made outside and can be read everywhere. To change it inside a function, `global` is needed."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Define functions. Give and explain its classification.",
+   "topic": 17,
+   "hint": "A function is a named block of code that does one task and can be called again. Classification: 1. built-in functions: `print()`, `len()`, `max()`; 2. functions of modules: `math.sqrt()`; 3. user-defined functions, with `def`; 4. lambda functions. User-defined functions may be with or without arguments, and with or without a return value.\n```\ndef weight(m, g=9.8):\n    return m * g\nprint(weight(5), weight(5, 1.6))\n```\nAdvantages: no repetition, easy testing, clear programs."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "What is recursion? Write a recursive function for the factorial.",
+   "topic": 17,
+   "hint": "A function that calls itself, with a condition that stops it.\n```\ndef fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\nprint(fact(5))   # 120\n```"
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain user-defined functions in Python: definition, call, parameters, default and keyword arguments, return of several values, local and global variables.",
+   "topic": 17,
+   "hint": "One short program for each part, for example\n```\ndef projectile(u, angle, g=9.8):\n    from math import sin, radians\n    a = radians(angle)\n    T = 2*u*sin(a)/g\n    R = u**2*sin(2*a)/g\n    return T, R\nT, R = projectile(20, 45)\nprint(round(T, 2), round(R, 2))\nprint(projectile(angle=30, u=20, g=1.6))\n```"
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a module? Write two ways to import `sqrt` from the module math.",
+   "topic": 18,
+   "hint": "A file with functions and values that can be used in other programs. `import math` and then `math.sqrt(2)`; or `from math import sqrt` and then `sqrt(2)`."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Name any six built-in functions of Python and their use.",
+   "topic": 18,
+   "hint": "`abs()`, `round()`, `max()`, `min()`, `sum()`, `len()`, `sorted()`, `type()`: one line for each."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the math module with any six functions.",
+   "topic": 18,
+   "hint": "```\nimport math\nprint(math.pi, math.sqrt(2))\nprint(math.sin(math.radians(30)))\nprint(math.exp(1), math.log(10), math.log10(100))\nprint(math.factorial(5), math.floor(2.7), math.ceil(2.1))\n```\nAngles are in radians."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the importance of numpy module? Outline 3 methods for array creation.",
+   "topic": 19,
+   "hint": "NumPy gives fast arrays of one type and calculates with whole arrays without loops. It has functions for matrices, random numbers and statistics. Creation:\n```\nimport numpy as np\nprint(np.array([1, 2, 3]))\nprint(np.arange(0, 10, 2))\nprint(np.linspace(0, 1, 5))\n```\nAlso `np.zeros()` and `np.ones()`."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between `arange()` and `linspace()`.",
+   "topic": 19,
+   "hint": "`arange(a, b, step)`: the step is given, b is left out. `linspace(a, b, n)`: the number of points is given, b is included."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between a list and a NumPy array with examples.",
+   "topic": 19,
+   "hint": "Type of elements, memory and speed, calculation:\n```\nimport numpy as np\nx = [1, 2, 3]\na = np.array(x)\nprint(x * 2)    # [1, 2, 3, 1, 2, 3]\nprint(a * 2)    # [2 4 6]\n```"
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Differentiate between resize and reshape functions in numpy module.",
+   "topic": 20,
+   "hint": "Both give an array another shape. `reshape` needs the same number of elements, otherwise it gives a ValueError. `resize` may change the number: `np.resize()` repeats the elements, and the method `a.resize()` changes the array itself and fills with zeros.\n```\nimport numpy as np\na = np.arange(6)\nprint(a.reshape(2, 3))\nprint(np.resize(a, (2, 4)))   # [[0 1 2 3] [4 5 0 1]]\n```"
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the meaning of `a[1, :]` and `a[:, 1]` for a two-dimensional array?",
+   "topic": 20,
+   "hint": "The second row and the second column."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain index and slice of two-dimensional arrays, selection with a condition, and element-wise operations.",
+   "topic": 20,
+   "hint": "```\nimport numpy as np\na = np.arange(1, 10).reshape(3, 3)\nprint(a[0, 2], a[1], a[:, 0])\nprint(a[0:2, 1:3])\nprint(a[a > 6])\nprint(a + a, a * 2, a.sum(axis=0))\n```"
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between `A * B` and `A @ B` for two arrays.",
+   "topic": 21,
+   "hint": "`*` multiplies elements in equal places. `@` is the matrix product, row by column."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When has a matrix no inverse? What does NumPy do then?",
+   "topic": 21,
+   "hint": "When its determinant is zero. `np.linalg.inv()` raises a LinAlgError: Singular matrix."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to solve the equations 2x + y = 5 and x + 3y = 10 with NumPy.",
+   "topic": 21,
+   "hint": "Write them as A X = B.\n```\nimport numpy as np\nA = np.array([[2, 1], [1, 3]])\nB = np.array([5, 10])\nprint(np.linalg.solve(A, B))   # [1. 3.]\n```\nCheck: 2 + 3 = 5 and 1 + 9 = 10."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the matrix operations in NumPy: creation, addition, product, transpose, determinant, inverse and eigenvalues, with a program.",
+   "topic": 21,
+   "hint": "```\nimport numpy as np\nA = np.array([[2, 1], [1, 2]])\nB = np.array([[1, 0], [3, 1]])\nprint(A + B)\nprint(A @ B)\nprint(A.T)\nprint(np.linalg.det(A))\nprint(np.linalg.inv(A))\nvalues, vectors = np.linalg.eigh(A)   # A is symmetric\nprint(values)                         # [1. 3.]\n```\nCheck: `A @ np.linalg.inv(A)` gives the unit matrix."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a seed of a random number generator?",
+   "topic": 22,
+   "hint": "The starting value of the calculation. The same seed gives the same sequence, so a simulation can be repeated: `np.random.default_rng(5)`."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How do you simulate 10 throws of a die with NumPy?",
+   "topic": 22,
+   "hint": "`rng = np.random.default_rng()` and `rng.integers(1, 7, 10)`. The 7 is left out."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Calicut November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a Python program to generate 10 random numbers using NumPy and compute their mean and standard deviation.",
+   "topic": 22,
+   "hint": "```\nimport numpy as np\nrng = np.random.default_rng()\nx = rng.random(10)\nprint(x)\nprint(\"Mean =\", np.mean(x))\nprint(\"Standard deviation =\", np.std(x))\n```\nThe older form `x = np.random.rand(10)` also works. `np.std(x, ddof=1)` gives the sample standard deviation."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program that simulates N tosses of a coin and prints the fraction of heads for N = 10, 1000 and 100000.",
+   "topic": 22,
+   "hint": "```\nimport numpy as np\nrng = np.random.default_rng()\nfor N in (10, 1000, 100000):\n    print(N, rng.integers(0, 2, N).mean())\n```\nThe fraction comes closer to 0.5."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can you create an x-y graph using matplotlib module?",
+   "topic": 23,
+   "hint": "Import pyplot, give two lists of equal length to `plot()`, add labels, and show the graph.\n```\nimport matplotlib.pyplot as plt\nx = [0, 1, 2, 3]\ny = [0, 2, 4, 6]\nplt.plot(x, y)\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.title(\"y = 2x\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write a simple python code to plot the configuration space trajectory from two arrays.",
+   "topic": 23,
+   "hint": "Plot position against position, not against time.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nt = np.linspace(0, 2, 50)\nx = 10 * t\ny = 10 * t - 4.9 * t**2\nplt.plot(x, y)\nplt.xlabel(\"x (m)\")\nplt.ylabel(\"y (m)\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a simple python code to plot the configuration space trajectory from two lists.",
+   "topic": 23,
+   "hint": "Fill two lists in a loop, then plot y against x. Example: a projectile.\n```\nimport matplotlib.pyplot as plt\nx, y = [], []\nfor i in range(21):\n    t = 0.1 * i\n    x.append(10 * t)\n    y.append(9.8 * t - 4.9 * t**2)\nplt.plot(x, y, \"o-\")\nplt.xlabel(\"x (m)\")\nplt.ylabel(\"y (m)\")\nplt.title(\"Path of a projectile\")\nplt.grid()\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how colour, line style, marker, legend and grid are set in Matplotlib.",
+   "topic": 23,
+   "hint": "```\nimport matplotlib.pyplot as plt\nplt.plot([1, 2, 3], [2, 4, 5], color=\"red\", linestyle=\"--\", marker=\"o\", linewidth=2, label=\"data\")\nplt.legend()\nplt.grid()\nplt.show()\n```\nShort form: `\"r--o\"`."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does `plt.subplots(2, 2)` return?",
+   "topic": 24,
+   "hint": "The figure and an array of four axes, `ax[0, 0]` to `ax[1, 1]`."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How are two curves in one graph distinguished?",
+   "topic": 24,
+   "hint": "Different colours or line styles, a `label` for each, and `plt.legend()`."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to plot sin x and cos x from 0 to 2π in the same graph with a legend.",
+   "topic": 24,
+   "hint": "```\nimport numpy as np\nimport matplotlib.pyplot as plt\nx = np.linspace(0, 2*np.pi, 200)\nplt.plot(x, np.sin(x), label=\"sin x\")\nplt.plot(x, np.cos(x), \"--\", label=\"cos x\")\nplt.xlabel(\"x (rad)\")\nplt.legend()\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain multiple plots and subplots in Matplotlib. Write a program that shows the displacement, velocity and acceleration of a simple harmonic oscillator in three subplots.",
+   "topic": 24,
+   "hint": "x = A cos ωt, v = −Aω sin ωt, a = −ω²x.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nA, w = 0.1, 2*np.pi\nt = np.linspace(0, 2, 300)\nx = A*np.cos(w*t)\nfig, ax = plt.subplots(3, 1, sharex=True)\nfor k, (y, name) in enumerate([(x, \"x (m)\"), (-A*w*np.sin(w*t), \"v (m/s)\"), (-w**2*x, \"a (m/s²)\")]):\n    ax[k].plot(t, y)\n    ax[k].set_ylabel(name)\nax[2].set_xlabel(\"t (s)\")\nfig.tight_layout()\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a histogram? What are bins?",
+   "topic": 25,
+   "hint": "A graph that shows how many values lie in each interval. The intervals are the bins."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between a histogram and a bar chart.",
+   "topic": 25,
+   "hint": "A histogram counts values of a continuous quantity in intervals, and its bars touch. A bar chart compares separate categories."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to plot a pie chart of your choice.",
+   "topic": 25,
+   "hint": "```\nimport matplotlib.pyplot as plt\nshares = [78, 21, 1]\ngases = [\"Nitrogen\", \"Oxygen\", \"Others\"]\nplt.pie(shares, labels=gases, autopct=\"%.0f%%\", explode=(0, 0.1, 0))\nplt.title(\"Composition of dry air\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program that draws the histogram of 1000 normally distributed random numbers.",
+   "topic": 25,
+   "hint": "```\nimport numpy as np\nimport matplotlib.pyplot as plt\nx = np.random.default_rng().normal(9.8, 0.1, 1000)\nplt.hist(x, bins=20, edgecolor=\"black\")\nplt.xlabel(\"g (m/s²)\")\nplt.ylabel(\"Number of values\")\nplt.show()\n```\nThe shape is a bell around 9.8."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a polar plot? Which arguments does `plt.polar()` take?",
+   "topic": 26,
+   "hint": "A graph of the distance r against the angle θ. `plt.polar(theta, r)`, with θ in radians."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to plot the cardioid r = a(1 + cos θ).",
+   "topic": 26,
+   "hint": "```\nimport numpy as np\nimport matplotlib.pyplot as plt\na = 2\ntheta = np.linspace(0, 2*np.pi, 300)\nplt.polar(theta, a*(1 + np.cos(theta)))\nplt.title(\"Cardioid\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the use of `np.meshgrid()`?",
+   "topic": 27,
+   "hint": "It makes two 2-D arrays with the x and y coordinates of all points of a net, so that z = f(x, y) can be calculated at every point of a surface."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to plot a helix in three dimensions.",
+   "topic": 27,
+   "hint": "x = cos t, y = sin t, z proportional to t.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nt = np.linspace(0, 6*np.pi, 300)\nax = plt.axes(projection=\"3d\")\nax.plot(np.cos(t), np.sin(t), 0.2*t)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.set_zlabel(\"z\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program to draw the surface z = x² + y².",
+   "topic": 27,
+   "hint": "```\nimport numpy as np\nimport matplotlib.pyplot as plt\nx = np.linspace(-2, 2, 40)\nX, Y = np.meshgrid(x, x)\nax = plt.axes(projection=\"3d\")\nax.plot_surface(X, Y, X**2 + Y**2, cmap=\"viridis\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the plotting of graphs with Matplotlib: simple plot, multiple plots, subplots, pie chart, histogram, polar plot and 3D plot. Give the main function of each with a short example.",
+   "topic": 27,
+   "hint": "`plot()`, several `plot()` calls with `legend()`, `subplots()`, `pie()`, `hist()`, `polar()`, and axes with `projection=\"3d\"`.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nt = np.linspace(0, 2*np.pi, 200)\nplt.plot(t, np.sin(t), label=\"sin\"); plt.legend(); plt.show()\nfig, ax = plt.subplots(1, 2)\nax[0].plot(t, t**2); ax[1].plot(t, np.exp(-t)); plt.show()\nplt.pie([3, 5, 2], labels=[\"A\", \"B\", \"C\"]); plt.show()\nplt.hist([1, 2, 2, 3, 3, 3], bins=3); plt.show()\nplt.polar(t, 1 + np.cos(t)); plt.show()\nplt.axes(projection=\"3d\").plot(np.cos(t), np.sin(t), t); plt.show()\n```"
+  }
  ]
 }

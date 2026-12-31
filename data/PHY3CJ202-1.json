@@ -1,0 +1,4722 @@
+{
+ "courseCode": "PHY3CJ202",
+ "moduleIndex": 1,
+ "title": "The Programming Language: Python",
+ "summary": "Python 3 from the first print() to NumPy and Matplotlib. Every topic has example programs that you can change and run on the page, and practice programs that are checked for you.",
+ "unitNames": {
+  "3": "Python Basics",
+  "4": "Operators and Formatted Printing",
+  "5": "List, Set, Tuple, Dictionary",
+  "6": "Flow Control",
+  "7": "Files, Pickling, Functions",
+  "8": "NumPy and Random Numbers",
+  "9": "Graphs with Matplotlib"
+ },
+ "lessons": [
+  {
+   "unit": "Unit 3",
+   "title": "Python basics, input and output",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A Python program is a text that is executed line by line. `print()` shows values on the screen. Text stands between quotation marks."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 1
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A variable is a name for a value. Its type (`int`, `float`, `complex`, `str`, `bool`) belongs to the value, so nothing has to be declared."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 2
+     }
+    },
+    {
+     "kind": "text",
+     "text": "`input()` always gives a string. Convert it with `int()` or `float()` before you calculate. `eval()` works out an expression that is written in a string."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 3
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A string is a sequence of characters. The index starts from 0, a slice leaves out its end, and a string cannot be changed in place."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 4
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "Read the last line of an error message first. It names the type of the error and its reason."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 4",
+   "title": "Operators, expressions, formatted printing",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Arithmetic operators give numbers. Relational and logical operators give True or False."
+    },
+    {
+     "kind": "formula",
+     "text": "+   −   *   /   //   %   **      ==   !=   >   <   >=   <=      and   or   not"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 5
+     }
+    },
+    {
+     "kind": "text",
+     "text": "An expression has a value, a statement does something. Powers come first, then multiplication and division, then addition and subtraction."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 6
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "If you are not sure of the order, write brackets."
+    },
+    {
+     "kind": "text",
+     "text": "An f-string puts values into a text. The format after the colon fixes the width and the number of decimals."
+    },
+    {
+     "kind": "formula",
+     "text": "`f\"g = {g:.2f} m/s²\"`"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 7
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 5",
+   "title": "List, set, tuple, dictionary",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A list keeps its elements in order and can be changed."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 8
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A set holds each element once and has no order. It knows union, intersection and difference."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 9
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A tuple keeps its order but cannot be changed. It suits data that belong together, such as the components of a vector."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 10
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A dictionary finds a value with its key, for example a constant with its name."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 11
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "[ ] list, ( ) tuple, { } set, { : } dictionary."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 6",
+   "title": "Flow control",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Without a control statement, the lines run one after another. `if`, `elif` and `else` choose between blocks. The indentation shows what belongs to a block."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 12
+     }
+    },
+    {
+     "kind": "text",
+     "text": "`while` repeats as long as its condition is true. `for` runs through a sequence, often a `range()`."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 13
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "`range(a, b)` leaves out b."
+    },
+    {
+     "kind": "text",
+     "text": "`break` ends a loop, `continue` goes to the next round, and the `else` of a loop runs when there was no `break`."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 14
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 7",
+   "title": "Files, pickling, functions",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "`open()` connects the program with a file. With `with`, the file is closed automatically."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 15
+     }
+    },
+    {
+     "kind": "text",
+     "text": "The pickle module stores a whole Python object, with its types, and brings it back."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 16
+     }
+    },
+    {
+     "kind": "text",
+     "text": "`def` gives a name to a block of code. Values go in through the parameters and come out with `return`."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 17
+     }
+    },
+    {
+     "kind": "text",
+     "text": "Built-in functions are always there. Others come from modules with `import`."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 18
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "The functions `math.sin()` and `np.sin()` take the angle in radians."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 8",
+   "title": "NumPy and random numbers",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A NumPy array holds numbers of one type and calculates with all of them at once."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 19
+     }
+    },
+    {
+     "kind": "text",
+     "text": "Rows and columns are selected with `a[row, column]`. A condition in the brackets selects the elements that fulfil it."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 20
+     }
+    },
+    {
+     "kind": "text",
+     "text": "`@` is the matrix product. The module `np.linalg` gives the determinant, the inverse, the eigenvalues and the solution of linear equations."
+    },
+    {
+     "kind": "formula",
+     "text": "A x = b   →   `x = np.linalg.solve(A, b)`"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 21
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A generator gives random numbers for simulations. The same seed gives the same numbers again."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 22
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "`A * B` multiplies element by element. `A @ B` is the matrix product."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 9",
+   "title": "Graphs with Matplotlib",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "`plt.plot(x, y)` joins the points by a line. Every graph in physics needs labels with units on both axes."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 23
+     }
+    },
+    {
+     "kind": "text",
+     "text": "Several curves can share one graph, with a legend, or stand in subplots of one figure."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 24
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A pie chart shows shares of a whole. A histogram shows how measured values are distributed."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 25
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A polar plot shows the distance r against the angle θ."
+    },
+    {
+     "kind": "formula",
+     "text": "x = r cos θ     y = r sin θ"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 26
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A graph with three axes shows curves and surfaces in space."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 27
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "Both lists in `plot()` must have the same length."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "cp2t1q1",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "What does the `print()` function do?",
+   "options": [
+    "It reads a value from the keyboard",
+    "It shows text and values on the screen",
+    "It sends the program to a printer",
+    "It stores a value in the memory"
+   ],
+   "answer": 1,
+   "solution": [
+    "`print()` writes its arguments to the screen, which is the standard output."
+   ]
+  },
+  {
+   "id": "cp2t1q2",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "What is the output of this program?\n```\nprint(\"2 + 3\")\n```",
+   "options": [
+    "`23`",
+    "`5`",
+    "`2 + 3`",
+    "`SyntaxError`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Text between quotation marks is printed as it stands. Nothing is calculated."
+   ]
+  },
+  {
+   "id": "cp2t1q3",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "What is the output of this program?\n```\nprint(2 + 3)\n```",
+   "options": [
+    "`2, 3`",
+    "`2 + 3`",
+    "`23`",
+    "`5`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Without quotation marks Python first works out the expression and then prints its value."
+   ]
+  },
+  {
+   "id": "cp2t1q4",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "What is the output of this program?\n```\nprint(\"Mass\", 5, \"kg\")\n```",
+   "options": [
+    "`Mass 5 kg`",
+    "`TypeError`",
+    "`Mass,5,kg`",
+    "`Mass5kg`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The comma separates the arguments, and `print()` puts one space between them."
+   ]
+  },
+  {
+   "id": "cp2t1q5",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "What is the output of this program?\n```\nprint(\"10\", \"20\", \"30\", sep=\"-\")\n```",
+   "options": [
+    "`10-20-30-`",
+    "`10 20 30`",
+    "`10,20,30`",
+    "`10-20-30`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`sep` is put between the values, not after the last one."
+   ]
+  },
+  {
+   "id": "cp2t1q6",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "What is the output of this program?\n```\nprint(\"Force\", end=\" = \")\nprint(12, \"N\")\n```",
+   "options": [
+    "`Force = 12N`",
+    "`Force = 12 N`",
+    "`Force 12 N`",
+    "`Force =`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`end` replaces the line break at the end of the first `print()`, so the second one continues on the same line."
+   ]
+  },
+  {
+   "id": "cp2t1q7",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "Which character sequence begins a new line inside a string?",
+   "options": [
+    "`\\n`",
+    "`/n`",
+    "`\\t`",
+    "`\\\\`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`\\n` is the newline character and `\\t` is the tab."
+   ]
+  },
+  {
+   "id": "cp2t1q8",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "Which line is correct in Python 3?",
+   "options": [
+    "`print(Physics\")`",
+    "`print \"Physics\"`",
+    "`print(\"Physics\")`",
+    "`Print(\"Physics\")`"
+   ],
+   "answer": 2,
+   "solution": [
+    "In Python 3 `print` is a function, so brackets are needed. Python also distinguishes capital and small letters."
+   ]
+  },
+  {
+   "id": "cp2t1q9",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "What does a line that begins with `#` do?",
+   "options": [
+    "It marks the title of the program",
+    "It prints the text after the sign",
+    "It stops the program",
+    "Nothing: Python ignores this comment"
+   ],
+   "answer": 3,
+   "solution": [
+    "A comment explains the program to the reader. Python skips everything after `#` on that line."
+   ]
+  },
+  {
+   "id": "cp2t1q10",
+   "unit": "Unit 3",
+   "topic": 1,
+   "question": "What is the output of this program?\n```\nprint(\"A\")\nprint()\nprint(\"B\", end=\"\")\nprint(\"C\")\n```",
+   "options": [
+    "```A\nBC```",
+    "```A\n\nBC```",
+    "`ABC`",
+    "```A\nB\nC```"
+   ],
+   "answer": 1,
+   "solution": [
+    "An empty `print()` gives an empty line. After B there is no line break, so C follows at once."
+   ]
+  },
+  {
+   "id": "cp2t2q1",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "Which name is allowed for a variable?",
+   "options": [
+    "`final-speed`",
+    "`class`",
+    "`final_speed`",
+    "`2nd_mass`"
+   ],
+   "answer": 2,
+   "solution": [
+    "A name may not start with a digit, contain a minus sign, or be a keyword such as `class`."
+   ]
+  },
+  {
+   "id": "cp2t2q2",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "What is the output of this program?\n```\nx = 9.8\nprint(type(x))\n```",
+   "options": [
+    "`<class 'float'>`",
+    "`<class 'int'>`",
+    "`<class 'str'>`",
+    "`<class 'decimal'>`"
+   ],
+   "answer": 0,
+   "solution": [
+    "A number with a decimal point is of type `float`."
+   ]
+  },
+  {
+   "id": "cp2t2q3",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "What is the output of this program?\n```\nx = \"9.8\"\nprint(type(x).__name__)\n```",
+   "options": [
+    "`int`",
+    "`complex`",
+    "`float`",
+    "`str`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The quotation marks make it a string, whatever stands inside."
+   ]
+  },
+  {
+   "id": "cp2t2q4",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "What is the output of this program?\n```\nm = 5\nm = m + 2\nprint(m)\n```",
+   "options": [
+    "`5`",
+    "`7`",
+    "`NameError`",
+    "`m + 2`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The right-hand side is worked out first (5 + 2), then the result is stored under the name `m`."
+   ]
+  },
+  {
+   "id": "cp2t2q5",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "What is the output of this program?\n```\na, b = 3, 8\na, b = b, a\nprint(a, b)\n```",
+   "options": [
+    "`3 3`",
+    "`8 8`",
+    "`8 3`",
+    "`3 8`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Both values on the right are read before anything is stored, so the two values change places."
+   ]
+  },
+  {
+   "id": "cp2t2q6",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "In Python, the type of a variable is",
+   "options": [
+    "fixed for ever after the first assignment",
+    "decided by the value stored in it",
+    "always `str` until it is changed",
+    "declared in the first line of the program"
+   ],
+   "answer": 1,
+   "solution": [
+    "Python is dynamically typed: the same name may later hold a value of another type."
+   ]
+  },
+  {
+   "id": "cp2t2q7",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "What is the output of this program?\n```\nz = 3 + 4j\nprint(z.imag)\n```",
+   "options": [
+    "`4.0`",
+    "`3.0`",
+    "`4`",
+    "`4j`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The imaginary part of a complex number is a float, without the letter j."
+   ]
+  },
+  {
+   "id": "cp2t2q8",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "What happens when this program runs?\n```\nMass = 2\nprint(mass)\n```",
+   "options": [
+    "`0`",
+    "`Mass`",
+    "`2`",
+    "`NameError`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`Mass` and `mass` are two different names. The second one was never given a value."
+   ]
+  },
+  {
+   "id": "cp2t2q9",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "What is the output of this program?\n```\nprint(True + True)\n```",
+   "options": [
+    "`TypeError`",
+    "`1`",
+    "`True`",
+    "`2`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`bool` is a kind of integer: `True` counts as 1 and `False` as 0."
+   ]
+  },
+  {
+   "id": "cp2t2q10",
+   "unit": "Unit 3",
+   "topic": 2,
+   "question": "Which list contains only immutable types?",
+   "options": [
+    "`int`, `float`, `str`, `tuple`",
+    "`float`, `set`, `str`, `bool`",
+    "`int`, `list`, `str`, `tuple`",
+    "`dict`, `set`, `list`, `str`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Lists, sets and dictionaries can be changed in place. Numbers, strings and tuples cannot."
+   ]
+  },
+  {
+   "id": "cp2t3q1",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "Of which type is the value returned by `input()`?",
+   "options": [
+    "The type of the variable on the left",
+    "Always `str`",
+    "`float` if a decimal point is typed",
+    "`int` if digits are typed"
+   ],
+   "answer": 1,
+   "solution": [
+    "`input()` returns text. We convert it with `int()` or `float()` when we need a number."
+   ]
+  },
+  {
+   "id": "cp2t3q2",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "What is the output of this program?\n```\na = \"12\"      # typed by the user\nb = \"3\"\nprint(a + b)\n```",
+   "options": [
+    "`12 3`",
+    "`TypeError`",
+    "`123`",
+    "`15`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Both are strings, and `+` joins strings."
+   ]
+  },
+  {
+   "id": "cp2t3q3",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "What is the output of this program?\n```\nprint(int(7.9))\n```",
+   "options": [
+    "`7.9`",
+    "`ValueError`",
+    "`8`",
+    "`7`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`int()` cuts off the decimal part. It does not round."
+   ]
+  },
+  {
+   "id": "cp2t3q4",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "What happens when this program runs?\n```\nprint(int(\"7.9\"))\n```",
+   "options": [
+    "`ValueError`",
+    "`8`",
+    "`7`",
+    "`7.9`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`int()` accepts only whole numbers in a string. Use `int(float(\"7.9\"))`."
+   ]
+  },
+  {
+   "id": "cp2t3q5",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "What is the output of this program?\n```\na, b = \"4 9\".split()\nprint(b * 2)\n```",
+   "options": [
+    "`18`",
+    "`TypeError`",
+    "`99`",
+    "`4949`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`split()` gives strings, and a string times 2 is repeated twice."
+   ]
+  },
+  {
+   "id": "cp2t3q6",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "What does `x, y = map(float, input().split())` do?",
+   "options": [
+    "It draws a map of x and y",
+    "It reads two numbers from one line, separated by a space",
+    "It reads one number and copies it",
+    "It reads two numbers from two lines"
+   ],
+   "answer": 1,
+   "solution": [
+    "`split()` cuts the line at the spaces, and `map(float, ...)` converts each piece."
+   ]
+  },
+  {
+   "id": "cp2t3q7",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "What is the output of this program?\n```\nprint(eval(\"2 * (3 + 4)\"))\n```",
+   "options": [
+    "`14`",
+    "`10`",
+    "`2 * (3 + 4)`",
+    "`SyntaxError`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`eval()` works out the expression written in the string."
+   ]
+  },
+  {
+   "id": "cp2t3q8",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "What is the output of this program?\n```\nx = 3\nprint(eval(\"x**2 + 1\"))\n```",
+   "options": [
+    "`NameError`",
+    "`7`",
+    "`x**2 + 1`",
+    "`10`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`eval()` can use the variables of the program: 3² + 1 = 10."
+   ]
+  },
+  {
+   "id": "cp2t3q9",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "Why should `eval(input())` not be used on text from strangers?",
+   "options": [
+    "It executes whatever expression is typed, also a harmful one",
+    "It works only with whole numbers",
+    "It is slower than `float()`",
+    "It has been removed from Python 3"
+   ],
+   "answer": 0,
+   "solution": [
+    "`eval()` runs the text as Python code. For a number, `float()` is safe."
+   ]
+  },
+  {
+   "id": "cp2t3q10",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "What is the output of this program?\n```\nprint(float(\"6.02e23\") > 1e20)\n```",
+   "options": [
+    "`False`",
+    "`True`",
+    "`ValueError`",
+    "`6.02e23`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`float()` understands the notation with e: 6.02 × 10²³."
+   ]
+  },
+  {
+   "id": "cp2t4q1",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\ns = \"Physics\"\nprint(s[0], s[-1])\n```",
+   "options": [
+    "`IndexError`",
+    "`P s`",
+    "`h s`",
+    "`P c`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The index starts from 0, and −1 is the last character."
+   ]
+  },
+  {
+   "id": "cp2t4q2",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\ns = \"Physics\"\nprint(s[1:4])\n```",
+   "options": [
+    "`hysi`",
+    "`Phy`",
+    "`Phys`",
+    "`hys`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The slice starts at index 1 and stops before index 4."
+   ]
+  },
+  {
+   "id": "cp2t4q3",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\nprint(\"Quantum\"[::-1])\n```",
+   "options": [
+    "`mutnauQ`",
+    "`mtaQ`",
+    "`Quantum`",
+    "`m`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The step −1 runs through the string backwards."
+   ]
+  },
+  {
+   "id": "cp2t4q4",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What happens when this program runs?\n```\ns = \"Physics\"\ns[0] = \"p\"\nprint(s)\n```",
+   "options": [
+    "`physics`",
+    "`p`",
+    "`TypeError`",
+    "`Physics`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Strings are immutable. A new string has to be made, for example `\"p\" + s[1:]`."
+   ]
+  },
+  {
+   "id": "cp2t4q5",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\nprint(\"Ha\" * 3)\n```",
+   "options": [
+    "`HaHaHa`",
+    "`Ha3`",
+    "`TypeError`",
+    "`Ha Ha Ha`"
+   ],
+   "answer": 0,
+   "solution": [
+    "A string times a whole number is repeated, without spaces."
+   ]
+  },
+  {
+   "id": "cp2t4q6",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\nprint(len(\"Ohm's law\"))\n```",
+   "options": [
+    "`2`",
+    "`7`",
+    "`9`",
+    "`8`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The apostrophe and the space are characters too."
+   ]
+  },
+  {
+   "id": "cp2t4q7",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\nprint(\"velocity\".replace(\"v\", \"V\").upper())\n```",
+   "options": [
+    "`VElocity`",
+    "`Velocity`",
+    "`velocity`",
+    "`VELOCITY`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The methods work from left to right, and `upper()` makes all letters capital."
+   ]
+  },
+  {
+   "id": "cp2t4q8",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\nprint(\"a,b,,c\".split(\",\"))\n```",
+   "options": [
+    "`['a,b,,c']`",
+    "`['a', 'b', '', 'c']`",
+    "`['a', 'b', 'c']`",
+    "`a b c`"
+   ],
+   "answer": 1,
+   "solution": [
+    "Between the two commas there is an empty string."
+   ]
+  },
+  {
+   "id": "cp2t4q9",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\nprint(\"-\".join([\"1\", \"2\", \"3\"]))\n```",
+   "options": [
+    "`1-2-3`",
+    "`-1-2-3`",
+    "`['1-2-3']`",
+    "`1-2-3-`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`join()` puts the string between the elements of the list."
+   ]
+  },
+  {
+   "id": "cp2t4q10",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\nprint(\"magnetic field\".find(\"electric\"))\n```",
+   "options": [
+    "`ValueError`",
+    "`0`",
+    "`None`",
+    "`-1`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`find()` gives −1 if the text is not there. The method `index()` would raise a ValueError."
+   ]
+  },
+  {
+   "id": "cp2t5q1",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nprint(17 // 5, 17 % 5)\n```",
+   "options": [
+    "`2 3`",
+    "`3 2`",
+    "`3 0.4`",
+    "`3.4 2`"
+   ],
+   "answer": 1,
+   "solution": [
+    "17 = 5 × 3 + 2: the quotient is 3 and the remainder is 2."
+   ]
+  },
+  {
+   "id": "cp2t5q2",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nprint(8 / 4)\n```",
+   "options": [
+    "`2`",
+    "`0`",
+    "`2.00`",
+    "`2.0`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The operator `/` always gives a float."
+   ]
+  },
+  {
+   "id": "cp2t5q3",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nprint(2 ** 3 ** 2)\n```",
+   "options": [
+    "`36`",
+    "`64`",
+    "`512`",
+    "`81`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Powers are worked out from the right: 3² = 9 first, then 2⁹ = 512."
+   ]
+  },
+  {
+   "id": "cp2t5q4",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nprint(-7 // 2)\n```",
+   "options": [
+    "`-4`",
+    "`3`",
+    "`-3.5`",
+    "`-3`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Floor division goes to the next lower whole number: −3.5 becomes −4."
+   ]
+  },
+  {
+   "id": "cp2t5q5",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nx = 5\nx *= 2 + 3\nprint(x)\n```",
+   "options": [
+    "`13`",
+    "`25`",
+    "`10`",
+    "`30`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The right-hand side is worked out first, so x = 5 × (2 + 3)."
+   ]
+  },
+  {
+   "id": "cp2t5q6",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "Which operator tests whether two values are equal?",
+   "options": [
+    "`is`",
+    "`:=`",
+    "`=`",
+    "`==`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`=` stores a value. `is` asks whether both names refer to the very same object."
+   ]
+  },
+  {
+   "id": "cp2t5q7",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nx = 7\nprint(x > 5 and x < 6)\n```",
+   "options": [
+    "`False`",
+    "`7`",
+    "`True`",
+    "`None`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`x < 6` is false, and `and` needs both parts to be true."
+   ]
+  },
+  {
+   "id": "cp2t5q8",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nprint(not 3 > 5 or 1 > 2)\n```",
+   "options": [
+    "`3`",
+    "`SyntaxError`",
+    "`True`",
+    "`False`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`not` comes before `or`: (not False) or False is True."
+   ]
+  },
+  {
+   "id": "cp2t5q9",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nprint(6 & 3, 6 | 3, 6 ^ 3)\n```",
+   "options": [
+    "`9 18 216`",
+    "`2 7 5`",
+    "`True True False`",
+    "`6 6 0`"
+   ],
+   "answer": 1,
+   "solution": [
+    "Bit by bit: 110 and 011 give 010, 111 and 101."
+   ]
+  },
+  {
+   "id": "cp2t5q10",
+   "unit": "Unit 4",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nprint(\"i\" in \"Python\", 3 in [1, 2, 3])\n```",
+   "options": [
+    "`False False`",
+    "`True True`",
+    "`True False`",
+    "`False True`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`in` tests membership. The word has no letter i, but the list has the 3."
+   ]
+  },
+  {
+   "id": "cp2t6q1",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "What is the output of this program?\n```\nprint(2 + 3 * 4)\n```",
+   "options": [
+    "`14`",
+    "`9`",
+    "`20`",
+    "`24`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Multiplication comes before addition."
+   ]
+  },
+  {
+   "id": "cp2t6q2",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "What is the output of this program?\n```\nprint(100 / 10 * 2)\n```",
+   "options": [
+    "`20`",
+    "`5`",
+    "`5.0`",
+    "`20.0`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`/` and `*` have equal rank and are worked out from left to right."
+   ]
+  },
+  {
+   "id": "cp2t6q3",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "What is the output of this program?\n```\nprint(-3 ** 2)\n```",
+   "options": [
+    "`6`",
+    "`-6`",
+    "`-9`",
+    "`9`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The power is worked out before the minus sign: −(3²)."
+   ]
+  },
+  {
+   "id": "cp2t6q4",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "Which line calculates v = √(2gh) correctly?",
+   "options": [
+    "`v = (2 * g * h) ** 1 / 2`",
+    "`v = (2 * g * h) ** 0.5`",
+    "`v = (2gh) ** 0.5`",
+    "`v = 2 * g * h ** 0.5`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The power is stronger than `*` and `/`, so brackets are needed around 2gh, and `** 1 / 2` would divide by 2 at the end."
+   ]
+  },
+  {
+   "id": "cp2t6q5",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "Which one is an expression?",
+   "options": [
+    "`m * a`",
+    "`import math`",
+    "`if F > 0:`",
+    "`F = m * a`"
+   ],
+   "answer": 0,
+   "solution": [
+    "An expression has a value. The other lines are statements: they do something."
+   ]
+  },
+  {
+   "id": "cp2t6q6",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "Which line calculates the fraction with a + b above and 2c below?",
+   "options": [
+    "`a + b / 2 * c`",
+    "`(a + b) / 2 * c`",
+    "`(a + b) / (2 * c)`",
+    "`a + b / (2 * c)`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The whole numerator and the whole denominator each need brackets."
+   ]
+  },
+  {
+   "id": "cp2t6q7",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "What is the output of this program?\n```\nx = 4\nprint(2 * x + 1 > 8 and x % 2 == 0)\n```",
+   "options": [
+    "`9`",
+    "`0`",
+    "`False`",
+    "`True`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Arithmetic first, then comparisons (9 > 8, 0 == 0), then `and`."
+   ]
+  },
+  {
+   "id": "cp2t6q8",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "What is the output of this program?\n```\nprint(10 - 4 - 3)\n```",
+   "options": [
+    "`11`",
+    "`3`",
+    "`9`",
+    "`-3`"
+   ],
+   "answer": 1,
+   "solution": [
+    "Subtraction runs from left to right: (10 − 4) − 3."
+   ]
+  },
+  {
+   "id": "cp2t6q9",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "Which of these operators is worked out first?",
+   "options": [
+    "`*`",
+    "`==`",
+    "`not`",
+    "`**`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The order is brackets, power, sign, `* / // %`, `+ -`, comparisons, `not`, `and`, `or`."
+   ]
+  },
+  {
+   "id": "cp2t6q10",
+   "unit": "Unit 4",
+   "topic": 6,
+   "question": "What is the output of this program?\n```\nif (n := 5) > 3:\n    print(n + 1)\n```",
+   "options": [
+    "`True`",
+    "`SyntaxError`",
+    "`6`",
+    "`5`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The operator `:=` stores 5 under the name n and also gives the value 5 to the comparison."
+   ]
+  },
+  {
+   "id": "cp2t7q1",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\ng = 9.80665\nprint(f\"{g:.2f}\")\n```",
+   "options": [
+    "`9.8`",
+    "`9.80`",
+    "`9.81`",
+    "`9.80665`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`.2f` rounds to two decimals."
+   ]
+  },
+  {
+   "id": "cp2t7q2",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nname = \"Alan\"\nprint(f\"Name: {name}\")\n```",
+   "options": [
+    "`Name: Alan`",
+    "`Name: {name}`",
+    "`Name: name`",
+    "`SyntaxError`"
+   ],
+   "answer": 0,
+   "solution": [
+    "In an f-string the variable in the braces is replaced by its value."
+   ]
+  },
+  {
+   "id": "cp2t7q3",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nname = \"Alan\"\nprint(\"Name: {name}\")\n```",
+   "options": [
+    "`Name: name`",
+    "`Name: {name}`",
+    "`KeyError`",
+    "`Name: Alan`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The letter f is missing before the quotation mark, so the braces are printed as they are."
+   ]
+  },
+  {
+   "id": "cp2t7q4",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nc = 299792458\nprint(f\"{c:.3e}\")\n```",
+   "options": [
+    "`2.997e+08`",
+    "`3e+08`",
+    "`299792458.000`",
+    "`2.998e+08`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`.3e` means powers of ten with three decimals."
+   ]
+  },
+  {
+   "id": "cp2t7q5",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nprint(f\"{42:5d}|\")\n```",
+   "options": [
+    "`42   |`",
+    "`   42|`",
+    "`42|`",
+    "`00042|`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The number is written in a field of width 5, at the right-hand end."
+   ]
+  },
+  {
+   "id": "cp2t7q6",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nprint(f\"{7:03d}\")\n```",
+   "options": [
+    "`007`",
+    "`7.000`",
+    "`7`",
+    "`  7`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The 0 before the width fills the field with zeros."
+   ]
+  },
+  {
+   "id": "cp2t7q7",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nprint(\"%d students, %.1f marks\" % (30, 15.25))\n```",
+   "options": [
+    "`TypeError`",
+    "`30.0 students, 15.2 marks`",
+    "`30 students, 15.25 marks`",
+    "`30 students, 15.2 marks`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The older `%` style: `%d` for a whole number and `%.1f` for one decimal."
+   ]
+  },
+  {
+   "id": "cp2t7q8",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nprint(\"{1} {0}\".format(\"law\", \"Hooke\"))\n```",
+   "options": [
+    "`1 0`",
+    "`law Hooke`",
+    "`Hooke law`",
+    "`{1} {0}`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The numbers in the braces are the positions of the arguments, counted from 0."
+   ]
+  },
+  {
+   "id": "cp2t7q9",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nx = 5\nprint(f\"{x = }\")\n```",
+   "options": [
+    "`x = 5`",
+    "`{x = }`",
+    "`x`",
+    "`5`"
+   ],
+   "answer": 0,
+   "solution": [
+    "With the equal sign the f-string prints the expression as well as its value. This is useful in finding mistakes."
+   ]
+  },
+  {
+   "id": "cp2t7q10",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "What is the output of this program?\n```\nprint(f\"{0.8567:.1%}\")\n```",
+   "options": [
+    "`0.857%`",
+    "`85.67%`",
+    "`0.9%`",
+    "`85.7%`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The sign `%` in the format multiplies by 100 and adds the per cent sign."
+   ]
+  },
+  {
+   "id": "cp2t8q1",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\nx = [2, 4, 6]\nprint(x * 2)\n```",
+   "options": [
+    "`[2, 4, 6, 2]`",
+    "`TypeError`",
+    "`[2, 4, 6, 2, 4, 6]`",
+    "`[4, 8, 12]`"
+   ],
+   "answer": 2,
+   "solution": [
+    "A list times 2 is repeated. To double each element use `[2 * i for i in x]` or a NumPy array."
+   ]
+  },
+  {
+   "id": "cp2t8q2",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\na = [1, 2, 3]\na.append([4, 5])\nprint(len(a))\n```",
+   "options": [
+    "`3`",
+    "`4`",
+    "`5`",
+    "`TypeError`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`append()` adds one element, here the list `[4, 5]`. The method `extend()` would add two."
+   ]
+  },
+  {
+   "id": "cp2t8q3",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\na = [5, 1, 4]\nb = a.sort()\nprint(b)\n```",
+   "options": [
+    "`[5, 4, 1]`",
+    "`[1, 4, 5]`",
+    "`[5, 1, 4]`",
+    "`None`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`sort()` changes the list itself and returns None. `sorted(a)` returns a new list."
+   ]
+  },
+  {
+   "id": "cp2t8q4",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\na = [1, 2, 3]\nb = a\nb[0] = 9\nprint(a)\n```",
+   "options": [
+    "`[9, 2, 3]`",
+    "`[1, 2, 3]`",
+    "`TypeError`",
+    "`[9, 1, 2, 3]`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Both names refer to the same list. `b = a.copy()` makes a second list."
+   ]
+  },
+  {
+   "id": "cp2t8q5",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\nprint([i**2 for i in range(4)])\n```",
+   "options": [
+    "`[0, 1, 4, 9]`",
+    "`[1, 4, 9, 16]`",
+    "`[0, 1, 4, 9, 16]`",
+    "`[0, 2, 4, 6]`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`range(4)` gives 0, 1, 2, 3."
+   ]
+  },
+  {
+   "id": "cp2t8q6",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\na = [10, 20, 30, 40]\ndel a[1]\nprint(a.pop(), a)\n```",
+   "options": [
+    "`20 [10, 30, 40]`",
+    "`10 [30, 40]`",
+    "`40 [10, 30]`",
+    "`40 [10, 30, 40]`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`del` removes 20. Then `pop()` removes the last element, 40, and returns it."
+   ]
+  },
+  {
+   "id": "cp2t8q7",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What happens when this program runs?\n```\na = [1, 2, 3]\nprint(a[3])\n```",
+   "options": [
+    "`None`",
+    "`IndexError`",
+    "`3`",
+    "`0`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The indices of three elements are 0, 1 and 2."
+   ]
+  },
+  {
+   "id": "cp2t8q8",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "Which method inserts 7 at the beginning of the list `a`?",
+   "options": [
+    "`a.append(7)`",
+    "`a.add(7)`",
+    "`a.insert(7, 0)`",
+    "`a.insert(0, 7)`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`insert(position, value)`: position 0 is the beginning."
+   ]
+  },
+  {
+   "id": "cp2t8q9",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\nm = [[1, 2], [3, 4]]\nprint(m[1][0])\n```",
+   "options": [
+    "`1`",
+    "`2`",
+    "`4`",
+    "`3`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`m[1]` is the second row `[3, 4]`, and its element 0 is 3."
+   ]
+  },
+  {
+   "id": "cp2t8q10",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\na = [3, 8, 5]\nprint(max(a) - min(a), sum(a))\n```",
+   "options": [
+    "`5 3`",
+    "`8 16`",
+    "`5 16`",
+    "`3 16`"
+   ],
+   "answer": 2,
+   "solution": [
+    "8 − 3 = 5 and 3 + 8 + 5 = 16."
+   ]
+  },
+  {
+   "id": "cp2t9q1",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "What is the output of this program?\n```\ns = {3, 1, 3, 2, 1}\nprint(len(s))\n```",
+   "options": [
+    "`TypeError`",
+    "`3`",
+    "`5`",
+    "`2`"
+   ],
+   "answer": 1,
+   "solution": [
+    "A set keeps each element once: 1, 2, 3."
+   ]
+  },
+  {
+   "id": "cp2t9q2",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "How is an empty set made?",
+   "options": [
+    "`set()`",
+    "`set{}`",
+    "`[]`",
+    "`{}`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The empty braces `{}` make an empty dictionary."
+   ]
+  },
+  {
+   "id": "cp2t9q3",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "What is the output of this program?\n```\na = {1, 2, 3}\nb = {3, 4}\nprint(a & b)\n```",
+   "options": [
+    "`{1, 2, 3, 4}`",
+    "`True`",
+    "`{1, 2}`",
+    "`{3}`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`&` is the intersection: elements that lie in both sets."
+   ]
+  },
+  {
+   "id": "cp2t9q4",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "What is the output of this program?\n```\na = {1, 2, 3}\nb = {3, 4}\nprint(a - b)\n```",
+   "options": [
+    "`{1, 2, 4}`",
+    "`{4}`",
+    "`{1, 2}`",
+    "`{3}`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The difference holds the elements of a that are not in b."
+   ]
+  },
+  {
+   "id": "cp2t9q5",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "What is the output of this program?\n```\na = {1, 2, 3}\nb = {3, 4}\nprint(sorted(a ^ b))\n```",
+   "options": [
+    "`[1, 2, 3, 4]`",
+    "`[3]`",
+    "`[1, 2]`",
+    "`[1, 2, 4]`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`^` is the symmetric difference: elements that lie in exactly one of the sets."
+   ]
+  },
+  {
+   "id": "cp2t9q6",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "What happens when this program runs?\n```\ns = {5, 6}\nprint(s[0])\n```",
+   "options": [
+    "`6`",
+    "`TypeError`",
+    "`{5}`",
+    "`5`"
+   ],
+   "answer": 1,
+   "solution": [
+    "A set has no order, so its elements have no index."
+   ]
+  },
+  {
+   "id": "cp2t9q7",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "What is the difference between `s.remove(9)` and `s.discard(9)` when 9 is not in the set?",
+   "options": [
+    "`discard()` gives a KeyError, `remove()` does nothing",
+    "Both add 9 to the set",
+    "`remove()` gives a KeyError, `discard()` does nothing",
+    "Both give a KeyError"
+   ],
+   "answer": 2,
+   "solution": [
+    "Use `discard()` when you are not sure that the element is there."
+   ]
+  },
+  {
+   "id": "cp2t9q8",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "What is the output of this program?\n```\ns = {1, 2}\ns.add(2)\ns.update([3, 4])\nprint(len(s))\n```",
+   "options": [
+    "`4`",
+    "`3`",
+    "`2`",
+    "`5`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The 2 is already in the set. `update()` adds 3 and 4."
+   ]
+  },
+  {
+   "id": "cp2t9q9",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "Which value cannot be an element of a set?",
+   "options": [
+    "`1.2`",
+    "`[1, 2]`",
+    "`(1, 2)`",
+    "`\"12\"`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The elements must be immutable. A list can be changed, so Python refuses it."
+   ]
+  },
+  {
+   "id": "cp2t9q10",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "What is the output of this program?\n```\nprint({1, 2} <= {1, 2, 3})\n```",
+   "options": [
+    "`{1, 2}`",
+    "`False`",
+    "`TypeError`",
+    "`True`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`<=` asks whether the first set is a subset of the second."
+   ]
+  },
+  {
+   "id": "cp2t10q1",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "What happens when this program runs?\n```\nt = (1, 2, 3)\nt[0] = 5\nprint(t)\n```",
+   "options": [
+    "`(5, 2, 3)`",
+    "`5`",
+    "`(1, 2, 3)`",
+    "`TypeError`"
+   ],
+   "answer": 3,
+   "solution": [
+    "A tuple cannot be changed after it is made."
+   ]
+  },
+  {
+   "id": "cp2t10q2",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "What is the output of this program?\n```\nt = (5)\nprint(type(t).__name__)\n```",
+   "options": [
+    "`list`",
+    "`set`",
+    "`int`",
+    "`tuple`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The comma makes the tuple, not the brackets. One element is written `(5,)`."
+   ]
+  },
+  {
+   "id": "cp2t10q3",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "What is the output of this program?\n```\nr = (3, 4)\nx, y = r\nprint(x * y)\n```",
+   "options": [
+    "`12`",
+    "`TypeError`",
+    "`34`",
+    "`(3, 4)`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Unpacking gives x = 3 and y = 4."
+   ]
+  },
+  {
+   "id": "cp2t10q4",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "What is the output of this program?\n```\nprint((1, 2) + (3,))\n```",
+   "options": [
+    "`TypeError`",
+    "`(1, 2, 3)`",
+    "`(4, 2)`",
+    "`((1, 2), 3)`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`+` joins two tuples to a new one."
+   ]
+  },
+  {
+   "id": "cp2t10q5",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "Which one is a real difference between a list and a tuple?",
+   "options": [
+    "A tuple can hold only numbers",
+    "A tuple may not contain equal elements",
+    "A list can be changed, a tuple cannot",
+    "A list has an index, a tuple has none"
+   ],
+   "answer": 2,
+   "solution": [
+    "Both keep their order, have indices and allow equal elements."
+   ]
+  },
+  {
+   "id": "cp2t10q6",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "Why can a tuple of numbers be a key of a dictionary, but a list cannot?",
+   "options": [
+    "A tuple is always shorter",
+    "Keys must be immutable",
+    "Keys must be numbers",
+    "A list has no length"
+   ],
+   "answer": 1,
+   "solution": [
+    "If a key could change, Python would no longer find its value."
+   ]
+  },
+  {
+   "id": "cp2t10q7",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "What is the output of this program?\n```\nt = (7, 2, 7, 5)\nprint(t.count(7), t.index(5))\n```",
+   "options": [
+    "`1 3`",
+    "`7 3`",
+    "`2 4`",
+    "`2 3`"
+   ],
+   "answer": 3,
+   "solution": [
+    "7 occurs twice. The value 5 stands at index 3."
+   ]
+  },
+  {
+   "id": "cp2t10q8",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "What is the output of this program?\n```\nt = (1, [2, 3])\nt[1].append(4)\nprint(t)\n```",
+   "options": [
+    "`(1, [2, 3, 4])`",
+    "`(1, [2, 3], 4)`",
+    "`TypeError`",
+    "`(1, [2, 3])`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The tuple still holds the same list. The list itself may be changed."
+   ]
+  },
+  {
+   "id": "cp2t10q9",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "What is the output of this program?\n```\na, *b = (1, 2, 3, 4)\nprint(b)\n```",
+   "options": [
+    "`ValueError`",
+    "`2`",
+    "`(2, 3, 4)`",
+    "`[2, 3, 4]`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The name with the star collects the rest in a list."
+   ]
+  },
+  {
+   "id": "cp2t10q10",
+   "unit": "Unit 5",
+   "topic": 10,
+   "question": "What is the output of this program?\n```\ndef f():\n    return 2, 5\nprint(f())\n```",
+   "options": [
+    "`(2, 5)`",
+    "`[2, 5]`",
+    "`2`",
+    "`2 5`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Several values after `return` come back as one tuple."
+   ]
+  },
+  {
+   "id": "cp2t11q1",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What is the output of this program?\n```\nd = {\"g\": 9.8, \"c\": 3e8}\nprint(d[\"g\"])\n```",
+   "options": [
+    "`{'g': 9.8}`",
+    "`9.8`",
+    "`g`",
+    "`0`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The value is looked up with its key."
+   ]
+  },
+  {
+   "id": "cp2t11q2",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What happens when this program runs?\n```\nd = {\"g\": 9.8}\nprint(d[\"h\"])\n```",
+   "options": [
+    "`h`",
+    "`None`",
+    "`0`",
+    "`KeyError`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The key h does not exist. `d.get(\"h\")` would give None without an error."
+   ]
+  },
+  {
+   "id": "cp2t11q3",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What is the output of this program?\n```\nd = {\"a\": 1}\nd[\"b\"] = 2\nd[\"a\"] = 5\nprint(d)\n```",
+   "options": [
+    "`{'b': 2, 'a': 5}`",
+    "`{'a': 1, 'b': 2, 'a': 5}`",
+    "`{'a': 5, 'b': 2}`",
+    "`{'a': 1, 'b': 2}`"
+   ],
+   "answer": 2,
+   "solution": [
+    "A new key is added. For a key that exists, the old value is replaced and the place stays the same."
+   ]
+  },
+  {
+   "id": "cp2t11q4",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What is the output of this program?\n```\nd = {\"x\": 1, \"y\": 2}\nfor k in d:\n    print(k, end=\" \")\n```",
+   "options": [
+    "`x y`",
+    "`0 1`",
+    "`('x', 1) ('y', 2)`",
+    "`1 2`"
+   ],
+   "answer": 0,
+   "solution": [
+    "A loop over a dictionary runs over its keys."
+   ]
+  },
+  {
+   "id": "cp2t11q5",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "Which loop gives both the key and the value?",
+   "options": [
+    "`for k, v in d.values():`",
+    "`for k, v in d:`",
+    "`for k, v in d.keys():`",
+    "`for k, v in d.items():`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`items()` gives the pairs (key, value)."
+   ]
+  },
+  {
+   "id": "cp2t11q6",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What is the output of this program?\n```\nd = {\"Li\": 3}\nprint(d.get(\"Na\", 0))\n```",
+   "options": [
+    "`KeyError`",
+    "`0`",
+    "`3`",
+    "`None`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The second argument of `get()` is the answer for a missing key."
+   ]
+  },
+  {
+   "id": "cp2t11q7",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What is the output of this program?\n```\nprint(len({\"a\": 1, \"b\": 2, \"a\": 3}))\n```",
+   "options": [
+    "`2`",
+    "`3`",
+    "`KeyError`",
+    "`1`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each key occurs only once, and the last value given for it stays."
+   ]
+  },
+  {
+   "id": "cp2t11q8",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "Which of these can be a key of a dictionary?",
+   "options": [
+    "`{2: 3}`",
+    "`[2, 3]`",
+    "`(2, 3)`",
+    "`{2, 3}`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Keys must be immutable. Lists, sets and dictionaries are not."
+   ]
+  },
+  {
+   "id": "cp2t11q9",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What is the output of this program?\n```\nd = {\"m\": 2, \"v\": 3}\nprint(\"v\" in d, 3 in d)\n```",
+   "options": [
+    "`False False`",
+    "`True False`",
+    "`True True`",
+    "`False True`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`in` looks at the keys, not at the values."
+   ]
+  },
+  {
+   "id": "cp2t11q10",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What is the output of this program?\n```\nprint({n: n**2 for n in (1, 2, 3)})\n```",
+   "options": [
+    "`{1: 1, 2: 4, 3: 9}`",
+    "`{1, 4, 9}`",
+    "`[1, 4, 9]`",
+    "`{1: 2, 2: 4, 3: 6}`"
+   ],
+   "answer": 0,
+   "solution": [
+    "A dictionary comprehension makes the pairs n: n²."
+   ]
+  },
+  {
+   "id": "cp2t12q1",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "What is the output of this program?\n```\nx = 5\nif x > 3:\n    print(\"A\")\nelse:\n    print(\"B\")\nprint(\"C\")\n```",
+   "options": [
+    "`A`",
+    "```A\nB\nC```",
+    "```A\nC```",
+    "`C`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The condition is true, so A is printed. The last line does not belong to the `if` and always runs."
+   ]
+  },
+  {
+   "id": "cp2t12q2",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "What is the output of this program?\n```\nm = 75\nif m >= 40:\n    print(\"Pass\")\nelif m >= 70:\n    print(\"Distinction\")\n```",
+   "options": [
+    "`Pass`",
+    "`SyntaxError`",
+    "```Pass\nDistinction```",
+    "`Distinction`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only the first true branch of a ladder is executed. The highest limit must therefore come first."
+   ]
+  },
+  {
+   "id": "cp2t12q3",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "What marks the lines that belong to an `if`?",
+   "options": [
+    "A semicolon",
+    "Their indentation",
+    "Braces { }",
+    "The word `end`"
+   ],
+   "answer": 1,
+   "solution": [
+    "Python uses equal indentation, normally four spaces."
+   ]
+  },
+  {
+   "id": "cp2t12q4",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "What happens when this program runs?\n```\nx = 5\nif x = 5:\n    print(\"five\")\n```",
+   "options": [
+    "`five`",
+    "`NameError`",
+    "`True`",
+    "`SyntaxError`"
+   ],
+   "answer": 3,
+   "solution": [
+    "A comparison needs `==`. A single `=` is an assignment."
+   ]
+  },
+  {
+   "id": "cp2t12q5",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "What is the output of this program?\n```\nD = -4\nif D > 0:\n    print(\"two real roots\")\nelif D == 0:\n    print(\"equal roots\")\nelse:\n    print(\"complex roots\")\n```",
+   "options": [
+    "`NameError`",
+    "`equal roots`",
+    "`two real roots`",
+    "`complex roots`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The first two conditions are false, so the `else` branch runs."
+   ]
+  },
+  {
+   "id": "cp2t12q6",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "What is the output of this program?\n```\nx = 8\nprint(\"even\" if x % 2 == 0 else \"odd\")\n```",
+   "options": [
+    "`even`",
+    "`True`",
+    "`odd`",
+    "`SyntaxError`"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is the conditional expression: value if condition else other value."
+   ]
+  },
+  {
+   "id": "cp2t12q7",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "What is the output of this program?\n```\nif []:\n    print(\"yes\")\nelse:\n    print(\"no\")\n```",
+   "options": [
+    "`SyntaxError`",
+    "`no`",
+    "`yes`",
+    "`[]`"
+   ],
+   "answer": 1,
+   "solution": [
+    "An empty list counts as false. So do 0, the empty string and None."
+   ]
+  },
+  {
+   "id": "cp2t12q8",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "What is the output of this program?\n```\na, b = 4, 9\nif a > 5:\n    if b > 5:\n        print(\"X\")\nelse:\n    print(\"Y\")\n```",
+   "options": [
+    "`IndentationError`",
+    "```X\nY```",
+    "`Y`",
+    "`X`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The `else` stands under the outer `if`, whose condition is false."
+   ]
+  },
+  {
+   "id": "cp2t12q9",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "Which statement tests one value against several patterns (Python 3.10 and later)?",
+   "options": [
+    "`choose` with `option`",
+    "`select` with `when`",
+    "`switch` with `case`",
+    "`match` with `case`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`match` was added in Python 3.10. There is no `switch` in Python."
+   ]
+  },
+  {
+   "id": "cp2t12q10",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "How many `elif` branches may one `if` have?",
+   "options": [
+    "One for every `else`",
+    "Exactly one",
+    "As many as needed, also none",
+    "At most ten"
+   ],
+   "answer": 2,
+   "solution": [
+    "`elif` and `else` are both optional, and `elif` may be repeated."
+   ]
+  },
+  {
+   "id": "cp2t13q1",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nfor i in range(1, 10, 3):\n    print(i, end=\" \")\n```",
+   "options": [
+    "`3 6 9`",
+    "`1 4 7`",
+    "`1 3 6 9`",
+    "`1 4 7 10`"
+   ],
+   "answer": 1,
+   "solution": [
+    "Start at 1, step 3, stop before 10."
+   ]
+  },
+  {
+   "id": "cp2t13q2",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nn = 0\nwhile n < 3:\n    n += 1\nprint(n)\n```",
+   "options": [
+    "`4`",
+    "`0`",
+    "`3`",
+    "`2`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The loop ends when `n < 3` becomes false, and this is so at n = 3."
+   ]
+  },
+  {
+   "id": "cp2t13q3",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\ns = 0\nfor i in range(5):\n    s += i\nprint(s)\n```",
+   "options": [
+    "`4`",
+    "`15`",
+    "`5`",
+    "`10`"
+   ],
+   "answer": 3,
+   "solution": [
+    "0 + 1 + 2 + 3 + 4 = 10."
+   ]
+  },
+  {
+   "id": "cp2t13q4",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "When is a `while` loop the better choice?",
+   "options": [
+    "When the number of rounds is not known beforehand",
+    "When exactly ten rounds are needed",
+    "When a list is run through",
+    "When the program has no condition"
+   ],
+   "answer": 0,
+   "solution": [
+    "A `for` loop runs over a given sequence. A `while` loop runs as long as its condition is true."
+   ]
+  },
+  {
+   "id": "cp2t13q5",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What happens with `while True: x = 1`?",
+   "options": [
+    "It runs until x is 1",
+    "The loop never ends",
+    "It runs once",
+    "It gives a SyntaxError"
+   ],
+   "answer": 1,
+   "solution": [
+    "The condition is always true and there is no `break`. In the panels on this site, press Stop."
+   ]
+  },
+  {
+   "id": "cp2t13q6",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nfor i in range(2):\n    for j in range(3):\n        print(\"*\", end=\"\")\n    print()\n```",
+   "options": [
+    "`******`",
+    "```**\n**\n**```",
+    "```***\n***```",
+    "```***\n***\n***```"
+   ],
+   "answer": 2,
+   "solution": [
+    "The inner loop prints three stars, and the outer loop does this twice."
+   ]
+  },
+  {
+   "id": "cp2t13q7",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nfor i, name in enumerate([\"x\", \"y\"]):\n    print(i, name, end=\"; \")\n```",
+   "options": [
+    "`0 x; 1 y;`",
+    "`1 x; 2 y;`",
+    "`0 1; x y;`",
+    "`x 0; y 1;`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`enumerate()` gives the index, from 0, together with the element."
+   ]
+  },
+  {
+   "id": "cp2t13q8",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nfor m, v in zip([1, 2], [10, 20]):\n    print(m * v, end=\" \")\n```",
+   "options": [
+    "`30`",
+    "`10 20 20 40`",
+    "`1 10 2 20`",
+    "`10 40`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`zip()` takes one element of each list in every round: 1 × 10 and 2 × 20."
+   ]
+  },
+  {
+   "id": "cp2t13q9",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nf = 1\nfor i in range(1, 5):\n    f *= i\nprint(f)\n```",
+   "options": [
+    "`24`",
+    "`5`",
+    "`10`",
+    "`120`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The numbers are 1, 2, 3, 4, and their product is 4! = 24."
+   ]
+  },
+  {
+   "id": "cp2t13q10",
+   "unit": "Unit 6",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nfor i in range(5, 0, -2):\n    print(i, end=\" \")\n```",
+   "options": [
+    "`5 3 1 -1`",
+    "`5 4 3 2 1`",
+    "`5 3 1`",
+    "`4 2 0`"
+   ],
+   "answer": 2,
+   "solution": [
+    "From 5 in steps of −2, stopping before 0."
+   ]
+  },
+  {
+   "id": "cp2t14q1",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "What is the output of this program?\n```\nfor i in range(5):\n    if i == 3:\n        break\n    print(i, end=\" \")\n```",
+   "options": [
+    "`0 1 2 4`",
+    "`1 2`",
+    "`0 1 2`",
+    "`0 1 2 3`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`break` leaves the loop at i = 3, before the `print()`."
+   ]
+  },
+  {
+   "id": "cp2t14q2",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "What is the output of this program?\n```\nfor i in range(5):\n    if i == 3:\n        continue\n    print(i, end=\" \")\n```",
+   "options": [
+    "`0 1 2 3 4`",
+    "`0 1 2 4`",
+    "`3`",
+    "`0 1 2`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`continue` skips the rest of this round only."
+   ]
+  },
+  {
+   "id": "cp2t14q3",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "What does `break` do inside two nested loops?",
+   "options": [
+    "It ends only the loop in which it stands",
+    "It ends the program",
+    "It skips one round of the outer loop",
+    "It ends both loops"
+   ],
+   "answer": 0,
+   "solution": [
+    "The outer loop goes on with its next round."
+   ]
+  },
+  {
+   "id": "cp2t14q4",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "What is the output of this program?\n```\nfor i in range(3):\n    pass\nprint(i)\n```",
+   "options": [
+    "`0`",
+    "`3`",
+    "`NameError`",
+    "`2`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`pass` does nothing. After the loop, i keeps its last value."
+   ]
+  },
+  {
+   "id": "cp2t14q5",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "What is the output of this program?\n```\nfor i in range(3):\n    if i == 5:\n        break\nelse:\n    print(\"not found\")\n```",
+   "options": [
+    "`5`",
+    "`not found`",
+    "`2`",
+    "`SyntaxError`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The `else` of a loop runs when the loop was not ended by `break`."
+   ]
+  },
+  {
+   "id": "cp2t14q6",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "What is the output of this program?\n```\nn = 0\nwhile True:\n    n += 2\n    if n > 7:\n        break\nprint(n)\n```",
+   "options": [
+    "`8`",
+    "`6`",
+    "`10`",
+    "`7`"
+   ],
+   "answer": 0,
+   "solution": [
+    "n takes the values 2, 4, 6, 8, and 8 is the first above 7."
+   ]
+  },
+  {
+   "id": "cp2t14q7",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "What is the output of this program?\n```\ns = 0\nfor x in [4, -1, 5, -2]:\n    if x < 0:\n        continue\n    s += x\nprint(s)\n```",
+   "options": [
+    "`4`",
+    "`-3`",
+    "`6`",
+    "`9`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The negative numbers are skipped: 4 + 5 = 9."
+   ]
+  },
+  {
+   "id": "cp2t14q8",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "In a `while` loop, why can `continue` lead to an endless loop?",
+   "options": [
+    "`continue` sets the counter to zero",
+    "It is not allowed in `while`",
+    "The line that changes the counter may be skipped",
+    "`continue` makes the condition true"
+   ],
+   "answer": 2,
+   "solution": [
+    "Change the counter before the `continue`."
+   ]
+  },
+  {
+   "id": "cp2t14q9",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "What is the output of this program?\n```\nfor n in range(2, 6):\n    for d in range(2, n):\n        if n % d == 0:\n            break\n    else:\n        print(n, end=\" \")\n```",
+   "options": [
+    "`3 5`",
+    "`2 3 4 5`",
+    "`4`",
+    "`2 3 5`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only for prime numbers does the inner loop end without `break`."
+   ]
+  },
+  {
+   "id": "cp2t14q10",
+   "unit": "Unit 6",
+   "topic": 14,
+   "question": "Where may `break` stand?",
+   "options": [
+    "Only in a function",
+    "Only in an `if`",
+    "Only inside a loop",
+    "Anywhere in a program"
+   ],
+   "answer": 2,
+   "solution": [
+    "Outside a loop Python reports: SyntaxError: 'break' outside loop."
+   ]
+  },
+  {
+   "id": "cp2t15q1",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "Which mode opens a file for writing and removes its old contents?",
+   "options": [
+    "`\"w\"`",
+    "`\"a\"`",
+    "`\"r\"`",
+    "`\"x\"`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`\"a\"` adds at the end, `\"r\"` only reads, and `\"x\"` refuses to open a file that already exists."
+   ]
+  },
+  {
+   "id": "cp2t15q2",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "What is the advantage of `with open(...) as f:`?",
+   "options": [
+    "The file is read faster",
+    "The file is closed automatically at the end of the block",
+    "The file cannot be changed",
+    "No mode has to be given for writing"
+   ],
+   "answer": 1,
+   "solution": [
+    "The file is closed even if an error occurs inside the block."
+   ]
+  },
+  {
+   "id": "cp2t15q3",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "What is the output of this program?\n```\nwith open(\"a.txt\", \"w\") as f:\n    f.write(\"one\")\n    f.write(\"two\")\nprint(open(\"a.txt\").read())\n```",
+   "options": [
+    "`one two`",
+    "```one\ntwo```",
+    "`onetwo`",
+    "`two`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`write()` does not add a line break. Write `\"one\\n\"` when you want one."
+   ]
+  },
+  {
+   "id": "cp2t15q4",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "What is the output of this program?\n```\nwith open(\"a.txt\", \"w\") as f:\n    f.write(\"x\\n\")\nwith open(\"a.txt\", \"a\") as f:\n    f.write(\"y\\n\")\nprint(len(open(\"a.txt\").readlines()))\n```",
+   "options": [
+    "`1`",
+    "`4`",
+    "`3`",
+    "`2`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The mode a adds the second line behind the first one."
+   ]
+  },
+  {
+   "id": "cp2t15q5",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "What happens when this program runs?\n```\nopen(\"no_such_file.txt\", \"r\")\n```",
+   "options": [
+    "`ValueError`",
+    "An empty file is made",
+    "`FileNotFoundError`",
+    "`None`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The mode r needs a file that exists."
+   ]
+  },
+  {
+   "id": "cp2t15q6",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "What happens when this program runs?\n```\nwith open(\"n.txt\", \"w\") as f:\n    f.write(25)\n```",
+   "options": [
+    "`ValueError`",
+    "An empty line is written",
+    "25 is written",
+    "`TypeError`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`write()` accepts only strings: `f.write(str(25))` or an f-string."
+   ]
+  },
+  {
+   "id": "cp2t15q7",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "What does `f.readlines()` return?",
+   "options": [
+    "One string with the whole file",
+    "A list of strings, one for each line",
+    "The number of lines",
+    "The next line only"
+   ],
+   "answer": 1,
+   "solution": [
+    "`read()` gives one string, and `readline()` gives the next line."
+   ]
+  },
+  {
+   "id": "cp2t15q8",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "What is the output of this program?\n```\nwith open(\"d.txt\", \"w\") as f:\n    f.write(\"1.5\\n2.5\\n\")\ns = 0\nfor line in open(\"d.txt\"):\n    s += float(line)\nprint(s)\n```",
+   "options": [
+    "`4.0`",
+    "`2.5`",
+    "`TypeError`",
+    "`1.52.5`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The loop goes through the lines, and `float()` ignores the line break at the end."
+   ]
+  },
+  {
+   "id": "cp2t15q9",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "Why is `line.strip()` often used while reading a file?",
+   "options": [
+    "To divide the line into words",
+    "To convert the line into a number",
+    "To remove the line break and spaces at the ends",
+    "To delete the line from the file"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every line that is read still has its `\\n` at the end."
+   ]
+  },
+  {
+   "id": "cp2t15q10",
+   "unit": "Unit 7",
+   "topic": 15,
+   "question": "A file holds the line `Alan,20,85.5`. How do you get the three pieces?",
+   "options": [
+    "`line.split()`",
+    "`line.strip().split(\",\")`",
+    "`line.read(3)`",
+    "`line.join(\",\")`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`split(\",\")` cuts at the commas and gives a list of three strings."
+   ]
+  },
+  {
+   "id": "cp2t16q1",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "What is pickling?",
+   "options": [
+    "Compressing a text file",
+    "Converting a Python object into bytes, so that it can be stored in a file",
+    "Deleting unused variables",
+    "Copying a list into a tuple"
+   ],
+   "answer": 1,
+   "solution": [
+    "The reverse process, from bytes to the object, is called unpickling."
+   ]
+  },
+  {
+   "id": "cp2t16q2",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "Which call stores the object `data` in the open file `f`?",
+   "options": [
+    "`pickle.load(f, data)`",
+    "`f.dump(data)`",
+    "`pickle.write(f, data)`",
+    "`pickle.dump(data, f)`"
+   ],
+   "answer": 3,
+   "solution": [
+    "First the object, then the file."
+   ]
+  },
+  {
+   "id": "cp2t16q3",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "Which mode is needed to write a pickle file?",
+   "options": [
+    "`\"w\"`",
+    "`\"rb\"`",
+    "`\"wb\"`",
+    "`\"a\"`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Pickle produces bytes, so the file is opened in binary mode: wb for writing and rb for reading."
+   ]
+  },
+  {
+   "id": "cp2t16q4",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "What happens when this program runs?\n```\nimport pickle\nwith open(\"p.pkl\", \"w\") as f:\n    pickle.dump([1, 2], f)\n```",
+   "options": [
+    "`TypeError`",
+    "`FileNotFoundError`",
+    "The list is stored",
+    "`[1, 2]`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The letter b is missing: a text file does not accept bytes."
+   ]
+  },
+  {
+   "id": "cp2t16q5",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "What is the output of this program?\n```\nimport pickle\nb = pickle.dumps({\"g\": 9.8})\nprint(pickle.loads(b)[\"g\"])\n```",
+   "options": [
+    "`g`",
+    "`{'g': 9.8}`",
+    "`TypeError`",
+    "`9.8`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`dumps()` makes bytes and `loads()` rebuilds the same dictionary."
+   ]
+  },
+  {
+   "id": "cp2t16q6",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "Which one is an advantage of pickle over a text file?",
+   "options": [
+    "The file is safe to open from any source",
+    "The object comes back with its types and structure",
+    "The file can be read by any person",
+    "The file can be read by every programming language"
+   ],
+   "answer": 1,
+   "solution": [
+    "A dictionary comes back as a dictionary, without `split()` or `float()`."
+   ]
+  },
+  {
+   "id": "cp2t16q7",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "Why should you not unpickle a file from an unknown source?",
+   "options": [
+    "Pickle files expire",
+    "It needs the internet",
+    "Loading it can run harmful code",
+    "It always has the wrong length"
+   ],
+   "answer": 2,
+   "solution": [
+    "The Python documentation gives this warning. For exchange of data use text, CSV or JSON."
+   ]
+  },
+  {
+   "id": "cp2t16q8",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "What is the output of this program?\n```\nimport pickle\nwith open(\"two.pkl\", \"wb\") as f:\n    pickle.dump(10, f)\n    pickle.dump(20, f)\nwith open(\"two.pkl\", \"rb\") as f:\n    print(pickle.load(f))\n```",
+   "options": [
+    "`10`",
+    "`30`",
+    "`20`",
+    "`[10, 20]`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each `load()` gives one object, in the order in which they were written."
+   ]
+  },
+  {
+   "id": "cp2t16q9",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "What is the output of this program?\n```\nimport pickle\na = [1, 2]\nb = pickle.loads(pickle.dumps(a))\nprint(a == b, a is b)\n```",
+   "options": [
+    "`True False`",
+    "`False False`",
+    "`True True`",
+    "`False True`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The new list has the same contents, but it is another object."
+   ]
+  },
+  {
+   "id": "cp2t16q10",
+   "unit": "Unit 7",
+   "topic": 16,
+   "question": "What happens when `pickle.load(f)` is called after the last object was read?",
+   "options": [
+    "It starts again from the first object",
+    "It returns None",
+    "An EOFError occurs",
+    "It returns an empty list"
+   ],
+   "answer": 2,
+   "solution": [
+    "EOF means end of file. A loop with `try` and `except EOFError` uses this to read all objects."
+   ]
+  },
+  {
+   "id": "cp2t17q1",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "Which keyword begins the definition of a function?",
+   "options": [
+    "`fun`",
+    "`function`",
+    "`define`",
+    "`def`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The form is `def name(parameters):`, followed by an indented body."
+   ]
+  },
+  {
+   "id": "cp2t17q2",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\ndef f(x):\n    x * 2\nprint(f(4))\n```",
+   "options": [
+    "`None`",
+    "`x * 2`",
+    "`4`",
+    "`8`"
+   ],
+   "answer": 0,
+   "solution": [
+    "There is no `return`, so the function gives back None."
+   ]
+  },
+  {
+   "id": "cp2t17q3",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\ndef power(x, n=2):\n    return x**n\nprint(power(3), power(2, 3))\n```",
+   "options": [
+    "`TypeError`",
+    "`6 8`",
+    "`9 8`",
+    "`9 6`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Without a second argument, the default value n = 2 is used."
+   ]
+  },
+  {
+   "id": "cp2t17q4",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\ndef f(a, b):\n    return a - b\nprint(f(b=2, a=10))\n```",
+   "options": [
+    "`-8`",
+    "`8`",
+    "`12`",
+    "`TypeError`"
+   ],
+   "answer": 1,
+   "solution": [
+    "With keyword arguments the order does not matter."
+   ]
+  },
+  {
+   "id": "cp2t17q5",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\nx = 5\ndef f():\n    x = 9\nf()\nprint(x)\n```",
+   "options": [
+    "`5`",
+    "`9`",
+    "`NameError`",
+    "`None`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The x inside the function is a local variable. The global x stays unchanged."
+   ]
+  },
+  {
+   "id": "cp2t17q6",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\nsq = lambda t: 4.9 * t**2\nprint(sq(2))\n```",
+   "options": [
+    "`9.8`",
+    "`39.2`",
+    "`19.6`",
+    "`SyntaxError`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`lambda` writes a small function in one line: 4.9 × 4 = 19.6."
+   ]
+  },
+  {
+   "id": "cp2t17q7",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\ndef fact(n):\n    return 1 if n == 0 else n * fact(n - 1)\nprint(fact(4))\n```",
+   "options": [
+    "`0`",
+    "`24`",
+    "`10`",
+    "`RecursionError`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The function calls itself: 4 × 3 × 2 × 1 × 1."
+   ]
+  },
+  {
+   "id": "cp2t17q8",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\ndef f(x):\n    return x + 1\n    print(\"done\")\nprint(f(1))\n```",
+   "options": [
+    "```2\ndone```",
+    "`1`",
+    "```done\n2```",
+    "`2`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`return` ends the function at once, so the line after it is never reached."
+   ]
+  },
+  {
+   "id": "cp2t17q9",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\ndef mean(*v):\n    return sum(v) / len(v)\nprint(mean(2, 4, 9))\n```",
+   "options": [
+    "`15`",
+    "`TypeError`",
+    "`5.0`",
+    "`5`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`*v` collects any number of arguments in a tuple."
+   ]
+  },
+  {
+   "id": "cp2t17q10",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the difference between a parameter and an argument?",
+   "options": [
+    "A parameter is always a number",
+    "The parameter is the name in the definition, the argument is the value in the call",
+    "The argument is the name in the definition, the parameter is the value in the call",
+    "An argument is always optional"
+   ],
+   "answer": 1,
+   "solution": [
+    "In `def f(x)` x is a parameter. In `f(3)` 3 is an argument."
+   ]
+  },
+  {
+   "id": "cp2t18q1",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What is the output of this program?\n```\nimport math\nprint(math.sqrt(16))\n```",
+   "options": [
+    "`4.0`",
+    "`2.0`",
+    "`4`",
+    "`16`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`math.sqrt()` always returns a float."
+   ]
+  },
+  {
+   "id": "cp2t18q2",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What is the output of this program?\n```\nimport math\nprint(round(math.sin(30), 2))\n```",
+   "options": [
+    "`0.03`",
+    "`0.5`",
+    "`-0.99`",
+    "`1.0`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The trigonometric functions take radians. Use `math.sin(math.radians(30))` for 30°."
+   ]
+  },
+  {
+   "id": "cp2t18q3",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What is the output of this program?\n```\nfrom math import pi\nprint(round(pi, 3))\n```",
+   "options": [
+    "`NameError`",
+    "`3.142`",
+    "`3.141`",
+    "`3.14159`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The fourth decimal of 3.14159 is a 5, so the third is rounded up."
+   ]
+  },
+  {
+   "id": "cp2t18q4",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What happens when this program runs?\n```\nfrom math import sqrt\nprint(math.pi)\n```",
+   "options": [
+    "`3.141592653589793`",
+    "`sqrt`",
+    "`0`",
+    "`NameError`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only `sqrt` was imported. The name `math` is unknown here."
+   ]
+  },
+  {
+   "id": "cp2t18q5",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What is the output of this program?\n```\nprint(abs(-3), max(2, 7, 4), len(\"abc\"))\n```",
+   "options": [
+    "`3 4 3`",
+    "`3 7 abc`",
+    "`3 7 3`",
+    "`-3 7 3`"
+   ],
+   "answer": 2,
+   "solution": [
+    "These built-in functions need no import."
+   ]
+  },
+  {
+   "id": "cp2t18q6",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What is the output of this program?\n```\nimport math\nprint(math.floor(-2.5), math.ceil(-2.5))\n```",
+   "options": [
+    "`-2 -3`",
+    "`-2 -2`",
+    "`-3 -3`",
+    "`-3 -2`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`floor()` goes down to the next whole number and `ceil()` goes up."
+   ]
+  },
+  {
+   "id": "cp2t18q7",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What is a module?",
+   "options": [
+    "A file with Python functions and values that can be imported",
+    "A part of the computer’s memory",
+    "A function with no parameters",
+    "A loop inside a function"
+   ],
+   "answer": 0,
+   "solution": [
+    "`import math` makes the contents of the module available as `math.name`."
+   ]
+  },
+  {
+   "id": "cp2t18q8",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What is the output of this program?\n```\nimport math\nprint(math.log(math.e), math.log10(1000))\n```",
+   "options": [
+    "`1 3`",
+    "`1.0 3.0`",
+    "`0.43 3.0`",
+    "`1.0 6.9`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`math.log()` is the natural logarithm, and `math.log10()` has the base 10."
+   ]
+  },
+  {
+   "id": "cp2t18q9",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "After `import numpy as np`, how is the function `array` called?",
+   "options": [
+    "`np->array(...)`",
+    "`np.array(...)`",
+    "`numpy.array(...)`",
+    "`array(...)`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The module is now known only by its short name np."
+   ]
+  },
+  {
+   "id": "cp2t18q10",
+   "unit": "Unit 7",
+   "topic": 18,
+   "question": "What is the output of this program?\n```\nprint(sorted([3, 1, 2], reverse=True), round(2.567, 1))\n```",
+   "options": [
+    "`[1, 2, 3] 2.6`",
+    "`[2, 1, 3] 2.5`",
+    "`[3, 2, 1] 2.567`",
+    "`[3, 2, 1] 2.6`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`reverse=True` sorts from the largest to the smallest."
+   ]
+  },
+  {
+   "id": "cp2t19q1",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.arange(1, 10, 3))\n```",
+   "options": [
+    "`[1, 4, 7]`",
+    "`[1 4 7]`",
+    "`[1 4 7 10]`",
+    "`[3 6 9]`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The end value is left out. NumPy prints arrays without commas."
+   ]
+  },
+  {
+   "id": "cp2t19q2",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.linspace(0, 1, 5))\n```",
+   "options": [
+    "`[0.   0.25 0.5  0.75 1.  ]`",
+    "`[0 1 2 3 4]`",
+    "`[0.  0.2 0.4 0.6 0.8]`",
+    "`[0.  0.2 0.4 0.6 0.8 1. ]`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Five numbers at equal distances, and both ends are included."
+   ]
+  },
+  {
+   "id": "cp2t19q3",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What is the difference between `arange()` and `linspace()`?",
+   "options": [
+    "`arange()` includes the end value, `linspace()` never does",
+    "`arange()` takes the number of points, `linspace()` takes the step",
+    "`arange()` takes the step, `linspace()` takes the number of points",
+    "`linspace()` works only with whole numbers"
+   ],
+   "answer": 2,
+   "solution": [
+    "`arange(start, stop, step)` and `linspace(start, stop, number)`."
+   ]
+  },
+  {
+   "id": "cp2t19q4",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.zeros((2, 3)).size)\n```",
+   "options": [
+    "`(2, 3)`",
+    "`5`",
+    "`2`",
+    "`6`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Two rows and three columns make six elements."
+   ]
+  },
+  {
+   "id": "cp2t19q5",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.array([1, 2.5, 3])\nprint(a.dtype)\n```",
+   "options": [
+    "`int64`",
+    "`str`",
+    "`object`",
+    "`float64`"
+   ],
+   "answer": 3,
+   "solution": [
+    "All elements of an array have one type. One float makes them all floats."
+   ]
+  },
+  {
+   "id": "cp2t19q6",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a.shape, a.ndim)\n```",
+   "options": [
+    "`6 2`",
+    "`(2, 3) 6`",
+    "`(2, 3) 2`",
+    "`(3, 2) 2`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`shape` gives rows and columns, `ndim` the number of dimensions."
+   ]
+  },
+  {
+   "id": "cp2t19q7",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.eye(2)[0])\n```",
+   "options": [
+    "`[1. 0.]`",
+    "`[0. 1.]`",
+    "`1.0`",
+    "`[1. 1.]`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`eye(2)` is the 2 × 2 unit matrix, and its first row is 1, 0."
+   ]
+  },
+  {
+   "id": "cp2t19q8",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "Which one is an advantage of an array over a list?",
+   "options": [
+    "It can hold elements of any type",
+    "Calculation with all the elements at once, without a loop",
+    "It can grow with `append()` at no cost",
+    "It needs no import"
+   ],
+   "answer": 1,
+   "solution": [
+    "For example `4.9 * t**2` works for a whole array t."
+   ]
+  },
+  {
+   "id": "cp2t19q9",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.array([2, 4, 6]) * 2)\n```",
+   "options": [
+    "`[2, 4, 6, 2, 4, 6]`",
+    "`[ 4  8 12]`",
+    "`[2 4 6 2 4 6]`",
+    "`TypeError`"
+   ],
+   "answer": 1,
+   "solution": [
+    "An array is multiplied element by element. A list would be repeated."
+   ]
+  },
+  {
+   "id": "cp2t19q10",
+   "unit": "Unit 8",
+   "topic": 19,
+   "question": "What happens when this program runs?\n```\nimport numpy as np\nprint(np.array(1, 2, 3))\n```",
+   "options": [
+    "`[1, 2, 3]`",
+    "`[1 2 3]`",
+    "`TypeError`",
+    "`6`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The numbers must come as one list: `np.array([1, 2, 3])`."
+   ]
+  },
+  {
+   "id": "cp2t20q1",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a[1, 2])\n```",
+   "options": [
+    "`4`",
+    "`2`",
+    "`5`",
+    "`6`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Row 1 is the second row, and column 2 is the third column."
+   ]
+  },
+  {
+   "id": "cp2t20q2",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a[:, 0])\n```",
+   "options": [
+    "`[1 4]`",
+    "`[2 5]`",
+    "`[1 2 3]`",
+    "`[1]`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The colon means all rows, and 0 is the first column."
+   ]
+  },
+  {
+   "id": "cp2t20q3",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.arange(6)\nprint(a[a > 3])\n```",
+   "options": [
+    "`[3 4 5]`",
+    "`[4 5]`",
+    "`True`",
+    "`[False False False False  True  True]`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The condition selects the elements for which it is true."
+   ]
+  },
+  {
+   "id": "cp2t20q4",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.arange(6).reshape(2, 3)\nprint(a.sum(axis=0))\n```",
+   "options": [
+    "`15`",
+    "`[ 3 12]`",
+    "`[3 5 7]`",
+    "`[0 1 2]`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`axis=0` adds down each column: 0 + 3, 1 + 4, 2 + 5."
+   ]
+  },
+  {
+   "id": "cp2t20q5",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What happens when this program runs?\n```\nimport numpy as np\nnp.arange(6).reshape(2, 4)\n```",
+   "options": [
+    "`TypeError`",
+    "A 2 × 3 array",
+    "A 2 × 4 array with two zeros",
+    "`ValueError`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Six elements cannot fill 2 × 4 = 8 places."
+   ]
+  },
+  {
+   "id": "cp2t20q6",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.arange(6)\na[0:3] = 0\nprint(a)\n```",
+   "options": [
+    "`[0 3 4 5]`",
+    "`TypeError`",
+    "`[0 0 0 3 4 5]`",
+    "`[0 0 0 0 4 5]`"
+   ],
+   "answer": 2,
+   "solution": [
+    "All elements of the slice (indices 0, 1, 2) become zero."
+   ]
+  },
+  {
+   "id": "cp2t20q7",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.array([1, 2, 3])\nb = a[0:2]\nb[0] = 9\nprint(a)\n```",
+   "options": [
+    "`[9 2]`",
+    "`[9 2 3]`",
+    "`[1 2 3]`",
+    "`TypeError`"
+   ],
+   "answer": 1,
+   "solution": [
+    "A slice is a window on the same data. Use `a[0:2].copy()` for a separate array."
+   ]
+  },
+  {
+   "id": "cp2t20q8",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.array([1, 2]) + np.array([10, 20]))\n```",
+   "options": [
+    "`[11 22]`",
+    "`33`",
+    "`[ 1  2 10 20]`",
+    "`TypeError`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Arrays are added element by element."
+   ]
+  },
+  {
+   "id": "cp2t20q9",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the difference between `np.reshape(a, s)` and `np.resize(a, s)`?",
+   "options": [
+    "There is no difference",
+    "`reshape` keeps the number of elements, `resize` may change it",
+    "`resize` keeps the number of elements, `reshape` may change it",
+    "`reshape` works only in one dimension"
+   ],
+   "answer": 1,
+   "solution": [
+    "`np.resize()` repeats the elements when the new shape needs more of them."
+   ]
+  },
+  {
+   "id": "cp2t20q10",
+   "unit": "Unit 8",
+   "topic": 20,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.resize(np.array([1, 2, 3]), (2, 2)))\n```",
+   "options": [
+    "`ValueError`",
+    "```[[1 2]\n [3 3]]```",
+    "```[[1 2]\n [3 1]]```",
+    "```[[1 2]\n [3 0]]```"
+   ],
+   "answer": 2,
+   "solution": [
+    "Four places are needed, so `np.resize()` starts again from the first element."
+   ]
+  },
+  {
+   "id": "cp2t21q1",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "Which operator gives the matrix product of two arrays?",
+   "options": [
+    "`A x B`",
+    "`A * B`",
+    "`A @ B`",
+    "`A ** B`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`*` multiplies element by element. `np.dot(A, B)` also gives the matrix product."
+   ]
+  },
+  {
+   "id": "cp2t21q2",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nA = np.array([[1, 2], [3, 4]])\nprint(A * A)\n```",
+   "options": [
+    "```[[ 7 10]\n [15 22]]```",
+    "`TypeError`",
+    "`30`",
+    "```[[ 1  4]\n [ 9 16]]```"
+   ],
+   "answer": 3,
+   "solution": [
+    "The star multiplies elements in equal places."
+   ]
+  },
+  {
+   "id": "cp2t21q3",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.dot([1, 2, 3], [4, 5, 6]))\n```",
+   "options": [
+    "`15`",
+    "`32`",
+    "`90`",
+    "`[ 4 10 18]`"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 × 4 + 2 × 5 + 3 × 6 = 32, the scalar product."
+   ]
+  },
+  {
+   "id": "cp2t21q4",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.cross([1, 0, 0], [0, 1, 0]))\n```",
+   "options": [
+    "`[0 0 1]`",
+    "`[1 1 0]`",
+    "`[ 0  0 -1]`",
+    "`0`"
+   ],
+   "answer": 0,
+   "solution": [
+    "x̂ × ŷ = ẑ."
+   ]
+  },
+  {
+   "id": "cp2t21q5",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nA = np.array([[1, 2, 3], [4, 5, 6]])\nprint(A.T.shape)\n```",
+   "options": [
+    "`(3, 2)`",
+    "`(6,)`",
+    "`(2, 3)`",
+    "`6`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The transpose exchanges rows and columns."
+   ]
+  },
+  {
+   "id": "cp2t21q6",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nA = np.array([[2, 1], [1, 3]])\nprint(round(np.linalg.det(A), 6))\n```",
+   "options": [
+    "`6.0`",
+    "`7.0`",
+    "`1.0`",
+    "`5.0`"
+   ],
+   "answer": 3,
+   "solution": [
+    "2 × 3 − 1 × 1 = 5."
+   ]
+  },
+  {
+   "id": "cp2t21q7",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What happens when this program runs?\n```\nimport numpy as np\nA = np.array([[1, 2], [2, 4]])\nnp.linalg.inv(A)\n```",
+   "options": [
+    "The unit matrix",
+    "`TypeError`",
+    "`LinAlgError`",
+    "A matrix of zeros"
+   ],
+   "answer": 2,
+   "solution": [
+    "The determinant is 1 × 4 − 2 × 2 = 0, so there is no inverse."
+   ]
+  },
+  {
+   "id": "cp2t21q8",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "Which function solves the equations A x = b?",
+   "options": [
+    "`np.linalg.det(A, b)`",
+    "`np.linalg.solve(A, b)`",
+    "`np.linalg.eig(A, b)`",
+    "`np.solve(A * b)`"
+   ],
+   "answer": 1,
+   "solution": [
+    "It gives the vector x directly, without forming the inverse."
+   ]
+  },
+  {
+   "id": "cp2t21q9",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.linalg.eigvalsh(np.array([[2, 0], [0, 5]])))\n```",
+   "options": [
+    "`[1. 1.]`",
+    "`10.0`",
+    "`[0. 0.]`",
+    "`[2. 5.]`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`eigvalsh()` gives the eigenvalues of a symmetric matrix. For a diagonal matrix they are its diagonal elements."
+   ]
+  },
+  {
+   "id": "cp2t21q10",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What happens when this program runs?\n```\nimport numpy as np\nA = np.ones((2, 3))\nB = np.ones((2, 3))\nA @ B\n```",
+   "options": [
+    "A 2 × 3 matrix",
+    "`ValueError`",
+    "A 3 × 3 matrix",
+    "A 2 × 2 matrix"
+   ],
+   "answer": 1,
+   "solution": [
+    "The number of columns of A (3) must equal the number of rows of B (2)."
+   ]
+  },
+  {
+   "id": "cp2t22q1",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "Which line makes a random number generator in modern NumPy?",
+   "options": [
+    "`rng = np.rand()`",
+    "`rng = random.numpy()`",
+    "`rng = np.random.default_rng()`",
+    "`rng = np.generator(random)`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The generator then has methods such as `random()`, `integers()` and `normal()`."
+   ]
+  },
+  {
+   "id": "cp2t22q2",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "In which interval lie the numbers of `rng.random()`?",
+   "options": [
+    "From 0 up to 1, with 1 left out",
+    "From 0 to 100",
+    "From 1 to 10",
+    "From −1 to 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "For another interval use `rng.uniform(a, b)`."
+   ]
+  },
+  {
+   "id": "cp2t22q3",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "Which values can `rng.integers(1, 7)` give?",
+   "options": [
+    "2, 3, 4, 5, 6",
+    "1, 2, 3, 4, 5, 6, 7",
+    "0, 1, 2, 3, 4, 5, 6",
+    "1, 2, 3, 4, 5, 6"
+   ],
+   "answer": 3,
+   "solution": [
+    "The upper limit is left out, so this call throws a die."
+   ]
+  },
+  {
+   "id": "cp2t22q4",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na = np.random.default_rng(5).random(3)\nb = np.random.default_rng(5).random(3)\nprint((a == b).all())\n```",
+   "options": [
+    "`5`",
+    "`True`",
+    "`TypeError`",
+    "`False`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The same seed always gives the same sequence of numbers."
+   ]
+  },
+  {
+   "id": "cp2t22q5",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "Why is a seed useful?",
+   "options": [
+    "It prevents equal numbers",
+    "It makes the program faster",
+    "It makes the numbers more random",
+    "The same “random” numbers come again, so a result can be checked"
+   ],
+   "answer": 3,
+   "solution": [
+    "Without a seed, every run gives other numbers."
+   ]
+  },
+  {
+   "id": "cp2t22q6",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "What do the arguments in `rng.normal(9.8, 0.1, 50)` mean?",
+   "options": [
+    "Seed 50, mean 9.8, largest 0.1",
+    "Mean 50, limits 0.1 and 9.8",
+    "Mean 9.8, standard deviation 0.1, 50 numbers",
+    "Smallest 9.8, step 0.1, 50 numbers"
+   ],
+   "answer": 2,
+   "solution": [
+    "The normal distribution describes random errors of measurement."
+   ]
+  },
+  {
+   "id": "cp2t22q7",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.std([2, 4, 4, 4, 5, 5, 7, 9]))\n```",
+   "options": [
+    "`4.0`",
+    "`2.0`",
+    "`5.0`",
+    "`2.138089935299395`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The mean is 5 and the mean of the squared deviations is 4, so σ = 2."
+   ]
+  },
+  {
+   "id": "cp2t22q8",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "How do you get the sample standard deviation, with n − 1 in the denominator?",
+   "options": [
+    "`np.std(x, ddof=1)`",
+    "`np.std(x)`",
+    "`np.var(x, 1)`",
+    "`np.std(x) - 1`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`np.std(x)` divides by n. With `ddof=1` it divides by n − 1."
+   ]
+  },
+  {
+   "id": "cp2t22q9",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "A coin is tossed N times in a simulation. How does the fraction of heads behave when N grows?",
+   "options": [
+    "It comes closer to 0.5",
+    "It stays at its first value",
+    "It moves away from 0.5",
+    "It becomes exactly 0.5 after 100 tosses"
+   ],
+   "answer": 0,
+   "solution": [
+    "The typical deviation decreases as 1/√N."
+   ]
+  },
+  {
+   "id": "cp2t22q10",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nrng = np.random.default_rng()\nprint(rng.random((2, 5)).shape)\n```",
+   "options": [
+    "`(5, 2)`",
+    "`It changes from run to run`",
+    "`10`",
+    "`(2, 5)`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The values are random, but the shape is what we ask for."
+   ]
+  },
+  {
+   "id": "cp2t23q1",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "Which line imports the plotting functions?",
+   "options": [
+    "`import matplotlib.pyplot as plt`",
+    "`import plot as plt`",
+    "`import pyplot.matplotlib as plt`",
+    "`from numpy import plt`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`pyplot` is the part of Matplotlib that draws graphs with simple commands."
+   ]
+  },
+  {
+   "id": "cp2t23q2",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "What does `plt.plot(x, y)` draw?",
+   "options": [
+    "The points only, without a line",
+    "A line through the points (x, y), in the given order",
+    "The function y = x",
+    "Bars with the heights y"
+   ],
+   "answer": 1,
+   "solution": [
+    "For points only, give a marker and no line, for example `\"o\"`."
+   ]
+  },
+  {
+   "id": "cp2t23q3",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "Which call writes the name of the horizontal axis?",
+   "options": [
+    "`plt.label(\"x\", \"Time (s)\")`",
+    "`plt.xaxis = \"Time (s)\"`",
+    "`plt.title(\"Time (s)\")`",
+    "`plt.xlabel(\"Time (s)\")`"
+   ],
+   "answer": 3,
+   "solution": [
+    "`xlabel()`, `ylabel()` and `title()` write the three texts."
+   ]
+  },
+  {
+   "id": "cp2t23q4",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "What does the format `\"r--o\"` mean?",
+   "options": [
+    "Reversed order of the points",
+    "Red points without a line",
+    "Red dashed line with circles at the points",
+    "Right-hand axis with zeros"
+   ],
+   "answer": 2,
+   "solution": [
+    "r is red, `--` is a dashed line, o is a circle."
+   ]
+  },
+  {
+   "id": "cp2t23q5",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "When does `plt.legend()` show a name for a curve?",
+   "options": [
+    "Only if the graph has a title",
+    "Always, with the name of the variable",
+    "Only for the first curve",
+    "When the curve was drawn with `label=\"...\"`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The names in the legend come from the argument `label`."
+   ]
+  },
+  {
+   "id": "cp2t23q6",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "`plt.plot([1, 2, 3], [4, 5])` ends with an error. Why?",
+   "options": [
+    "The title is missing",
+    "x and y have different lengths",
+    "The numbers are too small",
+    "Lists are not allowed in `plot()`"
+   ],
+   "answer": 1,
+   "solution": [
+    "Every point needs one x and one y: ValueError, x and y must have the same first dimension."
+   ]
+  },
+  {
+   "id": "cp2t23q7",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "Why do we often use `np.linspace(0, 10, 200)` for x before we draw a curve?",
+   "options": [
+    "Many close points make the curve look smooth",
+    "The graph needs exactly 200 points",
+    "`plot()` accepts only arrays",
+    "It sets the limits of the axes"
+   ],
+   "answer": 0,
+   "solution": [
+    "The points are joined by straight lines, so a few points give a broken line."
+   ]
+  },
+  {
+   "id": "cp2t23q8",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "How is the configuration space path of a projectile drawn?",
+   "options": [
+    "`plt.plot(t, y)`",
+    "`plt.plot(t, x)`",
+    "`plt.plot(x, y)`, position against position",
+    "`plt.plot(x, vx)`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The path shows y against x. A graph against the velocity is in phase space."
+   ]
+  },
+  {
+   "id": "cp2t23q9",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "Which call sets the range of the y axis from 0 to 50?",
+   "options": [
+    "`plt.yrange(50)`",
+    "`plt.ylim(0, 50)`",
+    "`plt.axis(\"y\", 50)`",
+    "`plt.ylabel(0, 50)`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`xlim()` does the same for the x axis."
+   ]
+  },
+  {
+   "id": "cp2t23q10",
+   "unit": "Unit 9",
+   "topic": 23,
+   "question": "What does `plt.axis(\"equal\")` do?",
+   "options": [
+    "The graph is drawn twice",
+    "The origin is put in the centre",
+    "Both axes have the same name",
+    "One unit has the same length on both axes"
+   ],
+   "answer": 3,
+   "solution": [
+    "A circle then looks like a circle and an angle has its true size."
+   ]
+  },
+  {
+   "id": "cp2t24q1",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "How do you draw two curves in the same graph?",
+   "options": [
+    "Use two programs",
+    "Call `plt.plot()` twice before `plt.show()`",
+    "It needs `plt.subplots(1, 2)`",
+    "Call `plt.show()` after each `plt.plot()`"
+   ],
+   "answer": 1,
+   "solution": [
+    "All curves drawn before `show()` go into the current graph."
+   ]
+  },
+  {
+   "id": "cp2t24q2",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "What does `plt.subplots(2, 3)` make?",
+   "options": [
+    "2 figures with 3 curves each",
+    "A graph from x = 2 to x = 3",
+    "One figure with 2 rows and 3 columns of graphs",
+    "A figure 2 cm wide and 3 cm high"
+   ],
+   "answer": 2,
+   "solution": [
+    "It returns the figure and an array of 6 axes."
+   ]
+  },
+  {
+   "id": "cp2t24q3",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "After `fig, ax = plt.subplots(1, 2)`, how do you draw in the second graph?",
+   "options": [
+    "`ax[1].plot(x, y)`",
+    "`plt.plot(2, x, y)`",
+    "`fig.plot(x, y)`",
+    "`ax[2].plot(x, y)`"
+   ],
+   "answer": 0,
+   "solution": [
+    "The index of the axes starts from 0."
+   ]
+  },
+  {
+   "id": "cp2t24q4",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "After `fig, ax = plt.subplots(2, 2)`, which one is the graph at the lower left?",
+   "options": [
+    "`ax[2, 1]`",
+    "`ax[1, 1]`",
+    "`ax[0, 1]`",
+    "`ax[1, 0]`"
+   ],
+   "answer": 3,
+   "solution": [
+    "First the row, then the column, both counted from 0."
+   ]
+  },
+  {
+   "id": "cp2t24q5",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "How is a title given to one of the subplots?",
+   "options": [
+    "`ax[0].title(\"Speed\")`",
+    "`ax.title[0] = \"Speed\"`",
+    "`plt.subtitle(\"Speed\")`",
+    "`ax[0].set_title(\"Speed\")`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The methods of an axes object are `set_title()`, `set_xlabel()` and `set_ylabel()`."
+   ]
+  },
+  {
+   "id": "cp2t24q6",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "What does `fig.tight_layout()` do?",
+   "options": [
+    "It arranges the subplots so that texts do not overlap",
+    "It removes the axes",
+    "It draws thicker lines",
+    "It joins all graphs in one"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is called after everything has been drawn."
+   ]
+  },
+  {
+   "id": "cp2t24q7",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "In the older form, what does `plt.subplot(2, 1, 2)` select?",
+   "options": [
+    "The graph in row 2, column 1, of 2 figures",
+    "The second graph in 2 rows and 1 column",
+    "Two graphs with one curve each",
+    "The first graph in 1 row and 2 columns"
+   ],
+   "answer": 1,
+   "solution": [
+    "The third number counts the graphs from 1, row by row."
+   ]
+  },
+  {
+   "id": "cp2t24q8",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "What does `fig.suptitle(\"Oscillations\")` write?",
+   "options": [
+    "A label on the x axis",
+    "A name in the legend",
+    "One title above the whole figure",
+    "A title above the first graph only"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is the title of the figure, and `set_title()` is the title of one graph."
+   ]
+  },
+  {
+   "id": "cp2t24q9",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "Which argument makes all subplots use the same x axis?",
+   "options": [
+    "`xlim=True`",
+    "`sharex=True`",
+    "`samex=1`",
+    "`axis=\"x\"`"
+   ],
+   "answer": 1,
+   "solution": [
+    "`plt.subplots(2, 1, sharex=True)` is useful for x(t) and v(t) of one motion."
+   ]
+  },
+  {
+   "id": "cp2t24q10",
+   "unit": "Unit 9",
+   "topic": 24,
+   "question": "How can you choose the size of the figure?",
+   "options": [
+    "`size=8x4`, in cm",
+    "`plt.size(8, 4)`, in pixels",
+    "The size is fixed",
+    "`figsize=(8, 4)`, in inches"
+   ],
+   "answer": 3,
+   "solution": [
+    "`plt.figure(figsize=(8, 4))` or `plt.subplots(1, 2, figsize=(8, 4))`: width first, then height."
+   ]
+  },
+  {
+   "id": "cp2t25q1",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "What does a pie chart show?",
+   "options": [
+    "The shares of a whole",
+    "The relation of two variables",
+    "The change of a quantity with time",
+    "The path of a body"
+   ],
+   "answer": 0,
+   "solution": [
+    "The angle of each sector is proportional to its share."
+   ]
+  },
+  {
+   "id": "cp2t25q2",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "In `plt.pie([30, 50, 20])`, what is the angle of the largest sector?",
+   "options": [
+    "50°",
+    "150°",
+    "180°",
+    "90°"
+   ],
+   "answer": 2,
+   "solution": [
+    "50 of 100 is one half of 360°."
+   ]
+  },
+  {
+   "id": "cp2t25q3",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "Which argument writes the percentages in a pie chart?",
+   "options": [
+    "`labels=\"%\"`",
+    "`show=\"percent\"`",
+    "`percent=True`",
+    "`autopct=\"%.1f%%\"`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The format gives one decimal, and `%%` prints the per cent sign."
+   ]
+  },
+  {
+   "id": "cp2t25q4",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "What does `explode=(0, 0.1, 0)` do in `plt.pie()`?",
+   "options": [
+    "It turns the chart by 0.1 rad",
+    "It pulls the second sector out of the circle",
+    "It removes the second sector",
+    "It makes the second sector 10 % larger"
+   ],
+   "answer": 1,
+   "solution": [
+    "The numbers are fractions of the radius by which each sector is moved."
+   ]
+  },
+  {
+   "id": "cp2t25q5",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "What does the height of a bar show in a histogram made by `plt.hist(x)`?",
+   "options": [
+    "The mean of the values",
+    "The value of one measurement",
+    "How many values lie in that interval",
+    "The largest value in that interval"
+   ],
+   "answer": 2,
+   "solution": [
+    "The intervals are called bins."
+   ]
+  },
+  {
+   "id": "cp2t25q6",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "What does `bins=10` mean in `plt.hist(x, bins=10)`?",
+   "options": [
+    "The range is divided into 10 equal intervals",
+    "The largest bar has the height 10",
+    "Only 10 values are used",
+    "Each interval is 10 wide"
+   ],
+   "answer": 0,
+   "solution": [
+    "A list, such as `bins=[0, 10, 20]`, would give the edges of the intervals."
+   ]
+  },
+  {
+   "id": "cp2t25q7",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nn, edges = np.histogram([1, 2, 2, 3, 5], bins=[0, 2, 4, 6])\nprint(n)\n```",
+   "options": [
+    "`[2 2 1]`",
+    "`[1 2 2]`",
+    "`[3 1 1]`",
+    "`[1 3 1]`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The intervals are 0 ≤ x < 2, 2 ≤ x < 4 and 4 ≤ x ≤ 6. A value on an edge belongs to the interval that begins there."
+   ]
+  },
+  {
+   "id": "cp2t25q8",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "What is the difference between a bar chart and a histogram?",
+   "options": [
+    "A histogram is always horizontal",
+    "A histogram counts values in intervals, a bar chart compares separate categories",
+    "There is no difference",
+    "A bar chart counts values in intervals, a histogram compares categories"
+   ],
+   "answer": 1,
+   "solution": [
+    "In a histogram the bars touch each other, because the intervals follow one another."
+   ]
+  },
+  {
+   "id": "cp2t25q9",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "200 measurements of g with random errors give a histogram. Which shape do we expect?",
+   "options": [
+    "A straight line",
+    "A bell with its peak near the mean",
+    "A peak at the largest value",
+    "Bars of equal height"
+   ],
+   "answer": 1,
+   "solution": [
+    "Many small independent errors lead to a normal distribution."
+   ]
+  },
+  {
+   "id": "cp2t25q10",
+   "unit": "Unit 9",
+   "topic": 25,
+   "question": "What does `density=True` do in `plt.hist()`?",
+   "options": [
+    "It scales the bars so that their total area is 1",
+    "It uses darker colours",
+    "It sorts the data",
+    "It uses more bins"
+   ],
+   "answer": 0,
+   "solution": [
+    "Then a probability density can be drawn on the same graph."
+   ]
+  },
+  {
+   "id": "cp2t26q1",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "Which two numbers give a point in polar coordinates?",
+   "options": [
+    "The radius and the area",
+    "The angle θ and the distance r",
+    "The slope and the intercept",
+    "The coordinates x and y"
+   ],
+   "answer": 1,
+   "solution": [
+    "x = r cos θ and y = r sin θ."
+   ]
+  },
+  {
+   "id": "cp2t26q2",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "In which order does `plt.polar()` take its arguments?",
+   "options": [
+    "First θ, then r",
+    "First r, then θ",
+    "The order does not matter",
+    "First x, then y"
+   ],
+   "answer": 0,
+   "solution": [
+    "`plt.polar(theta, r)`."
+   ]
+  },
+  {
+   "id": "cp2t26q3",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "In which unit must θ be given to `plt.polar()`?",
+   "options": [
+    "Revolution",
+    "Per cent",
+    "Radian",
+    "Degree"
+   ],
+   "answer": 2,
+   "solution": [
+    "The marks on the graph are in degrees, but the data are in radians. `np.radians()` converts."
+   ]
+  },
+  {
+   "id": "cp2t26q4",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "What does `r = 2` for all θ from 0 to 2π look like?",
+   "options": [
+    "A circle that passes through the origin",
+    "A straight line",
+    "A spiral",
+    "A circle of radius 2 around the origin"
+   ],
+   "answer": 3,
+   "solution": [
+    "All points have the same distance from the origin."
+   ]
+  },
+  {
+   "id": "cp2t26q5",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "What does `r = a * theta` with a > 0 look like?",
+   "options": [
+    "A circle",
+    "A heart-shaped curve",
+    "A spiral",
+    "A straight line through the origin"
+   ],
+   "answer": 2,
+   "solution": [
+    "The distance grows in proportion to the angle: the Archimedean spiral."
+   ]
+  },
+  {
+   "id": "cp2t26q6",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "Which curve is r = a(1 + cos θ)?",
+   "options": [
+    "A circle",
+    "A parabola",
+    "A spiral",
+    "A cardioid"
+   ],
+   "answer": 3,
+   "solution": [
+    "It looks like a heart, with r = 2a at θ = 0 and r = 0 at θ = π."
+   ]
+  },
+  {
+   "id": "cp2t26q7",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "How many leaves has the rose r = |cos 2θ|?",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "|cos 2θ| has four maxima between 0 and 2π: at 0, π/2, π and 3π/2."
+   ]
+  },
+  {
+   "id": "cp2t26q8",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "Why is |cos 2θ| used and not cos 2θ in this plot?",
+   "options": [
+    "A negative r is not a distance, and Matplotlib’s polar axis would extend to negative values",
+    "The curve would be a circle",
+    "The angle would be in degrees",
+    "`cos` does not accept arrays"
+   ],
+   "answer": 0,
+   "solution": [
+    "The radius axis then starts below zero, and the figure is not the rose that we expect."
+   ]
+  },
+  {
+   "id": "cp2t26q9",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "How is a polar graph made among subplots?",
+   "options": [
+    "`plt.subplots(polar)`",
+    "`plt.polar_subplots()`",
+    "`plt.subplots(subplot_kw={\"projection\": \"polar\"})`",
+    "`plt.subplots(shape=\"round\")`"
+   ],
+   "answer": 2,
+   "solution": [
+    "The projection decides which kind of axes is made. `plt.subplot(projection=\"polar\")` also works."
+   ]
+  },
+  {
+   "id": "cp2t26q10",
+   "unit": "Unit 9",
+   "topic": 26,
+   "question": "The orbit r = p/(1 + e cos θ) is drawn with e = 0. Which curve appears?",
+   "options": [
+    "A parabola",
+    "An ellipse with a long axis",
+    "A straight line",
+    "A circle"
+   ],
+   "answer": 3,
+   "solution": [
+    "With e = 0 the distance is always p. For 0 < e < 1 it is an ellipse."
+   ]
+  },
+  {
+   "id": "cp2t27q1",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "How are axes for a 3D graph made?",
+   "options": [
+    "`ax = np.axes(\"xyz\")`",
+    "`ax = plt.plot3()`",
+    "`ax = plt.axes(projection=\"3d\")`",
+    "`ax = plt.axes(3)`"
+   ],
+   "answer": 2,
+   "solution": [
+    "`fig.add_subplot(projection=\"3d\")` does the same."
+   ]
+  },
+  {
+   "id": "cp2t27q2",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "Which method draws a line in space?",
+   "options": [
+    "`ax.plot_surface(x, y)`",
+    "`ax.plot(x, y, z)`",
+    "`ax.line3(x, y, z)`",
+    "`plt.polar(x, y, z)`"
+   ],
+   "answer": 1,
+   "solution": [
+    "On 3D axes `plot()` takes three arrays. `ax.plot3D()` is an older name for it."
+   ]
+  },
+  {
+   "id": "cp2t27q3",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "Which curve do `x = np.cos(t)`, `y = np.sin(t)`, `z = t` describe?",
+   "options": [
+    "A plane",
+    "A circle in the xy plane",
+    "A sphere",
+    "A helix"
+   ],
+   "answer": 3,
+   "solution": [
+    "The point goes round a circle and rises at a constant rate, like an electron moving at an angle to a magnetic field."
+   ]
+  },
+  {
+   "id": "cp2t27q4",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nx = np.linspace(-1, 1, 3)\ny = np.linspace(-1, 1, 5)\nX, Y = np.meshgrid(x, y)\nprint(X.shape)\n```",
+   "options": [
+    "`(5, 3)`",
+    "`(15,)`",
+    "`(3,)`",
+    "`(3, 5)`"
+   ],
+   "answer": 0,
+   "solution": [
+    "There is one row for each y and one column for each x."
+   ]
+  },
+  {
+   "id": "cp2t27q5",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "Why is `np.meshgrid(x, y)` needed for a surface?",
+   "options": [
+    "A height z is needed at every pair (x, y) of a net of points",
+    "`plot_surface()` accepts only lists",
+    "It makes the lines thicker",
+    "It converts degrees into radians"
+   ],
+   "answer": 0,
+   "solution": [
+    "X and Y hold the coordinates of all points of the net."
+   ]
+  },
+  {
+   "id": "cp2t27q6",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "Which method draws a surface?",
+   "options": [
+    "`ax.surface(X, Y)`",
+    "`ax.scatter(X, Y, Z)`",
+    "`ax.plot_surface(X, Y, Z)`",
+    "`plt.surf(Z)`"
+   ],
+   "answer": 2,
+   "solution": [
+    "X, Y and Z are 2-D arrays of the same shape."
+   ]
+  },
+  {
+   "id": "cp2t27q7",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "What does `cmap=\"viridis\"` do in `plot_surface()`?",
+   "options": [
+    "It writes the values on the surface",
+    "It colours the surface according to its height",
+    "It makes the surface transparent",
+    "It draws a map under the surface"
+   ],
+   "answer": 1,
+   "solution": [
+    "cmap means colour map: each height gets its own colour."
+   ]
+  },
+  {
+   "id": "cp2t27q8",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "What does `ax.view_init(elev=30, azim=45)` change?",
+   "options": [
+    "The colour of the background",
+    "The number of points",
+    "The length of the axes",
+    "The direction from which we look at the graph"
+   ],
+   "answer": 3,
+   "solution": [
+    "elev is the angle above the xy plane, and azim the angle around the z axis."
+   ]
+  },
+  {
+   "id": "cp2t27q9",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "Which surface is `Z = X**2 + Y**2`?",
+   "options": [
+    "A sphere",
+    "A cylinder",
+    "A bowl (paraboloid)",
+    "A plane"
+   ],
+   "answer": 2,
+   "solution": [
+    "The height grows with the square of the distance from the z axis, like the potential energy of a two-dimensional oscillator."
+   ]
+  },
+  {
+   "id": "cp2t27q10",
+   "unit": "Unit 9",
+   "topic": 27,
+   "question": "How do you name the third axis?",
+   "options": [
+    "`ax.set_label(\"z\", \"m\")`",
+    "`ax.zlabel = \"z (m)\"`",
+    "`plt.zlabel(\"z (m)\")`",
+    "`ax.set_zlabel(\"z (m)\")`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The methods of the axes are `set_xlabel()`, `set_ylabel()` and `set_zlabel()`."
+   ]
+  }
+ ]
+}
