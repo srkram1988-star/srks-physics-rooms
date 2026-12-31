@@ -239,21 +239,23 @@
     vortex: { label: 'Bathtub vortex with a turning core', F: (x, y) => { const r2 = x * x + y * y, a = 0.6; const k = r2 < a * a ? 1 / (a * a) : 1 / r2; return [-0.6 * y * k, 0.6 * x * k]; } },
     uni: { label: 'Uniform stream: v = x̂ (no curl)', F: () => [0.8, 0] },
   };
+  window.STOKES_FLOWS = [['pot', 'Water turning in a pot (start here)'], ['film', 'Soap film on a wire loop (Griffiths)'], ...Object.entries(SF).map(([k, v]) => [k, v.label])]; // the first two are in sims48.js
   window.mountStokes = function (el, preset = {}) {
     const ui = shell(el, "Try it: Stokes' theorem, circulation = total spin inside",
       'Water flows with velocity v. The loop is the boundary of a flat surface. Going round the loop counter-clockwise, the circulation ∮ v · dl adds up how much the flow follows the loop (green where it goes with you, red where it goes against). Inside, each small paddle wheel spins at ½(∇ × v): the surface integral of the curl adds up all that spin. The two numbers always agree. Move the loop over the vortex core and away from it.',
-      [{ type: 'select', key: 'f', label: 'Flow', value: preset.f || 'rot', options: Object.entries(SF).map(([k, v]) => [k, v.label]) },
+      [{ type: 'select', key: 'f', label: 'Flow', value: preset.f || 'rot', options: window.STOKES_FLOWS },
        { type: 'select', key: 'sh', label: 'Loop shape', value: 'circle', options: [['circle', 'Circle'], ['square', 'Square']] },
        { key: 'cx', label: 'Loop centre x', min: -2.8, max: 2.8, step: 0.1, value: preset.cx ?? 0.8 },
        { key: 'cy', label: 'Loop centre y', min: -1.2, max: 1.2, step: 0.1, value: 0.2 },
        { key: 'r', label: 'Loop size', min: 0.4, max: 1.6, step: 0.05, value: 1 }]);
     layout(el, ui, 3, 2);
-    let ang = 0, wheels = [], key0 = '';
+    let ang = 0, wheels = [], key0 = '', eq = null;
     const curl = (F, x, y) => dX((p, q) => F(p, q)[1], x, y) - dY((p, q) => F(p, q)[0], x, y);
     const loopPts = () => { const { cx, cy, r, sh } = ui.p, n = 240; return Array.from({ length: n + 1 }, (_, i) => { const t = i / n; if (sh === 'circle') return [cx + r * Math.cos(2 * Math.PI * t), cy + r * Math.sin(2 * Math.PI * t)]; const s = 4 * t, side = Math.min(3, Math.floor(s)), u = s - side, c = [[1, -1], [1, 1], [-1, 1], [-1, -1]], p = c[side], q = c[(side + 1) % 4]; return [cx + r * (p[0] + (q[0] - p[0]) * u), cy + r * (p[1] + (q[1] - p[1]) * u)]; }); };
     const inside = (x, y) => { const { cx, cy, r, sh } = ui.p; return sh === 'circle' ? (x - cx) ** 2 + (y - cy) ** 2 < r * r : Math.abs(x - cx) < r && Math.abs(y - cy) < r; };
     let base = '', ro = null;
     const draw = () => {
+      if (!SF[ui.p.f]) { window.StokesSwap(el, ui.p.f, preset); return; }
       const F = SF[ui.p.f].F, P = loopPts();
       let g = arrowGrid(F, 'rgba(167,139,250,.6)', 0.5) + axes2(), circ = 0;
       for (let i = 0; i < P.length - 1; i++) { const p = P[i], q = P[i + 1], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], v = F(...m), d = v[0] * (q[0] - p[0]) + v[1] * (q[1] - p[1]); circ += d; g += ln(X(p[0]), Y(p[1]), X(q[0]), Y(q[1]), Math.abs(d) < 1e-5 ? C.ink : d > 0 ? C.good : C.pos, 4); }
@@ -262,7 +264,8 @@
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = cx - r + (i + 0.5) * h, y = cy - r + (j + 0.5) * h; if (inside(x, y)) surf += curl(F, x, y) * h * h; }
       wheels = []; for (let x = -3.75; x < 4; x += 0.5) for (let y = -1.75; y < 2; y += 0.5) if (inside(x, y)) wheels.push([x, y, curl(F, x, y) / 2]);
       base = g;
-      readouts(ui.ro, [['Circulation ∮ v · dl', f2(circ)], ['Total spin ∫ (∇ × v) · da', f2(surf)], ['Area of the surface', f2(ui.p.sh === 'circle' ? Math.PI * r * r : 4 * r * r)], ['Wheels inside', wheels.length + (wheels.some(w => Math.abs(w[2]) > 0.01) ? ' (spinning)' : ' (none spin)')]]);
+      if (window.DivEq && window.STOKES_EQ) { eq = eq || window.DivEq(el, null, window.STOKES_EQ, ui.svg); eq.set(f2(surf), f2(circ)); }
+      readouts(ui.ro, [['RHS: circulation ∮ v · dl', f2(circ)], ['LHS: total spin ∫ (∇ × v) · da', f2(surf)], ['Area of the surface', f2(ui.p.sh === 'circle' ? Math.PI * r * r : 4 * r * r)], ['Wheels inside', wheels.length + (wheels.some(w => Math.abs(w[2]) > 0.01) ? ' (spinning)' : ' (none spin)')]]);
       paint();
     };
     const paint = () => {
