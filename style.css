@@ -460,7 +460,8 @@ button.thmeq-half { cursor: pointer; }
 @media (max-width: 480px) { .thmeq-row { gap: 5px; } .thmeq-half { padding: 10px 4px 12px; } .thmeq-tex { font-size: .8rem; } }
 /* coordinate panels: transformation equations */
 .coord-eqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.coord-eqs section{background:var(--glass2);border-radius:12px;padding:7px 12px;overflow-x:auto}
-.coord-eqs h4{margin:0 0 2px;font-size:11px;color:var(--muted);font-weight:600}
-.coord-eqs p{margin:0;min-height:27px;display:flex;align-items:center;font-size:11px;color:var(--ink)}
-.coord-eqs small{grid-column:1/-1;color:var(--muted);font-size:11px}
+.coord-eqs section{background:var(--glass2);border-radius:12px;padding:10px 16px;overflow-x:auto}
+.coord-eqs h4{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:600}
+.coord-eqs p{margin:0;min-height:44px;display:flex;align-items:center;font-size:17px;color:var(--ink)}
+.coord-eqs small{grid-column:1/-1;color:var(--muted);font-size:13px}
+@media(max-width:600px){.coord-eqs{grid-template-columns:minmax(0,1fr)}.coord-eqs p{min-height:36px}}
