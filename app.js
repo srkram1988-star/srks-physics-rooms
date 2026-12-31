@@ -1083,3 +1083,6 @@
   fetch('data/syllabus.json').then(r => r.json()).then(d => { courses = d; route(); window.addEventListener('hashchange', route); })
     .catch(() => { view.innerHTML = '<p class="loading">Could not load the syllabus data.</p>'; });
 }
+
+// pictures side by side in a note are small: a click opens the picture itself
+document.addEventListener('click', e => { const i = e.target; if (i.tagName === 'IMG' && i.parentNode.matches('.notebody p') && i.parentNode.querySelectorAll(':scope > img').length > 1) window.open(i.src, '_blank', 'noopener'); });

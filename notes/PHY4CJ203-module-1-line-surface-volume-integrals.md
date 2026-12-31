@@ -134,13 +134,9 @@ Try it below.
 
 Find the flux of v = 2xz x̂ + (x + 2) ŷ + y(z² − 3) ẑ out of five faces of a cube of side 2 (all except the bottom), with one corner at the origin.
 
-![Cube of side 2 with one corner at the origin: axes x, y, z, the eight corner points, and coloured faces](img/flux-cube-example-1-7.svg)
+![Cube of side 2 with one corner at the origin: axes x, y, z, the eight corner points, and coloured faces](img/flux-cube-example-1-7.svg) ![The five faces of the cube moved apart, with the outward direction of da on each face](img/flux-cube-faces-example-1-7.svg)
 
-Faces in the same direction have the same colour: the two faces perpendicular to x are orange, the two faces perpendicular to y are blue, and the top face is green. The bottom face has no colour because it is not included.
-
-The faces x = 0 and y = 0 are hidden behind the cube. In the next picture the faces are moved apart, so that all five can be seen. On each face, da points **outward**.
-
-![The five faces of the cube moved apart, with the outward direction of da on each face](img/flux-cube-faces-example-1-7.svg)
+Faces in the same direction have the same colour: the two faces perpendicular to x are orange, the two faces perpendicular to y are blue, and the top face is green. The bottom face has no colour because it is not included. The faces x = 0 and y = 0 are hidden behind the cube, so the second picture shows the faces moved apart. On each face, da points **outward**.
 
 - (i) Face x = 2: da = dy dz x̂, v · da = 2xz dy dz = 4z dy dz. Integral = 4 × 2 × 2 = **16**.
 - (ii) Face x = 0: da = −dy dz x̂, v · da = −2xz dy dz = 0. Integral = **0**.
