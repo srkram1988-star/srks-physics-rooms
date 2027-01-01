@@ -1,0 +1,2986 @@
+{
+ "courseCode": "PHY3CJ202",
+ "moduleIndex": 2,
+ "title": "Computational Techniques for Experimental Physics",
+ "summary": "From a table of readings to physics: interpolation, curve fitting, differentiation, integration and roots, each with a panel, worked examples and Python programs that run on the page.",
+ "unitNames": {
+  "10": "Importance of Numerical Methods, Accuracy",
+  "11": "Forward Differences and Interpolation",
+  "12": "Programs: Interpolation",
+  "13": "Curve Fitting by Least Squares",
+  "14": "Programs: Curve Fitting",
+  "15": "Numerical Differentiation and Integration",
+  "16": "Root Finding Methods"
+ },
+ "lessons": [
+  {
+   "unit": "Unit 10",
+   "title": "Why numerical methods? Discretisation and accuracy",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "An experiment gives a table of numbers, not a formula. Numerical methods get values in between, constants, rates, totals and roots from it."
+    },
+    {
+     "kind": "text",
+     "text": "Discretisation replaces a continuous variable by separate values at equal steps. Between two readings the computer knows nothing."
+    },
+    {
+     "kind": "formula",
+     "text": "xᵢ = a + ih,   h = (b − a)/n,   i = 0, 1, … n"
+    },
+    {
+     "kind": "sim",
+     "type": "n3sample",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpgrid"
+    },
+    {
+     "kind": "text",
+     "text": "Three kinds of errors: inherent (in the data), rounding (a finite number of digits) and truncation (an endless process is stopped)."
+    },
+    {
+     "kind": "formula",
+     "text": "absolute |X − x|     relative |X − x|/|X|     percentage 100 |X − x|/|X|"
+    },
+    {
+     "kind": "sim",
+     "type": "n3taylor",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cptaylor"
+    },
+    {
+     "kind": "tip",
+     "text": "Truncation error belongs to the method, rounding error to the machine."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 11",
+   "title": "Forward differences and Newton’s formula",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The forward difference is the next value minus the present one. Differences of differences build a table."
+    },
+    {
+     "kind": "formula",
+     "text": "Δyᵢ = yᵢ₊₁ − yᵢ     Δ²yᵢ = Δyᵢ₊₁ − Δyᵢ"
+    },
+    {
+     "kind": "sim",
+     "type": "n3table",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cptable"
+    },
+    {
+     "kind": "text",
+     "text": "Newton’s formula begins with the straight line through the first two points. Each further term bends the curve so that it also passes through the next point."
+    },
+    {
+     "kind": "formula",
+     "text": "y = y₀ + pΔy₀ + p(p − 1)/2! Δ²y₀ + p(p − 1)(p − 2)/3! Δ³y₀ + …,   p = (x − x₀)/h"
+    },
+    {
+     "kind": "sim",
+     "type": "n3newton",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpnewton"
+    },
+    {
+     "kind": "tip",
+     "text": "Use the forward formula near the beginning of a table."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 12",
+   "title": "Programs: interpolation with experimental data",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The program needs only two ideas: replace a row by its differences, and make each factor from the one before."
+    },
+    {
+     "kind": "formula",
+     "text": "`term = term * (p - k) / (k + 1)`"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 305
+     }
+    },
+    {
+     "kind": "sim",
+     "type": "n3newton",
+     "preset": {
+      "d": "gas"
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "Test the program with a table of x². The result must be exact."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 13",
+   "title": "Curve fitting by least squares",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Readings have errors, so no line passes through all of them. The best line makes the sum of the squares of the vertical distances as small as possible."
+    },
+    {
+     "kind": "formula",
+     "text": "ma₀ + a₁Σx = Σy     a₀Σx + a₁Σx² = Σxy"
+    },
+    {
+     "kind": "sim",
+     "type": "n3fit",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cplsq"
+    },
+    {
+     "kind": "text",
+     "text": "Many nonlinear laws become straight lines with new variables: ln y against x for an exponential law, ln y against ln x for a power law."
+    },
+    {
+     "kind": "formula",
+     "text": "V = V₀e^(−t/RC)   becomes   ln V = ln V₀ − t/RC"
+    },
+    {
+     "kind": "sim",
+     "type": "n3linear",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cplinear"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 14",
+   "title": "Programs: curve fitting with experimental data",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Five sums are enough for the line. NumPy does the same with `np.polyfit(x, y, 1)`, which returns the slope first."
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 308
+     }
+    },
+    {
+     "kind": "text",
+     "text": "Always plot the readings as points and the fit as a line. Then look at the residuals. A pattern in them shows that the law is not right."
+    },
+    {
+     "kind": "sim",
+     "type": "n3linear",
+     "preset": {
+      "d": "pen",
+      "m": "log"
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 15",
+   "title": "Numerical differentiation and integration",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A derivative is replaced by a quotient of differences. The central difference is the best of the simple ones."
+    },
+    {
+     "kind": "formula",
+     "text": "f′ ≈ [f(x + h) − f(x − h)]/2h     f″ ≈ [f(x + h) − 2f(x) + f(x − h)]/h²"
+    },
+    {
+     "kind": "sim",
+     "type": "n3diff",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpmotion"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 309
+     }
+    },
+    {
+     "kind": "text",
+     "text": "An integral is an area. The trapezoidal rule joins the points by straight lines, Simpson’s 1/3 rule by parabolas over two strips."
+    },
+    {
+     "kind": "formula",
+     "text": "(h/2)[y₀ + 2(y₁ + … + yₙ₋₁) + yₙ]     (h/3)[y₀ + 4(y₁ + y₃ + …) + 2(y₂ + y₄ + …) + yₙ]"
+    },
+    {
+     "kind": "sim",
+     "type": "n3area",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpareatab"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 311
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "Half the step: the trapezoidal error falls to 1/4, Simpson’s error to 1/16."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 16",
+   "title": "Roots: bisection and Newton-Raphson",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "If a continuous function has different signs at a and b, a root lies between them. Bisection halves the interval again and again. It is slow but safe."
+    },
+    {
+     "kind": "sim",
+     "type": "n3bisect",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpbisect"
+    },
+    {
+     "kind": "text",
+     "text": "The Newton-Raphson method walks down the tangent to the axis. Near the root the number of correct digits doubles in each step."
+    },
+    {
+     "kind": "formula",
+     "text": "x₁ = x₀ − f(x₀)/f′(x₀)"
+    },
+    {
+     "kind": "sim",
+     "type": "n3newtonr",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpnewtonr"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 313
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "If f′ is nearly zero, the tangent misses the root by far. Choose another first guess."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "cp3pyq1",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "A quantity is measured 100 times. The mean is 9 and the standard deviation is 4. What is the error of the mean?",
+   "options": [
+    "3.0",
+    "0.4",
+    "4.0",
+    "0.3"
+   ],
+   "answer": 1,
+   "solution": [
+    "Standard error of the mean = σ/√N = 4/√100 = 0.4.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2024"
+  },
+  {
+   "id": "cp3pyq2",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The values of sin 45°, sin 50°, sin 55° and sin 60° are 0.7071, 0.7660, 0.8192 and 0.8660. Find sin 52° with Newton’s forward difference formula.",
+   "options": [
+    "0.804",
+    "0.776",
+    "0.788",
+    "0.798"
+   ],
+   "answer": 2,
+   "solution": [
+    "h = 5° and p = (52 − 45)/5 = 1.4.",
+    "Differences: 0.0589, 0.0532, 0.0468; second: −0.0057, −0.0064; third: −0.0007.",
+    "y = 0.7071 + 1.4(0.0589) + (1.4)(0.4)/2 × (−0.0057) + (1.4)(0.4)(−0.6)/6 × (−0.0007) = 0.7880.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2016"
+  },
+  {
+   "id": "cp3pyq3",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "A function has the values 4, 28 and 92 at x = 1, 3 and 5. What value does the interpolating polynomial of second degree give at x = 4?",
+   "options": [
+    "54",
+    "55",
+    "53",
+    "56"
+   ],
+   "answer": 1,
+   "solution": [
+    "The points are equally spaced, so Newton’s formula gives the same polynomial as Lagrange’s.",
+    "h = 2, p = 1.5. Differences: 24, 64; second difference 40.",
+    "y = 4 + 1.5 × 24 + (1.5)(0.5)/2 × 40 = 4 + 36 + 15 = 55.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2023"
+  },
+  {
+   "id": "cp3pyq4",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "At x = 0, 1, 2, 3, 4, 5 a quantity has the values 0.1, 2.1, 8.1, 17.9, 32.2, 49.7. Which form describes the data best?",
+   "options": [
+    "x³",
+    "eˣ",
+    "x²",
+    "√x"
+   ],
+   "answer": 2,
+   "solution": [
+    "y/x² = 2.1, 2.03, 1.99, 2.01, 1.99 is almost constant, so y ≈ 2x².",
+    "A plot of ln y against ln x has the slope 2.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2024"
+  },
+  {
+   "id": "cp3pyq5",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "Five data points are fitted with a straight line with two free parameters. The value of χ² is 5.1. What is the reduced χ²?",
+   "options": [
+    "1.0",
+    "1.2",
+    "1.5",
+    "1.7"
+   ],
+   "answer": 3,
+   "solution": [
+    "Degrees of freedom = number of points − number of parameters = 5 − 2 = 3.",
+    "Reduced χ² = 5.1/3 = 1.7. (Some answer lists divide by 5 and give 1.0, which ignores the two fitted parameters.)",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2026"
+  },
+  {
+   "id": "cp3pyq6",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "The integral ∫₀¹ e^(i2πx) dx is found with the trapezoidal rule. What is the smallest number of equal intervals that gives the exact result?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "∞"
+   ],
+   "answer": 0,
+   "solution": [
+    "The exact value is 0.",
+    "One interval: ½(1 + 1) = 1, wrong.",
+    "Two intervals: ½[½(1) + (−1) + ½(1)] = 0, exact.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2017"
+  },
+  {
+   "id": "cp3pyq7",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "What does the trapezoidal rule with h = 0.2 give for ∫₀¹ x² dx?",
+   "options": [
+    "0.30",
+    "0.39",
+    "0.34",
+    "0.27"
+   ],
+   "answer": 2,
+   "solution": [
+    "Ordinates: 0, 0.04, 0.16, 0.36, 0.64, 1.",
+    "0.1 × [0 + 1 + 2(1.20)] = 0.34.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2018"
+  },
+  {
+   "id": "cp3pyq8",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "A function has the values 1, a, 0, −5/4 at x = 0, 0.5, 1, 1.5. The trapezoidal rule gives 5/16 for the integral from 0 to 1.5. What is a?",
+   "options": [
+    "3/4",
+    "3/2",
+    "7/4",
+    "19/24"
+   ],
+   "answer": 0,
+   "solution": [
+    "(0.5/2)[1 + 2a + 0 − 5/4] = 5/16.",
+    "2a − 1/4 = 5/4, so a = 3/4.",
+    "The sources do not agree on the year of this question.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET"
+  },
+  {
+   "id": "cp3pyq9",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "The interval is divided into four equal parts. What does Simpson’s 1/3 rule give for ∫₀¹ √x dx?",
+   "options": [
+    "0.683",
+    "0.667",
+    "0.657",
+    "0.638"
+   ],
+   "answer": 2,
+   "solution": [
+    "Ordinates: 0, 0.5, 0.7071, 0.8660, 1, and h = 0.25.",
+    "(0.25/3)[0 + 1 + 4(0.5 + 0.8660) + 2(0.7071)] = 0.657.",
+    "The exact value is 0.667. The error is large because the slope of √x is infinite at x = 0.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2014"
+  },
+  {
+   "id": "cp3pyq10",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "What does Simpson’s 1/3 rule with h = 2 give for ∫₀⁸ dx/(x² + 5)?",
+   "options": [
+    "0.565",
+    "0.620",
+    "0.698",
+    "0.736"
+   ],
+   "answer": 0,
+   "solution": [
+    "Ordinates at 0, 2, 4, 6, 8: 1/5, 1/9, 1/21, 1/41, 1/69.",
+    "(2/3)[0.2 + 0.01449 + 4(0.11111 + 0.02439) + 2(0.04762)] = 0.568. The nearest option is 0.565.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2015"
+  },
+  {
+   "id": "cp3pyq11",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "The integral ∫₀¹ e^(i2πx) dx is found with Simpson’s rule with 2n equal intervals. What is the smallest n that gives the exact result?",
+   "options": [
+    "∞",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "solution": [
+    "The exact value is 0.",
+    "n = 1 (two intervals): (1/6)[1 + 4(−1) + 1] = −1/3, wrong.",
+    "n = 2 (four intervals): (1/12)[1 + 1 + 4(i − i) + 2(−1)] = 0, exact.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2017"
+  },
+  {
+   "id": "cp3pyq12",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "The integral ∫₀¹ x dx is found with Simpson’s 1/3 rule and the step 0.1. What is the fractional error?",
+   "options": [
+    "10⁻⁴",
+    "0",
+    "10⁻²",
+    "3 × 10⁻⁴"
+   ],
+   "answer": 1,
+   "solution": [
+    "Simpson’s rule is exact for all polynomials up to the third degree, because its error contains the fourth derivative.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2018"
+  },
+  {
+   "id": "cp3pyq13",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "The integral ∫₀¹ 2x/(1 + x²) dx is found with Simpson’s 1/3 rule and h = 0.5. By how much does the result differ from the exact value?",
+   "options": [
+    "0.007",
+    "0.001",
+    "0.0007",
+    "−0.005"
+   ],
+   "answer": 0,
+   "solution": [
+    "Ordinates: 0, 0.8, 1.",
+    "(0.5/3)[0 + 4(0.8) + 1] = 0.7.",
+    "The exact value is ln 2 = 0.6931, so the difference is 0.007.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2024"
+  },
+  {
+   "id": "cp3pyq14",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "The integral ∫₀⁴ x⁴ dx is found with unit steps by Simpson’s 1/3 rule (Iₛ) and by the trapezoidal rule (Iₜ). What are the results?",
+   "options": [
+    "Iₛ = 205.3, Iₜ = 226.0",
+    "Iₛ = 226.0, Iₜ = 205.3",
+    "Iₛ = 204.8, Iₜ = 226.0",
+    "Iₛ = 205.3, Iₜ = 204.8"
+   ],
+   "answer": 0,
+   "solution": [
+    "Ordinates: 0, 1, 16, 81, 256.",
+    "Iₛ = (1/3)[0 + 256 + 4(1 + 81) + 2(16)] = 616/3 = 205.3.",
+    "Iₜ = ½[0 + 256 + 2(98)] = 226.",
+    "The exact value is 204.8. Only the values of Iₛ and Iₜ were given in the sources; the other options were added here.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2026"
+  },
+  {
+   "id": "cp3pyq15",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "The root of x³ − x² − 1 = 0 is searched with the bisection method in the interval [1, 2]. What is the result after three iterations?",
+   "options": [
+    "15/8",
+    "13/8",
+    "11/8",
+    "9/8"
+   ],
+   "answer": 2,
+   "solution": [
+    "f(1) = −1 and f(2) = 3.",
+    "Midpoint 1.5: f = 0.125 > 0, so [1, 1.5].",
+    "Midpoint 1.25: f = −0.609 < 0, so [1.25, 1.5].",
+    "Midpoint 1.375 = 11/8.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2023"
+  },
+  {
+   "id": "cp3pyq16",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "Solve 3x³ − 4x − 5 = 0 with the Newton-Raphson method, starting from x₀ = 2. What is the value after the first iteration?",
+   "options": [
+    "1.671",
+    "1.656",
+    "1.559",
+    "1.551"
+   ],
+   "answer": 1,
+   "solution": [
+    "f = 3x³ − 4x − 5, f′ = 9x² − 4.",
+    "f(2) = 11 and f′(2) = 32, so x₁ = 2 − 11/32 = 1.656.",
+    "The next iteration gives 1.559, and the root is 1.552.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2016"
+  },
+  {
+   "id": "cp3pyq17",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "A root is found with the iteration xₙ₊₁ = 1 + 3/(1 + xₙ). Near the root, what is the ratio of the errors of two successive steps, εₙ₊₁/εₙ?",
+   "options": [
+    "−1/2",
+    "−1/4",
+    "−1/3",
+    "−2/3"
+   ],
+   "answer": 2,
+   "solution": [
+    "At the root x = 1 + 3/(1 + x), so x² = 4 and x = 2.",
+    "The ratio is the derivative of the right side at the root: −3/(1 + x)² = −3/9 = −1/3.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2016"
+  },
+  {
+   "id": "cp3pyq18",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "The equation x = 2 sin x is solved with the Newton-Raphson method. What is the iteration formula?",
+   "options": [
+    "xₙ₊₁ = [2xₙ − 2(sin xₙ + xₙ cos xₙ)]/(1 − 2 cos xₙ)",
+    "xₙ₊₁ = 2(sin xₙ − xₙ cos xₙ)/(1 − 2 cos xₙ)",
+    "xₙ₊₁ = [xₙ² − 1 + 2(cos xₙ − xₙ sin xₙ)]/(xₙ − 2 sin xₙ)",
+    "xₙ₊₁ = [xₙ² − 1 − 2(cos xₙ + sin xₙ)]/(xₙ − 2 sin xₙ)"
+   ],
+   "answer": 1,
+   "solution": [
+    "f = x − 2 sin x, f′ = 1 − 2 cos x.",
+    "x − f/f′ = [x − 2x cos x − x + 2 sin x]/(1 − 2 cos x) = 2(sin x − x cos x)/(1 − 2 cos x).",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2019"
+  },
+  {
+   "id": "cp3pyq19",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "The positive root of x² − 4 = 0 is found with the Newton-Raphson method, starting from x₀ = 1. What is the percentage error after two iterations?",
+   "options": [
+    "7.5",
+    "5.0",
+    "1.0",
+    "2.5"
+   ],
+   "answer": 3,
+   "solution": [
+    "x₁ = ½(1 + 4) = 2.5.",
+    "x₂ = ½(2.5 + 1.6) = 2.05.",
+    "Error = 0.05/2 = 2.5 %.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2019"
+  },
+  {
+   "id": "cp3pyq20",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "The reciprocal of 4 is found with the Newton-Raphson method from f(x) = 1/x − 4. The first guess is 0.20. What is the value after one iteration?",
+   "options": [
+    "0.23",
+    "0.24",
+    "0.25",
+    "0.26"
+   ],
+   "answer": 1,
+   "solution": [
+    "x₁ = x₀(2 − 4x₀). No division is needed.",
+    "x₁ = 0.20 × (2 − 0.8) = 0.24.",
+    "The sources do not agree on the year of this question.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET"
+  },
+  {
+   "id": "cp3pyq21",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "The equation (x² − 1)(x − 2) = 0 is solved with the Newton-Raphson method. The start x₀ = 0 leads to the root p, and x₀ = 0.5 leads to the root q. What are p and q?",
+   "options": [
+    "p = −1, q = 1",
+    "p = 1, q = 2",
+    "p = 2, q = 1",
+    "p = 1, q = −1"
+   ],
+   "answer": 2,
+   "solution": [
+    "f = x³ − 2x² − x + 2, f′ = 3x² − 4x − 1.",
+    "x₀ = 0: x₁ = 0 − 2/(−1) = 2, which is a root. So p = 2.",
+    "x₀ = 0.5: f = 1.125, f′ = −2.25, x₁ = 1.0. So q = 1.",
+    "The wrong options were added here.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2026"
+  },
+  {
+   "id": "cp3t1q1",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "What is meant by discretisation?",
+   "options": [
+    "Removing wrong readings from a table",
+    "Making a reading more accurate by repetition",
+    "Replacing a curve by its derivative",
+    "Replacing a continuous variable by a finite set of separate values"
+   ],
+   "answer": 3,
+   "solution": [
+    "An instrument or a computer can store only a finite number of values, at the points xᵢ = a + ih."
+   ]
+  },
+  {
+   "id": "cp3t1q2",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The interval from x = 0 to x = 2 is divided into 8 equal parts. What is the step size h?",
+   "options": [
+    "0.25",
+    "0.5",
+    "0.2",
+    "4"
+   ],
+   "answer": 0,
+   "solution": [
+    "h = (b − a)/n = 2/8 = 0.25."
+   ]
+  },
+  {
+   "id": "cp3t1q3",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A temperature is recorded every 5 minutes for one hour, beginning at t = 0. How many readings are stored?",
+   "options": [
+    "12",
+    "60",
+    "13",
+    "11"
+   ],
+   "answer": 2,
+   "solution": [
+    "There are 60/5 = 12 intervals, and one more point than intervals."
+   ]
+  },
+  {
+   "id": "cp3t1q4",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The display of a digital thermometer changes in steps of 1 °C. What is this effect called?",
+   "options": [
+    "Extrapolation",
+    "Quantisation",
+    "Interpolation",
+    "Truncation of a series"
+   ],
+   "answer": 1,
+   "solution": [
+    "The value y is made discrete by the instrument. Discretisation in time is a different step."
+   ]
+  },
+  {
+   "id": "cp3t1q5",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Which problem needs interpolation?",
+   "options": [
+    "The work done from a force-distance table",
+    "The spring constant from ten readings of load and length",
+    "The root of cos x = x",
+    "The vapour pressure at 25 °C from readings at 20 °C and 30 °C"
+   ],
+   "answer": 3,
+   "solution": [
+    "Interpolation finds a value between two readings. The others need integration, curve fitting and root finding."
+   ]
+  },
+  {
+   "id": "cp3t1q6",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Two readings are joined by a straight line. What happens to the largest error of the line if the step h is halved?",
+   "options": [
+    "It falls to about one eighth",
+    "It stays the same",
+    "It falls to about one quarter",
+    "It falls to about one half"
+   ],
+   "answer": 2,
+   "solution": [
+    "The error is at most h²|y″|/8, so it is proportional to h²."
+   ]
+  },
+  {
+   "id": "cp3t1q7",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Where should the readings of a cooling curve be taken closest together?",
+   "options": [
+    "At the end, near room temperature",
+    "At the beginning, where the temperature changes fastest",
+    "It makes no difference",
+    "In the middle"
+   ],
+   "answer": 1,
+   "solution": [
+    "The error of the discrete record is proportional to the curvature, which is largest at the beginning."
+   ]
+  },
+  {
+   "id": "cp3t1q8",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "For y = x² the readings are taken with h = 0.2 and joined by straight lines. What is the largest error of a line?",
+   "options": [
+    "0.01",
+    "0.02",
+    "0.04",
+    "0.1"
+   ],
+   "answer": 0,
+   "solution": [
+    "h²|y″|/8 = 0.04 × 2/8 = 0.01."
+   ]
+  },
+  {
+   "id": "cp3t1q9",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Why are numerical methods needed even when the physical law is known exactly?",
+   "options": [
+    "Exact laws are always wrong",
+    "Experiments give exact numbers",
+    "The mathematics may have no closed solution",
+    "Computers cannot work with formulas"
+   ],
+   "answer": 2,
+   "solution": [
+    "Examples are the integral of e^(−x²) and the equation cos x = x."
+   ]
+  },
+  {
+   "id": "cp3t1q10",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "What does a numerical method consist of?",
+   "options": [
+    "An infinite series that is added completely",
+    "A finite number of arithmetic operations",
+    "A graph drawn by hand",
+    "A measurement with a digital instrument"
+   ],
+   "answer": 1,
+   "solution": [
+    "It reduces the problem to additions, subtractions, multiplications and divisions, which a computer can do."
+   ]
+  },
+  {
+   "id": "cp3t1q11",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "What is the output of this program?\n```\na, b, n = 0, 1, 4\nh = (b - a) / n\nprint([a + i * h for i in range(n + 1)])\n```",
+   "options": [
+    "`[0, 1, 2, 3, 4]`",
+    "`[0.25, 0.5, 0.75, 1.0]`",
+    "`[0.0, 0.25, 0.5, 0.75]`",
+    "`[0.0, 0.25, 0.5, 0.75, 1.0]`"
+   ],
+   "answer": 3,
+   "solution": [
+    "range(n + 1) gives i = 0 to 4, so there are n + 1 = 5 grid points."
+   ]
+  },
+  {
+   "id": "cp3t2q1",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The result of a calculation is π = 3.1399672. Which statement is correct?",
+   "options": [
+    "It is precise but not accurate",
+    "It is neither accurate nor precise",
+    "It is both accurate and precise",
+    "It is accurate but not precise"
+   ],
+   "answer": 0,
+   "solution": [
+    "It has many digits (precise), but it is wrong from the third decimal (not accurate)."
+   ]
+  },
+  {
+   "id": "cp3t2q2",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The Taylor series of sin x is stopped after three terms. Which error is made?",
+   "options": [
+    "Rounding error",
+    "Inherent error",
+    "Systematic error of the instrument",
+    "Truncation error"
+   ],
+   "answer": 3,
+   "solution": [
+    "An endless process is stopped. This error belongs to the method, not to the machine."
+   ]
+  },
+  {
+   "id": "cp3t2q3",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "Why does `0.1 + 0.2 == 0.3` give False in Python?",
+   "options": [
+    "The operator == compares only whole numbers",
+    "The sum is truncated to one digit",
+    "These decimal fractions cannot be stored exactly in binary form",
+    "Python adds from right to left"
+   ],
+   "answer": 2,
+   "solution": [
+    "A float has 53 binary digits. Compare floats with a tolerance instead."
+   ]
+  },
+  {
+   "id": "cp3t2q4",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "Estimate the percentage error of 22/7 as a value of π.",
+   "options": [
+    "4 %",
+    "0.04 %",
+    "0.4 %",
+    "0.13 %"
+   ],
+   "answer": 1,
+   "solution": [
+    "(3.142857 − 3.141593)/3.141593 = 0.000402 = 0.040 %."
+   ]
+  },
+  {
+   "id": "cp3t2q5",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "How many significant figures has the number 0.00340?",
+   "options": [
+    "5",
+    "6",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "Zeros in front only fix the decimal point. The last zero is significant: 3, 4, 0."
+   ]
+  },
+  {
+   "id": "cp3t2q6",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "cos 50° is calculated with 4 terms of the Taylor series. About how large is the error?",
+   "options": [
+    "6 × 10⁻⁴",
+    "8 × 10⁻⁶",
+    "8 × 10⁻¹⁰",
+    "8 × 10⁻³"
+   ],
+   "answer": 1,
+   "solution": [
+    "The error is smaller than the first term left out: x⁸/8! = 8.3 × 10⁻⁶ with x = 0.8727 rad."
+   ]
+  },
+  {
+   "id": "cp3t2q7",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "g = 4π²L/T² is found with an error of 0.1 % in L and 0.5 % in T. What is the largest percentage error in g?",
+   "options": [
+    "0.35 %",
+    "0.6 %",
+    "0.4 %",
+    "1.1 %"
+   ],
+   "answer": 3,
+   "solution": [
+    "The relative errors add, and T enters with the power 2: 0.1 + 2 × 0.5 = 1.1 %."
+   ]
+  },
+  {
+   "id": "cp3t2q8",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "Which calculation loses significant figures?",
+   "options": [
+    "√(x + 1) − √x for a very large x",
+    "1/x for a very large x",
+    "x² for a very large x",
+    "√(x + 1) + √x for a very large x"
+   ],
+   "answer": 0,
+   "solution": [
+    "Two nearly equal numbers are subtracted, and the leading digits cancel. Use 1/(√(x+1) + √x) instead."
+   ]
+  },
+  {
+   "id": "cp3t2q9",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The readings of a voltmeter have an error of 0.1 V. What is this error called when they are used in a program?",
+   "options": [
+    "Rounding error",
+    "Truncation error",
+    "Overflow",
+    "Inherent error"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is already present in the data before the calculation begins."
+   ]
+  },
+  {
+   "id": "cp3t2q10",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The lengths 2.50 ± 0.02 m and 1.20 ± 0.01 m are subtracted. What is the largest error of the difference?",
+   "options": [
+    "0.03 m",
+    "0.01 m",
+    "0.0002 m",
+    "0.02 m"
+   ],
+   "answer": 0,
+   "solution": [
+    "In a sum or a difference the absolute errors add."
+   ]
+  },
+  {
+   "id": "cp3t2q11",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The number 2.7182818 is rounded to four significant figures. What is the result?",
+   "options": [
+    "2.7183",
+    "2.718",
+    "2.719",
+    "2.72"
+   ],
+   "answer": 1,
+   "solution": [
+    "Four digits from the first non-zero digit: 2, 7, 1, 8. The next digit is 2, so nothing is added."
+   ]
+  },
+  {
+   "id": "cp3t3q1",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "The values of y are 2, 5, 10, 17. What is Δ²y₀?",
+   "options": [
+    "3",
+    "7",
+    "5",
+    "2"
+   ],
+   "answer": 3,
+   "solution": [
+    "First differences: 3, 5, 7. Second differences: 2, 2."
+   ]
+  },
+  {
+   "id": "cp3t3q2",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "What is the forward difference Δyᵢ?",
+   "options": [
+    "yᵢ₊₁ − yᵢ",
+    "yᵢ − yᵢ₋₁",
+    "(yᵢ₊₁ + yᵢ)/2",
+    "yᵢ₊₁ − yᵢ₋₁"
+   ],
+   "answer": 0,
+   "solution": [
+    "The next value minus the present one. yᵢ − yᵢ₋₁ is the backward difference."
+   ]
+  },
+  {
+   "id": "cp3t3q3",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "Which expression is equal to Δ³y₀?",
+   "options": [
+    "y₃ + 3y₂ + 3y₁ + y₀",
+    "y₃ − 3y₂ + 3y₁ − y₀",
+    "y₃ − 2y₂ + y₀",
+    "y₃ − y₂ + y₁ − y₀"
+   ],
+   "answer": 1,
+   "solution": [
+    "The binomial coefficients 1, 3, 3, 1 with alternating signs."
+   ]
+  },
+  {
+   "id": "cp3t3q4",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "A table has 6 equally spaced readings. How many third differences can be formed?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "6"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each column has one value less: 6, 5, 4, 3."
+   ]
+  },
+  {
+   "id": "cp3t3q5",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "y = 2x³ is tabulated with h = 1. What is the value of the third differences?",
+   "options": [
+    "2",
+    "12",
+    "6",
+    "48"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δⁿy = a n! hⁿ = 2 × 3! × 1 = 12."
+   ]
+  },
+  {
+   "id": "cp3t3q6",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "The distance of a body is 0, 1, 4, 9, 16 m at t = 0, 1, 2, 3, 4 s. What is its acceleration?",
+   "options": [
+    "2 m/s²",
+    "4 m/s²",
+    "It is not constant",
+    "1 m/s²"
+   ],
+   "answer": 0,
+   "solution": [
+    "The second differences are constant, Δ²s = ah² = 2 m, and h = 1 s."
+   ]
+  },
+  {
+   "id": "cp3t3q7",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "The second differences of a falling body, photographed every 0.05 s, are 2.45 cm. What is g?",
+   "options": [
+    "49 cm/s²",
+    "490 cm/s²",
+    "245 cm/s²",
+    "980 cm/s²"
+   ],
+   "answer": 3,
+   "solution": [
+    "Δ²s = gh², so g = 2.45/0.0025 = 980 cm/s²."
+   ]
+  },
+  {
+   "id": "cp3t3q8",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "What can be said about a table in which all second differences are zero?",
+   "options": [
+    "The points lie on a parabola",
+    "The readings are wrong",
+    "The points lie on a straight line",
+    "All y values are equal"
+   ],
+   "answer": 2,
+   "solution": [
+    "Constant first differences mean a polynomial of degree one."
+   ]
+  },
+  {
+   "id": "cp3t3q9",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "One reading in the table of a smooth function is wrong by e. How does the error appear in the second differences?",
+   "options": [
+    "e, −2e, e",
+    "e, e, e",
+    "2e only in one place",
+    "e, −e"
+   ],
+   "answer": 0,
+   "solution": [
+    "The error spreads with the binomial coefficients and alternating signs, so it can be located."
+   ]
+  },
+  {
+   "id": "cp3t3q10",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "What are the leading differences?",
+   "options": [
+    "The differences that are zero",
+    "y₀, Δy₀, Δ²y₀, … on the upper edge of the table",
+    "The largest differences in each column",
+    "The differences at the lower edge of the table"
+   ],
+   "answer": 1,
+   "solution": [
+    "Newton’s forward formula needs only these."
+   ]
+  },
+  {
+   "id": "cp3t3q11",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "What is the output of this program?\n```\ny = [1, 8, 27, 64]\nd = [y[i+1] - y[i] for i in range(3)]\nprint(d)\n```",
+   "options": [
+    "`[-7, -19, -37]`",
+    "`[12, 18]`",
+    "`[7, 19, 37]`",
+    "`[7, 26, 63]`"
+   ],
+   "answer": 2,
+   "solution": [
+    "Next value minus present value: 8 − 1, 27 − 8, 64 − 27."
+   ]
+  },
+  {
+   "id": "cp3t4q1",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "In Newton’s forward formula, what is p?",
+   "options": [
+    "x/h",
+    "(x − x₀)/h",
+    "(x₀ − x)/h",
+    "(xₙ − x)/h"
+   ],
+   "answer": 1,
+   "solution": [
+    "p measures the distance from the beginning of the table in steps of h."
+   ]
+  },
+  {
+   "id": "cp3t4q2",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Given (x, y) = (1, 1), (2, 4), (3, 9). Find y at x = 2.5 by Newton’s forward interpolation.",
+   "options": [
+    "6.5",
+    "5.5",
+    "7.0",
+    "6.25"
+   ],
+   "answer": 3,
+   "solution": [
+    "p = 1.5: 1 + 1.5(3) + 1.5(0.5)/2 × 2 = 6.25."
+   ]
+  },
+  {
+   "id": "cp3t4q3",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "y₀ = 10, Δy₀ = 4 and all higher differences are zero. What is y at p = 0.25?",
+   "options": [
+    "11",
+    "10.25",
+    "14",
+    "12"
+   ],
+   "answer": 0,
+   "solution": [
+    "y = y₀ + pΔy₀ = 10 + 0.25 × 4 = 11."
+   ]
+  },
+  {
+   "id": "cp3t4q4",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "What is the factor of Δ²y₀ in Newton’s forward formula?",
+   "options": [
+    "p²/2",
+    "p(p + 1)/2",
+    "p(p − 1)/2",
+    "p(p − 1)"
+   ],
+   "answer": 2,
+   "solution": [
+    "p(p − 1)/2!. With p(p + 1)/2 you would have the backward formula."
+   ]
+  },
+  {
+   "id": "cp3t4q5",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Five points are given. What is the highest degree of the interpolating polynomial?",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "Through n + 1 points there is one polynomial of degree n or less."
+   ]
+  },
+  {
+   "id": "cp3t4q6",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "For which values of x is Newton’s forward formula most useful?",
+   "options": [
+    "Only exactly in the middle",
+    "Near the end of the table",
+    "Near the beginning of the table",
+    "Far outside the table"
+   ],
+   "answer": 2,
+   "solution": [
+    "It uses the differences on the upper edge, and p is small there."
+   ]
+  },
+  {
+   "id": "cp3t4q7",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The height of a stone is 100, 95, 80 m at t = 0, 1, 2 s. Find the height at 0.5 s.",
+   "options": [
+    "100 m",
+    "98.75 m",
+    "96.25 m",
+    "97.5 m"
+   ],
+   "answer": 1,
+   "solution": [
+    "p = 0.5, Δy₀ = −5, Δ²y₀ = −10: 100 − 2.5 + 1.25 = 98.75 m."
+   ]
+  },
+  {
+   "id": "cp3t4q8",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "What does the term pΔy₀ mean?",
+   "options": [
+    "The rounding error",
+    "The value at the beginning of the table",
+    "The correction for the curvature",
+    "The change along the straight line through the first two points"
+   ],
+   "answer": 3,
+   "solution": [
+    "y₀ + pΔy₀ is linear interpolation. The term with Δ²y₀ corrects for the curvature."
+   ]
+  },
+  {
+   "id": "cp3t4q9",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "A new reading is added at the end of the table. What must be changed in Newton’s formula?",
+   "options": [
+    "Only y₀ changes",
+    "Only one new term is added",
+    "Nothing can be added",
+    "All terms must be calculated again"
+   ],
+   "answer": 1,
+   "solution": [
+    "The leading differences stay the same. The new point gives one more difference, and its term is zero at the old points."
+   ]
+  },
+  {
+   "id": "cp3t4q10",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "y = 5, 7, 9 at x = 0, 10, 20. What is y at x = 5?",
+   "options": [
+    "5.5",
+    "6.5",
+    "8",
+    "6"
+   ],
+   "answer": 3,
+   "solution": [
+    "p = 0.5, Δy₀ = 2, Δ²y₀ = 0, so y = 5 + 1 = 6."
+   ]
+  },
+  {
+   "id": "cp3t4q11",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "What is extrapolation?",
+   "options": [
+    "Fitting a straight line to all points",
+    "Finding the slope at a point of the table",
+    "Finding a value outside the range of the table",
+    "Finding a value between two points of the table"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is risky, because the polynomial may run away from the real curve outside the table."
+   ]
+  },
+  {
+   "id": "cp3t5q1",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\np = 0.5\ny0, d1, d2 = 100, -5, -10\nprint(y0 + p*d1 + p*(p-1)/2*d2)\n```",
+   "options": [
+    "`98.75`",
+    "`101.25`",
+    "`96.25`",
+    "`97.5`"
+   ],
+   "answer": 0,
+   "solution": [
+    "100 − 2.5 + (0.5)(−0.5)/2 × (−10) = 97.5 + 1.25."
+   ]
+  },
+  {
+   "id": "cp3t5q2",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nrow = [1, 4, 9, 16]\nwhile len(row) > 1:\n    row = [row[i+1] - row[i] for i in range(len(row) - 1)]\n    print(row)\n```",
+   "options": [
+    "```[1, 4, 9, 16]\n[3, 5, 7]\n[2, 2]```",
+    "```[3, 5, 7]\n[2, 2]\n[0]```",
+    "`[3, 5, 7]`",
+    "```[3, 5, 7]\n[2, 2]```"
+   ],
+   "answer": 1,
+   "solution": [
+    "The loop goes on until one value is left."
+   ]
+  },
+  {
+   "id": "cp3t5q3",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "Which line calculates the next term factor p(p−1)…/k! from the last one in a loop with k = 0, 1, 2, …?",
+   "options": [
+    "`term = term + (p - k)`",
+    "`term = p * (k - 1) / k`",
+    "`term = term * (p - k) / (k + 1)`",
+    "`term = term * (p + k) / k`"
+   ],
+   "answer": 2,
+   "solution": [
+    "From order k to order k + 1 a factor (p − k) is added above and (k + 1) below."
+   ]
+  },
+  {
+   "id": "cp3t5q4",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "The table of a program has the x values 1, 2, 4, 5. Why can Newton’s forward formula not be used?",
+   "options": [
+    "The x values must begin with zero",
+    "The number of points must be odd",
+    "There are too few points",
+    "The x values are not equally spaced"
+   ],
+   "answer": 3,
+   "solution": [
+    "The formula needs a constant step h. Use Lagrange’s formula for unequal steps."
+   ]
+  },
+  {
+   "id": "cp3t5q5",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "Volume 1, 2, 3, 4, 5 L; pressure 10, 5.2, 3.6, 2.9, 2.4 atm. What does the forward formula with all differences give at 1.5 L?",
+   "options": [
+    "7.60 atm",
+    "7.50 atm",
+    "6.67 atm",
+    "6.99 atm"
+   ],
+   "answer": 3,
+   "solution": [
+    "Differences: −4.8, 3.2, −2.3, 1.6. P = 10 − 2.4 − 0.4 − 0.1438 − 0.0625 = 6.99 atm."
+   ]
+  },
+  {
+   "id": "cp3t5q6",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "How can a program test a function for interpolation?",
+   "options": [
+    "Use a table made from a known polynomial and compare",
+    "Print more decimals",
+    "Run the program twice with the same data",
+    "Use only one point"
+   ],
+   "answer": 0,
+   "solution": [
+    "For a table of x² the result must be exact, apart from rounding."
+   ]
+  },
+  {
+   "id": "cp3t5q7",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nimport numpy as np\nprint(np.interp(1.5, [1, 2, 3], [10, 20, 40]))\n```",
+   "options": [
+    "`16.25`",
+    "`14.375`",
+    "`15.0`",
+    "`20.0`"
+   ],
+   "answer": 2,
+   "solution": [
+    "np.interp joins the points by straight lines. It does not use the curvature."
+   ]
+  },
+  {
+   "id": "cp3t5q8",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "The heights 100, 95, 80, 55, 20 m belong to t = 0 to 4 s. What is the interpolated height at 1.7 s?",
+   "options": [
+    "87.5 m",
+    "85.55 m",
+    "84.5 m",
+    "83.0 m"
+   ],
+   "answer": 1,
+   "solution": [
+    "The table follows 100 − 5t² exactly: 100 − 5 × 2.89 = 85.55 m. A straight line would give 84.5 m."
+   ]
+  },
+  {
+   "id": "cp3t5q9",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "In a list `y` with n values, for which i does `y[i + 1] - y[i]` exist?",
+   "options": [
+    "i = 0 to n",
+    "i = 0 to n − 1",
+    "i = 1 to n",
+    "i = 0 to n − 2"
+   ],
+   "answer": 3,
+   "solution": [
+    "The last index is n − 1, so i + 1 ≤ n − 1. In Python this is `range(n - 1)`."
+   ]
+  },
+  {
+   "id": "cp3t5q10",
+   "unit": "Unit 12",
+   "topic": 5,
+   "question": "An interpolating polynomial of degree 12 through measured points swings strongly between them. What is the best remedy?",
+   "options": [
+    "Use a polynomial of degree 20",
+    "Add wrong readings",
+    "Use a low degree with the nearest points, or fit a curve",
+    "Use more decimals"
+   ],
+   "answer": 2,
+   "solution": [
+    "High degrees also follow the errors of the readings."
+   ]
+  },
+  {
+   "id": "cp3t6q1",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "What does the method of least squares make as small as possible?",
+   "options": [
+    "The sum of the distances",
+    "The number of points off the line",
+    "The largest distance",
+    "The sum of the squares of the vertical distances of the points from the line"
+   ],
+   "answer": 3,
+   "solution": [
+    "S = Σ(yᵢ − a₀ − a₁xᵢ)² is a minimum."
+   ]
+  },
+  {
+   "id": "cp3t6q2",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "Fit y = ax + b to (1, 2), (2, 3), (3, 5). What is a?",
+   "options": [
+    "2.0",
+    "1.67",
+    "1.5",
+    "1.0"
+   ],
+   "answer": 2,
+   "solution": [
+    "a = (3 × 23 − 6 × 10)/(3 × 14 − 36) = 9/6 = 1.5."
+   ]
+  },
+  {
+   "id": "cp3t6q3",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "Fit y = ax + b to (1, 2), (2, 3), (3, 5). What is b?",
+   "options": [
+    "1.0",
+    "0.333",
+    "0.5",
+    "−0.333"
+   ],
+   "answer": 1,
+   "solution": [
+    "b = (Σy − aΣx)/n = (10 − 9)/3 = 1/3."
+   ]
+  },
+  {
+   "id": "cp3t6q4",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "Through which point does the line of least squares always pass?",
+   "options": [
+    "The point of the mean values of x and y",
+    "The point with the largest y",
+    "The first point",
+    "The origin"
+   ],
+   "answer": 0,
+   "solution": [
+    "From the first normal equation: ȳ = a₀ + a₁x̄."
+   ]
+  },
+  {
+   "id": "cp3t6q5",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "Why are the distances squared?",
+   "options": [
+    "The unit must be m²",
+    "The line must be a parabola",
+    "Positive and negative distances cannot cancel",
+    "Squares are easier to print"
+   ],
+   "answer": 2,
+   "solution": [
+    "The sum of the distances themselves is zero for many bad lines. Squares also give smooth conditions for the minimum."
+   ]
+  },
+  {
+   "id": "cp3t6q6",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "How many points are needed at least to fit a straight line with an estimate of the scatter?",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "10"
+   ],
+   "answer": 1,
+   "solution": [
+    "Through two points the line is exact and nothing is left over. The third point shows the scatter."
+   ]
+  },
+  {
+   "id": "cp3t6q7",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "Which are the normal equations for y = a₀ + a₁x with m points?",
+   "options": [
+    "ma₀ = Σy and a₁Σx = Σxy",
+    "a₀ + a₁ = Σy and a₀ − a₁ = Σx",
+    "a₀Σx = Σy and a₁Σy = Σxy",
+    "ma₀ + a₁Σx = Σy and a₀Σx + a₁Σx² = Σxy"
+   ],
+   "answer": 3,
+   "solution": [
+    "They follow from ∂S/∂a₀ = 0 and ∂S/∂a₁ = 0."
+   ]
+  },
+  {
+   "id": "cp3t6q8",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "For five points Σx = 15, Σy = 30, Σx² = 55, Σxy = 110. What is the slope?",
+   "options": [
+    "2",
+    "3",
+    "1",
+    "0.5"
+   ],
+   "answer": 0,
+   "solution": [
+    "(5 × 110 − 15 × 30)/(5 × 55 − 225) = 100/50 = 2."
+   ]
+  },
+  {
+   "id": "cp3t6q9",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "The length of a spring is plotted against the load mass. The slope is a₁. What is the spring constant?",
+   "options": [
+    "g a₁",
+    "g/a₁",
+    "a₁/g",
+    "a₁"
+   ],
+   "answer": 1,
+   "solution": [
+    "l = l₀ + mg/k, so the slope is g/k."
+   ]
+  },
+  {
+   "id": "cp3t6q10",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "What is a residual?",
+   "options": [
+    "The error of the instrument",
+    "The slope divided by the intercept",
+    "The reading minus the value of the fitted line",
+    "The reading minus the mean"
+   ],
+   "answer": 2,
+   "solution": [
+    "eᵢ = yᵢ − (a₀ + a₁xᵢ). A pattern in the residuals shows that the law is not linear."
+   ]
+  },
+  {
+   "id": "cp3t6q11",
+   "unit": "Unit 13",
+   "topic": 6,
+   "question": "All points are shifted upwards by 2 units in y. What changes in the fitted line?",
+   "options": [
+    "Only the slope",
+    "Slope and intercept",
+    "Nothing",
+    "Only the intercept, by 2"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every y and the mean increase by 2, and the slope depends only on differences."
+   ]
+  },
+  {
+   "id": "cp3t7q1",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "How is the law V = V₀e^(−t/RC) made linear?",
+   "options": [
+    "Plot V against ln t",
+    "Plot 1/V against t",
+    "Plot ln V against t",
+    "Plot ln V against ln t"
+   ],
+   "answer": 2,
+   "solution": [
+    "ln V = ln V₀ − t/RC. The slope is −1/RC."
+   ]
+  },
+  {
+   "id": "cp3t7q2",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "ln y is plotted against ln x and gives a straight line of slope 3/2. What is the law?",
+   "options": [
+    "y = ax^(3/2)",
+    "y = ae^(3x/2)",
+    "y = a + 3x/2",
+    "y = (3/2) ln x"
+   ],
+   "answer": 0,
+   "solution": [
+    "ln y = ln a + b ln x. The slope is the power."
+   ]
+  },
+  {
+   "id": "cp3t7q3",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "ln V against t gives a line of slope −0.05 per second. What is the time constant?",
+   "options": [
+    "0.05 s",
+    "5 s",
+    "50 s",
+    "20 s"
+   ],
+   "answer": 3,
+   "solution": [
+    "−1/RC = −0.05, so RC = 20 s."
+   ]
+  },
+  {
+   "id": "cp3t7q4",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "The line ln y = 2.303 + 0.5x is found. What is y at x = 0?",
+   "options": [
+    "1",
+    "10",
+    "0.5",
+    "2.303"
+   ],
+   "answer": 1,
+   "solution": [
+    "y = e^2.303 = 10."
+   ]
+  },
+  {
+   "id": "cp3t7q5",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "For Boyle’s law pV = C, which plot gives a straight line through the origin?",
+   "options": [
+    "ln p against V",
+    "p against V",
+    "p against V²",
+    "p against 1/V"
+   ],
+   "answer": 3,
+   "solution": [
+    "p = C × (1/V). The slope is C."
+   ]
+  },
+  {
+   "id": "cp3t7q6",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "T = 2π√(L/g). What is plotted to get g from the slope of a line without logarithms?",
+   "options": [
+    "T against L²",
+    "T² against L",
+    "1/T against L",
+    "T against L"
+   ],
+   "answer": 1,
+   "solution": [
+    "T² = (4π²/g)L, so g = 4π²/slope."
+   ]
+  },
+  {
+   "id": "cp3t7q7",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "T² against L gives a slope of 4.03 s²/m. What is g?",
+   "options": [
+    "9.80 m/s²",
+    "9.68 m/s²",
+    "2.43 m/s²",
+    "39.5 m/s²"
+   ],
+   "answer": 0,
+   "solution": [
+    "g = 4π²/4.03 = 9.80 m/s²."
+   ]
+  },
+  {
+   "id": "cp3t7q8",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "A planet table of ln T against ln a gives the slope 1.50. Which law is this?",
+   "options": [
+    "Hooke’s law",
+    "Kepler’s second law",
+    "Kepler’s third law",
+    "Newton’s law of cooling"
+   ],
+   "answer": 2,
+   "solution": [
+    "T² ∝ a³ means T ∝ a^(3/2)."
+   ]
+  },
+  {
+   "id": "cp3t7q9",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "Why do the fitted constants change a little when ln y is fitted instead of y?",
+   "options": [
+    "The law is wrong",
+    "The logarithm gives the small values more weight",
+    "The logarithm removes all errors",
+    "The normal equations do not hold for logarithms"
+   ],
+   "answer": 1,
+   "solution": [
+    "An error Δy becomes Δy/y in ln y. Small values of y with the same error scatter more."
+   ]
+  },
+  {
+   "id": "cp3t7q10",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "The lens formula 1/v + 1/u = 1/f (magnitudes). Which plot is a straight line?",
+   "options": [
+    "ln v against u",
+    "v against u",
+    "1/v against 1/u",
+    "v against 1/u"
+   ],
+   "answer": 2,
+   "solution": [
+    "1/v = 1/f − 1/u. The slope is −1 and the intercept 1/f."
+   ]
+  },
+  {
+   "id": "cp3t7q11",
+   "unit": "Unit 13",
+   "topic": 7,
+   "question": "Activity falls from 800 to 100 counts per second in 30 s. What is the slope of ln A against t?",
+   "options": [
+    "−0.0693 per s",
+    "−0.0231 per s",
+    "−23.3 per s",
+    "−0.125 per s"
+   ],
+   "answer": 0,
+   "solution": [
+    "ln(100/800)/30 = −2.079/30 = −0.0693 per s, a half-life of 10 s."
+   ]
+  },
+  {
+   "id": "cp3t8q1",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\nimport numpy as np\na, b = np.polyfit([0, 1, 2], [1, 3, 5], 1)\nprint(round(a, 3), round(b, 3))\n```",
+   "options": [
+    "`1.0 2.0`",
+    "`0.5 1.0`",
+    "`2.0 1.0`",
+    "`2.0 3.0`"
+   ],
+   "answer": 2,
+   "solution": [
+    "polyfit gives the highest power first: the slope, then the intercept."
+   ]
+  },
+  {
+   "id": "cp3t8q2",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "What does `np.polyfit(x, y, 1)` return?",
+   "options": [
+    "Intercept and slope, in this order",
+    "The fitted y values",
+    "Only the slope",
+    "Slope and intercept, in this order"
+   ],
+   "answer": 3,
+   "solution": [
+    "Coefficients come from the highest power down."
+   ]
+  },
+  {
+   "id": "cp3t8q3",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "The capacitor data t, V are NumPy arrays. Which call fits V = V₀e^(−t/RC)?",
+   "options": [
+    "`np.polyfit(t, np.log(V), 1)`",
+    "`np.polyfit(np.exp(t), V, 1)`",
+    "`np.polyfit(t, V, 2)`",
+    "`np.polyfit(np.log(t), V, 1)`"
+   ],
+   "answer": 0,
+   "solution": [
+    "ln V is linear in t. `np.log` is the natural logarithm."
+   ]
+  },
+  {
+   "id": "cp3t8q4",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "After fitting `s, c = np.polyfit(t, np.log(V), 1)`, how is V₀ found?",
+   "options": [
+    "`c`",
+    "`np.exp(c)`",
+    "`-1/c`",
+    "`np.log(c)`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The intercept is ln V₀."
+   ]
+  },
+  {
+   "id": "cp3t8q5",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "Voltages 2, 4, 6, 8, 10 V, currents 1.0, 2.1, 3.0, 4.1, 5.2 A. What current does the fitted line give at 7 V?",
+   "options": [
+    "3.64 A",
+    "3.50 A",
+    "3.60 A",
+    "3.55 A"
+   ],
+   "answer": 2,
+   "solution": [
+    "The line is I = −0.04 + 0.52V, so I(7) = 3.60 A."
+   ]
+  },
+  {
+   "id": "cp3t8q6",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "What is the output of this program?\n```\nx = [1, 2, 3]\ny = [2, 4, 6]\nprint(sum(a*b for a, b in zip(x, y)))\n```",
+   "options": [
+    "`36`",
+    "`28`",
+    "`12`",
+    "`72`"
+   ],
+   "answer": 1,
+   "solution": [
+    "1×2 + 2×4 + 3×6 = 28. This is Σxy in the normal equations."
+   ]
+  },
+  {
+   "id": "cp3t8q7",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "How should the readings and the fitted line be drawn in one graph?",
+   "options": [
+    "Readings as separate points, the fit as a line",
+    "Both as thick lines",
+    "Only the fit",
+    "Readings joined by a line, the fit as points"
+   ],
+   "answer": 0,
+   "solution": [
+    "The points show the scatter. The line shows the law."
+   ]
+  },
+  {
+   "id": "cp3t8q8",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "The residuals of a straight line fit are −, −, +, +, +, −, −. What does this show?",
+   "options": [
+    "The slope is zero",
+    "The readings are random",
+    "The fit is perfect",
+    "The law is not linear"
+   ],
+   "answer": 3,
+   "solution": [
+    "A pattern in the residuals means that the curve is bent."
+   ]
+  },
+  {
+   "id": "cp3t8q9",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "A fit of period against length gives T = 2.008 L^0.499. What is g?",
+   "options": [
+    "19.7 m/s²",
+    "2.01 m/s²",
+    "9.81 m/s²",
+    "9.79 m/s²"
+   ],
+   "answer": 3,
+   "solution": [
+    "a = 2π/√g, so g = (2π/2.008)² = 9.79 m/s²."
+   ]
+  },
+  {
+   "id": "cp3t8q10",
+   "unit": "Unit 14",
+   "topic": 8,
+   "question": "What does R² = 0.999 tell about a fit?",
+   "options": [
+    "Almost all of the variation of y is described by the line",
+    "The slope is 0.999",
+    "0.1 % of the readings are wrong",
+    "The law is proved"
+   ],
+   "answer": 0,
+   "solution": [
+    "R² near 1 is necessary, but look at the residuals too."
+   ]
+  },
+  {
+   "id": "cp3t9q1",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "Which formula is the central difference for the first derivative?",
+   "options": [
+    "[f(x + h) − 2f(x) + f(x − h)]/h²",
+    "[f(x + h) − f(x − h)]/2h",
+    "[f(x) − f(x − h)]/h",
+    "[f(x + h) − f(x)]/h"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is symmetric about x, so the first error term cancels."
+   ]
+  },
+  {
+   "id": "cp3t9q2",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "How does the error of the forward difference depend on h?",
+   "options": [
+    "It does not depend on h",
+    "Proportional to h²",
+    "Proportional to h",
+    "Proportional to h³"
+   ],
+   "answer": 2,
+   "solution": [
+    "From the Taylor series the error is (h/2)f″."
+   ]
+  },
+  {
+   "id": "cp3t9q3",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "How does the error of the central difference depend on h?",
+   "options": [
+    "Proportional to h²",
+    "Proportional to √h",
+    "Proportional to h",
+    "Proportional to h⁴"
+   ],
+   "answer": 0,
+   "solution": [
+    "The error is (h²/6)f‴. Half the step gives a quarter of the error."
+   ]
+  },
+  {
+   "id": "cp3t9q4",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "The heights of a stone are 95, 80, 55 m at t = 1, 2, 3 s. What is the velocity at 2 s by the central difference?",
+   "options": [
+    "−15 m/s",
+    "−40 m/s",
+    "−25 m/s",
+    "−20 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "(55 − 95)/2 = −20 m/s."
+   ]
+  },
+  {
+   "id": "cp3t9q5",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "The heights of a stone are 95, 80, 55 m at t = 1, 2, 3 s. What is the acceleration at 2 s?",
+   "options": [
+    "−10 m/s²",
+    "−20 m/s²",
+    "−5 m/s²",
+    "−9.8 m/s²"
+   ],
+   "answer": 0,
+   "solution": [
+    "(55 − 160 + 95)/1² = −10 m/s²."
+   ]
+  },
+  {
+   "id": "cp3t9q6",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "f(x) = x², x = 3, h = 0.1. What does the forward difference give for f′?",
+   "options": [
+    "6.0",
+    "6.01",
+    "5.9",
+    "6.1"
+   ],
+   "answer": 3,
+   "solution": [
+    "(3.1² − 3²)/0.1 = 0.61/0.1 = 6.1. The error h f″/2 is 0.1."
+   ]
+  },
+  {
+   "id": "cp3t9q7",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "Why is a very small h, such as 10⁻¹⁵, a bad choice?",
+   "options": [
+    "The formula is only correct for h > 1",
+    "The truncation error becomes large",
+    "Rounding errors become large in the difference of nearly equal numbers",
+    "The program needs too much time"
+   ],
+   "answer": 2,
+   "solution": [
+    "The rounding error is about ε/h. It grows when h becomes smaller."
+   ]
+  },
+  {
+   "id": "cp3t9q8",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "Which is the three-point formula for the second derivative?",
+   "options": [
+    "[f(x + h) − f(x − h)]/2h",
+    "[f(x + h) − 2f(x) + f(x − h)]/h²",
+    "[f(x + h) − 2f(x) + f(x − h)]/2h",
+    "[f(x + h) + 2f(x) + f(x − h)]/h²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Add the two Taylor series for f(x + h) and f(x − h)."
+   ]
+  },
+  {
+   "id": "cp3t9q9",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "For which function is the central difference exact for every h?",
+   "options": [
+    "sin x",
+    "x³",
+    "x²",
+    "eˣ"
+   ],
+   "answer": 2,
+   "solution": [
+    "The error is (h²/6)f‴, and f‴ = 0 for x²."
+   ]
+  },
+  {
+   "id": "cp3t9q10",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "At the first point of a table, which formula can be used for the slope?",
+   "options": [
+    "Backward difference",
+    "None",
+    "Central difference",
+    "Forward difference"
+   ],
+   "answer": 3,
+   "solution": [
+    "There is no value to the left of the first point."
+   ]
+  },
+  {
+   "id": "cp3t9q11",
+   "unit": "Unit 15",
+   "topic": 9,
+   "question": "f(x) = sin x near x = 0 with h = 0.1. What is the central difference at x = 0?",
+   "options": [
+    "0.95000",
+    "0.99833",
+    "1.00167",
+    "1.00000"
+   ],
+   "answer": 1,
+   "solution": [
+    "sin(0.1)/0.1 = 0.99833. The exact slope is 1."
+   ]
+  },
+  {
+   "id": "cp3t10q1",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "Use the trapezoidal rule with 4 intervals to find ∫₀¹ eˣ dx.",
+   "options": [
+    "1.7183",
+    "1.8591",
+    "1.7539",
+    "1.7272"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.125 × [1 + 2(1.2840 + 1.6487 + 2.1170) + 2.7183] = 1.7272. The exact value is 1.7183."
+   ]
+  },
+  {
+   "id": "cp3t10q2",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "What replaces the curve between two neighbouring points in the trapezoidal rule?",
+   "options": [
+    "A straight line",
+    "A parabola",
+    "A cubic curve",
+    "A horizontal line"
+   ],
+   "answer": 0,
+   "solution": [
+    "The area of each strip is then a trapezium, h(y₀ + y₁)/2."
+   ]
+  },
+  {
+   "id": "cp3t10q3",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "What is the factor of the inner ordinates inside the bracket of h/2 [ … ]?",
+   "options": [
+    "1/2",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each inner ordinate belongs to two strips."
+   ]
+  },
+  {
+   "id": "cp3t10q4",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "The number of strips of the trapezoidal rule is doubled. What happens to the error?",
+   "options": [
+    "It falls to about 1/16",
+    "It stays the same",
+    "It falls to about 1/4",
+    "It falls to about 1/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "The error is −(b − a)h²f″/12, so it is proportional to h²."
+   ]
+  },
+  {
+   "id": "cp3t10q5",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "A force grows from 0 to 6 N in the steps 0, 2, 4, 6 N at x = 0, 0.1, 0.2, 0.3 m. How large is the work?",
+   "options": [
+    "1.2 J",
+    "0.6 J",
+    "0.9 J",
+    "1.8 J"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.1/2 × [0 + 2(2 + 4) + 6] = 0.9 J."
+   ]
+  },
+  {
+   "id": "cp3t10q6",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "For which curves does the trapezoidal rule give too large an area?",
+   "options": [
+    "Curves that bend upwards (f″ > 0)",
+    "Curves that bend downwards (f″ < 0)",
+    "Straight lines",
+    "All curves"
+   ],
+   "answer": 0,
+   "solution": [
+    "Then the chords lie above the curve."
+   ]
+  },
+  {
+   "id": "cp3t10q7",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "The table x = 0, 0.2, …, 1.0 has y = 2.00, 2.04, 2.16, 2.36, 2.64, 3.00. What is the area?",
+   "options": [
+    "1.84",
+    "2.34",
+    "2.33",
+    "2.84"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.1 × [2 + 3 + 2(2.04 + 2.16 + 2.36 + 2.64)] = 2.34. The function x² + 2 would give 2.333 exactly."
+   ]
+  },
+  {
+   "id": "cp3t10q8",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "For which function is the trapezoidal rule exact?",
+   "options": [
+    "f(x) = eˣ",
+    "f(x) = x²",
+    "f(x) = x³",
+    "f(x) = 3x + 2"
+   ],
+   "answer": 3,
+   "solution": [
+    "The error contains f″, which is zero for a straight line."
+   ]
+  },
+  {
+   "id": "cp3t10q9",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "The speed of a car is 0, 4, 8, 10 m/s at t = 0, 2, 4, 6 s. What distance does it cover?",
+   "options": [
+    "44 m",
+    "22 m",
+    "24 m",
+    "34 m"
+   ],
+   "answer": 3,
+   "solution": [
+    "2/2 × [0 + 2(4 + 8) + 10] = 34 m."
+   ]
+  },
+  {
+   "id": "cp3t10q10",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "Which condition must the number of strips satisfy for the trapezoidal rule?",
+   "options": [
+    "None, it may be any whole number",
+    "It must be odd",
+    "It must be a multiple of 3",
+    "It must be even"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only Simpson’s 1/3 rule needs an even number."
+   ]
+  },
+  {
+   "id": "cp3t10q11",
+   "unit": "Unit 15",
+   "topic": 10,
+   "question": "What is the output of this program?\n```\ny = [1, 2, 3, 4]\nh = 1\nprint(h/2 * (y[0] + 2*sum(y[1:-1]) + y[-1]))\n```",
+   "options": [
+    "`10.0`",
+    "`5.0`",
+    "`7.5`",
+    "`9.0`"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.5 × [1 + 2(2 + 3) + 4] = 7.5."
+   ]
+  },
+  {
+   "id": "cp3t11q1",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "What replaces the curve in Simpson’s 1/3 rule?",
+   "options": [
+    "A straight line through two points",
+    "A cubic through four points",
+    "A circle through three points",
+    "A parabola through three neighbouring points"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each parabola covers two strips."
+   ]
+  },
+  {
+   "id": "cp3t11q2",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "Why must the number of strips be even in Simpson’s 1/3 rule?",
+   "options": [
+    "The function must be even",
+    "Each parabola covers two strips",
+    "An odd number gives a negative area",
+    "The factor 1/3 needs it"
+   ],
+   "answer": 1,
+   "solution": [
+    "With an odd number one strip remains without a parabola. Use the trapezoidal rule or the 3/8 rule for it."
+   ]
+  },
+  {
+   "id": "cp3t11q3",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "What is the correct pattern of the factors for n = 6?",
+   "options": [
+    "1, 4, 2, 4, 2, 4, 1",
+    "1, 4, 4, 2, 4, 4, 1",
+    "1, 2, 4, 2, 4, 2, 1",
+    "1, 2, 2, 2, 2, 2, 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "Odd index 4, even inner index 2, ends 1, and h/3 in front."
+   ]
+  },
+  {
+   "id": "cp3t11q4",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "Use Simpson’s rule with n = 2 to find ∫₀² x³ dx.",
+   "options": [
+    "5",
+    "4.5",
+    "4",
+    "3.75"
+   ],
+   "answer": 2,
+   "solution": [
+    "h = 1: (1/3)(0 + 4 × 1 + 8) = 4. Simpson’s rule is exact for polynomials up to degree 3."
+   ]
+  },
+  {
+   "id": "cp3t11q5",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "How does the total error of Simpson’s rule depend on h?",
+   "options": [
+    "∝ h",
+    "∝ h³",
+    "∝ h²",
+    "∝ h⁴"
+   ],
+   "answer": 3,
+   "solution": [
+    "The error is −(b − a)h⁴f⁗/180. Half the step gives 1/16 of the error."
+   ]
+  },
+  {
+   "id": "cp3t11q6",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "Use Simpson’s rule with n = 2 for ∫₀^π sin x dx.",
+   "options": [
+    "2.000",
+    "2.356",
+    "2.094",
+    "1.571"
+   ],
+   "answer": 2,
+   "solution": [
+    "(π/6)(0 + 4 × 1 + 0) = 2.094. The exact value is 2."
+   ]
+  },
+  {
+   "id": "cp3t11q7",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "Temperatures 25, 40, 60, 75, 90 °C were read every 5 min. What is the average by Simpson’s rule?",
+   "options": [
+    "58.13 °C",
+    "57.92 °C",
+    "58.00 °C",
+    "60.00 °C"
+   ],
+   "answer": 1,
+   "solution": [
+    "(5/3)(25 + 460 + 120 + 90) = 1158.33 °C min, divided by 20 min."
+   ]
+  },
+  {
+   "id": "cp3t11q8",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "The factor 4 is used for the middle ordinate. For equal ordinates y, what must h/3 (y + 4y + y) be?",
+   "options": [
+    "2hy",
+    "3hy",
+    "hy",
+    "6hy"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is the area of a rectangle with the width 2h. This is a quick test of the formula."
+   ]
+  },
+  {
+   "id": "cp3t11q9",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "The trapezoidal rule and Simpson’s rule are used with the same n = 10 for a smooth curve. Which statement is right?",
+   "options": [
+    "Both give the same value",
+    "Simpson’s rule is usually much more accurate for the same number of function values",
+    "Simpson’s rule needs twice as many function values",
+    "The trapezoidal rule is always better"
+   ],
+   "answer": 1,
+   "solution": [
+    "Both use the same 11 ordinates, only with other factors."
+   ]
+  },
+  {
+   "id": "cp3t11q10",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "∫₁² dx/x by Simpson’s rule with n = 2 is",
+   "options": [
+    "0.6931",
+    "0.6667",
+    "0.7083",
+    "0.6944"
+   ],
+   "answer": 3,
+   "solution": [
+    "h = 0.5: (1/6)(1 + 4/1.5 + 1/2) = 0.6944. The exact value is ln 2 = 0.6931."
+   ]
+  },
+  {
+   "id": "cp3t11q11",
+   "unit": "Unit 15",
+   "topic": 11,
+   "question": "Seven equally spaced ordinates are given. Can Simpson’s 1/3 rule be used?",
+   "options": [
+    "Yes, there are 6 strips",
+    "No, 7 is odd",
+    "Only for polynomials",
+    "No, it needs 8 ordinates"
+   ],
+   "answer": 0,
+   "solution": [
+    "The number of strips must be even, so the number of ordinates is odd."
+   ]
+  },
+  {
+   "id": "cp3t12q1",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "What must be true of a and b at the beginning of the bisection method?",
+   "options": [
+    "f(a) = f(b)",
+    "f′(a) = 0",
+    "f(a) and f(b) have opposite signs",
+    "a and b are both positive"
+   ],
+   "answer": 2,
+   "solution": [
+    "A continuous function then has at least one root between them."
+   ]
+  },
+  {
+   "id": "cp3t12q2",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "The bisection method begins with an interval of length 1. About how many steps give an interval below 0.001?",
+   "options": [
+    "100",
+    "1000",
+    "3",
+    "10"
+   ],
+   "answer": 3,
+   "solution": [
+    "2⁻¹⁰ = 1/1024 < 0.001."
+   ]
+  },
+  {
+   "id": "cp3t12q3",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "f(x) = x³ − x − 1 in [1, 2]. What is the third midpoint?",
+   "options": [
+    "1.3125",
+    "1.375",
+    "1.25",
+    "1.5"
+   ],
+   "answer": 1,
+   "solution": [
+    "1.5 (f > 0), then 1.25 (f < 0), then 1.375."
+   ]
+  },
+  {
+   "id": "cp3t12q4",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "After each step of the bisection method, the largest possible error",
+   "options": [
+    "is halved",
+    "stays the same",
+    "is squared",
+    "becomes ten times smaller"
+   ],
+   "answer": 0,
+   "solution": [
+    "The interval becomes half as long: (b − a)/2ⁿ. This is linear convergence."
+   ]
+  },
+  {
+   "id": "cp3t12q5",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "What is the great advantage of the bisection method?",
+   "options": [
+    "It always converges if the signs differ at the beginning",
+    "It finds all roots at once",
+    "It is the fastest method",
+    "It needs the derivative"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is slow but safe."
+   ]
+  },
+  {
+   "id": "cp3t12q6",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "Why does the bisection method fail for f(x) = (x − 1)² ?",
+   "options": [
+    "f has no root",
+    "The root is not a whole number",
+    "The derivative is not known",
+    "f does not change its sign at the root"
+   ],
+   "answer": 3,
+   "solution": [
+    "The curve only touches the axis, so no interval with opposite signs exists."
+   ]
+  },
+  {
+   "id": "cp3t12q7",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "√2 is found as the root of x² − 2 in [1, 2]. What is the interval after two steps?",
+   "options": [
+    "[1.5, 2]",
+    "[1.25, 1.375]",
+    "[1.25, 1.5]",
+    "[1, 1.5]"
+   ],
+   "answer": 2,
+   "solution": [
+    "Midpoint 1.5: f > 0, so [1, 1.5]. Midpoint 1.25: f < 0, so [1.25, 1.5]."
+   ]
+  },
+  {
+   "id": "cp3t12q8",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "In the program, when is `b = m` the right step?",
+   "options": [
+    "If f(m) > f(a)",
+    "If f(a)·f(m) < 0",
+    "If f(a)·f(m) > 0",
+    "Always"
+   ],
+   "answer": 1,
+   "solution": [
+    "Then the root lies between a and m."
+   ]
+  },
+  {
+   "id": "cp3t12q9",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "How many steps reduce the interval [0, 8] to a length of 0.125?",
+   "options": [
+    "6",
+    "3",
+    "64",
+    "8"
+   ],
+   "answer": 0,
+   "solution": [
+    "8/2ⁿ = 1/8 gives 2ⁿ = 64, n = 6."
+   ]
+  },
+  {
+   "id": "cp3t12q10",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "Which condition is a good one for stopping?",
+   "options": [
+    "After two steps",
+    "a is greater than b",
+    "b − a is smaller than the accuracy that is wanted",
+    "f(m) is exactly zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "With floats f(m) is hardly ever exactly zero."
+   ]
+  },
+  {
+   "id": "cp3t12q11",
+   "unit": "Unit 16",
+   "topic": 12,
+   "question": "What is the output of this program?\n```\nf = lambda x: x*x - 9\na, b = 0, 8\nfor i in range(3):\n    m = (a + b) / 2\n    if f(a) * f(m) < 0:\n        b = m\n    else:\n        a = m\nprint(a, b)\n```",
+   "options": [
+    "`3.0 3.5`",
+    "`0 4.0`",
+    "`2.0 4.0`",
+    "`3.0 4.0`"
+   ],
+   "answer": 3,
+   "solution": [
+    "m = 4: b = 4. m = 2: a = 2. m = 3: f = 0, the product is not negative, so a = 3."
+   ]
+  },
+  {
+   "id": "cp3t13q1",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "Which is the Newton-Raphson formula?",
+   "options": [
+    "x₁ = x₀ − f′(x₀)/f(x₀)",
+    "x₁ = x₀ − f(x₀)/f′(x₀)",
+    "x₁ = (x₀ + f(x₀))/2",
+    "x₁ = x₀ + f(x₀)/f′(x₀)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The tangent at x₀ cuts the axis at x₁."
+   ]
+  },
+  {
+   "id": "cp3t13q2",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "Find √7 by the Newton-Raphson method, beginning with 1. What is the value after two iterations?",
+   "options": [
+    "4.000",
+    "2.655",
+    "2.646",
+    "2.875"
+   ],
+   "answer": 3,
+   "solution": [
+    "1 → 4 → 2.875 → 2.6549 → 2.6458."
+   ]
+  },
+  {
+   "id": "cp3t13q3",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "What is the formula of the method for the square root of N?",
+   "options": [
+    "x₁ = x₀/2 + N",
+    "x₁ = ½(x₀ − N/x₀)",
+    "x₁ = ½(x₀ + N/x₀)",
+    "x₁ = 2x₀ − N/x₀"
+   ],
+   "answer": 2,
+   "solution": [
+    "x − (x² − N)/2x = (x + N/x)/2."
+   ]
+  },
+  {
+   "id": "cp3t13q4",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "How does the error decrease near a simple root?",
+   "options": [
+    "The new error is proportional to the square of the old one",
+    "It is halved",
+    "It decreases by a fixed amount",
+    "It is proportional to the old error"
+   ],
+   "answer": 0,
+   "solution": [
+    "Quadratic convergence: the number of correct digits roughly doubles in each step."
+   ]
+  },
+  {
+   "id": "cp3t13q5",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "When does the Newton-Raphson method fail?",
+   "options": [
+    "If f is a polynomial",
+    "If f(x₀) is positive",
+    "If the root is irrational",
+    "If f′(x₀) is zero or nearly zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "The tangent is then horizontal and cuts the axis very far away or not at all."
+   ]
+  },
+  {
+   "id": "cp3t13q6",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "f(x) = x³ − 2x − 5, x₀ = 2. What is x₁?",
+   "options": [
+    "2.1",
+    "2.05",
+    "1.9",
+    "2.5"
+   ],
+   "answer": 0,
+   "solution": [
+    "f(2) = −1 and f′(2) = 10, so x₁ = 2 + 0.1."
+   ]
+  },
+  {
+   "id": "cp3t13q7",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "What does the Newton-Raphson method need that bisection does not?",
+   "options": [
+    "A table of values",
+    "An even number of steps",
+    "The derivative of f",
+    "Two starting points with opposite signs"
+   ],
+   "answer": 2,
+   "solution": [
+    "It needs f′ and one good starting value."
+   ]
+  },
+  {
+   "id": "cp3t13q8",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "Which geometric construction belongs to the method?",
+   "options": [
+    "Draw the chord through two points",
+    "Draw the tangent and take its intersection with the x axis",
+    "Draw a parabola through three points",
+    "Halve the interval"
+   ],
+   "answer": 1,
+   "solution": [
+    "The chord belongs to the secant method."
+   ]
+  },
+  {
+   "id": "cp3t13q9",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "Solve cos x = x with x₀ = 1. What is x₁?",
+   "options": [
+    "0.7391",
+    "0.5403",
+    "0.8415",
+    "0.7504"
+   ],
+   "answer": 3,
+   "solution": [
+    "f = cos x − x = −0.4597, f′ = −sin x − 1 = −1.8415, so x₁ = 1 − 0.2496."
+   ]
+  },
+  {
+   "id": "cp3t13q10",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "Where does the formula come from?",
+   "options": [
+    "From the Taylor series of f, stopped after the first-order term",
+    "From the trapezoidal rule",
+    "From the difference table",
+    "From the method of least squares"
+   ],
+   "answer": 0,
+   "solution": [
+    "0 = f(x₀) + (x₁ − x₀)f′(x₀) gives x₁."
+   ]
+  },
+  {
+   "id": "cp3t13q11",
+   "unit": "Unit 16",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nx = 3.0\nfor i in range(2):\n    x = x - (x**2 - 4) / (2 * x)\nprint(round(x, 4))\n```",
+   "options": [
+    "`2.5`",
+    "`2.1667`",
+    "`2.0064`",
+    "`2.0`"
+   ],
+   "answer": 2,
+   "solution": [
+    "3 → 2.16667 → 2.00641."
+   ]
+  }
+ ]
+}
