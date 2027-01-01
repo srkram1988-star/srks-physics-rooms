@@ -613,8 +613,7 @@
       return { notes };
     })());
   }
-  const fmtDate = d => { const t = Date.parse(d); return isNaN(t) ? '' : new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
-  const noteMeta = n => { const mo = n.k && modOf(n.k); return [mo ? `${mo.c.title} · Module ${n.module}` : 'General', fmtDate(n.date), n.pdf ? 'PDF' : ''].filter(Boolean).join(' · '); };
+  const noteMeta = n => { const mo = n.k && modOf(n.k); return [mo ? `${mo.c.title} · Module ${n.module}` : 'General', n.pdf ? 'PDF' : ''].filter(Boolean).join(' · '); };
   const noteRow = n => `<a class="note" href="#n-${encodeURIComponent(n.file)}"><span class="badge2">${n.pdf ? 'PDF' : 'Note'}</span><div><b>${esc(n.title)}</b><small>${esc(noteMeta(n))}</small></div></a>`;
   const noteBody = n => n.pdf
     ? `<div class="pdfbox"><object data="notes/${encodeURIComponent(n.file)}" type="application/pdf"><p class="meta">This browser can't show the PDF here.</p></object><a class="btn ghost" href="notes/${encodeURIComponent(n.file)}" target="_blank" rel="noopener">Open the PDF</a></div>`
