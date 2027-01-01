@@ -1,0 +1,2612 @@
+{
+ "courseCode": "PHY3CJ202",
+ "moduleIndex": 3,
+ "title": "Computational Techniques for Theoretical Physics",
+ "summary": "Simulation of physical systems: differential equations by the methods of Euler, Runge-Kutta and Numerov, phase space, and the Monte Carlo method. Python programs run on the page.",
+ "unitNames": {
+  "17": "Simulation, Euler and Runge-Kutta Methods",
+  "18": "Programs: Radioactive Decay, Cooling",
+  "19": "Second Order Equations: Euler, Numerov",
+  "20": "Programs: Oscillators in Phase Space",
+  "21": "Monte Carlo Integration",
+  "22": "Programs: Value of π, Radioactive Decay"
+ },
+ "lessons": [
+  {
+   "unit": "Unit 17",
+   "title": "Simulation, Euler’s method, Runge-Kutta method",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A simulation follows a model step by step. It is needed when an equation has no exact solution, or when an experiment is not possible."
+    },
+    {
+     "kind": "sim",
+     "type": "n4why",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cppend"
+    },
+    {
+     "kind": "text",
+     "text": "Euler’s method walks along the tangent. The slope at the beginning is used for the whole step."
+    },
+    {
+     "kind": "formula",
+     "text": "yₙ₊₁ = yₙ + h f(xₙ, yₙ)"
+    },
+    {
+     "kind": "sim",
+     "type": "n4step",
+     "preset": {
+      "m": "euler"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cpeuler"
+    },
+    {
+     "kind": "text",
+     "text": "The second order Runge-Kutta method uses the mean of two slopes: at the beginning and at the estimated end."
+    },
+    {
+     "kind": "formula",
+     "text": "k₁ = h f(xₙ, yₙ),   k₂ = h f(xₙ + h, yₙ + k₁),   yₙ₊₁ = yₙ + ½(k₁ + k₂)"
+    },
+    {
+     "kind": "sim",
+     "type": "n4step",
+     "preset": {
+      "m": "rk2"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cprk2"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 403
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "Half the step: Euler’s error is halved, the Runge-Kutta error falls to one quarter."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 18",
+   "title": "Programs: radioactive decay and cooling",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The activity λN is taken as constant during a small step Δt."
+    },
+    {
+     "kind": "formula",
+     "text": "Nₙ₊₁ = Nₙ − λNₙΔt"
+    },
+    {
+     "kind": "sim",
+     "type": "n4decay",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpdecay"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 404
+     }
+    },
+    {
+     "kind": "text",
+     "text": "A warm body cools at a rate proportional to the difference from the surroundings."
+    },
+    {
+     "kind": "formula",
+     "text": "Tₙ₊₁ = Tₙ − k(Tₙ − Tₐ)Δt"
+    },
+    {
+     "kind": "sim",
+     "type": "n4cool",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpcool"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 405
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 19",
+   "title": "Second order equations: Euler and Numerov",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Newton’s second law is split into two equations of first order, one for x and one for v."
+    },
+    {
+     "kind": "formula",
+     "text": "xₙ₊₁ = xₙ + vₙΔt     vₙ₊₁ = vₙ + aₙΔt"
+    },
+    {
+     "kind": "sim",
+     "type": "n4proj",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpode2"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 406
+     }
+    },
+    {
+     "kind": "text",
+     "text": "Numerov’s method is made for y″ = −k²(x)y. It is very accurate, because the term with the fourth derivative is taken from the equation itself."
+    },
+    {
+     "kind": "formula",
+     "text": "yₙ₊₁ − 2yₙ + yₙ₋₁ = (h²/12)(Fₙ₊₁ + 10Fₙ + Fₙ₋₁),   F = y″"
+    },
+    {
+     "kind": "sim",
+     "type": "n4numerov",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpnumerov"
+    },
+    {
+     "kind": "tip",
+     "text": "No first derivative is allowed in Numerov’s method, and two starting values are needed."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 20",
+   "title": "Programs: oscillators in configuration and phase space",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Configuration space shows where the body is. Phase space shows position and velocity together. An undamped oscillator moves on an ellipse."
+    },
+    {
+     "kind": "formula",
+     "text": "x²/A² + v²/(Aω)² = 1"
+    },
+    {
+     "kind": "sim",
+     "type": "n4osc",
+     "preset": {
+      "m": "rk2",
+      "b": 0
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cpphase"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 408
+     }
+    },
+    {
+     "kind": "text",
+     "text": "With damping the energy falls, and the phase path is a spiral into the origin."
+    },
+    {
+     "kind": "formula",
+     "text": "x′ = v     v′ = −(k/m)x − (b/m)v"
+    },
+    {
+     "kind": "sim",
+     "type": "n4osc",
+     "preset": {
+      "m": "rk2",
+      "b": 0.6
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cpdamp"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 409
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "Euler’s method adds energy in every step. Without damping its ellipse becomes a spiral outwards."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 21",
+   "title": "Monte Carlo integration",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Hit or miss: throw random points into a box and count those under the curve."
+    },
+    {
+     "kind": "formula",
+     "text": "I ≈ H(b − a) × hits/N"
+    },
+    {
+     "kind": "sim",
+     "type": "n4mc",
+     "preset": {
+      "m": "hit"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cphit"
+    },
+    {
+     "kind": "text",
+     "text": "Mean value: the integral is the width times the mean height of the curve at random points."
+    },
+    {
+     "kind": "formula",
+     "text": "I ≈ (b − a)/N × Σ f(xᵢ)"
+    },
+    {
+     "kind": "sim",
+     "type": "n4mc",
+     "preset": {
+      "m": "mean"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cpmean"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 411
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "The error is proportional to 1/√N. One more decimal needs 100 times as many points."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 22",
+   "title": "Programs: π and radioactive decay with random numbers",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A circle in a square has the share π/4 of its area. Random points find this share."
+    },
+    {
+     "kind": "formula",
+     "text": "π ≈ 4 × (points with x² + y² ≤ 1)/N"
+    },
+    {
+     "kind": "sim",
+     "type": "n4pi",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cppi"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 412
+     }
+    },
+    {
+     "kind": "text",
+     "text": "In each step every nucleus decays with the probability p = λΔt. One random number decides for each nucleus."
+    },
+    {
+     "kind": "sim",
+     "type": "n4mcdecay",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cpmcdecay"
+    },
+    {
+     "kind": "sim",
+     "type": "pylab",
+     "preset": {
+      "t": 413
+     }
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "cp4pyq1",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "The equation dy/dx = x² − y with y(0) = 2 is solved by Euler’s method. Let y₍₁₎ and y₍½₎ be the values of y(1) found with the steps 1 and 1/2. What is (y₍₁₎ − y₍½₎)/y₍½₎?",
+   "options": [
+    "−1/2",
+    "−1",
+    "1/2",
+    "1/4"
+   ],
+   "answer": 1,
+   "solution": [
+    "Step 1: y = 2 + 1 × (0 − 2) = 0.",
+    "Step ½: y(0.5) = 2 + 0.5(0 − 2) = 1; y(1) = 1 + 0.5(0.25 − 1) = 0.625.",
+    "(0 − 0.625)/0.625 = −1.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET June 2015"
+  },
+  {
+   "id": "cp4pyq2",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "The equation dy/dx = αx² with y(0) = 0 is solved by Euler’s method from x = 0 with n steps up to a fixed x. For large n the relative error is proportional to",
+   "options": [
+    "1/n²",
+    "1/n³",
+    "1/n⁴",
+    "1/n"
+   ],
+   "answer": 3,
+   "solution": [
+    "The global error of Euler’s method is proportional to the step h = x/n.",
+    "Check: Σ i² = n³/3 − n²/2 + …, so the relative error is about 3/(2n).",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2017"
+  },
+  {
+   "id": "cp4pyq3",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "dy/dx = 2y with y(0) = 2 is solved by the second order Runge-Kutta method with h = 0.02. What is the error of y after two steps?",
+   "options": [
+    "2|e^(0.08) − (1.0408)²|",
+    "2|e^(0.08) − (1.04)²|",
+    "2|e^(0.04) − 1.0408|",
+    "|e^(0.08) − (1.0408)²|"
+   ],
+   "answer": 0,
+   "solution": [
+    "k₁ = h × 2y = 0.04y and k₂ = 0.04(y + 0.04y) = 0.0416y.",
+    "y₁ = y(1 + 0.0408) = 1.0408y in each step.",
+    "After two steps y = 2(1.0408)². The exact value is 2e^(2 × 0.04) = 2e^(0.08).",
+    "The result was given in the sources; the wrong options were added here.",
+    "Source: collections of CSIR-NET previous-year questions. The wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "pyq": "CSIR-NET December 2019 (Assam)"
+  },
+  {
+   "id": "cp4t1q1",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "What is a simulation in physics?",
+   "options": [
+    "A photograph of an experiment",
+    "A calculation in which a computer follows a model of a system step by step",
+    "An exact solution of an equation",
+    "An experiment with more accurate instruments"
+   ],
+   "answer": 1,
+   "solution": [
+    "The model consists of equations or rules. The output is numbers at successive times, as in an experiment."
+   ]
+  },
+  {
+   "id": "cp4t1q2",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "For which case is a simulation necessary because there is no elementary formula?",
+   "options": [
+    "A pendulum with a swing of 120°",
+    "A projectile in vacuum",
+    "A body falling without air resistance",
+    "A mass on an ideal spring"
+   ],
+   "answer": 0,
+   "solution": [
+    "θ″ = −(g/L) sin θ has no solution in elementary functions."
+   ]
+  },
+  {
+   "id": "cp4t1q3",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "A pendulum swings with an amplitude of 90°. How does its period compare with 2π√(L/g)?",
+   "options": [
+    "The same",
+    "Twice as long",
+    "About 18 % shorter",
+    "About 18 % longer"
+   ],
+   "answer": 3,
+   "solution": [
+    "The exact result is 1.180 times the small angle value."
+   ]
+  },
+  {
+   "id": "cp4t1q4",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "What is the best first test of a simulation?",
+   "options": [
+    "Use a larger step",
+    "Run it on a faster computer",
+    "Compare with a special case that has a known solution",
+    "Print more decimals"
+   ],
+   "answer": 2,
+   "solution": [
+    "For the pendulum use a small angle and compare with 2π√(L/g)."
+   ]
+  },
+  {
+   "id": "cp4t1q5",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "The result changes clearly when the time step is halved. What does this show?",
+   "options": [
+    "The step was too small",
+    "The model is wrong",
+    "The step was too large",
+    "The computer makes random errors"
+   ],
+   "answer": 2,
+   "solution": [
+    "The result of a good simulation hardly depends on the step."
+   ]
+  },
+  {
+   "id": "cp4t1q6",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "Which statement about simulations is correct?",
+   "options": [
+    "They have no errors",
+    "They work only for linear equations",
+    "They make experiments unnecessary",
+    "The result cannot be better than the model"
+   ],
+   "answer": 3,
+   "solution": [
+    "A wrong model gives wrong results with many decimals."
+   ]
+  },
+  {
+   "id": "cp4t1q7",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "Which process is best simulated with random numbers?",
+   "options": [
+    "Radioactive decay",
+    "The cooling of tea",
+    "The swing of a pendulum",
+    "The motion of a planet"
+   ],
+   "answer": 0,
+   "solution": [
+    "The moment of each decay is a matter of chance."
+   ]
+  },
+  {
+   "id": "cp4t1q8",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "What is the right order of the steps?",
+   "options": [
+    "Method, interpretation, equations, program",
+    "Model, equations, method, program, test, interpretation",
+    "Program, model, equations, test, method",
+    "Test, program, interpretation, model"
+   ],
+   "answer": 1,
+   "solution": [
+    "First decide what you neglect. The program comes late, and the test before the interpretation."
+   ]
+  },
+  {
+   "id": "cp4t1q9",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "Which quantity is a good check in a simulation of an undamped oscillator?",
+   "options": [
+    "The velocity",
+    "The time step",
+    "The total energy",
+    "The displacement"
+   ],
+   "answer": 2,
+   "solution": [
+    "The energy must stay constant. If it drifts, the method or the step is bad."
+   ]
+  },
+  {
+   "id": "cp4t1q10",
+   "unit": "Unit 17",
+   "topic": 1,
+   "question": "What is an advantage of a simulation over a laboratory experiment?",
+   "options": [
+    "It needs no model",
+    "Parameters such as g or the air resistance can be changed at will",
+    "It always gives the exact result",
+    "It proves the law"
+   ],
+   "answer": 1,
+   "solution": [
+    "This helps to see what each parameter does."
+   ]
+  },
+  {
+   "id": "cp4t2q1",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "Which is Euler’s formula for dy/dx = f(x, y)?",
+   "options": [
+    "yₙ₊₁ = yₙ + h f(xₙ₊₁, yₙ₊₁)/2",
+    "yₙ₊₁ = yₙ + h f(xₙ, yₙ)",
+    "yₙ₊₁ = yₙ − f/f′",
+    "yₙ₊₁ = h f(xₙ, yₙ)"
+   ],
+   "answer": 1,
+   "solution": [
+    "New value = old value + step × slope at the old point."
+   ]
+  },
+  {
+   "id": "cp4t2q2",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "dy/dx = −2y, y(0) = 1, h = 0.1. What is y(0.2) by Euler’s method?",
+   "options": [
+    "0.64",
+    "0.6703",
+    "0.80",
+    "0.60"
+   ],
+   "answer": 0,
+   "solution": [
+    "1 → 0.8 → 0.64. The exact value is 0.6703."
+   ]
+  },
+  {
+   "id": "cp4t2q3",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "dy/dx = x + y, y(0) = 1, h = 0.1. What is y(0.1)?",
+   "options": [
+    "1.0",
+    "1.2",
+    "1.1",
+    "1.11"
+   ],
+   "answer": 2,
+   "solution": [
+    "y = 1 + 0.1 × (0 + 1) = 1.1."
+   ]
+  },
+  {
+   "id": "cp4t2q4",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "How does the global error of Euler’s method depend on h?",
+   "options": [
+    "∝ h³",
+    "∝ h²",
+    "∝ h⁴",
+    "∝ h"
+   ],
+   "answer": 3,
+   "solution": [
+    "The local error is ∝ h², and there are about 1/h steps."
+   ]
+  },
+  {
+   "id": "cp4t2q5",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "How does the error in one step of Euler’s method depend on h?",
+   "options": [
+    "∝ √h",
+    "∝ h³",
+    "∝ h",
+    "∝ h²"
+   ],
+   "answer": 3,
+   "solution": [
+    "The first term that is left out of the Taylor series is h²y″/2."
+   ]
+  },
+  {
+   "id": "cp4t2q6",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "dy/dx = 3x² + 1, y(1) = 2. Euler’s method with h = 0.25 gives y(2) =",
+   "options": [
+    "6.359",
+    "9.437",
+    "8.906",
+    "10.000"
+   ],
+   "answer": 2,
+   "solution": [
+    "2 → 3 → 4.4219 → 6.3594 → 8.9063. The exact value is 10."
+   ]
+  },
+  {
+   "id": "cp4t2q7",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "dy/dx = −2y is solved with h = 1.5. By which number is y multiplied in each step?",
+   "options": [
+    "0.05",
+    "−2",
+    "0.25",
+    "−1"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 − 2h = −2. The values swing and grow, although the true solution dies away: the method is unstable."
+   ]
+  },
+  {
+   "id": "cp4t2q8",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "The true curve bends upwards (y″ > 0). Euler’s result is",
+   "options": [
+    "too small",
+    "sometimes too large, sometimes too small",
+    "too large",
+    "exact"
+   ],
+   "answer": 0,
+   "solution": [
+    "The tangent lies below such a curve, and the method always walks along tangents."
+   ]
+  },
+  {
+   "id": "cp4t2q9",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "For which equation is Euler’s method exact?",
+   "options": [
+    "dy/dx = 5",
+    "dy/dx = −y²",
+    "dy/dx = 2x",
+    "dy/dx = y"
+   ],
+   "answer": 0,
+   "solution": [
+    "If the slope is constant, y″ = 0 and the error term vanishes."
+   ]
+  },
+  {
+   "id": "cp4t2q10",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "How many initial conditions does a first order equation need?",
+   "options": [
+    "As many as steps",
+    "None",
+    "One",
+    "Two"
+   ],
+   "answer": 2,
+   "solution": [
+    "y(x₀) = y₀ is enough. A second order equation needs two."
+   ]
+  },
+  {
+   "id": "cp4t2q11",
+   "unit": "Unit 17",
+   "topic": 2,
+   "question": "What is the output of this program?\n```\nx, y, h = 0, 1, 0.5\nfor i in range(2):\n    y = y + h * y\n    x = x + h\nprint(x, y)\n```",
+   "options": [
+    "`1.0 2.718`",
+    "`1.0 2.25`",
+    "`0.5 1.5`",
+    "`1.0 2.0`"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 → 1.5 → 2.25. The exact value is e = 2.718."
+   ]
+  },
+  {
+   "id": "cp4t3q1",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "In the second order Runge-Kutta method, what is k₂?",
+   "options": [
+    "h f(xₙ + h, yₙ)",
+    "h f(xₙ, yₙ)",
+    "h f(xₙ, yₙ + k₁)",
+    "h f(xₙ + h, yₙ + k₁)"
+   ],
+   "answer": 3,
+   "solution": [
+    "It uses the slope at the end of the step, with y estimated by Euler’s method."
+   ]
+  },
+  {
+   "id": "cp4t3q2",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "How is yₙ₊₁ found from k₁ and k₂?",
+   "options": [
+    "yₙ + ½(k₁ + k₂)",
+    "yₙ + k₁ + k₂",
+    "yₙ + k₁k₂",
+    "yₙ + ½(k₂ − k₁)"
+   ],
+   "answer": 0,
+   "solution": [
+    "The mean of the two changes is added."
+   ]
+  },
+  {
+   "id": "cp4t3q3",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "dy/dx = −2y, y(0) = 1, h = 0.1. What is y(0.1) by the second order Runge-Kutta method?",
+   "options": [
+    "0.84",
+    "0.82",
+    "0.80",
+    "0.8187"
+   ],
+   "answer": 1,
+   "solution": [
+    "k₁ = −0.2, k₂ = −0.16, mean −0.18. The exact value is 0.8187."
+   ]
+  },
+  {
+   "id": "cp4t3q4",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "dy/dx = x + y, y(0) = 1, h = 0.1. What is y(0.1) by the second order Runge-Kutta method?",
+   "options": [
+    "1.100",
+    "1.105",
+    "1.110",
+    "1.120"
+   ],
+   "answer": 2,
+   "solution": [
+    "k₁ = 0.1, k₂ = 0.1 × (0.1 + 1.1) = 0.12, mean 0.11."
+   ]
+  },
+  {
+   "id": "cp4t3q5",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "How does the global error of the second order Runge-Kutta method depend on h?",
+   "options": [
+    "∝ h²",
+    "∝ h³",
+    "∝ h⁴",
+    "∝ h"
+   ],
+   "answer": 0,
+   "solution": [
+    "It agrees with the Taylor series up to h². The local error is ∝ h³."
+   ]
+  },
+  {
+   "id": "cp4t3q6",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "The step is halved. What happens to the errors of Euler’s and of the second order Runge-Kutta method?",
+   "options": [
+    "Both: half",
+    "Euler: half, Runge-Kutta: one quarter",
+    "Both: one quarter",
+    "Euler: one quarter, Runge-Kutta: half"
+   ],
+   "answer": 1,
+   "solution": [
+    "The global errors are ∝ h and ∝ h²."
+   ]
+  },
+  {
+   "id": "cp4t3q7",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "How many times is f calculated in one step of this method?",
+   "options": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "answer": 3,
+   "solution": [
+    "Once for k₁ and once for k₂."
+   ]
+  },
+  {
+   "id": "cp4t3q8",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "If f depends only on x, the second order Runge-Kutta formula becomes",
+   "options": [
+    "the Newton-Raphson formula",
+    "Euler’s method",
+    "the trapezoidal rule",
+    "Simpson’s 1/3 rule"
+   ],
+   "answer": 2,
+   "solution": [
+    "y₁ = y₀ + (h/2)[f(x₀) + f(x₁)]."
+   ]
+  },
+  {
+   "id": "cp4t3q9",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "In the derivation with weights W₁, W₂ and constants α, β, which conditions are found?",
+   "options": [
+    "W₁ + W₂ = 1, W₂α = ½, W₂β = ½",
+    "W₁W₂ = ½, α = β",
+    "W₁ = W₂ = 1, α + β = 1",
+    "W₁ + W₂ = ½, α = β = 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "They follow from a comparison with the Taylor series up to h². One constant can be chosen freely."
+   ]
+  },
+  {
+   "id": "cp4t3q10",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Which is the midpoint form of the method?",
+   "options": [
+    "y₁ = y₀ + h f(x₀ + h, y₀ + k₁)",
+    "y₁ = y₀ + (h/2) f(x₀, y₀)",
+    "y₁ = y₀ + h f(x₀, y₀ + k₁/2)",
+    "y₁ = y₀ + h f(x₀ + h/2, y₀ + k₁/2)"
+   ],
+   "answer": 3,
+   "solution": [
+    "It belongs to the choice W₂ = 1, W₁ = 0, α = β = ½."
+   ]
+  },
+  {
+   "id": "cp4t3q11",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "What is an advantage of Runge-Kutta methods over the Taylor series method?",
+   "options": [
+    "They work without a step size",
+    "No derivatives of f are needed",
+    "They need fewer initial conditions",
+    "They have no truncation error"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only values of f are used."
+   ]
+  },
+  {
+   "id": "cp4t4q1",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "What is Euler’s formula for radioactive decay?",
+   "options": [
+    "Nₙ₊₁ = Nₙ(1 + λΔt)",
+    "Nₙ₊₁ = Nₙ − λΔt",
+    "Nₙ₊₁ = Nₙe^(λΔt)",
+    "Nₙ₊₁ = Nₙ(1 − λΔt)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Nₙ₊₁ = Nₙ − λNₙΔt."
+   ]
+  },
+  {
+   "id": "cp4t4q2",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "N₀ = 1000, λ = 0.1 per second, Δt = 0.5 s. What is N after two steps?",
+   "options": [
+    "950.0",
+    "902.5",
+    "904.8",
+    "900.0"
+   ],
+   "answer": 1,
+   "solution": [
+    "1000 × 0.95² = 902.5. The exact value is 904.8."
+   ]
+  },
+  {
+   "id": "cp4t4q3",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "Why is Euler’s result for N a little too small?",
+   "options": [
+    "Rounding errors are always negative",
+    "λ becomes larger with time",
+    "The activity falls during a step but is taken as constant",
+    "New nuclei are created"
+   ],
+   "answer": 2,
+   "solution": [
+    "The method uses the activity at the beginning of the step, which is the largest one."
+   ]
+  },
+  {
+   "id": "cp4t4q4",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "What happens in Euler’s method if λΔt is greater than 1?",
+   "options": [
+    "N becomes negative, which has no physical meaning",
+    "The program stops",
+    "The result becomes exact",
+    "N stays constant"
+   ],
+   "answer": 0,
+   "solution": [
+    "The factor 1 − λΔt is then negative."
+   ]
+  },
+  {
+   "id": "cp4t4q5",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "The half-life of a nucleus is 8.0 days. What is λ?",
+   "options": [
+    "0.0866 per day",
+    "0.0433 per day",
+    "5.55 per day",
+    "0.125 per day"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = ln 2/T½ = 0.693/8."
+   ]
+  },
+  {
+   "id": "cp4t4q6",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "Which condition prints only every second result inside `for i in range(1, n + 1)`?",
+   "options": [
+    "`while i == 2:`",
+    "`if i % 2 == 0:`",
+    "`if i // 2 == 0:`",
+    "`if i / 2:`"
+   ],
+   "answer": 1,
+   "solution": [
+    "The remainder of the division by 2 is zero for even numbers."
+   ]
+  },
+  {
+   "id": "cp4t4q7",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "What is a good choice of Δt for a nucleus with the half-life 138 days?",
+   "options": [
+    "1000 days",
+    "200 days",
+    "138 days",
+    "1 day"
+   ],
+   "answer": 3,
+   "solution": [
+    "The step must be much shorter than the half-life."
+   ]
+  },
+  {
+   "id": "cp4t4q8",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "Which plot of N(t) gives a straight line?",
+   "options": [
+    "N against ln t",
+    "N against t²",
+    "ln N against t",
+    "1/N against t"
+   ],
+   "answer": 2,
+   "solution": [
+    "ln N = ln N₀ − λt. The slope is −λ."
+   ]
+  },
+  {
+   "id": "cp4t4q9",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "What is the output of this program?\n```\nN = 800\nfor i in range(3):\n    N = N - 0.5 * N\nprint(N)\n```",
+   "options": [
+    "`50.0`",
+    "`200.0`",
+    "`100.0`",
+    "`-400.0`"
+   ],
+   "answer": 2,
+   "solution": [
+    "800 → 400 → 200 → 100. The factor per step is 0.5."
+   ]
+  },
+  {
+   "id": "cp4t4q10",
+   "unit": "Unit 18",
+   "topic": 4,
+   "question": "In the program the line `t = i * dt` is better than `t = t + dt` in a loop with many steps. Why?",
+   "options": [
+    "It needs no multiplication",
+    "Rounding errors do not add up",
+    "Python has no operator +",
+    "dt may be negative"
+   ],
+   "answer": 1,
+   "solution": [
+    "dt = 0.1 is not stored exactly, and its error would be added again and again."
+   ]
+  },
+  {
+   "id": "cp4t5q1",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "What is Newton’s law of cooling?",
+   "options": [
+    "dT/dt = −kT",
+    "dT/dt = −kTₐ",
+    "dT/dt = −k(T⁴ − Tₐ⁴)",
+    "dT/dt = −k(T − Tₐ)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The rate is proportional to the difference from the surroundings, if this is not too large."
+   ]
+  },
+  {
+   "id": "cp4t5q2",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "T₀ = 90 °C, Tₐ = 30 °C, k = 0.05 per minute, Δt = 5 min. What is T after one Euler step?",
+   "options": [
+    "85 °C",
+    "67.5 °C",
+    "75 °C",
+    "76.7 °C"
+   ],
+   "answer": 2,
+   "solution": [
+    "90 − 0.05 × 60 × 5 = 75 °C. The exact value is 76.7 °C."
+   ]
+  },
+  {
+   "id": "cp4t5q3",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "The temperature of the body after a very long time is",
+   "options": [
+    "the temperature of the surroundings",
+    "half of the initial temperature",
+    "0 °C",
+    "0 K"
+   ],
+   "answer": 0,
+   "solution": [
+    "dT/dt = 0 when T = Tₐ."
+   ]
+  },
+  {
+   "id": "cp4t5q4",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Which plot gives the cooling constant from the slope?",
+   "options": [
+    "T against t",
+    "ln(T − Tₐ) against t",
+    "T − Tₐ against ln t",
+    "ln T against t"
+   ],
+   "answer": 1,
+   "solution": [
+    "ln(T − Tₐ) = ln(T₀ − Tₐ) − kt."
+   ]
+  },
+  {
+   "id": "cp4t5q5",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "A program gives tea that is colder than the room. What is the reason?",
+   "options": [
+    "kΔt is greater than 1, so the step is too long",
+    "The room temperature was typed as a float",
+    "k is too small",
+    "Newton’s law allows it"
+   ],
+   "answer": 0,
+   "solution": [
+    "One step then goes beyond Tₐ."
+   ]
+  },
+  {
+   "id": "cp4t5q6",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "What is the unit of k if the time is in minutes?",
+   "options": [
+    "°C",
+    "min⁻¹",
+    "min",
+    "°C/min"
+   ],
+   "answer": 1,
+   "solution": [
+    "kΔt must be a pure number."
+   ]
+  },
+  {
+   "id": "cp4t5q7",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "The difference T − Tₐ falls from 60 K to 30 K in 14 minutes. What is k?",
+   "options": [
+    "2.14 per min",
+    "0.0714 per min",
+    "0.0495 per min",
+    "0.0357 per min"
+   ],
+   "answer": 2,
+   "solution": [
+    "k = ln 2/14 = 0.0495 per minute."
+   ]
+  },
+  {
+   "id": "cp4t5q8",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Two cups with 90 °C and 60 °C stand in a room at 30 °C, with the same k. At the start the hotter one cools",
+   "options": [
+    "four times as fast",
+    "1.5 times as fast",
+    "equally fast",
+    "twice as fast"
+   ],
+   "answer": 3,
+   "solution": [
+    "The differences are 60 K and 30 K."
+   ]
+  },
+  {
+   "id": "cp4t5q9",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "What is the output of this program?\n```\nT = 90\nfor i in range(2):\n    T = T - 0.1 * (T - 30)\nprint(round(T, 1))\n```",
+   "options": [
+    "`78.0`",
+    "`72.9`",
+    "`84.0`",
+    "`78.6`"
+   ],
+   "answer": 3,
+   "solution": [
+    "90 → 84 → 78.6."
+   ]
+  },
+  {
+   "id": "cp4t5q10",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "The step Δt is made ten times smaller. What happens to the error of Euler’s method at a fixed time?",
+   "options": [
+    "It becomes larger",
+    "It stays the same",
+    "It becomes about ten times smaller",
+    "It becomes about 100 times smaller"
+   ],
+   "answer": 2,
+   "solution": [
+    "The global error is ∝ Δt."
+   ]
+  },
+  {
+   "id": "cp4t6q1",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "How is d²x/dt² = a(x, v, t) prepared for Euler’s method?",
+   "options": [
+    "By integrating twice by hand",
+    "As dx/dt = a",
+    "As x = vt and v = at",
+    "As dx/dt = v and dv/dt = a"
+   ],
+   "answer": 3,
+   "solution": [
+    "One equation of second order becomes two of first order."
+   ]
+  },
+  {
+   "id": "cp4t6q2",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "How many initial values does a second order equation need?",
+   "options": [
+    "One, x(0)",
+    "None",
+    "Two, x(0) and v(0)",
+    "Three"
+   ],
+   "answer": 2,
+   "solution": [
+    "One for each of the two first order equations."
+   ]
+  },
+  {
+   "id": "cp4t6q3",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "A stone falls from rest (g = 9.8 m/s²). Euler’s method with Δt = 0.5 s gives the distance after 1 s as",
+   "options": [
+    "0 m",
+    "2.45 m",
+    "7.35 m",
+    "4.90 m"
+   ],
+   "answer": 1,
+   "solution": [
+    "Step 1: x = 0, v = 4.9. Step 2: x = 2.45 m. The exact value is 4.9 m."
+   ]
+  },
+  {
+   "id": "cp4t6q4",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "Which line of Python is Euler’s method for x and v?",
+   "options": [
+    "`x, v = x + v*dt, v + a*dt`",
+    "`v = v + a*dt; x = x + v*dt`",
+    "`x = v*dt; v = a*dt`",
+    "`x, v = x + a*dt, v + x*dt`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Both right sides use the old values. The second line uses the new v: this is the Euler-Cromer method."
+   ]
+  },
+  {
+   "id": "cp4t6q5",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "The time step of Euler’s method for an oscillator without damping is made larger. What is seen?",
+   "options": [
+    "The amplitude stays constant",
+    "The amplitude grows faster",
+    "The oscillation stops",
+    "The period becomes zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "The energy grows by the factor 1 + ω²Δt² in each step."
+   ]
+  },
+  {
+   "id": "cp4t6q6",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "A projectile is calculated with Euler’s method without air resistance. The range is",
+   "options": [
+    "zero",
+    "exact",
+    "too large",
+    "too small"
+   ],
+   "answer": 2,
+   "solution": [
+    "The ball moves in each step with the older, larger upward velocity, so it stays in the air longer."
+   ]
+  },
+  {
+   "id": "cp4t6q7",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "A ball moves with air resistance proportional to v². What is the x component of the acceleration?",
+   "options": [
+    "−c v",
+    "−c vₓ²",
+    "−g − c v",
+    "−c v vₓ"
+   ],
+   "answer": 3,
+   "solution": [
+    "The drag is opposite to the velocity, with the components −c v vₓ and −c v v_y."
+   ]
+  },
+  {
+   "id": "cp4t6q8",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "v₀ = 20 m/s at 45°, g = 9.8 m/s². What range should a good program give without air?",
+   "options": [
+    "40.8 m",
+    "81.6 m",
+    "28.9 m",
+    "20.4 m"
+   ],
+   "answer": 0,
+   "solution": [
+    "R = v₀² sin 2θ/g = 400/9.8 = 40.8 m."
+   ]
+  },
+  {
+   "id": "cp4t6q9",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "The step Δt of a projectile program is divided by 2. The error of the range becomes about",
+   "options": [
+    "the same",
+    "a quarter as large",
+    "half as large",
+    "twice as large"
+   ],
+   "answer": 2,
+   "solution": [
+    "The global error of Euler’s method is ∝ Δt."
+   ]
+  },
+  {
+   "id": "cp4t6q10",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "What happens to the best throwing angle when air resistance is included?",
+   "options": [
+    "It becomes larger than 45°",
+    "It becomes smaller than 45°",
+    "It becomes 90°",
+    "It stays 45°"
+   ],
+   "answer": 1,
+   "solution": [
+    "A flatter throw spends less time in the air."
+   ]
+  },
+  {
+   "id": "cp4t6q11",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "What is the output of this program?\n```\nx, v, dt = 0, 10, 0.5\nfor i in range(2):\n    x, v = x + v*dt, v - 10*dt\nprint(x, v)\n```",
+   "options": [
+    "`7.5 0.0`",
+    "`5.0 0.0`",
+    "`10.0 0.0`",
+    "`7.5 5.0`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Step 1: x = 5, v = 5. Step 2: x = 7.5, v = 0."
+   ]
+  },
+  {
+   "id": "cp4t7q1",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "For which type of equation is Numerov’s method made?",
+   "options": [
+    "y′ = f(x, y)",
+    "Only equations with constant coefficients",
+    "y″ = f(x, y, y′) with damping",
+    "y″ = −k²(x) y, without y′"
+   ],
+   "answer": 3,
+   "solution": [
+    "The derivation replaces y⁗ by the second difference of y″, which needs an equation without y′."
+   ]
+  },
+  {
+   "id": "cp4t7q2",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "How does the global error of Numerov’s method depend on h?",
+   "options": [
+    "∝ h²",
+    "∝ h⁴",
+    "∝ h⁶",
+    "∝ h"
+   ],
+   "answer": 1,
+   "solution": [
+    "The local error is ∝ h⁶. Over the whole interval h⁴ remains."
+   ]
+  },
+  {
+   "id": "cp4t7q3",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "What is the advantage of Numerov’s method over Euler’s method?",
+   "options": [
+    "Much higher accuracy with one evaluation of k² per step",
+    "It works for every differential equation",
+    "It starts from one value",
+    "It needs no step size"
+   ],
+   "answer": 0,
+   "solution": [
+    "It uses the equation itself to keep the term with the fourth derivative."
+   ]
+  },
+  {
+   "id": "cp4t7q4",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "Which equation of quantum mechanics is often solved by Numerov’s method?",
+   "options": [
+    "The equation for radioactive decay",
+    "The Planck formula",
+    "The one-dimensional Schrödinger equation without time",
+    "The uncertainty relation"
+   ],
+   "answer": 2,
+   "solution": [
+    "It has the form ψ″ = −k²(x)ψ with k² = 2m(E − V)/ħ²."
+   ]
+  },
+  {
+   "id": "cp4t7q5",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "How many starting values does Numerov’s method need?",
+   "options": [
+    "None",
+    "Two, y₀ and y₁",
+    "One",
+    "Three"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each new value comes from the two before it. y₁ can be taken from a Taylor series."
+   ]
+  },
+  {
+   "id": "cp4t7q6",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "Which is Numerov’s formula for y″ = F?",
+   "options": [
+    "yₙ₊₁ − yₙ = hFₙ",
+    "yₙ₊₁ = yₙ + (h/3)(Fₙ₊₁ + 4Fₙ + Fₙ₋₁)",
+    "yₙ₊₁ − 2yₙ + yₙ₋₁ = h²Fₙ₊₁",
+    "yₙ₊₁ − 2yₙ + yₙ₋₁ = (h²/12)(Fₙ₊₁ + 10Fₙ + Fₙ₋₁)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The factors 1, 10, 1 add up to 12."
+   ]
+  },
+  {
+   "id": "cp4t7q7",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "For which oscillator can Numerov’s method NOT be used directly?",
+   "options": [
+    "One without friction",
+    "One with a smaller mass",
+    "One with a damping force −bv",
+    "One with a stronger spring"
+   ],
+   "answer": 2,
+   "solution": [
+    "Damping gives a term with the first derivative."
+   ]
+  },
+  {
+   "id": "cp4t7q8",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The number of steps is doubled. What happens to Numerov’s error?",
+   "options": [
+    "It falls to about 1/16",
+    "It falls to about 1/64",
+    "It falls to about 1/4",
+    "It falls to about 1/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "h⁴ becomes h⁴/16."
+   ]
+  },
+  {
+   "id": "cp4t7q9",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "In the shooting method for a box, how is an energy level recognised?",
+   "options": [
+    "ψ is zero at the second wall",
+    "k² is zero",
+    "ψ is largest at the second wall",
+    "ψ has no zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "The boundary condition is fulfilled only for certain energies."
+   ]
+  },
+  {
+   "id": "cp4t7q10",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The ground state energy of a particle in a box is E₁. Where does the program find the third level?",
+   "options": [
+    "6E₁",
+    "4E₁",
+    "9E₁",
+    "3E₁"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eₙ = n²E₁."
+   ]
+  },
+  {
+   "id": "cp4t7q11",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "Which terms cancel when the Taylor series of y(x + h) and y(x − h) are added?",
+   "options": [
+    "Only the first term",
+    "All odd powers of h",
+    "All even powers of h",
+    "None"
+   ],
+   "answer": 1,
+   "solution": [
+    "The signs of h, h³, h⁵ … are opposite in the two series."
+   ]
+  },
+  {
+   "id": "cp4t8q1",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "What is plotted in phase space?",
+   "options": [
+    "Velocity (or momentum) against position",
+    "Energy against time",
+    "Position against time",
+    "y against x"
+   ],
+   "answer": 0,
+   "solution": [
+    "One point gives the complete state of the system."
+   ]
+  },
+  {
+   "id": "cp4t8q2",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "What is the phase path of an undamped harmonic oscillator?",
+   "options": [
+    "A spiral inwards",
+    "A straight line",
+    "An ellipse",
+    "A parabola"
+   ],
+   "answer": 2,
+   "solution": [
+    "x²/A² + v²/(Aω)² = 1."
+   ]
+  },
+  {
+   "id": "cp4t8q3",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "A = 0.5 m, ω = 2 rad/s. What is the largest velocity on the phase path?",
+   "options": [
+    "0.5 m/s",
+    "2 m/s",
+    "0.25 m/s",
+    "1 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v_max = Aω."
+   ]
+  },
+  {
+   "id": "cp4t8q4",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "In which direction does the point move on the phase path (x to the right, v upwards)?",
+   "options": [
+    "It rests",
+    "Clockwise",
+    "To and fro",
+    "Anticlockwise"
+   ],
+   "answer": 1,
+   "solution": [
+    "For x > 0 the force is negative, so v decreases on the right side."
+   ]
+  },
+  {
+   "id": "cp4t8q5",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "Euler’s method is used for the undamped oscillator. What does the phase plot show?",
+   "options": [
+    "A closed ellipse",
+    "A spiral into the origin",
+    "A spiral that opens outwards",
+    "A straight line"
+   ],
+   "answer": 2,
+   "solution": [
+    "The energy grows in each step."
+   ]
+  },
+  {
+   "id": "cp4t8q6",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "ω = 2 rad/s, Δt = 0.1 s. By what factor does Euler’s method change the energy in each step?",
+   "options": [
+    "1.00",
+    "1.2",
+    "0.96",
+    "1.04"
+   ],
+   "answer": 3,
+   "solution": [
+    "1 + ω²Δt² = 1 + 4 × 0.01."
+   ]
+  },
+  {
+   "id": "cp4t8q7",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "What is the difference between Euler’s and the Euler-Cromer method?",
+   "options": [
+    "Cromer uses the new velocity to find the new position",
+    "Cromer needs k₁ and k₂",
+    "Cromer uses half the step",
+    "Cromer works only with damping"
+   ],
+   "answer": 0,
+   "solution": [
+    "This small change keeps the phase path closed."
+   ]
+  },
+  {
+   "id": "cp4t8q8",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "Two phase paths of the same oscillator have different energies. Can they cross?",
+   "options": [
+    "Yes, at two points",
+    "No",
+    "Only at the origin",
+    "Yes, at four points"
+   ],
+   "answer": 1,
+   "solution": [
+    "Through each state (x, v) goes only one path. The ellipses lie one inside the other."
+   ]
+  },
+  {
+   "id": "cp4t8q9",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "Which command draws the phase path from the lists x and v?",
+   "options": [
+    "`plt.plot(t, x)`",
+    "`plt.plot(v)`",
+    "`plt.hist(x, v)`",
+    "`plt.plot(x, v)`"
+   ],
+   "answer": 3,
+   "solution": [
+    "x goes to the horizontal axis, v to the vertical axis."
+   ]
+  },
+  {
+   "id": "cp4t8q10",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "The energy of an oscillator is doubled. The area of its phase ellipse becomes",
+   "options": [
+    "√2 times as large",
+    "four times as large",
+    "twice as large",
+    "the same"
+   ],
+   "answer": 2,
+   "solution": [
+    "Area = πA·Aω, and E ∝ A²."
+   ]
+  },
+  {
+   "id": "cp4t8q11",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "What does a configuration space plot of a motion in a plane show?",
+   "options": [
+    "The acceleration against time",
+    "The path y against x",
+    "The energy",
+    "v against x"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only positions appear in configuration space."
+   ]
+  },
+  {
+   "id": "cp4t9q1",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "What is the phase path of an underdamped oscillator?",
+   "options": [
+    "A spiral outwards",
+    "An ellipse",
+    "A circle",
+    "A spiral into the origin"
+   ],
+   "answer": 3,
+   "solution": [
+    "The energy falls, and the system comes to rest at x = 0, v = 0."
+   ]
+  },
+  {
+   "id": "cp4t9q2",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "m = 1 kg, k = 4 N/m. For which b is the damping critical?",
+   "options": [
+    "4 kg/s",
+    "2 kg/s",
+    "8 kg/s",
+    "1 kg/s"
+   ],
+   "answer": 0,
+   "solution": [
+    "b = 2√(km) = 4 kg/s."
+   ]
+  },
+  {
+   "id": "cp4t9q3",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "Which two first order equations describe the damped oscillator?",
+   "options": [
+    "x′ = −bv, v′ = −kx",
+    "x′ = a, v′ = −(k/m)v",
+    "x′ = v, v′ = −(k/m)x − (b/m)v",
+    "x′ = v, v′ = −(k/m)x + (b/m)v"
+   ],
+   "answer": 2,
+   "solution": [
+    "The damping force is opposite to the velocity."
+   ]
+  },
+  {
+   "id": "cp4t9q4",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "At which rate does the energy change?",
+   "options": [
+    "dE/dt = −bv",
+    "dE/dt = −bv²",
+    "dE/dt = −kx²",
+    "dE/dt = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is the power of the damping force, (−bv)·v."
+   ]
+  },
+  {
+   "id": "cp4t9q5",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "What is the origin of the phase space called for a damped oscillator?",
+   "options": [
+    "An attractor",
+    "A turning point",
+    "A repeller",
+    "A node of a wave"
+   ],
+   "answer": 0,
+   "solution": [
+    "All paths end there."
+   ]
+  },
+  {
+   "id": "cp4t9q6",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "Which case returns to rest in the shortest time without oscillation?",
+   "options": [
+    "Overdamping",
+    "No damping",
+    "Underdamping",
+    "Critical damping"
+   ],
+   "answer": 3,
+   "solution": [
+    "This is why door closers and measuring instruments are damped nearly critically."
+   ]
+  },
+  {
+   "id": "cp4t9q7",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "An underdamped oscillator is calculated with Euler’s method, and the amplitude grows. What is the reason?",
+   "options": [
+    "This is resonance",
+    "The error of the method adds more energy than the damping removes",
+    "The mass is negative",
+    "The damping is critical"
+   ],
+   "answer": 1,
+   "solution": [
+    "Use a smaller step or the Runge-Kutta method."
+   ]
+  },
+  {
+   "id": "cp4t9q8",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "Why is Numerov’s method not used here?",
+   "options": [
+    "There are two initial conditions",
+    "The equation is linear",
+    "The equation contains a first derivative",
+    "The step is constant"
+   ],
+   "answer": 2,
+   "solution": [
+    "Numerov’s formula needs y″ = −k²(x)y."
+   ]
+  },
+  {
+   "id": "cp4t9q9",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "How can the program for the damped oscillator be tested?",
+   "options": [
+    "With b = 0 it must give a closed ellipse",
+    "With x = v = 0 it must oscillate",
+    "With b = 0 it must stop",
+    "With a very large step"
+   ],
+   "answer": 0,
+   "solution": [
+    "A known special case is the best test. The exact solution for small b is another."
+   ]
+  },
+  {
+   "id": "cp4t9q10",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "m = 1 kg, b = 0.6 kg/s. After what time has the amplitude of the underdamped oscillator fallen to 1/e?",
+   "options": [
+    "1.67 s",
+    "0.6 s",
+    "3.33 s",
+    "0.3 s"
+   ],
+   "answer": 2,
+   "solution": [
+    "x ∝ e^(−bt/2m), so t = 2m/b = 3.33 s."
+   ]
+  },
+  {
+   "id": "cp4t10q1",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "What is the idea of hit-or-miss integration?",
+   "options": [
+    "The function is expanded in a series",
+    "The curve is replaced by parabolas",
+    "The interval is halved again and again",
+    "The share of random points under the curve gives the area"
+   ],
+   "answer": 3,
+   "solution": [
+    "I ≈ area of the box × hits/N."
+   ]
+  },
+  {
+   "id": "cp4t10q2",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "The box has the area 6. Of 2000 random points 500 lie under the curve. What is the integral?",
+   "options": [
+    "3",
+    "1.5",
+    "24",
+    "0.25"
+   ],
+   "answer": 1,
+   "solution": [
+    "6 × 500/2000 = 1.5."
+   ]
+  },
+  {
+   "id": "cp4t10q3",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "How does the error of a Monte Carlo integral depend on the number N of points?",
+   "options": [
+    "∝ N",
+    "∝ 1/N",
+    "∝ 1/√N",
+    "∝ 1/N²"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is the statistical error of a mean."
+   ]
+  },
+  {
+   "id": "cp4t10q4",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "The error of a Monte Carlo result must become ten times smaller. How many points are needed?",
+   "options": [
+    "100 times as many",
+    "10 times as many",
+    "√10 times as many",
+    "1000 times as many"
+   ],
+   "answer": 0,
+   "solution": [
+    "1/√N must fall by the factor 10."
+   ]
+  },
+  {
+   "id": "cp4t10q5",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "How do you get a random number between a and b from r between 0 and 1?",
+   "options": [
+    "a + br",
+    "a + (b − a)r",
+    "ar + b",
+    "(a + b)r"
+   ],
+   "answer": 1,
+   "solution": [
+    "r = 0 gives a, and r near 1 gives b."
+   ]
+  },
+  {
+   "id": "cp4t10q6",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "What are pseudo-random numbers?",
+   "options": [
+    "Numbers from radioactive decay",
+    "Numbers that are always the same",
+    "Whole numbers only",
+    "Numbers from a formula that pass tests for randomness"
+   ],
+   "answer": 3,
+   "solution": [
+    "The same seed gives the same sequence again."
+   ]
+  },
+  {
+   "id": "cp4t10q7",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "∫₀¹ x² dx is found by hit or miss in a box of area 1 with N = 1000. About how large is the standard error?",
+   "options": [
+    "0.0015",
+    "0.33",
+    "0.015",
+    "0.15"
+   ],
+   "answer": 2,
+   "solution": [
+    "√(p(1 − p)/N) with p = 1/3 gives 0.0149."
+   ]
+  },
+  {
+   "id": "cp4t10q8",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "When is the Monte Carlo method better than Simpson’s rule?",
+   "options": [
+    "For integrals over many variables",
+    "For polynomials of degree 2",
+    "For smooth functions of one variable",
+    "Never"
+   ],
+   "answer": 0,
+   "solution": [
+    "Its error is ∝ 1/√N in any number of dimensions."
+   ]
+  },
+  {
+   "id": "cp4t10q9",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "For which condition is a random point (x, y) a hit if f(x) ≥ 0?",
+   "options": [
+    "x < y",
+    "y > f(x)",
+    "x² + y² = 1",
+    "y < f(x)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The point then lies under the curve."
+   ]
+  },
+  {
+   "id": "cp4t10q10",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "The box is made twice as high as necessary. What is the effect?",
+   "options": [
+    "The result is half as large",
+    "There is no effect at all",
+    "The result is still right on the average, but its error is larger",
+    "The result is twice too large"
+   ],
+   "answer": 2,
+   "solution": [
+    "Fewer points are hits, so p is smaller and the relative error √((1−p)/(pN)) larger."
+   ]
+  },
+  {
+   "id": "cp4t10q11",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "Two runs with different random numbers give 0.331 and 0.336. What does this mean?",
+   "options": [
+    "The program has a mistake",
+    "This is the normal statistical scatter",
+    "One of them is exact",
+    "The method does not work"
+   ],
+   "answer": 1,
+   "solution": [
+    "Two thirds of all runs lie within one standard error of the true value."
+   ]
+  },
+  {
+   "id": "cp4t11q1",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "What is the formula of the mean-value method?",
+   "options": [
+    "I ≈ (b − a) × largest f(xᵢ)",
+    "I ≈ (b − a) × mean of f(xᵢ)",
+    "I ≈ (b − a) × hits/N",
+    "I ≈ mean of f(xᵢ)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Integral = width × mean height."
+   ]
+  },
+  {
+   "id": "cp4t11q2",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "Random points between 0 and 2 give the mean ⟨f⟩ = 3.5. What is the integral?",
+   "options": [
+    "7.0",
+    "3.5",
+    "5.5",
+    "1.75"
+   ],
+   "answer": 0,
+   "solution": [
+    "2 × 3.5 = 7."
+   ]
+  },
+  {
+   "id": "cp4t11q3",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "How many random numbers does the mean-value method need for each point of a one-dimensional integral?",
+   "options": [
+    "3",
+    "2",
+    "0",
+    "1"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only x is random. Hit or miss needs x and y."
+   ]
+  },
+  {
+   "id": "cp4t11q4",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "What determines the error of the mean-value method besides N?",
+   "options": [
+    "The sign of f",
+    "The height of the box",
+    "The standard deviation of f in the interval",
+    "The number of roots of f"
+   ],
+   "answer": 2,
+   "solution": [
+    "σ_I = (b − a)σ_f/√N."
+   ]
+  },
+  {
+   "id": "cp4t11q5",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "⟨f⟩ = 2, ⟨f²⟩ = 5, b − a = 1, N = 100. What is the standard error of the integral?",
+   "options": [
+    "1",
+    "0.1",
+    "0.5",
+    "0.01"
+   ],
+   "answer": 1,
+   "solution": [
+    "σ_f = √(5 − 4) = 1, divided by √100."
+   ]
+  },
+  {
+   "id": "cp4t11q6",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "For which function is the error of the mean-value method zero?",
+   "options": [
+    "A constant function",
+    "sin x",
+    "x²",
+    "eˣ"
+   ],
+   "answer": 0,
+   "solution": [
+    "All values are equal, so σ_f = 0."
+   ]
+  },
+  {
+   "id": "cp4t11q7",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "How does the mean-value method compare with hit or miss for the same N?",
+   "options": [
+    "It works only for positive functions",
+    "Its error is always larger",
+    "Its error is never larger",
+    "Both are always equal"
+   ],
+   "answer": 2,
+   "solution": [
+    "It uses the full value f(x), not only yes or no."
+   ]
+  },
+  {
+   "id": "cp4t11q8",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "Can the mean-value method be used if f is partly negative?",
+   "options": [
+    "Only after a shift of f",
+    "No",
+    "Only for an even N",
+    "Yes, without any change"
+   ],
+   "answer": 3,
+   "solution": [
+    "Negative values simply reduce the mean."
+   ]
+  },
+  {
+   "id": "cp4t11q9",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "In a program f is an array with N random function values between a and b. Which line gives the integral?",
+   "options": [
+    "`(b - a) * f.mean()`",
+    "`(b - a) * f.max()`",
+    "`f.sum()`",
+    "`f.mean() / (b - a)`"
+   ],
+   "answer": 0,
+   "solution": [
+    "Width times mean height."
+   ]
+  },
+  {
+   "id": "cp4t11q10",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "∫₀¹ x² dx, N = 1000. What is the standard error of the mean-value method?",
+   "options": [
+    "0.0003",
+    "0.094",
+    "0.0094",
+    "0.0149"
+   ],
+   "answer": 2,
+   "solution": [
+    "√((1/5 − 1/9)/1000) = 0.0094."
+   ]
+  },
+  {
+   "id": "cp4t12q1",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "A circle fits exactly into a square. What share of random points in the square falls into the circle?",
+   "options": [
+    "π",
+    "π/2",
+    "1/π",
+    "π/4"
+   ],
+   "answer": 3,
+   "solution": [
+    "πr²/(2r)² = π/4."
+   ]
+  },
+  {
+   "id": "cp4t12q2",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "Of 1000 random points 790 fall into the circle. What is the estimate of π?",
+   "options": [
+    "3.95",
+    "3.16",
+    "3.14",
+    "0.79"
+   ],
+   "answer": 1,
+   "solution": [
+    "4 × 790/1000 = 3.16."
+   ]
+  },
+  {
+   "id": "cp4t12q3",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "What is the condition for a point (x, y) inside the circle of radius 1?",
+   "options": [
+    "x² + y² ≥ 1",
+    "x·y ≤ 1",
+    "x² + y² ≤ 1",
+    "x + y ≤ 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "The distance from the centre is √(x² + y²)."
+   ]
+  },
+  {
+   "id": "cp4t12q4",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "Random numbers from 0 to 1 are used for x and y. Why is the factor still 4?",
+   "options": [
+    "Quarter circle and square have the ratio (π/4)/1",
+    "There are four random numbers",
+    "N is divided by 4",
+    "The circle has four parts"
+   ],
+   "answer": 0,
+   "solution": [
+    "The ratio of the areas is the same as for the whole circle in the whole square."
+   ]
+  },
+  {
+   "id": "cp4t12q5",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "About how large is the standard error of π with N = 10 000 points?",
+   "options": [
+    "0.016",
+    "0.16",
+    "0.00016",
+    "0.0016"
+   ],
+   "answer": 0,
+   "solution": [
+    "1.64/√N = 0.0164."
+   ]
+  },
+  {
+   "id": "cp4t12q6",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The estimate of π must be ten times more accurate. What must be done?",
+   "options": [
+    "Take 10 times as many points",
+    "Take 100 times as many points",
+    "Use a larger circle",
+    "Use a smaller square"
+   ],
+   "answer": 1,
+   "solution": [
+    "The error is ∝ 1/√N."
+   ]
+  },
+  {
+   "id": "cp4t12q7",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "What is the output of this program?\n```\npts = [(0.1, 0.2), (0.9, 0.9), (0.5, 0.5), (0.8, 0.3)]\nn = 0\nfor x, y in pts:\n    if x**2 + y**2 <= 1:\n        n += 1\nprint(4 * n / len(pts))\n```",
+   "options": [
+    "`0.75`",
+    "`4.0`",
+    "`2.0`",
+    "`3.0`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Three of the four points lie inside: 4 × 3/4."
+   ]
+  },
+  {
+   "id": "cp4t12q8",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "Where must the counter be set to zero in the program?",
+   "options": [
+    "After the loop",
+    "It is not necessary",
+    "Before the loop",
+    "Inside the loop"
+   ],
+   "answer": 2,
+   "solution": [
+    "Inside the loop it would be reset in every round."
+   ]
+  },
+  {
+   "id": "cp4t12q9",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "Which function gives a random float from 0 to 1 in the module random?",
+   "options": [
+    "`random.random()`",
+    "`random.seed(1)`",
+    "`random.choice(1)`",
+    "`random.randint(0, 1)`"
+   ],
+   "answer": 0,
+   "solution": [
+    "randint(0, 1) gives only the whole numbers 0 and 1."
+   ]
+  },
+  {
+   "id": "cp4t12q10",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The same idea is used for a sphere in a cube. What share of the points falls into the sphere?",
+   "options": [
+    "π/4",
+    "π/6",
+    "4π/3",
+    "π/3"
+   ],
+   "answer": 1,
+   "solution": [
+    "(4/3)πr³/(2r)³ = π/6 = 0.524."
+   ]
+  },
+  {
+   "id": "cp4t13q1",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "In the Monte Carlo simulation of a decay, when does a nucleus decay in a step?",
+   "options": [
+    "If its random number is smaller than λΔt",
+    "If its random number is greater than λΔt",
+    "If N is even",
+    "If it is older than the half-life"
+   ],
+   "answer": 0,
+   "solution": [
+    "r is spread evenly from 0 to 1, so r < p happens with the probability p."
+   ]
+  },
+  {
+   "id": "cp4t13q2",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "λ = 0.02 per second, Δt = 0.5 s. What is the decay probability in one step?",
+   "options": [
+    "0.02",
+    "0.01",
+    "0.25",
+    "0.04"
+   ],
+   "answer": 1,
+   "solution": [
+    "p = λΔt = 0.01."
+   ]
+  },
+  {
+   "id": "cp4t13q3",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "10 000 nuclei, p = 0.05. About how many decay in the first step?",
+   "options": [
+    "9500",
+    "2000",
+    "50",
+    "500"
+   ],
+   "answer": 3,
+   "solution": [
+    "Np = 500, with a scatter of about √500 = 22."
+   ]
+  },
+  {
+   "id": "cp4t13q4",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "Why does each run give a slightly different curve?",
+   "options": [
+    "The half-life changes",
+    "The rounding error changes",
+    "Decay is random, and the numbers are different",
+    "The nuclei grow older"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the average follows N₀e^(−λt)."
+   ]
+  },
+  {
+   "id": "cp4t13q5",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "How do the relative fluctuations depend on the number N of nuclei?",
+   "options": [
+    "They do not depend on N",
+    "∝ √N",
+    "∝ 1/N",
+    "∝ 1/√N"
+   ],
+   "answer": 3,
+   "solution": [
+    "The fluctuation is about √N, and √N/N = 1/√N."
+   ]
+  },
+  {
+   "id": "cp4t13q6",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "How does the chance of a nucleus to decay in the next second change with its age?",
+   "options": [
+    "It does not change",
+    "It doubles after one half-life",
+    "It falls",
+    "It grows"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ is constant. A nucleus does not grow older."
+   ]
+  },
+  {
+   "id": "cp4t13q7",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "Why must λΔt be much smaller than 1?",
+   "options": [
+    "The program would be too slow",
+    "Otherwise no nucleus decays",
+    "Only then is p = λΔt a good approximation of 1 − e^(−λΔt)",
+    "Random numbers are smaller than 0.1"
+   ],
+   "answer": 2,
+   "solution": [
+    "For p = 0.4 a step keeps 60 %, but the exact law 67 %."
+   ]
+  },
+  {
+   "id": "cp4t13q8",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "A step is simulated with λΔt = 0.5. What share should decay by the exact law?",
+   "options": [
+    "50 %",
+    "39.3 %",
+    "60.7 %",
+    "25 %"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 − e^(−0.5) = 0.393."
+   ]
+  },
+  {
+   "id": "cp4t13q9",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "What is the difference between Euler’s method and the Monte Carlo method for the decay?",
+   "options": [
+    "Euler gives the smooth average, Monte Carlo the random behaviour of single nuclei",
+    "Euler uses random numbers",
+    "Only Euler needs λ",
+    "Monte Carlo gives the same result in each run"
+   ],
+   "answer": 0,
+   "solution": [
+    "In Monte Carlo N is always a whole number."
+   ]
+  },
+  {
+   "id": "cp4t13q10",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "Which line counts the decays of N nuclei in one step?",
+   "options": [
+    "`N * rng.random()`",
+    "`np.sum(rng.random(N) * p)`",
+    "`rng.random(p) < N`",
+    "`np.sum(rng.random(N) < p)`"
+   ],
+   "answer": 3,
+   "solution": [
+    "The comparison gives True (1) for every nucleus that decays. The sum counts them."
+   ]
+  },
+  {
+   "id": "cp4t13q11",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "What is the output of this program?\n```\nr = [0.03, 0.50, 0.08, 0.92, 0.10]\np = 0.1\nprint(len(r) - sum(x < p for x in r))\n```",
+   "options": [
+    "`1`",
+    "`3`",
+    "`4`",
+    "`2`"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.03 and 0.08 are below 0.1. 0.10 is not, so 2 decay and 3 are left."
+   ]
+  }
+ ]
+}
