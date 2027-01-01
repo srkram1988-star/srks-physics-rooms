@@ -2,40 +2,67 @@
  "courseCode": "PHY4CJ204",
  "moduleIndex": 3,
  "title": "Accelerated Reference Frames",
- "summary": "Linear acceleration and rotating frames, the fictitious forces they bring (centrifugal, Coriolis), plumb bobs, falling bodies and the Foucault pendulum.",
+ "summary": "Linearly accelerating and rotating frames, the centrifugal and the Coriolis force, the plumb bob, falling bodies and projectiles on the rotating Earth, and the Foucault pendulum.",
+ "unitNames": {
+  "21": "A Linearly Accelerating Reference Frame",
+  "22": "A Rotating Coordinate Frame",
+  "23": "Fictitious Forces",
+  "24": "Centrifugal Force and the Plumb Bob",
+  "25": "The Coriolis Force",
+  "26": "The Foucault Pendulum"
+ },
  "lessons": [
   {
    "unit": "Unit 21",
-   "title": "A linearly accelerating frame",
+   "title": "A linearly accelerating reference frame",
    "blocks": [
     {
      "kind": "text",
-     "text": "Newton's laws hold in inertial frames. In a frame accelerating with A (a car, a lift), objects behave as if an extra force acted on them:"
+     "text": "Newton’s laws hold in inertial frames. In a frame that accelerates with r̈ you must add a fictitious force."
     },
     {
      "kind": "formula",
-     "text": "m a′ = F − m A",
-     "note": "a′ is the acceleration measured in the accelerating frame"
+     "text": "m a′ = F − m r̈"
     },
     {
      "kind": "text",
-     "text": "The term −mA is a fictitious (inertial) force. Nothing pushes; it is the frame that accelerates. A pendulum hanging in a car that accelerates forward tilts backwards by"
+     "text": "In a lift you feel heavier while it speeds up upwards."
+    },
+    {
+     "kind": "formula",
+     "text": "N = m(g + r̈)"
+    },
+    {
+     "kind": "sim",
+     "type": "malift",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "aflift"
+    },
+    {
+     "kind": "text",
+     "text": "In a car the bob of a pendulum hangs backward."
+    },
+    {
+     "kind": "formula",
+     "text": "tan θ = a/g"
     },
     {
      "kind": "sim",
      "type": "accframe",
      "preset": {
       "a": 3
-     },
-     "_u": 1
+     }
     },
     {
-     "kind": "formula",
-     "text": "tan θ = A / g"
+     "kind": "solver",
+     "id": "afcar"
     },
     {
-     "kind": "text",
-     "text": "In a lift accelerating upward at A, the apparent weight is m(g + A): you feel heavier."
+     "kind": "tip",
+     "text": "The fictitious force always points against the acceleration of the frame."
     }
    ]
   },
@@ -45,15 +72,16 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Let a frame rotate with angular velocity Ω. The rate of change of any vector seen from the ground equals its rate seen in the rotating frame plus the rotation itself:"
+     "text": "A frame fixed to the Earth turns with the angular velocity Ω. A point at rest in it moves in a circle, seen from space."
     },
     {
      "kind": "formula",
-     "text": "(dQ/dt)_ground = (dQ/dt)_rot + Ω × Q"
+     "text": "(dU/dt)_inertial = (dU/dt)_rot + Ω × U",
+     "note": "True for every vector U"
     },
     {
-     "kind": "text",
-     "text": "Applying this twice to the position r gives the acceleration seen from the ground in terms of what a rotating observer measures:"
+     "kind": "formula",
+     "text": "v_i = v_r + Ω × r"
     },
     {
      "kind": "sim",
@@ -61,12 +89,11 @@
      "preset": {
       "w": 0.8,
       "v": 0.4
-     },
-     "_u": 1
+     }
     },
     {
-     "kind": "formula",
-     "text": "a_ground = a_rot + 2 Ω × v_rot + Ω × (Ω × r) + (dΩ/dt) × r"
+     "kind": "solver",
+     "id": "afrot"
     }
    ]
   },
@@ -76,30 +103,15 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Rearranging, a rotating observer writes Newton's law with three extra terms:"
+     "text": "Use the rule twice, for r and for v. The result looks like Newton’s second law with two extra forces."
     },
     {
      "kind": "formula",
-     "text": "m a_rot = F − 2m Ω × v_rot − m Ω × (Ω × r) − m (dΩ/dt) × r"
+     "text": "F − 2mΩ × v_r − mΩ × (Ω × r) = m a_r"
     },
     {
      "kind": "formula",
-     "text": "Coriolis:  −2m Ω × v_rot",
-     "note": "Acts only on moving objects, sideways to their velocity"
-    },
-    {
-     "kind": "formula",
-     "text": "Centrifugal:  −m Ω × (Ω × r)",
-     "note": "Points away from the axis, size m Ω² ρ"
-    },
-    {
-     "kind": "formula",
-     "text": "Azimuthal:  −m (dΩ/dt) × r",
-     "note": "Only when the spin rate changes"
-    },
-    {
-     "kind": "tip",
-     "text": "Watch the puck in the simulator. From the ground it goes straight. On the platform it curves to the right: that curve is what the Coriolis force 'explains'."
+     "text": "Coriolis: −2mΩ × v_r     Centrifugal: −mΩ × (Ω × r)"
     },
     {
      "kind": "sim",
@@ -108,6 +120,27 @@
       "w": 1.2,
       "v": 0.6
      }
+    },
+    {
+     "kind": "solver",
+     "id": "affict"
+    },
+    {
+     "kind": "text",
+     "text": "A bug on a record shows both."
+    },
+    {
+     "kind": "sim",
+     "type": "mabug",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "afbug"
+    },
+    {
+     "kind": "tip",
+     "text": "A body at rest in the rotating frame feels only the centrifugal force."
     }
    ]
   },
@@ -116,55 +149,98 @@
    "title": "Centrifugal force and the plumb bob",
    "blocks": [
     {
+     "kind": "formula",
+     "text": "g_e = g − Ω × (Ω × r)"
+    },
+    {
      "kind": "text",
-     "text": "Earth spins once per sidereal day, Ω = 7.29 × 10⁻⁵ rad/s. A plumb bob at rest on the surface feels gravity plus the centrifugal force, so 'down' does not point exactly to Earth's centre."
+     "text": "A plumb bob hangs along g_e. It does not point exactly to the centre of the Earth. λ is the colatitude, 90° minus the latitude."
     },
     {
      "kind": "formula",
-     "text": "Ω² R ≈ 0.034 m/s² at the equator",
-     "note": "About 0.3% of g"
-    },
-    {
-     "kind": "text",
-     "text": "Effective gravity is smallest at the equator. The plumb line deviates from the true vertical by at most about 0.1°, at latitude 45°. This, plus Earth's bulge, is why g is about 9.78 m/s² at the equator and 9.83 m/s² at the poles."
+     "text": "δ ≈ (Ω²R/2g) sin 2λ",
+     "note": "At most 0.1°"
     },
     {
      "kind": "sim",
      "type": "plumb",
      "preset": {
       "lat": 45
-     },
-     "_u": 1
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "afplumb"
+    },
+    {
+     "kind": "text",
+     "text": "The same force has made the Earth bulge at the equator, and it makes g smaller there."
+    },
+    {
+     "kind": "formula",
+     "text": "g_e ≈ g − Ω²R sin²λ"
+    },
+    {
+     "kind": "solver",
+     "id": "afweight"
     }
    ]
   },
   {
    "unit": "Unit 25",
-   "title": "The Coriolis force: falling bodies and projectiles",
+   "title": "The Coriolis force",
    "blocks": [
     {
      "kind": "text",
-     "text": "A stone dropped from height h lands slightly east of the point directly below. At the top it moves east a little faster than the ground (it is farther from the axis). At latitude λ the deflection is"
+     "text": "Axes: x east, y north, z up."
     },
     {
      "kind": "formula",
-     "text": "d = (1/3) Ω g t³ cos λ,   t = √(2h/g)"
+     "text": "Ω = Ω sin λ ĵ + Ω cos λ k̂"
     },
     {
      "kind": "text",
-     "text": "In the northern hemisphere, anything moving horizontally is deflected to the right; in the southern hemisphere, to the left. This shapes trade winds and the spin of cyclones."
+     "text": "Motion is turned to the right in the northern hemisphere and to the left in the southern."
+    },
+    {
+     "kind": "solver",
+     "id": "afcor"
+    },
+    {
+     "kind": "text",
+     "text": "A falling body lands to the east."
+    },
+    {
+     "kind": "formula",
+     "text": "x = ⅓ g t³ Ω sin λ"
     },
     {
      "kind": "sim",
      "type": "coriolisfall",
      "preset": {
       "h": 100
-     },
-     "_u": 1
+     }
     },
     {
-     "kind": "formula",
-     "text": "Horizontal Coriolis acceleration = 2 Ω v sin λ"
+     "kind": "solver",
+     "id": "affall"
+    },
+    {
+     "kind": "text",
+     "text": "A shell fired north is turned to the east, and its vertical motion gives a small part to the west."
+    },
+    {
+     "kind": "sim",
+     "type": "maproj",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "afproj"
+    },
+    {
+     "kind": "solver",
+     "id": "afup"
     }
    ]
   },
@@ -174,154 +250,1897 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "A long pendulum swings in a plane fixed relative to the stars, while Earth turns beneath it. At latitude λ, its plane of swing appears to rotate at"
+     "text": "A long pendulum swings for hours, and its plane slowly turns."
     },
     {
      "kind": "formula",
-     "text": "Ω_precession = Ω sin λ,    T_precession = (1 sidereal day) / sin λ"
+     "text": "ẍ − 2Kẏ + ω²x = 0     ÿ + 2Kẋ + ω²y = 0     K = Ω cos λ"
     },
     {
-     "kind": "text",
-     "text": "At the North Pole the plane turns once a day. At the equator it does not turn at all. In 1851 this was the first lab demonstration that Earth rotates."
+     "kind": "formula",
+     "text": "Rate of turning = Ω cos λ     one turn: 23.93 h/cos λ"
     },
     {
      "kind": "sim",
      "type": "foucault",
      "preset": {
       "lat": 11
-     },
-     "_u": 1
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "affouc"
+    },
+    {
+     "kind": "tip",
+     "text": "At the pole once a day, at the equator never."
     }
    ]
   }
  ],
  "problems": [
   {
-   "id": "fr1",
+   "id": "fr4t1q1",
    "unit": "Unit 21",
-   "question": "A car accelerates at 2 m/s². At what angle from the vertical does a pendulum hanging inside it settle? (g = 9.8 m/s²)",
+   "topic": 1,
+   "question": "In a frame with the acceleration r̈ the equation of motion is",
    "options": [
-    "5.8°",
-    "11.5°",
-    "20.4°",
-    "78.5°"
-   ],
-   "answer": 1,
-   "solution": [
-    "In the car frame: tan θ = A/g = 2/9.8 = 0.204",
-    "θ ≈ 11.5°, tilted towards the back"
-   ]
-  },
-  {
-   "id": "fr2",
-   "unit": "Unit 21",
-   "question": "A 60 kg student stands on scales in a lift that accelerates upward at 2 m/s². What do the scales read?",
-   "options": [
-    "468 N",
-    "588 N",
-    "708 N",
-    "120 N"
+    "ma′ = −mr̈ only",
+    "ma′ = F + mr̈",
+    "ma′ = F − mr̈",
+    "ma′ = F"
    ],
    "answer": 2,
    "solution": [
-    "Apparent weight = m(g + A) = 60 × (9.8 + 2)",
-    "= 60 × 11.8 = 708 N"
+    "r_O = r + r_O′. Differentiate twice and use F = m r̈_O."
    ]
   },
   {
-   "id": "fr3",
+   "id": "fr4t1q2",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A 60 kg student stands on scales in a lift that speeds up upwards at 2 m/s² (g = 9.8 m/s²). The scales show",
+   "options": [
+    "708 N",
+    "468 N",
+    "120 N",
+    "588 N"
+   ],
+   "answer": 0,
+   "solution": [
+    "N = m(g + r̈) = 60 × 11.8."
+   ]
+  },
+  {
+   "id": "fr4t1q3",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A car accelerates at 2 m/s². A pendulum in it hangs at the angle from the vertical of about",
+   "options": [
+    "78.5°",
+    "20.4°",
+    "5.8°",
+    "11.5°"
+   ],
+   "answer": 3,
+   "solution": [
+    "tan θ = a/g = 2/9.8 = 0.204."
+   ]
+  },
+  {
+   "id": "fr4t1q4",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A lift moves upward with constant velocity 5 m/s. The scales under a 50 kg person show",
+   "options": [
+    "740 N",
+    "490 N",
+    "240 N",
+    "250 N"
+   ],
+   "answer": 1,
+   "solution": [
+    "Constant velocity: r̈ = 0. N = mg."
+   ]
+  },
+  {
+   "id": "fr4t1q5",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A rocket far from all stars accelerates at 9.8 m/s². The fictitious force on a 2 kg body in it is",
+   "options": [
+    "zero",
+    "4.9 N toward the tail",
+    "19.6 N toward the tail",
+    "19.6 N toward the nose"
+   ],
+   "answer": 2,
+   "solution": [
+    "f = −mr̈."
+   ]
+  },
+  {
+   "id": "fr4t1q6",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A fictitious force differs from a real force because",
+   "options": [
+    "it acts only on bodies at rest",
+    "no body exerts it, so it has no reaction partner",
+    "it cannot be measured with scales",
+    "it does not depend on the mass"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is a consequence of the acceleration of the frame."
+   ]
+  },
+  {
+   "id": "fr4t1q7",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A pendulum of length l hangs in a car with the acceleration a. Its period of small swings is",
+   "options": [
+    "2π√(l/(g − a))",
+    "2π√(l/(g + a))",
+    "2π√(l/g)",
+    "2π√(l/√(g² + a²))"
+   ],
+   "answer": 3,
+   "solution": [
+    "The effective gravity is √(g² + a²)."
+   ]
+  },
+  {
+   "id": "fr4t1q8",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A lift falls freely. A spring balance with a 1 kg mass in it shows",
+   "options": [
+    "zero",
+    "0.5 kg",
+    "1 kg",
+    "2 kg"
+   ],
+   "answer": 0,
+   "solution": [
+    "r̈ = −g, so N = m(g − g) = 0."
+   ]
+  },
+  {
+   "id": "fr4t1q9",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A helium balloon on a string in a car that speeds up leans",
+   "options": [
+    "forward",
+    "not at all",
+    "to the left",
+    "backward"
+   ],
+   "answer": 0,
+   "solution": [
+    "The effective gravity points down and backward. The balloon rises against it."
+   ]
+  },
+  {
+   "id": "fr4t1q10",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A wedge with the angle α is pushed horizontally so that a block on its smooth face stays at rest on it. The acceleration of the wedge is",
+   "options": [
+    "g sin α",
+    "g cos α",
+    "g tan α",
+    "g/tan α"
+   ],
+   "answer": 2,
+   "solution": [
+    "In the frame of the wedge: ma cos α = mg sin α."
+   ]
+  },
+  {
+   "id": "fr4t1q11",
+   "unit": "Unit 21",
+   "topic": 1,
+   "question": "A lift goes down and brakes at 2 m/s². For a person in it the apparent weight is",
+   "options": [
+    "equal to mg",
+    "smaller than mg",
+    "zero",
+    "larger than mg"
+   ],
+   "answer": 3,
+   "solution": [
+    "Braking on the way down means an acceleration upwards."
+   ]
+  },
+  {
+   "id": "fr4t2q1",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "For any vector U the operator equation is (dU/dt)_inertial =",
+   "options": [
+    "Ω × U",
+    "(dU/dt)_rot + U × Ω",
+    "(dU/dt)_rot + Ω × U",
+    "(dU/dt)_rot − Ω × U"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 15.3."
+   ]
+  },
+  {
+   "id": "fr4t2q2",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "A person stands still on the Earth. In the inertial frame their velocity is",
+   "options": [
+    "Ω × (Ω × r)",
+    "−Ω × r",
+    "zero",
+    "Ω × r"
+   ],
+   "answer": 3,
+   "solution": [
+    "(dr/dt)_rot = 0."
+   ]
+  },
+  {
+   "id": "fr4t2q3",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "A child sits on a merry-go-round at the distance R from the axis. In the inertial frame its acceleration is",
+   "options": [
+    "Ω²R toward the axis",
+    "Ω²R away from the axis",
+    "zero",
+    "2Ω²R toward the axis"
+   ],
+   "answer": 0,
+   "solution": [
+    "v_i = ΩRφ̂. The operator equation gives Ω × v_i = −Ω²Rρ̂."
+   ]
+  },
+  {
+   "id": "fr4t2q4",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "The angular velocity Ω of a rotating frame changes with time. Its rate of change is",
+   "options": [
+    "zero in the rotating frame",
+    "the same in both frames",
+    "larger in the inertial frame",
+    "Ω² larger in the rotating frame"
+   ],
+   "answer": 1,
+   "solution": [
+    "Ω × Ω = 0."
+   ]
+  },
+  {
+   "id": "fr4t2q5",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "The speed of a point on the equator because of the rotation of the Earth is about",
+   "options": [
+    "465 m/s",
+    "1670 m/s",
+    "30 km/s",
+    "46 m/s"
+   ],
+   "answer": 0,
+   "solution": [
+    "ΩR = 7.29 × 10⁻⁵ × 6.37 × 10⁶."
+   ]
+  },
+  {
+   "id": "fr4t2q6",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "A particle starts from the origin of an inertial frame with the constant velocity V î. A frame rotates anticlockwise with ω about z and coincides with it at t = 0. At t = π/2ω its velocity components in the rotating frame are",
+   "options": [
+    "(πV/2, V)",
+    "(V, −πV/2)",
+    "(−πV/2, −V)",
+    "(0, −V)"
+   ],
+   "answer": 2,
+   "solution": [
+    "v_r = V î − ω × r with r = (πV/2ω) î, so v_r = V î − (πV/2) ĵ.",
+    "After a quarter turn î = −ĵ′ and ĵ = î′."
+   ],
+   "pyq": "IIT-JAM 2021 (adapted)"
+  },
+  {
+   "id": "fr4t2q7",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "A unit vector e fixed in the rotating frame has in the inertial frame the rate of change",
+   "options": [
+    "Ω e",
+    "Ω × e",
+    "zero",
+    "e × Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "(de/dt)_rot = 0 in Eq. 15.3."
+   ]
+  },
+  {
+   "id": "fr4t2q8",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "A man runs with 5 m/s against the turning of a platform whose edge moves with 5 m/s. Seen from the ground he",
+   "options": [
+    "moves with 5 m/s",
+    "moves with 7 m/s",
+    "moves with 10 m/s",
+    "is at rest"
+   ],
+   "answer": 3,
+   "solution": [
+    "v_i = v_r + Ω × r = −5 + 5."
+   ]
+  },
+  {
+   "id": "fr4t2q9",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "A frame fixed to the steadily rotating Earth is",
+   "options": [
+    "noninertial, because its points move on circles",
+    "inertial, because Ω is constant",
+    "inertial at the equator only",
+    "noninertial only when Ω changes"
+   ],
+   "answer": 0,
+   "solution": [
+    "Motion on a circle is accelerated motion."
+   ]
+  },
+  {
+   "id": "fr4t2q10",
+   "unit": "Unit 22",
+   "topic": 2,
+   "question": "Ω = 2k̂ rad/s and r = 3î + 4k̂ (m). Ω × r is",
+   "options": [
+    "6ĵ + 8k̂ m/s",
+    "6ĵ m/s",
+    "−6ĵ m/s",
+    "6î m/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "k̂ × î = ĵ and k̂ × k̂ = 0."
+   ]
+  },
+  {
+   "id": "fr4t3q1",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "The Coriolis force on a particle is",
+   "options": [
+    "2mΩ × v_r",
+    "−mΩ × v_r",
+    "−2mΩ × v_r",
+    "−mΩ × (Ω × r)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 15.6."
+   ]
+  },
+  {
+   "id": "fr4t3q2",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "The centrifugal force on a particle is",
+   "options": [
+    "mΩ × (Ω × r)",
+    "−mΩ²r toward the axis",
+    "−2mΩ × v_r",
+    "−mΩ × (Ω × r)"
+   ],
+   "answer": 3,
+   "solution": [
+    "It points away from the axis."
+   ]
+  },
+  {
+   "id": "fr4t3q3",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "The direction of the Coriolis force on a moving particle is",
+   "options": [
+    "along the velocity",
+    "perpendicular to both the velocity and the axis of rotation",
+    "along the axis of rotation",
+    "away from the axis always"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is a cross product of Ω and v_r."
+   ],
+   "pyq": "IIT-JAM 2019 (adapted)"
+  },
+  {
+   "id": "fr4t3q4",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "Which fictitious force acts on a body at rest in the rotating frame?",
+   "options": [
+    "only the centrifugal force",
+    "both",
+    "only the Coriolis force",
+    "neither"
+   ],
+   "answer": 0,
+   "solution": [
+    "v_r = 0 makes the Coriolis force zero."
+   ]
+  },
+  {
+   "id": "fr4t3q5",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "The Coriolis force does no work because",
+   "options": [
+    "the Earth rotates steadily",
+    "it is perpendicular to the velocity",
+    "it is fictitious",
+    "it is very small"
+   ],
+   "answer": 1,
+   "solution": [
+    "(Ω × v) · v = 0."
+   ]
+  },
+  {
+   "id": "fr4t3q6",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "A particle is at rest in an inertial frame at the distance R from the axis of a frame that rotates with ω. In the rotating frame the Coriolis force on it is",
+   "options": [
+    "zero",
+    "mω²R toward the axis",
+    "2mω²R away from the axis",
+    "2mω²R toward the axis"
+   ],
+   "answer": 3,
+   "solution": [
+    "v_r = −ω × r has the size ωR, and −2mω × v_r = −2mω²R ρ̂. With +mω²R ρ̂ the sum is −mω²R ρ̂."
+   ],
+   "pyq": "IIT-JAM 2017 (adapted)"
+  },
+  {
+   "id": "fr4t3q7",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "In a frame fixed to the rotating Earth the Sun goes round once a day. In this frame, leaving out gravitation, the centrifugal force on the Sun is F_c. The Coriolis force on it is",
+   "options": [
+    "−2F_c",
+    "zero",
+    "2F_c",
+    "−F_c"
+   ],
+   "answer": 0,
+   "solution": [
+    "The Sun moves backward with v_r = Ωr. The Coriolis force is 2mΩ²r inward, F_c = mΩ²r outward. The sum is the centripetal force."
+   ],
+   "pyq": "GATE 2015 (adapted)"
+  },
+  {
+   "id": "fr4t3q8",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "If the angular velocity Ω of the frame changes with time, there is one more fictitious force:",
+   "options": [
+    "−2m(dΩ/dt) × v",
+    "−mΩ × v",
+    "−m(dΩ/dt) × r",
+    "−m dΩ/dt"
+   ],
+   "answer": 2,
+   "solution": [
+    "It comes from the derivative of Ω × r in the derivation."
+   ]
+  },
+  {
+   "id": "fr4t3q9",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "The greatest Coriolis acceleration of a car at 27.8 m/s on the Earth is about",
+   "options": [
+    "4 × 10⁻² m/s²",
+    "0.4 m/s²",
+    "4 × 10⁻³ m/s²",
+    "4 × 10⁻⁵ m/s²"
+   ],
+   "answer": 2,
+   "solution": [
+    "2Ωv = 2 × 7.29 × 10⁻⁵ × 27.8."
+   ]
+  },
+  {
+   "id": "fr4t3q10",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "The factor 2 in the Coriolis force comes from",
+   "options": [
+    "the square of Ω",
+    "the two hemispheres",
+    "the two axes of the Earth",
+    "two equal terms Ω × v_r, one from d(Ω × r)/dt and one from Ω × v_r"
+   ],
+   "answer": 3,
+   "solution": [
+    "See steps 3 and 4 of the derivation."
+   ]
+  },
+  {
+   "id": "fr4t3q11",
+   "unit": "Unit 23",
+   "topic": 3,
+   "question": "A body moves parallel to the axis of rotation. The Coriolis force on it is",
+   "options": [
+    "2mΩv outward",
+    "zero",
+    "mΩ²r",
+    "2mΩv inward"
+   ],
+   "answer": 1,
+   "solution": [
+    "Ω × v_r = 0 for parallel vectors."
+   ]
+  },
+  {
+   "id": "fr4t4q1",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "A bug runs on a record in the direction of the turning. Ω_b = v_b/r. Its acceleration in the room is toward the axis and equal to",
+   "options": [
+    "r(Ω_b + Ω₀)²",
+    "r(Ω₀ − Ω_b)²",
+    "r(Ω_b² + Ω₀²)",
+    "rΩ₀²"
+   ],
+   "answer": 0,
+   "solution": [
+    "It goes on a circle with the speed (Ω_b + Ω₀)r."
+   ]
+  },
+  {
+   "id": "fr4t4q2",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "In r(Ω_b + Ω₀)² the Coriolis term is",
+   "options": [
+    "rΩ₀²",
+    "rΩ_bΩ₀",
+    "rΩ_b²",
+    "2rΩ_bΩ₀"
+   ],
+   "answer": 3,
+   "solution": [
+    "2Ω₀v_b with v_b = rΩ_b."
+   ]
+  },
+  {
+   "id": "fr4t4q3",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "A child runs outward on a platform that turns anticlockwise, seen from above. The Coriolis force on the child points",
+   "options": [
+    "inward",
+    "outward",
+    "to the right of the path",
+    "to the left of the path"
+   ],
+   "answer": 2,
+   "solution": [
+    "−2mΩ × v with Ω up."
+   ]
+  },
+  {
+   "id": "fr4t4q4",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "The child runs on a circle in the direction of the turning. The Coriolis force points",
+   "options": [
+    "backward",
+    "outward",
+    "inward",
+    "forward"
+   ],
+   "answer": 1,
+   "solution": [
+    "k̂ × φ̂ = −ρ̂, so −2mΩvk̂ × φ̂ = +2mΩv ρ̂."
+   ]
+  },
+  {
+   "id": "fr4t4q5",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "A bug on a record runs against the turning with v_b = Ω₀r. Seen from the room its acceleration is",
+   "options": [
+    "4Ω₀²r",
+    "zero",
+    "2Ω₀²r",
+    "Ω₀²r"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is at rest in the room."
+   ]
+  },
+  {
+   "id": "fr4t4q6",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "A space station of radius 50 m shall give the feeling of g = 9.8 m/s² at its rim. It must turn with about",
+   "options": [
+    "4.2 turns per minute",
+    "1 turn per minute",
+    "27 turns per minute",
+    "0.44 turns per minute"
+   ],
+   "answer": 0,
+   "solution": [
+    "Ω = √(g/r) = 0.443 rad/s."
+   ]
+  },
+  {
+   "id": "fr4t4q7",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "The surface of water in a bucket that turns steadily is",
+   "options": [
+    "a cone",
+    "flat",
+    "a sphere",
+    "a paraboloid"
+   ],
+   "answer": 3,
+   "solution": [
+    "Slope dz/dr = Ω²r/g, so z = Ω²r²/2g."
+   ]
+  },
+  {
+   "id": "fr4t4q8",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "A coin lies at the distance r on a turntable with the friction coefficient μ. It starts to slide when Ω is larger than",
+   "options": [
+    "√(μgr)",
+    "μg/r",
+    "√(μg/r)",
+    "√(g/μr)"
+   ],
+   "answer": 2,
+   "solution": [
+    "mΩ²r = μmg."
+   ]
+  },
+  {
+   "id": "fr4t4q9",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "A record turns with 3.49 rad/s. A bug at r = 0.10 m runs with 0.02 m/s in the direction of the turning. Its acceleration in the room is",
+   "options": [
+    "0.004 m/s²",
+    "0.14 m/s²",
+    "1.36 m/s²",
+    "1.22 m/s²"
+   ],
+   "answer": 2,
+   "solution": [
+    "(0.349 + 0.02)²/0.10."
+   ]
+  },
+  {
+   "id": "fr4t4q10",
+   "unit": "Unit 23",
+   "topic": 4,
+   "question": "In applying the operator equation to find a_i, the vector U on the right side must be",
+   "options": [
+    "r",
+    "v_i",
+    "a_r",
+    "v_r"
+   ],
+   "answer": 1,
+   "solution": [
+    "The same vector must stand on both sides."
+   ]
+  },
+  {
+   "id": "fr4t5q1",
    "unit": "Unit 24",
-   "question": "How large is the centrifugal acceleration at the equator? (Ω = 7.29 × 10⁻⁵ rad/s, R = 6.37 × 10⁶ m)",
+   "topic": 5,
+   "question": "The effective gravitational acceleration is g_e =",
+   "options": [
+    "g + Ω × (Ω × r)",
+    "g − 2Ω × v",
+    "g − Ω × r",
+    "g − Ω × (Ω × r)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The centrifugal acceleration is added to g."
+   ]
+  },
+  {
+   "id": "fr4t5q2",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "A plumb bob points exactly to the centre of a spherical rotating Earth",
+   "options": [
+    "only at the poles and at the equator",
+    "only at 45° latitude",
+    "everywhere",
+    "nowhere"
+   ],
+   "answer": 0,
+   "solution": [
+    "The sideways part (Ω²R/2) sin 2λ is zero at λ = 0 and 90°."
+   ]
+  },
+  {
+   "id": "fr4t5q3",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "The deviation of the plumb line from the line to the centre is largest at the latitude",
+   "options": [
+    "30°",
+    "0°",
+    "45°",
+    "90°"
+   ],
+   "answer": 2,
+   "solution": [
+    "sin 2λ = 1."
+   ]
+  },
+  {
+   "id": "fr4t5q4",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "The largest deviation is about",
+   "options": [
+    "5°",
+    "0.1°",
+    "0.001°",
+    "1°"
+   ],
+   "answer": 1,
+   "solution": [
+    "Ω²R/2g = 0.0339/19.6 = 1.7 × 10⁻³ rad."
+   ]
+  },
+  {
+   "id": "fr4t5q5",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "The centrifugal acceleration at the equator is about",
    "options": [
     "0.0034 m/s²",
     "0.034 m/s²",
-    "0.34 m/s²",
-    "3.4 m/s²"
+    "3.4 m/s²",
+    "0.34 m/s²"
    ],
    "answer": 1,
    "solution": [
-    "Ω² R = (7.29 × 10⁻⁵)² × 6.37 × 10⁶",
-    "= 5.31 × 10⁻⁹ × 6.37 × 10⁶ ≈ 0.034 m/s²"
+    "Ω²R = (7.29 × 10⁻⁵)² × 6.37 × 10⁶."
    ]
   },
   {
-   "id": "fr4",
-   "unit": "Unit 25",
-   "question": "In the northern hemisphere, which way is a river flowing north deflected by the Coriolis force?",
+   "id": "fr4t5q6",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "In the northern hemisphere a plumb bob points to a place on the axis of the Earth",
    "options": [
-    "West (left)",
-    "East (right)",
-    "Up",
-    "Not at all"
+    "south of the centre",
+    "at the centre",
+    "at the South Pole",
+    "north of the centre"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
-    "−2m Ω × v points to the right of v in the northern hemisphere",
-    "Moving north, right is east"
+    "The centrifugal force pushes the bob away from the axis, toward the equator."
    ]
   },
   {
-   "id": "fr5",
-   "unit": "Unit 26",
-   "question": "What is the precession period of a Foucault pendulum at latitude 30°?",
+   "id": "fr4t5q7",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "The colatitude of a place with the latitude 11° is",
    "options": [
+    "169°",
+    "11°",
+    "79°",
+    "101°"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = 90° − latitude."
+   ]
+  },
+  {
+   "id": "fr4t5q8",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "The equation for a plumb bob at rest on the rotating Earth is",
+   "options": [
+    "T + mg_e = ma",
+    "T = 2mΩ × v",
+    "T + mg = 0",
+    "T + mg_e = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "v_r = 0 and a_r = 0 in Eq. 15.6."
+   ]
+  },
+  {
+   "id": "fr4t5q9",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "How long would a day be if bodies at the equator were weightless?",
+   "options": [
+    "8.4 hours",
     "12 hours",
-    "24 hours",
-    "About 48 hours",
-    "It does not precess"
+    "84 minutes",
+    "24 minutes"
    ],
    "answer": 2,
    "solution": [
-    "T = (1 sidereal day)/sin λ ≈ 23.9 h / 0.5",
-    "≈ 47.9 hours, about two days"
+    "Ω²R = g, so the day is 2π√(R/g) = 5066 s."
    ]
   },
   {
-   "id": "fr6",
-   "unit": "Unit 26",
-   "question": "Where on Earth does a Foucault pendulum's plane of swing not rotate at all?",
+   "id": "fr4t5q10",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "On a 10 m string at 45° latitude the bob is displaced from the line to the centre by about",
    "options": [
-    "North Pole",
-    "45° latitude",
-    "Equator",
-    "Everywhere it rotates once a day"
-   ],
-   "answer": 2,
-   "solution": [
-    "Precession rate = Ω sin λ",
-    "At the equator λ = 0, so sin λ = 0"
-   ]
-  },
-  {
-   "id": "fr7",
-   "unit": "Unit 25",
-   "question": "A stone is dropped from a 100 m tower on the equator. About how far east does it land?",
-   "options": [
-    "0.2 mm",
-    "2 mm",
-    "2 cm",
-    "20 cm"
-   ],
-   "answer": 2,
-   "solution": [
-    "t = √(2h/g) = √(200/9.8) ≈ 4.52 s, t³ ≈ 92.2 s³",
-    "d = (1/3) Ω g t³ cos 0 = (1/3)(7.29 × 10⁻⁵)(9.8)(92.2) ≈ 0.022 m ≈ 2 cm"
-   ]
-  },
-  {
-   "id": "fr8",
-   "unit": "Unit 23",
-   "question": "In a rotating frame, which fictitious force acts on an object that is at rest in that frame?",
-   "options": [
-    "Coriolis only",
-    "Centrifugal only",
-    "Both Coriolis and centrifugal",
-    "Neither"
+    "17 cm",
+    "1.7 cm",
+    "0.1 cm",
+    "1.7 mm"
    ],
    "answer": 1,
    "solution": [
-    "Coriolis force is −2m Ω × v_rot, which is zero when v_rot = 0",
-    "The centrifugal force −m Ω × (Ω × r) still acts, pointing away from the axis"
+    "10 m × 1.73 × 10⁻³."
+   ]
+  },
+  {
+   "id": "fr4t5q11",
+   "unit": "Unit 24",
+   "topic": 5,
+   "question": "The centrifugal force on a body at the colatitude λ has the size",
+   "options": [
+    "mΩ²R sin λ",
+    "mΩ²R cos λ",
+    "mΩR sin λ",
+    "mΩ²R"
+   ],
+   "answer": 0,
+   "solution": [
+    "The distance from the axis is R sin λ."
+   ]
+  },
+  {
+   "id": "fr4t6q1",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "The Earth is an oblate spheroid because",
+   "options": [
+    "the Moon pulls the equator",
+    "the poles are cold",
+    "the Coriolis force acts on the oceans",
+    "the part of the centrifugal force along the surface points to the equator"
+   ],
+   "answer": 3,
+   "solution": [
+    "Section 15.4."
+   ]
+  },
+  {
+   "id": "fr4t6q2",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "The plumb line is perpendicular to",
+   "options": [
+    "the surface of still water",
+    "the equatorial plane",
+    "the line to the centre",
+    "the axis of the Earth"
+   ],
+   "answer": 0,
+   "solution": [
+    "The surface is everywhere perpendicular to g_e."
+   ]
+  },
+  {
+   "id": "fr4t6q3",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "For a sphere, g_e at the colatitude λ is about",
+   "options": [
+    "g + Ω²R sin²λ",
+    "g − Ω²R sin λ",
+    "g − Ω²R sin²λ",
+    "g − Ω²R cos²λ"
+   ],
+   "answer": 2,
+   "solution": [
+    "The vertical part of Ω²R sin λ is Ω²R sin²λ."
+   ]
+  },
+  {
+   "id": "fr4t6q4",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "The measured g is smallest",
+   "options": [
+    "at 45°",
+    "at the equator",
+    "at the poles",
+    "at the height of the sea"
+   ],
+   "answer": 1,
+   "solution": [
+    "The centrifugal force is largest and the distance from the centre is largest."
+   ]
+  },
+  {
+   "id": "fr4t6q5",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "The measured difference of g between pole and equator, 0.052 m/s², is larger than Ω²R = 0.034 m/s² because",
+   "options": [
+    "the Earth rotates faster there",
+    "the radius is larger at the equator",
+    "the Coriolis force also acts",
+    "the air is thicker at the equator"
+   ],
+   "answer": 1,
+   "solution": [
+    "The bulge puts you farther from the centre."
+   ]
+  },
+  {
+   "id": "fr4t6q6",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "A frictionless puck is at rest on a perfectly smooth, spherical, rotating planet in the southern hemisphere. Left alone it begins to move",
+   "options": [
+    "toward the equator",
+    "not at all",
+    "toward the South Pole",
+    "to the east"
+   ],
+   "answer": 0,
+   "solution": [
+    "The unbalanced part mΩ²R sin λ cos λ points to the equator in both hemispheres."
+   ]
+  },
+  {
+   "id": "fr4t6q7",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "A pendulum clock that is right at the pole is taken to the equator. It",
+   "options": [
+    "stays right",
+    "gains a few minutes in a day",
+    "loses a few minutes in a day",
+    "stops"
+   ],
+   "answer": 2,
+   "solution": [
+    "P ∝ 1/√g_e, and g_e is 0.5 % smaller."
+   ]
+  },
+  {
+   "id": "fr4t6q8",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "If the Earth stopped rotating, the weight of a body at the poles would",
+   "options": [
+    "increase by 0.3 %",
+    "become zero",
+    "decrease by 0.3 %",
+    "not change"
+   ],
+   "answer": 3,
+   "solution": [
+    "There is no centrifugal force on the axis."
+   ]
+  },
+  {
+   "id": "fr4t6q9",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "The equatorial radius of the Earth is larger than the polar radius by about",
+   "options": [
+    "21 km",
+    "210 km",
+    "2 km",
+    "1 km"
+   ],
+   "answer": 0,
+   "solution": [
+    "6378 km and 6357 km."
+   ]
+  },
+  {
+   "id": "fr4t6q10",
+   "unit": "Unit 24",
+   "topic": 6,
+   "question": "On which balance would the smaller weight at the equator NOT be seen?",
+   "options": [
+    "a spring balance",
+    "a beam balance with standard masses",
+    "bathroom scales",
+    "an electronic force meter"
+   ],
+   "answer": 1,
+   "solution": [
+    "Both sides get lighter in the same proportion."
+   ]
+  },
+  {
+   "id": "fr4t7q1",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "With x east, y north, z up and the colatitude λ, Ω is",
+   "options": [
+    "Ω sin λ ĵ + Ω cos λ k̂",
+    "Ω k̂",
+    "Ω cos λ ĵ + Ω sin λ k̂",
+    "Ω cos λ î + Ω sin λ k̂"
+   ],
+   "answer": 0,
+   "solution": [
+    "At the pole (λ = 0) Ω is vertical."
+   ]
+  },
+  {
+   "id": "fr4t7q2",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "In the northern hemisphere a river that flows to the north is pushed",
+   "options": [
+    "not at all",
+    "up",
+    "to the west (left)",
+    "to the east (right)"
+   ],
+   "answer": 3,
+   "solution": [
+    "a_x = 2v_yΩ cos λ > 0."
+   ]
+  },
+  {
+   "id": "fr4t7q3",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "A train goes to the east at the equator. The Coriolis force on it is directed",
+   "options": [
+    "to the north",
+    "up",
+    "to the south",
+    "down"
+   ],
+   "answer": 1,
+   "solution": [
+    "a_y = −2vΩ cos 90° = 0 and a_z = +2vΩ > 0."
+   ]
+  },
+  {
+   "id": "fr4t7q4",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "A projectile in the southern hemisphere is turned",
+   "options": [
+    "not at all",
+    "to the right",
+    "to the left",
+    "to the east always"
+   ],
+   "answer": 2,
+   "solution": [
+    "cos λ < 0 for λ > 90°."
+   ]
+  },
+  {
+   "id": "fr4t7q5",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "Seen from above, the winds of a cyclone in the northern hemisphere go",
+   "options": [
+    "anticlockwise",
+    "clockwise",
+    "straight to the centre",
+    "to the east only"
+   ],
+   "answer": 0,
+   "solution": [
+    "Air that flows in is turned to the right."
+   ]
+  },
+  {
+   "id": "fr4t7q6",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "The x component of the Coriolis acceleration is",
+   "options": [
+    "2v_xΩ sin λ",
+    "2v_yΩ sin λ − 2v_zΩ cos λ",
+    "−2v_xΩ cos λ",
+    "2v_yΩ cos λ − 2v_zΩ sin λ"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 15.7."
+   ]
+  },
+  {
+   "id": "fr4t7q7",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "Cyclones do not form at the equator because there",
+   "options": [
+    "the centrifugal force is zero",
+    "the sea is too warm",
+    "the vertical part of Ω is zero",
+    "Ω is zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "Horizontal motion is turned by Ω cos λ only."
+   ]
+  },
+  {
+   "id": "fr4t7q8",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "A plane flies with 250 m/s at the latitude 30° N. The horizontal Coriolis acceleration is",
+   "options": [
+    "0.032 m/s²",
+    "0.018 m/s²",
+    "0.0018 m/s²",
+    "0.036 m/s²"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ = 60°: 2 × 250 × 7.29 × 10⁻⁵ × 0.5."
+   ]
+  },
+  {
+   "id": "fr4t7q9",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "A projectile at 60° N is fired due east with 300 m/s at 25° above the horizontal. Initially a_x is",
+   "options": [
+    "+9.2 × 10⁻³ m/s²",
+    "−1.6 × 10⁻² m/s²",
+    "−3.4 × 10⁻² m/s²",
+    "−9.2 × 10⁻³ m/s²"
+   ],
+   "answer": 3,
+   "solution": [
+    "a_x = −2v_zΩ sin λ with v_z = 126.8 m/s and λ = 30°."
+   ]
+  },
+  {
+   "id": "fr4t7q10",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "A body at rest at the surface is pushed by the Coriolis force",
+   "options": [
+    "to the right",
+    "not at all",
+    "up",
+    "to the east"
+   ],
+   "answer": 1,
+   "solution": [
+    "v_r = 0."
+   ]
+  },
+  {
+   "id": "fr4t7q11",
+   "unit": "Unit 25",
+   "topic": 7,
+   "question": "At the North Pole a ball rolls on a smooth table with the speed v. Seen from the Earth its Coriolis acceleration is",
+   "options": [
+    "2Ωv to the right",
+    "2Ωv to the left",
+    "zero",
+    "Ωv to the right"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = 0: Ω is vertical."
+   ]
+  },
+  {
+   "id": "fr4t8q1",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "A stone is dropped from a tower. Because of the rotation of the Earth it lands a little",
+   "options": [
+    "to the east",
+    "to the north",
+    "exactly below",
+    "to the west"
+   ],
+   "answer": 0,
+   "solution": [
+    "a_c = 2gtΩ sin λ î."
+   ]
+  },
+  {
+   "id": "fr4t8q2",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "The eastward deflection after the time t of fall is",
+   "options": [
+    "gt³Ω cos λ",
+    "⅓gt³Ω sin λ",
+    "½gt³Ω sin λ",
+    "⅓gt²Ω sin λ"
+   ],
+   "answer": 1,
+   "solution": [
+    "Integrate a_x = 2gtΩ sin λ twice."
+   ]
+  },
+  {
+   "id": "fr4t8q3",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "A stone falls from 100 m at the equator. It is deflected to the east by about",
+   "options": [
+    "2.2 mm",
+    "0.22 mm",
+    "2.2 cm",
+    "22 cm"
+   ],
+   "answer": 2,
+   "solution": [
+    "t = 4.52 s, ⅓ × 9.8 × 92.2 × 7.29 × 10⁻⁵."
+   ]
+  },
+  {
+   "id": "fr4t8q4",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "A stone falls 50 m at 60° N. Its deflection is",
+   "options": [
+    "0.39 cm to the west",
+    "0.67 cm to the east",
+    "3.9 cm to the east",
+    "0.39 cm to the east"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ = 30°: sin λ = 0.5."
+   ]
+  },
+  {
+   "id": "fr4t8q5",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "The eastward deflection of a falling body is zero",
+   "options": [
+    "at the equator",
+    "nowhere",
+    "at the poles",
+    "at 45°"
+   ],
+   "answer": 2,
+   "solution": [
+    "sin λ = 0 at λ = 0."
+   ]
+  },
+  {
+   "id": "fr4t8q6",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "The height of fall is made 4 times larger. The eastward deflection becomes larger by the factor",
+   "options": [
+    "2",
+    "16",
+    "4",
+    "8"
+   ],
+   "answer": 3,
+   "solution": [
+    "x ∝ h^(3/2)."
+   ]
+  },
+  {
+   "id": "fr4t8q7",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "Seen from space, the stone is deflected to the east because",
+   "options": [
+    "the Earth turns away under it",
+    "its angular momentum is constant while r falls, and it started with a larger eastward speed",
+    "the wind blows to the east",
+    "the centrifugal force points to the east"
+   ],
+   "answer": 1,
+   "solution": [
+    "The top of the tower moves faster than the ground."
+   ]
+  },
+  {
+   "id": "fr4t8q8",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "The method used for the falling body is called",
+   "options": [
+    "successive approximations",
+    "the virial theorem",
+    "separation of variables",
+    "the method of images"
+   ],
+   "answer": 0,
+   "solution": [
+    "The unperturbed velocity is put into the small Coriolis term."
+   ]
+  },
+  {
+   "id": "fr4t8q9",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "The second-order deflection in the northern hemisphere is",
+   "options": [
+    "upward",
+    "to the north",
+    "to the west",
+    "to the south"
+   ],
+   "answer": 3,
+   "solution": [
+    "a_y = −2v_xΩ cos λ with v_x > 0."
+   ]
+  },
+  {
+   "id": "fr4t8q10",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "The ratio of the southward to the eastward deflection is",
+   "options": [
+    "½Ωt cos λ",
+    "½gt²",
+    "2Ω cos λ",
+    "Ωt"
+   ],
+   "answer": 0,
+   "solution": [
+    "Worked Example 15.2. It is about 10⁻⁴."
+   ]
+  },
+  {
+   "id": "fr4t8q11",
+   "unit": "Unit 25",
+   "topic": 8,
+   "question": "In the southern hemisphere a stone dropped from a tower is deflected",
+   "options": [
+    "to the west",
+    "to the east",
+    "to the left",
+    "to the south only"
+   ],
+   "answer": 1,
+   "solution": [
+    "sin λ is positive for all λ between 0 and 180°."
+   ]
+  },
+  {
+   "id": "fr4t9q1",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "A cannon at the equator fires north with 200 m/s at 45°. The shell lands off the line by about",
+   "options": [
+    "2.9 m to the west",
+    "29 m to the west",
+    "2.9 m to the east",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "cos λ = 0. x = −(4/3)Ω(v₀ sin θ)³/g² = −(4/3) × 7.29 × 10⁻⁵ × 141.4³/96."
+   ],
+   "pyq": "Calicut April 2026 (adapted)"
+  },
+  {
+   "id": "fr4t9q2",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "A ball is thrown straight up. It lands a little",
+   "options": [
+    "to the east",
+    "to the north",
+    "to the west",
+    "exactly at the start"
+   ],
+   "answer": 2,
+   "solution": [
+    "x = −(4/3)Ω sin λ v₀³/g²."
+   ]
+  },
+  {
+   "id": "fr4t9q3",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "Its deflection is, compared with a stone dropped from the greatest height of the ball,",
+   "options": [
+    "equal and opposite",
+    "4 times as large and opposite",
+    "2 times as large and opposite",
+    "equal"
+   ],
+   "answer": 1,
+   "solution": [
+    "Dropped: ⅓Ω sin λ v₀³/g². Thrown: −(4/3)Ω sin λ v₀³/g²."
+   ]
+  },
+  {
+   "id": "fr4t9q4",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "In the northern hemisphere a shell fired due east is turned",
+   "options": [
+    "to the west",
+    "not to the side",
+    "to the north",
+    "to the south"
+   ],
+   "answer": 3,
+   "solution": [
+    "a_y = −2v_xΩ cos λ."
+   ]
+  },
+  {
+   "id": "fr4t9q5",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "A shell fired to the east flies a little farther than one fired to the west because",
+   "options": [
+    "the Earth turns to the west",
+    "the Coriolis force has an upward part for eastward motion",
+    "gravity is smaller in the east",
+    "the air moves with it"
+   ],
+   "answer": 1,
+   "solution": [
+    "a_z = 2v_xΩ sin λ − g."
+   ]
+  },
+  {
+   "id": "fr4t9q6",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "A shell is fired φ east of north with the elevation θ. Its component v_0x is",
+   "options": [
+    "v₀ cos θ cos φ",
+    "v₀ sin θ sin φ",
+    "v₀ sin θ",
+    "v₀ cos θ sin φ"
+   ],
+   "answer": 3,
+   "solution": [
+    "x points to the east."
+   ]
+  },
+  {
+   "id": "fr4t9q7",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "In the first-order solution the velocity in the Coriolis term is",
+   "options": [
+    "the velocity without rotation",
+    "the average velocity",
+    "the exact velocity",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "Method of successive approximations."
+   ]
+  },
+  {
+   "id": "fr4t9q8",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "A flat shot (θ ≈ 0) goes north with v at the colatitude λ. After the time t it is displaced to the east by",
+   "options": [
+    "½Ω sin λ v t²",
+    "2Ω cos λ v t²",
+    "Ω cos λ v t²",
+    "Ω sin λ v t²"
+   ],
+   "answer": 2,
+   "solution": [
+    "a_x = 2vΩ cos λ, so x = ½a_xt²."
+   ]
+  },
+  {
+   "id": "fr4t9q9",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "A bullet with 800 m/s goes 1600 m to the north at 30° N. It is displaced to the east by about",
+   "options": [
+    "1.2 m",
+    "1.2 cm",
+    "23 cm",
+    "12 cm"
+   ],
+   "answer": 3,
+   "solution": [
+    "t = 2 s, λ = 60°: 7.29 × 10⁻⁵ × 0.5 × 800 × 4."
+   ]
+  },
+  {
+   "id": "fr4t9q10",
+   "unit": "Unit 25",
+   "topic": 9,
+   "question": "The initial speed of a ball thrown straight up is doubled. Its deflection becomes larger by the factor",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "2"
+   ],
+   "answer": 1,
+   "solution": [
+    "x ∝ v₀³."
+   ]
+  },
+  {
+   "id": "fr4t10q1",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "For a Foucault pendulum at the colatitude λ the constant K in ẍ − 2Kẏ + ω²x = 0 is",
+   "options": [
+    "Ω sin λ",
+    "Ω cos λ",
+    "2Ω",
+    "√(g/l)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the vertical part of Ω acts on the horizontal motion."
+   ]
+  },
+  {
+   "id": "fr4t10q2",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "ω in the same equation is",
+   "options": [
+    "Ω cos λ",
+    "√(l/g)",
+    "the rotation rate of the Earth",
+    "√(g/l)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The frequency of the swing."
+   ]
+  },
+  {
+   "id": "fr4t10q3",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "The term with v_z is left out because",
+   "options": [
+    "v_z is constant",
+    "cos λ is small",
+    "the bob of a long pendulum hardly moves up and down",
+    "it is a real force"
+   ],
+   "answer": 2,
+   "solution": [
+    "v_z ≪ v_x, v_y for small angles."
+   ]
+  },
+  {
+   "id": "fr4t10q4",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "The tension in the string of a long Foucault pendulum is nearly",
+   "options": [
+    "mg",
+    "2mΩv",
+    "mg cos λ",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "θ is very small."
+   ]
+  },
+  {
+   "id": "fr4t10q5",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "The Coriolis force on the bob during every swing in the northern hemisphere points to",
+   "options": [
+    "the right of its motion",
+    "the left of its motion",
+    "the centre",
+    "the north"
+   ],
+   "answer": 0,
+   "solution": [
+    "So the plane turns clockwise."
+   ]
+  },
+  {
+   "id": "fr4t10q6",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "At the North Pole the plane of swing, seen from the Earth, turns",
+   "options": [
+    "once in two days",
+    "once in a sidereal day",
+    "never",
+    "twice a day"
+   ],
+   "answer": 1,
+   "solution": [
+    "The plane stays fixed in space."
+   ]
+  },
+  {
+   "id": "fr4t10q7",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "At the equator the plane of swing",
+   "options": [
+    "turns anticlockwise",
+    "turns once a day",
+    "turns twice a day",
+    "does not turn"
+   ],
+   "answer": 3,
+   "solution": [
+    "cos 90° = 0."
+   ]
+  },
+  {
+   "id": "fr4t10q8",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "The two equations of motion of the Foucault pendulum are coupled by",
+   "options": [
+    "the tension",
+    "the centrifugal force",
+    "the Coriolis terms",
+    "gravity"
+   ],
+   "answer": 2,
+   "solution": [
+    "Without them x and y are independent oscillators."
+   ]
+  },
+  {
+   "id": "fr4t10q9",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "The period of swing of Foucault's 67 m pendulum is about",
+   "options": [
+    "2 s",
+    "8 s",
+    "32 h",
+    "16 s"
+   ],
+   "answer": 3,
+   "solution": [
+    "2π√(67/9.8) = 16.4 s."
+   ]
+  },
+  {
+   "id": "fr4t10q10",
+   "unit": "Unit 26",
+   "topic": 10,
+   "question": "A long wire is used for a Foucault pendulum because it",
+   "options": [
+    "removes the Coriolis force",
+    "swings slowly and for a long time",
+    "makes the plane turn faster",
+    "makes Ω larger"
+   ],
+   "answer": 1,
+   "solution": [
+    "The rate of turning does not depend on l."
+   ]
+  },
+  {
+   "id": "fr4t11q1",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "The plane of a Foucault pendulum turns with the rate",
+   "options": [
+    "√(g/l)",
+    "Ω sin λ (λ colatitude)",
+    "2Ω cos λ (λ colatitude)",
+    "Ω cos λ (λ colatitude)"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is Ω times the sine of the latitude."
+   ]
+  },
+  {
+   "id": "fr4t11q2",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "At the colatitude 45° the plane turns in 12 hours through about",
+   "options": [
+    "128°",
+    "255°",
+    "90°",
+    "180°"
+   ],
+   "answer": 0,
+   "solution": [
+    "5.16 × 10⁻⁵ rad/s × 43200 s = 2.23 rad."
+   ],
+   "pyq": "Calicut April 2026 (adapted)"
+  },
+  {
+   "id": "fr4t11q3",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "At the colatitude 45° one full turn of the plane takes about",
+   "options": [
+    "16.9 h",
+    "33.9 h",
+    "23.9 h",
+    "47.9 h"
+   ],
+   "answer": 1,
+   "solution": [
+    "23.93 h/cos 45°."
+   ],
+   "pyq": "Calicut April 2026 (adapted)"
+  },
+  {
+   "id": "fr4t11q4",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "At the latitude 30° one full turn takes about",
+   "options": [
+    "24 h",
+    "28 h",
+    "48 h",
+    "12 h"
+   ],
+   "answer": 2,
+   "solution": [
+    "23.93/sin 30°."
+   ]
+  },
+  {
+   "id": "fr4t11q5",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "With ζ = x + iy the equations become",
+   "options": [
+    "ζ̈ + ω²ζ = 0",
+    "ζ̈ + 2Kζ̇ + ω²ζ = 0",
+    "ζ̈ + iKζ̇ = 0",
+    "ζ̈ + 2iKζ̇ + ω²ζ = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Second equation times i, added to the first."
+   ]
+  },
+  {
+   "id": "fr4t11q6",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "The solution for a bob released at x = A₀ is x = A₀ cos Kt cos ωt and y =",
+   "options": [
+    "−A₀ cos Kt cos ωt",
+    "−A₀ sin Kt cos ωt",
+    "A₀ cos Kt sin ωt",
+    "A₀ sin Kt sin ωt"
+   ],
+   "answer": 1,
+   "solution": [
+    "Worked Example 15.4."
+   ]
+  },
+  {
+   "id": "fr4t11q7",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "Seen from above, the plane turns in the northern hemisphere",
+   "options": [
+    "clockwise",
+    "not at all",
+    "anticlockwise",
+    "first one way, then the other"
+   ],
+   "answer": 0,
+   "solution": [
+    "ψ = −Kt."
+   ]
+  },
+  {
+   "id": "fr4t11q8",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "The length of the pendulum is doubled. The rate at which the plane turns",
+   "options": [
+    "is doubled",
+    "falls by √2",
+    "does not change",
+    "is halved"
+   ],
+   "answer": 2,
+   "solution": [
+    "Ω cos λ contains neither l nor m."
+   ]
+  },
+  {
+   "id": "fr4t11q9",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "K can be left out against ω because K/ω is about",
+   "options": [
+    "10⁻¹²",
+    "10⁻⁴",
+    "1",
+    "10⁻¹"
+   ],
+   "answer": 1,
+   "solution": [
+    "5 × 10⁻⁵/0.4."
+   ]
+  },
+  {
+   "id": "fr4t11q10",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "In a frame that turns with K = Ω cos λ the bob",
+   "options": [
+    "swings to and fro on a fixed line",
+    "is at rest",
+    "moves on a circle",
+    "moves on a spiral"
+   ],
+   "answer": 0,
+   "solution": [
+    "Worked Example 15.5: s̈ + ω²s = 0."
+   ]
+  },
+  {
+   "id": "fr4t11q11",
+   "unit": "Unit 26",
+   "topic": 11,
+   "question": "In Kerala (latitude 11°) the plane turns in one hour through about",
+   "options": [
+    "15°",
+    "11°",
+    "2.9°",
+    "0.3°"
+   ],
+   "answer": 2,
+   "solution": [
+    "15.04° × sin 11°."
    ]
   }
  ]

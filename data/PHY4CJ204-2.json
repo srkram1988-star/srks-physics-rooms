@@ -2,35 +2,52 @@
  "courseCode": "PHY4CJ204",
  "moduleIndex": 2,
  "title": "Waves",
- "summary": "The wave equation for a stretched string, d'Alembert's solution, Fourier series, standing and travelling waves, and the energy a wave carries.",
+ "summary": "The wave equation of a stretched string, its solution by separation of variables, Fourier series, standing and travelling waves, energy, and the flow of energy through a junction.",
+ "unitNames": {
+  "15": "A Wave in a Stretched String",
+  "16": "Direct Solution of the Wave Equation",
+  "17": "Fourier Series",
+  "18": "Standing Waves and Travelling Waves",
+  "19": "Standing Waves as a Special Case of Travelling Waves",
+  "20": "Energy and Energy Flow"
+ },
  "lessons": [
   {
    "unit": "Unit 15",
-   "title": "A wave on a stretched string",
+   "title": "A wave in a stretched string",
    "blocks": [
     {
      "kind": "text",
-     "text": "Take a small piece of string of length dx, mass μ dx, under tension T. If the string is displaced by y(x, t), the tension pulls slightly differently at each end. For small slopes the net vertical force is T (∂²y/∂x²) dx."
+     "text": "A wave moves a shape, not matter. It carries energy and momentum."
     },
     {
      "kind": "formula",
-     "text": "∂²y/∂x² = (μ / T) ∂²y/∂t²",
-     "note": "The one-dimensional wave equation"
+     "text": "v = λf = ω/k     k = 2π/λ     ω = 2πf"
     },
     {
-     "kind": "formula",
-     "text": "v = √(T / μ)",
-     "note": "Wave speed: tighter string is faster, heavier string is slower"
+     "kind": "solver",
+     "id": "wvpar"
+    },
+    {
+     "kind": "text",
+     "text": "Take a small piece of string with the mass ρ dx under the tension F. The tension pulls a little differently at its two ends, and Newton’s law gives the wave equation."
     },
     {
      "kind": "sim",
-     "type": "wave",
-     "preset": {
-      "n": 1,
-      "T": 100,
-      "mu": 10,
-      "parts": false
-     }
+     "type": "mwelement",
+     "preset": {}
+    },
+    {
+     "kind": "formula",
+     "text": "∂²y/∂x² = (1/v²) ∂²y/∂t²     v = √(F/ρ)"
+    },
+    {
+     "kind": "solver",
+     "id": "wvspeed"
+    },
+    {
+     "kind": "tip",
+     "text": "A tighter string is faster. A heavier string is slower."
     }
    ]
   },
@@ -40,27 +57,26 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "d'Alembert noticed that any function of the combination (x − vt) or (x + vt) solves the wave equation, whatever its shape:"
+     "text": "Try a product y = X(x)T(t). One side then depends on t only and the other on x only, so both are equal to one constant, −ω²."
     },
     {
      "kind": "formula",
-     "text": "y(x, t) = f(x − vt) + g(x + vt)"
+     "text": "y = (A cos kx + B sin kx)(C cos ωt + D sin ωt)     ω = kv"
+    },
+    {
+     "kind": "solver",
+     "id": "wvsep"
     },
     {
      "kind": "text",
-     "text": "f(x − vt) is the shape f sliding to the right at speed v without changing; g(x + vt) slides to the left. The initial shape and velocity of the string fix f and g."
+     "text": "The equation is linear: solutions add. Two pulses run through each other unchanged."
     },
     {
      "kind": "sim",
      "type": "pulses",
      "preset": {
       "a2": 0.7
-     },
-     "_u": 1
-    },
-    {
-     "kind": "tip",
-     "text": "Check it yourself: put y = f(x − vt) into the wave equation. Both sides give f″ times a factor, and they match when v² = T/μ."
+     }
     }
    ]
   },
@@ -70,62 +86,111 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Any reasonable periodic shape can be built from sines and cosines. On a string of length L fixed at both ends, the natural building blocks are sin(nπx/L):"
+     "text": "Any periodic function can be written as a sum of sines and cosines."
     },
     {
      "kind": "formula",
-     "text": "y(x, 0) = Σ bₙ sin(nπx/L),   bₙ = (2/L) ∫₀ᴸ y(x, 0) sin(nπx/L) dx"
+     "text": "f(x) = a₀/2 + Σ aₙ cos nx + Σ bₙ sin nx"
     },
     {
-     "kind": "text",
-     "text": "Each term oscillates at its own frequency, so a plucked string sounds as a fundamental plus overtones. How strong each harmonic is depends on where and how you pluck."
+     "kind": "formula",
+     "text": "aₙ = (1/π)∫f cos nx dx     bₙ = (1/π)∫f sin nx dx",
+     "note": "Integrals from −π to π"
     },
     {
      "kind": "sim",
      "type": "fourier",
      "preset": {
       "w": "square"
-     },
-     "_u": 1
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "wvfour"
     },
     {
      "kind": "tip",
-     "text": "A square wave contains only the odd harmonics, with amplitudes falling as 1/n. A triangle wave also has only odd harmonics, but falling as 1/n²."
+     "text": "An odd function has only sines, an even function only cosines."
     }
    ]
   },
   {
-   "unit": "Units 18 to 19",
+   "unit": "Unit 18",
    "title": "Standing and travelling waves",
    "blocks": [
     {
      "kind": "text",
-     "text": "With both ends fixed, only special patterns can survive: whole numbers of half-wavelengths must fit on the string."
+     "text": "A string tied at both ends has y = 0 there at all times. Only whole numbers of half waves fit."
     },
     {
      "kind": "formula",
-     "text": "yₙ(x, t) = A sin(nπx/L) cos(ωₙ t)"
+     "text": "kL = nπ     fₙ = nv/2L"
     },
     {
-     "kind": "formula",
-     "text": "λₙ = 2L/n,    fₙ = n v / (2L),   n = 1, 2, 3, …",
-     "note": "n = 1 is the fundamental; the rest are harmonics"
+     "kind": "sim",
+     "type": "wave",
+     "preset": {
+      "n": 3,
+      "T": 100,
+      "mu": 10,
+      "parts": false
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "wvmode"
     },
     {
      "kind": "text",
-     "text": "A standing wave is just two equal travelling waves moving in opposite directions:"
+     "text": "A plucked string is a sum of such modes. The starting shape gives the amplitudes."
     },
     {
      "kind": "formula",
-     "text": "A sin(kx − ωt) + A sin(kx + ωt) = 2A sin(kx) cos(ωt)"
+     "text": "y = Σ Aₙ cos ωₙt sin(nπx/L)     Aₙ = (8b/n²π²) sin(nπ/2)"
+    },
+    {
+     "kind": "sim",
+     "type": "mwpluck",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "wvpluck"
     },
     {
      "kind": "text",
-     "text": "At nodes, sin(kx) = 0 and the string never moves. Halfway between nodes are antinodes, where it swings the most."
+     "text": "On a long string a shape runs along without change. Any function of x − vt does that."
     },
     {
-     "kind": "tip",
-     "text": "Tick 'Show the two travelling waves' and watch: the dashed waves slide past each other, yet their sum (solid) only moves up and down."
+     "kind": "formula",
+     "text": "y = A sin(kx − ωt)"
+    },
+    {
+     "kind": "sim",
+     "type": "mwtravel",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "wvread"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 19",
+   "title": "Standing waves as a special case of travelling waves",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Add two equal waves that run in opposite directions."
+    },
+    {
+     "kind": "formula",
+     "text": "sin(kx − ωt) + sin(kx + ωt) = 2 sin kx cos ωt"
+    },
+    {
+     "kind": "text",
+     "text": "The places where sin kx = 0 never move: they are the nodes, λ/2 apart."
     },
     {
      "kind": "sim",
@@ -136,6 +201,10 @@
       "mu": 10,
       "parts": true
      }
+    },
+    {
+     "kind": "solver",
+     "id": "wvstand"
     }
    ]
   },
@@ -144,157 +213,2104 @@
    "title": "Energy and energy flow",
    "blocks": [
     {
-     "kind": "text",
-     "text": "A travelling wave carries energy even though each bit of string only moves up and down. For y = A sin(kx − ωt), the average energy per unit length, kinetic plus potential, is"
+     "kind": "formula",
+     "text": "E = ∫[½ρ(∂y/∂t)² + ½F(∂y/∂x)²] dx"
     },
     {
      "kind": "formula",
-     "text": "⟨dE/dx⟩ = ½ μ ω² A²"
-    },
-    {
-     "kind": "formula",
-     "text": "P = ½ μ ω² A² v",
-     "note": "Average power carried along the string"
+     "text": "Standing wave: E = ¼A²ρω²L"
     },
     {
      "kind": "sim",
      "type": "waveenergy",
-     "preset": {},
-     "_u": 1
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "wvene"
     },
     {
      "kind": "text",
-     "text": "Doubling the amplitude carries four times the power. A standing wave carries no net energy: the two travelling waves carry equal power in opposite directions."
+     "text": "At the junction of two strings a wave is partly reflected and partly transmitted. Its frequency stays the same."
+    },
+    {
+     "kind": "formula",
+     "text": "A_r/A_i = (v₂ − v₁)/(v₁ + v₂)     A_t/A_i = 2v₂/(v₁ + v₂)"
+    },
+    {
+     "kind": "sim",
+     "type": "mwjunction",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "wvjun"
+    },
+    {
+     "kind": "formula",
+     "text": "Average power = Fω²A²/2v"
+    },
+    {
+     "kind": "solver",
+     "id": "wvpow"
     }
    ]
   }
  ],
  "problems": [
   {
-   "id": "wv1",
+   "id": "wv3t1q1",
    "unit": "Unit 15",
-   "question": "A string has tension 100 N and mass per unit length 0.01 kg/m. What is the wave speed?",
+   "topic": 1,
+   "question": "y = 0.02 sin(4x − 200t) in SI units. The speed and the wavelength of the wave are",
    "options": [
-    "10 m/s",
-    "100 m/s",
-    "1000 m/s",
-    "1 m/s"
-   ],
-   "answer": 1,
-   "solution": [
-    "v = √(T/μ) = √(100/0.01) = √10 000 = 100 m/s"
-   ]
-  },
-  {
-   "id": "wv2",
-   "unit": "Units 18 to 19",
-   "question": "That string is 0.5 m long and fixed at both ends. What is the frequency of its third harmonic?",
-   "options": [
-    "100 Hz",
-    "150 Hz",
-    "300 Hz",
-    "600 Hz"
-   ],
-   "answer": 2,
-   "solution": [
-    "f₁ = v/(2L) = 100/(2 × 0.5) = 100 Hz",
-    "f₃ = 3 f₁ = 300 Hz"
-   ]
-  },
-  {
-   "id": "wv3",
-   "unit": "Unit 15",
-   "question": "You make the tension in a guitar string four times larger. What happens to its frequencies?",
-   "options": [
-    "They double",
-    "They quadruple",
-    "They halve",
-    "No change"
-   ],
-   "answer": 0,
-   "solution": [
-    "v = √(T/μ), so v doubles when T is ×4",
-    "fₙ = nv/(2L), so every frequency doubles (up one octave)"
-   ]
-  },
-  {
-   "id": "wv4",
-   "unit": "Units 18 to 19",
-   "question": "How many nodes does the n = 4 standing wave have, counting both fixed ends?",
-   "options": [
-    "3",
-    "4",
-    "5",
-    "8"
-   ],
-   "answer": 2,
-   "solution": [
-    "The n-th mode has n half-wavelengths, separated by n − 1 interior nodes",
-    "Interior nodes 3 + 2 ends = 5"
-   ]
-  },
-  {
-   "id": "wv5",
-   "unit": "Unit 16",
-   "question": "Which of these is a solution of the wave equation with speed v?",
-   "options": [
-    "y = sin(x) cos(x)",
-    "y = (x − vt)²",
-    "y = x² − v t",
-    "y = e^(x t)"
-   ],
-   "answer": 1,
-   "solution": [
-    "Any function of (x − vt) alone solves it",
-    "(x − vt)² is such a function; the others mix x and t differently"
-   ]
-  },
-  {
-   "id": "wv6",
-   "unit": "Unit 15",
-   "question": "For the wave y = 0.02 sin(4x − 200t) (SI units), what are the speed and wavelength?",
-   "options": [
-    "50 m/s, 1.57 m",
     "200 m/s, 4 m",
     "800 m/s, 0.25 m",
-    "50 m/s, 4 m"
+    "50 m/s, 4 m",
+    "50 m/s, 1.57 m"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = ω/k = 200/4 = 50 m/s and λ = 2π/k = 1.57 m."
+   ]
+  },
+  {
+   "id": "wv3t1q2",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "For the same wave the largest speed of a particle of the string is",
+   "options": [
+    "4 m/s",
+    "0.08 m/s",
+    "50 m/s",
+    "200 m/s"
    ],
    "answer": 0,
    "solution": [
-    "k = 4 m⁻¹, ω = 200 s⁻¹",
-    "v = ω/k = 50 m/s, λ = 2π/k = 1.57 m"
+    "ωA = 200 × 0.02 = 4 m/s. It is not the wave speed."
    ]
   },
   {
-   "id": "wv7",
-   "unit": "Unit 20",
-   "question": "A wave with A = 2 mm and f = 100 Hz travels on the string with μ = 0.01 kg/m and v = 100 m/s. What average power does it carry?",
+   "id": "wv3t1q3",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "What does a wave on a string transport?",
    "options": [
-    "0.08 W",
-    "0.79 W",
-    "7.9 W",
-    "79 W"
-   ],
-   "answer": 1,
-   "solution": [
-    "ω = 2π × 100 = 628 rad/s",
-    "P = ½ μ ω² A² v = 0.5 × 0.01 × 628² × (0.002)² × 100 ≈ 0.79 W"
-   ]
-  },
-  {
-   "id": "wv8",
-   "unit": "Unit 17",
-   "question": "Which harmonics appear in the Fourier series of a symmetric square wave?",
-   "options": [
-    "All of them",
-    "Only even",
-    "Only odd",
-    "Only the fundamental"
+    "only mass",
+    "mass and energy",
+    "energy and momentum, but no mass",
+    "nothing"
    ],
    "answer": 2,
    "solution": [
-    "The square wave has half-wave symmetry, f(x + L) = −f(x)",
-    "Even harmonics cancel, leaving 1, 3, 5, … with amplitudes ∝ 1/n"
+    "The particles only swing about their places."
+   ]
+  },
+  {
+   "id": "wv3t1q4",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "The wave number k is equal to",
+   "options": [
+    "ωv",
+    "ω/v",
+    "2πf",
+    "λ/2π"
+   ],
+   "answer": 1,
+   "solution": [
+    "k = 2π/λ = 2πf/v = ω/v."
+   ]
+  },
+  {
+   "id": "wv3t1q5",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "A string with fixed ends has the length L. Which wavelength can NOT occur in a standing wave on it?",
+   "options": [
+    "2L/3",
+    "2L",
+    "4L",
+    "L"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = 2L/n with n = 1, 2, 3, …"
+   ]
+  },
+  {
+   "id": "wv3t1q6",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "Sound in air is",
+   "options": [
+    "not a wave",
+    "a standing wave only",
+    "a transverse wave",
+    "a longitudinal wave"
+   ],
+   "answer": 3,
+   "solution": [
+    "The air particles move parallel to the direction of the wave."
+   ]
+  },
+  {
+   "id": "wv3t1q7",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "The distance between two neighbouring nodes of y = A sin kx is",
+   "options": [
+    "π/k",
+    "2π/k",
+    "π/2k",
+    "k/π"
+   ],
+   "answer": 0,
+   "solution": [
+    "Half a wavelength: λ/2 = π/k."
+   ]
+  },
+  {
+   "id": "wv3t1q8",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "A wave has f = 440 Hz and v = 343 m/s. Its wavelength is about",
+   "options": [
+    "0.39 m",
+    "0.78 m",
+    "1.28 m",
+    "783 m"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ = v/f."
+   ]
+  },
+  {
+   "id": "wv3t1q9",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "Two points on a wave are λ/4 apart. Their phase difference is",
+   "options": [
+    "360°",
+    "90°",
+    "180°",
+    "45°"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δφ = kΔx = (2π/λ)(λ/4) = π/2."
+   ]
+  },
+  {
+   "id": "wv3t1q10",
+   "unit": "Unit 15",
+   "topic": 1,
+   "question": "The period of a wave is 0.02 s and its wavelength 3 m. Its speed is",
+   "options": [
+    "0.06 m/s",
+    "300 m/s",
+    "150 m/s",
+    "15 m/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "v = λ/τ = 3/0.02."
+   ]
+  },
+  {
+   "id": "wv3t2q1",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "The speed of a transverse wave on a string with tension F and mass per length ρ is",
+   "options": [
+    "√(F/ρ)",
+    "√(Fρ)",
+    "√(ρ/F)",
+    "F/ρ"
+   ],
+   "answer": 0,
+   "solution": [
+    "It comes out of Newton's law for the element ρdx."
+   ]
+  },
+  {
+   "id": "wv3t2q2",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "A string has the tension 100 N and the mass per length 0.01 kg/m. The wave speed is",
+   "options": [
+    "1000 m/s",
+    "1 m/s",
+    "100 m/s",
+    "10 m/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "√(100/0.01) = √10⁴."
+   ]
+  },
+  {
+   "id": "wv3t2q3",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "The tension of a guitar string is made four times larger. Its frequencies",
+   "options": [
+    "do not change",
+    "double",
+    "become four times larger",
+    "become half"
+   ],
+   "answer": 1,
+   "solution": [
+    "v doubles, and f = nv/2L."
+   ]
+  },
+  {
+   "id": "wv3t2q4",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "In the wave equation ∂²y/∂x² = (1/v²) ∂²y/∂t² the left side is",
+   "options": [
+    "the slope of the string",
+    "the tension",
+    "the speed of the string",
+    "the curvature of the string"
+   ],
+   "answer": 3,
+   "solution": [
+    "The force on an element is F(∂²y/∂x²)dx."
+   ]
+  },
+  {
+   "id": "wv3t2q5",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "The net vertical force on a small element of a straight but tilted piece of string is",
+   "options": [
+    "zero",
+    "F sin θ upward",
+    "F sin θ downward",
+    "2F sin θ"
+   ],
+   "answer": 0,
+   "solution": [
+    "The two ends have the same slope, so the forces cancel. Only curvature gives a force."
+   ]
+  },
+  {
+   "id": "wv3t2q6",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "Which approximation is used in the derivation?",
+   "options": [
+    "the string has no mass",
+    "the tension is zero at the ends",
+    "the wave is sinusoidal",
+    "sin θ ≈ tan θ for small slopes"
+   ],
+   "answer": 3,
+   "solution": [
+    "Any small shape is allowed."
+   ]
+  },
+  {
+   "id": "wv3t2q7",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "Partial derivatives are needed in the wave equation because",
+   "options": [
+    "the speed is not constant",
+    "y depends on both x and t",
+    "the tension changes",
+    "the string is curved"
+   ],
+   "answer": 1,
+   "solution": [
+    "∂²y/∂t² is taken at fixed x, ∂²y/∂x² at fixed t."
+   ]
+  },
+  {
+   "id": "wv3t2q8",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "A rope of length L and mass M hangs from a ceiling. The speed of a pulse at the height y above its free end is",
+   "options": [
+    "√(g(L − y))",
+    "√(gL)",
+    "√(gy)",
+    "√(2gy)"
+   ],
+   "answer": 2,
+   "solution": [
+    "The tension there is ρgy, so v² = ρgy/ρ."
+   ]
+  },
+  {
+   "id": "wv3t2q9",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "The pulse needs for the whole rope the time",
+   "options": [
+    "√(L/g)",
+    "2√(L/g)",
+    "√(2L/g)",
+    "2π√(L/g)"
+   ],
+   "answer": 1,
+   "solution": [
+    "t = ∫dy/√(gy) from 0 to L."
+   ]
+  },
+  {
+   "id": "wv3t2q10",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "Two strings of the same material are under the same tension. The second has twice the diameter. The ratio of the wave speeds v₁/v₂ is",
+   "options": [
+    "2",
+    "1/2",
+    "4",
+    "√2"
+   ],
+   "answer": 0,
+   "solution": [
+    "ρ ∝ (diameter)², so v ∝ 1/diameter."
+   ]
+  },
+  {
+   "id": "wv3t2q11",
+   "unit": "Unit 15",
+   "topic": 2,
+   "question": "The mass of a 6 m string is 0.1 kg and its tension 50 N. The wave speed is nearest to",
+   "options": [
+    "3000 m/s",
+    "500 m/s",
+    "22 m/s",
+    "55 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "ρ = 0.01667 kg/m, v = √3000 = 54.8 m/s."
+   ],
+   "pyq": "Calicut April 2026 (adapted)"
+  },
+  {
+   "id": "wv3t3q1",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "In the separation of variables we try",
+   "options": [
+    "y = f(x − vt)",
+    "y = X(x) + T(t)",
+    "y = X(x)T(t)",
+    "y = X(t)T(x) + C"
+   ],
+   "answer": 2,
+   "solution": [
+    "A product of a function of x alone and a function of t alone."
+   ]
+  },
+  {
+   "id": "wv3t3q2",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "A function of t alone is equal to a function of x alone for all x and t. Then both",
+   "options": [
+    "are periodic",
+    "are the same constant",
+    "are linear",
+    "are zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Change t only: the right side cannot change, so the left cannot either."
+   ]
+  },
+  {
+   "id": "wv3t3q3",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "The separation constant is taken as −ω² and not +ω² because",
+   "options": [
+    "the solutions must oscillate and be zero at both ends",
+    "the energy is negative",
+    "the string has mass",
+    "ω must be real and positive"
+   ],
+   "answer": 0,
+   "solution": [
+    "+ω² gives e^(±kx), which cannot be zero at two points."
+   ]
+  },
+  {
+   "id": "wv3t3q4",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "Which function is a solution of the wave equation with the speed v?",
+   "options": [
+    "e^(xt)",
+    "sin x cos x + t²",
+    "x² − vt",
+    "(x − vt)²"
+   ],
+   "answer": 3,
+   "solution": [
+    "Any function of x − vt alone is a solution."
+   ]
+  },
+  {
+   "id": "wv3t3q5",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "y = 3 sin 2x cos 10t (SI) is a solution of the wave equation with v equal to",
+   "options": [
+    "0.2 m/s",
+    "20 m/s",
+    "30 m/s",
+    "5 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = ω/k = 10/2."
+   ]
+  },
+  {
+   "id": "wv3t3q6",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "A sin kx + B cos kx = C cos(kx + α) with",
+   "options": [
+    "C = √(A² − B²), tan α = A/B",
+    "C = √(A² + B²), tan α = −B/A",
+    "C = √(A² + B²), tan α = −A/B",
+    "C = A + B, tan α = A/B"
+   ],
+   "answer": 2,
+   "solution": [
+    "C cos α = B and −C sin α = A."
+   ]
+  },
+  {
+   "id": "wv3t3q7",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "The sum of two solutions of the wave equation is again a solution because the equation is",
+   "options": [
+    "partial",
+    "linear",
+    "homogeneous in time only",
+    "of second order"
+   ],
+   "answer": 1,
+   "solution": [
+    "Principle of superposition."
+   ]
+  },
+  {
+   "id": "wv3t3q8",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "Two pulses that run toward each other on a string",
+   "options": [
+    "pass through each other unchanged",
+    "cancel for ever",
+    "join to one pulse",
+    "bounce off each other"
+   ],
+   "answer": 0,
+   "solution": [
+    "Their displacements add while they overlap. Then each goes on as before."
+   ]
+  },
+  {
+   "id": "wv3t3q9",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "The equation for X(x) after the separation is",
+   "options": [
+    "d²X/dx² + (ω²/v²)X = 0",
+    "dX/dx + (ω/v)X = 0",
+    "d²X/dx² + ωvX = 0",
+    "d²X/dx² − (ω²/v²)X = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "(v²/X)d²X/dx² = −ω²."
+   ]
+  },
+  {
+   "id": "wv3t3q10",
+   "unit": "Unit 16",
+   "topic": 3,
+   "question": "How many constants has (A cos kx + B sin kx)(C cos ωt + D sin ωt) that matter independently, for fixed k?",
+   "options": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "Multiply the first bracket by c and divide the second by c: nothing changes. So one of the four can be chosen freely."
+   ]
+  },
+  {
+   "id": "wv3t4q1",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "In the Fourier series f = a₀/2 + Σ(a_n cos nx + b_n sin nx) the term a₀/2 is",
+   "options": [
+    "the largest value of f",
+    "always zero",
+    "the value of f at x = 0",
+    "the average value of f"
+   ],
+   "answer": 3,
+   "solution": [
+    "Integrate the series over one period."
+   ]
+  },
+  {
+   "id": "wv3t4q2",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "∫ sin nx cos mx dx from −π to π is",
+   "options": [
+    "2π for m = n",
+    "0 for all m and n",
+    "π for m = n",
+    "π for m ≠ n"
+   ],
+   "answer": 1,
+   "solution": [
+    "The product of an odd and an even function is odd."
+   ]
+  },
+  {
+   "id": "wv3t4q3",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "∫ sin nx sin mx dx from −π to π for m = n ≠ 0 is",
+   "options": [
+    "π",
+    "0",
+    "2π",
+    "π/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "The average of sin² is ½, over the length 2π."
+   ]
+  },
+  {
+   "id": "wv3t4q4",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "f(x) = 0 for −π < x < 0 and f(x) = 1 for 0 < x < π, continued with the period 2π. The ratio b₁/b₃ of its Fourier coefficients is",
+   "options": [
+    "9",
+    "1",
+    "3",
+    "1/3"
+   ],
+   "answer": 2,
+   "solution": [
+    "b_n = (1 − cos nπ)/nπ = 2/nπ for odd n."
+   ],
+   "pyq": "IIT-JAM 2017"
+  },
+  {
+   "id": "wv3t4q5",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The square wave with the values ±π/2 has the series",
+   "options": [
+    "2 sin x + (2/3) sin 3x + (2/5) sin 5x + …",
+    "2 sin x + sin 2x + (2/3) sin 3x + …",
+    "2 cos x + (2/3) cos 3x + …",
+    "(π/2)(1 + sin x + sin 3x + …)"
+   ],
+   "answer": 0,
+   "solution": [
+    "b_n = (1 − cos nπ)/n."
+   ]
+  },
+  {
+   "id": "wv3t4q6",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "Which harmonics appear in the symmetric square wave?",
+   "options": [
+    "only the first",
+    "only the even ones",
+    "all",
+    "only the odd ones"
+   ],
+   "answer": 3,
+   "solution": [
+    "1 − cos nπ is zero for even n."
+   ]
+  },
+  {
+   "id": "wv3t4q7",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "At a jump of f(x) the Fourier series gives",
+   "options": [
+    "the upper value",
+    "the value halfway between the two sides",
+    "the lower value",
+    "infinity"
+   ],
+   "answer": 1,
+   "solution": [
+    "Dirichlet's theorem."
+   ]
+  },
+  {
+   "id": "wv3t4q8",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The coefficient a_m is found by",
+   "options": [
+    "putting x = m",
+    "differentiating f m times",
+    "multiplying f by cos mx and integrating over a period",
+    "multiplying f by sin mx and integrating"
+   ],
+   "answer": 2,
+   "solution": [
+    "All terms but one vanish because of the orthogonality."
+   ]
+  },
+  {
+   "id": "wv3t4q9",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "Which is NOT one of the Dirichlet conditions?",
+   "options": [
+    "f is single-valued",
+    "f has a finite number of maxima and minima in a period",
+    "f must be differentiable everywhere",
+    "f has a finite number of finite jumps in a period"
+   ],
+   "answer": 2,
+   "solution": [
+    "Jumps and corners are allowed."
+   ]
+  },
+  {
+   "id": "wv3t4q10",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The square wave ±π/2 at x = π/2 gives the result",
+   "options": [
+    "π/2 = 1 + 1/3 + 1/5 + …",
+    "π²/6 = 1 + 1/4 + 1/9 + …",
+    "1 = 1/2 + 1/4 + 1/8 + …",
+    "π/4 = 1 − 1/3 + 1/5 − 1/7 + …"
+   ],
+   "answer": 3,
+   "solution": [
+    "π/2 = 2(1 − 1/3 + 1/5 − …)."
+   ]
+  },
+  {
+   "id": "wv3t4q11",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "For a function with the period 2l the coefficient b_m is",
+   "options": [
+    "(1/l)∫f sin(mπx/l)dx over one period",
+    "(2/l)∫f sin(mx)dx over one period",
+    "(1/π)∫f sin(mπx/l)dx over one period",
+    "(1/2l)∫f cos(mπx/l)dx over one period"
+   ],
+   "answer": 0,
+   "solution": [
+    "Replace x by πx/l in the formula for 2π."
+   ]
+  },
+  {
+   "id": "wv3t5q1",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "An odd function has in its Fourier series",
+   "options": [
+    "only cosine terms",
+    "only sine terms",
+    "all terms",
+    "a constant and sines"
+   ],
+   "answer": 1,
+   "solution": [
+    "f(x) cos nx is then odd, and its integral is zero."
+   ]
+  },
+  {
+   "id": "wv3t5q2",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "f₁(x) = |x| and f₂(x) = −1 for x < 0, +1 for x > 0, both for −π < x < π. Their coefficients satisfy",
+   "options": [
+    "f₁: a_n = 0; f₂: b_n = 0",
+    "both: a_n = 0",
+    "both: b_n = 0",
+    "f₁: b_n = 0; f₂: a_n = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "f₁ is even, f₂ is odd."
+   ],
+   "pyq": "IIT-JAM 2021 (adapted)"
+  },
+  {
+   "id": "wv3t5q3",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "f(x) = x for 0 < x < π and f(x) = −x for −π < x < 0. Which is true?",
+   "options": [
+    "a₀ = 0 and a_n = 0",
+    "a₀ = 0 and b_n = 0",
+    "a₀ ≠ 0 and b_n = 0",
+    "a₀ ≠ 0 and a_n = 0 for n > 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "f = |x| is even and its average is π/2."
+   ],
+   "pyq": "IIT-JAM 2018 (adapted)"
+  },
+  {
+   "id": "wv3t5q4",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "The coefficients of a string pulled up in the middle fall with n as",
+   "options": [
+    "1/n²",
+    "e^(−n)",
+    "1/n³",
+    "1/n"
+   ],
+   "answer": 0,
+   "solution": [
+    "A corner gives 1/n², a jump 1/n."
+   ]
+  },
+  {
+   "id": "wv3t5q5",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "For a string pulled up by b in the middle the coefficient A₁ is",
+   "options": [
+    "8b/π²",
+    "4b/π",
+    "2b/π²",
+    "b"
+   ],
+   "answer": 0,
+   "solution": [
+    "A_n = (8b/n²π²) sin(nπ/2)."
+   ]
+  },
+  {
+   "id": "wv3t5q6",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "In the series of the string plucked in the middle the sign of A₃ is",
+   "options": [
+    "zero, there is no third term",
+    "depends on b only",
+    "negative",
+    "positive"
+   ],
+   "answer": 2,
+   "solution": [
+    "sin(3π/2) = −1, so A₃ = −8b/9π²."
+   ]
+  },
+  {
+   "id": "wv3t5q7",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "The function x² has on −π < x < π",
+   "options": [
+    "a₀ = π²/3 and a_n = 0",
+    "a₀ = 0 and b_n = 0",
+    "only sine terms",
+    "a₀ = 2π²/3 and b_n = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "a₀ = (2/π)(π³/3). The function is even."
+   ]
+  },
+  {
+   "id": "wv3t5q8",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "The series x = 2(sin x − ½ sin 2x + ⅓ sin 3x − …) is given for −π < x < π. At x = π the series has the value",
+   "options": [
+    "2",
+    "0",
+    "π",
+    "π/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "All sin nπ are zero. It is halfway between +π and −π."
+   ]
+  },
+  {
+   "id": "wv3t5q9",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "A string with fixed ends is described by a sine series and not by a cosine series because",
+   "options": [
+    "the sine is smaller than the cosine",
+    "cosines have no derivative",
+    "the string starts from rest",
+    "each sin(nπx/L) is zero at both ends"
+   ],
+   "answer": 3,
+   "solution": [
+    "It fits the boundary conditions term by term."
+   ]
+  },
+  {
+   "id": "wv3t5q10",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "The sum 1 + 1/9 + 1/25 + 1/49 + … is",
+   "options": [
+    "π/4",
+    "π²/8",
+    "π²/6",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "Put x = L/2 in Eq. 13.6: (8b/π²) × sum = b."
+   ]
+  },
+  {
+   "id": "wv3t5q11",
+   "unit": "Unit 17",
+   "topic": 5,
+   "question": "Which of these functions is neither odd nor even?",
+   "options": [
+    "e^x",
+    "x sin x",
+    "cos 2x",
+    "x³"
+   ],
+   "answer": 0,
+   "solution": [
+    "e^(−x) is neither e^x nor −e^x."
+   ]
+  },
+  {
+   "id": "wv3t6q1",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "The boundary condition y(L, t) = 0 leads to",
+   "options": [
+    "tan kL = 0 only for odd n",
+    "sin kL = 0",
+    "kL = 1",
+    "cos kL = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "B sin kL = 0 with B ≠ 0, so kL = nπ."
+   ]
+  },
+  {
+   "id": "wv3t6q2",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "The frequency of the n-th mode of a string of length L with fixed ends is",
+   "options": [
+    "nv/2L",
+    "(2n − 1)v/4L",
+    "nv/L",
+    "nv/4L"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ = 2L/n and f = v/λ."
+   ]
+  },
+  {
+   "id": "wv3t6q3",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "A string of 6 m and 0.1 kg is fixed at both ends. The tension is 50 N. The lowest frequency is",
+   "options": [
+    "9.13 Hz",
+    "2.28 Hz",
+    "54.8 Hz",
+    "4.56 Hz"
+   ],
+   "answer": 3,
+   "solution": [
+    "v = 54.8 m/s, λ = 12 m."
+   ],
+   "pyq": "Calicut April 2026 (adapted)"
+  },
+  {
+   "id": "wv3t6q4",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "The n = 4 standing wave has, with both ends, how many nodes?",
+   "options": [
+    "8",
+    "4",
+    "5",
+    "3"
+   ],
+   "answer": 2,
+   "solution": [
+    "n + 1."
+   ]
+  },
+  {
+   "id": "wv3t6q5",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "v = 100 m/s and L = 0.5 m. The third harmonic has the frequency",
+   "options": [
+    "150 Hz",
+    "300 Hz",
+    "100 Hz",
+    "600 Hz"
+   ],
+   "answer": 1,
+   "solution": [
+    "f₁ = 100 Hz."
+   ]
+  },
+  {
+   "id": "wv3t6q6",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "n = 0 is not a mode of the string because",
+   "options": [
+    "the frequency would be negative",
+    "the energy would be infinite",
+    "y would be zero everywhere",
+    "the wavelength would be L"
+   ],
+   "answer": 2,
+   "solution": [
+    "k = 0 makes sin kx = 0 for all x."
+   ]
+  },
+  {
+   "id": "wv3t6q7",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "A string is fixed at x = 0 and its end at x = L can slide freely on a smooth rod. The lowest frequency is",
+   "options": [
+    "v/L",
+    "v/2L",
+    "3v/4L",
+    "v/4L"
+   ],
+   "answer": 3,
+   "solution": [
+    "The slope is zero at L: kL = π/2, λ = 4L."
+   ]
+  },
+  {
+   "id": "wv3t6q8",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "Two strings have the same tension and the same material. One is twice as long. The ratio of their fundamental frequencies, short to long, is",
+   "options": [
+    "2",
+    "4",
+    "1/2",
+    "√2"
+   ],
+   "answer": 0,
+   "solution": [
+    "f = v/2L with the same v."
+   ]
+  },
+  {
+   "id": "wv3t6q9",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "A string with fixed ends vibrates with 420 Hz and the next higher resonance is 525 Hz. The fundamental frequency is",
+   "options": [
+    "105 Hz",
+    "210 Hz",
+    "420 Hz",
+    "52.5 Hz"
+   ],
+   "answer": 0,
+   "solution": [
+    "Neighbouring harmonics differ by f₁. 420 = 4 × 105."
+   ]
+  },
+  {
+   "id": "wv3t6q10",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "In one mode of a string two points in the same loop",
+   "options": [
+    "are always 90° apart in phase",
+    "have the same amplitude",
+    "pass through zero at the same time",
+    "move in opposite directions"
+   ],
+   "answer": 2,
+   "solution": [
+    "Between two nodes all points have the same phase."
+   ]
+  },
+  {
+   "id": "wv3t6q11",
+   "unit": "Unit 18",
+   "topic": 6,
+   "question": "y = 0.02 sin(πx/2) cos(40πt) (SI) is a mode of a string 6 m long with fixed ends. The number n of loops is",
+   "options": [
+    "2",
+    "1",
+    "6",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "k = π/2 = nπ/6 gives n = 3."
+   ]
+  },
+  {
+   "id": "wv3t7q1",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A string is released from rest. In y = Σ(A_n cos ω_n t + B_n sin ω_n t) sin(nπx/L) this means",
+   "options": [
+    "A_n = B_n",
+    "only n = 1 is present",
+    "all B_n = 0",
+    "all A_n = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "∂y/∂t = ΣB_nω_n sin(nπx/L) = 0 for all x."
+   ]
+  },
+  {
+   "id": "wv3t7q2",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "The A_n of a plucked string are",
+   "options": [
+    "all equal",
+    "the Fourier sine coefficients of its starting shape",
+    "zero for odd n",
+    "fixed by the tension"
+   ],
+   "answer": 1,
+   "solution": [
+    "y(x, 0) = ΣA_n sin(nπx/L)."
+   ]
+  },
+  {
+   "id": "wv3t7q3",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A string is plucked in the middle. Which harmonics are missing?",
+   "options": [
+    "the even ones",
+    "none",
+    "the odd ones",
+    "all but the first"
+   ],
+   "answer": 0,
+   "solution": [
+    "They have a node in the middle."
+   ]
+  },
+  {
+   "id": "wv3t7q4",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A string is plucked at one third of its length. The first missing harmonic is the",
+   "options": [
+    "sixth",
+    "fourth",
+    "second",
+    "third"
+   ],
+   "answer": 3,
+   "solution": [
+    "sin(nπ/3) = 0 for n = 3, 6, …"
+   ]
+  },
+  {
+   "id": "wv3t7q5",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "For the string plucked in the middle |A₃/A₁| is",
+   "options": [
+    "1/9",
+    "3",
+    "1/27",
+    "1/3"
+   ],
+   "answer": 0,
+   "solution": [
+    "A_n ∝ 1/n²."
+   ]
+  },
+  {
+   "id": "wv3t7q6",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "The energy in the third mode compared with the first, for the string plucked in the middle, is",
+   "options": [
+    "1/3",
+    "1/9",
+    "1",
+    "1/81"
+   ],
+   "answer": 1,
+   "solution": [
+    "E_n ∝ ω_n²A_n² ∝ n² · 1/n⁴."
+   ]
+  },
+  {
+   "id": "wv3t7q7",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "The starting shape is y = A sin(2πx/L), released from rest. Later the string",
+   "options": [
+    "vibrates in the first mode",
+    "stays in this shape",
+    "vibrates in all modes",
+    "vibrates only in the second mode"
+   ],
+   "answer": 3,
+   "solution": [
+    "The shape is already one mode: A₂ = A."
+   ]
+  },
+  {
+   "id": "wv3t7q8",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A string with f₁ = 15.8 Hz is released from any shape. The whole shape comes back after",
+   "options": [
+    "1/7.9 s",
+    "1/31.6 s",
+    "1/15.8 s",
+    "never"
+   ],
+   "answer": 2,
+   "solution": [
+    "All frequencies are whole multiples of f₁."
+   ]
+  },
+  {
+   "id": "wv3t7q9",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A string of 1 m and 50 g under 50 N is pulled up 2 cm in the middle and released. The amplitude of its first mode is",
+   "options": [
+    "1.27 cm",
+    "1.62 cm",
+    "2.00 cm",
+    "0.18 cm"
+   ],
+   "answer": 1,
+   "solution": [
+    "8b/π² = 16/9.87 cm."
+   ]
+  },
+  {
+   "id": "wv3t7q10",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A hammer hits a straight string at rest. Just after the hit it has a velocity but no displacement. Then",
+   "options": [
+    "all A_n = 0",
+    "only even n appear",
+    "A_n = B_n",
+    "all B_n = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "y(x, 0) = ΣA_n sin(nπx/L) = 0."
+   ]
+  },
+  {
+   "id": "wv3t7q11",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "The shape y = x(x/L − 1) is used for a string from x = 0 to x = L with fixed ends. This shape",
+   "options": [
+    "is not allowed at x = L",
+    "is allowed only for L = 1",
+    "is allowed, since y = 0 at both ends",
+    "is not allowed at x = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "y(0) = 0 and y(L) = L(1 − 1) = 0."
+   ],
+   "pyq": "IIT-JAM 2022 (adapted)"
+  },
+  {
+   "id": "wv3t8q1",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "y = f(x + vt) is a wave that moves",
+   "options": [
+    "not at all",
+    "toward −x",
+    "up",
+    "toward +x"
+   ],
+   "answer": 1,
+   "solution": [
+    "x + vt constant: x falls while t grows."
+   ]
+  },
+  {
+   "id": "wv3t8q2",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "If u = x − vt then ∂²f(u)/∂t² is",
+   "options": [
+    "−v² d²f/du²",
+    "v d²f/du²",
+    "v² d²f/du²",
+    "d²f/du²"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each ∂/∂t gives a factor −v."
+   ]
+  },
+  {
+   "id": "wv3t8q3",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "Which of these is NOT a travelling wave?",
+   "options": [
+    "sin kx cos ωt",
+    "1/(1 + (x + vt)²)",
+    "e^(−(x − vt)²)",
+    "sin(kx − ωt)"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is not a function of x − vt alone or x + vt alone. It is a standing wave."
+   ]
+  },
+  {
+   "id": "wv3t8q4",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "y = 1/(1 + (x − 3t)²) in SI units. The pulse moves",
+   "options": [
+    "right at 9 m/s",
+    "left at 1/3 m/s",
+    "left at 3 m/s",
+    "right at 3 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "A function of x − vt with v = 3."
+   ]
+  },
+  {
+   "id": "wv3t8q5",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "The speed of the wave y = A cos(ax − bt) is",
+   "options": [
+    "A b",
+    "b/a",
+    "ab",
+    "a/b"
+   ],
+   "answer": 1,
+   "solution": [
+    "v = ω/k."
+   ]
+  },
+  {
+   "id": "wv3t8q6",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "For a wave to the right, the particle speed ∂y/∂t is equal to",
+   "options": [
+    "v",
+    "∂y/∂x",
+    "+v ∂y/∂x",
+    "−v ∂y/∂x"
+   ],
+   "answer": 3,
+   "solution": [
+    "y = f(x − vt)."
+   ]
+  },
+  {
+   "id": "wv3t8q7",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "The constant k in y = A sin k(x − vt) must be the wave number because",
+   "options": [
+    "k has the unit of a speed",
+    "the amplitude is k",
+    "the sine repeats when x grows by 2π/k, so λ = 2π/k",
+    "k = v/ω"
+   ],
+   "answer": 2,
+   "solution": [
+    "The argument grows by 2π in one wavelength."
+   ]
+  },
+  {
+   "id": "wv3t8q8",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "A wave is written as Re[A e^(i(kx − ωt))]. It is equal to",
+   "options": [
+    "A cos(kx − ωt)",
+    "A cos kx cos ωt",
+    "A e^(kx − ωt)",
+    "A sin(kx − ωt)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Euler's relation."
+   ]
+  },
+  {
+   "id": "wv3t8q9",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "In A e^(i(kx − ωt)) the number k is complex, k = k₁ + iκ with κ > 0. The wave",
+   "options": [
+    "gets smaller along +x",
+    "gets larger along +x",
+    "changes its frequency",
+    "stands still"
+   ],
+   "answer": 0,
+   "solution": [
+    "e^(ikx) contains e^(−κx)."
+   ]
+  },
+  {
+   "id": "wv3t8q10",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "A wave moves to the left with the amplitude 5 mm, 50 Hz and 20 m/s. It is (SI)",
+   "options": [
+    "0.005 sin(2.5x + 50t)",
+    "5 sin(314x + 15.7t)",
+    "0.005 sin(15.7x + 314t)",
+    "0.005 sin(15.7x − 314t)"
+   ],
+   "answer": 2,
+   "solution": [
+    "ω = 314 rad/s and k = ω/v = 15.7 m⁻¹. Plus sign for the left."
+   ]
+  },
+  {
+   "id": "wv3t8q11",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "The general solution of the one-dimensional wave equation is",
+   "options": [
+    "f(x)g(t) for one pair only",
+    "A sin(kx − ωt) only",
+    "f(x − vt) g(x + vt)",
+    "f(x − vt) + g(x + vt)"
+   ],
+   "answer": 3,
+   "solution": [
+    "d'Alembert's solution, for any two functions f and g."
+   ]
+  },
+  {
+   "id": "wv3t9q1",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "sin(kx − ωt) + sin(kx + ωt) is equal to",
+   "options": [
+    "2 sin kx sin ωt",
+    "2 sin kx cos ωt",
+    "sin 2kx",
+    "2 cos kx sin ωt"
+   ],
+   "answer": 1,
+   "solution": [
+    "sin α + sin β = 2 sin ½(α + β) cos ½(α − β)."
+   ]
+  },
+  {
+   "id": "wv3t9q2",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "A standing wave is made of",
+   "options": [
+    "two equal waves in the same direction",
+    "two waves of different frequency",
+    "two equal waves in opposite directions",
+    "one wave that has stopped"
+   ],
+   "answer": 2,
+   "solution": [
+    "Section 13.5."
+   ]
+  },
+  {
+   "id": "wv3t9q3",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "Neighbouring nodes of a standing wave are 12 cm apart. The frequency is 250 Hz. The speed of the waves is",
+   "options": [
+    "15 m/s",
+    "30 m/s",
+    "120 m/s",
+    "60 m/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ = 24 cm."
+   ]
+  },
+  {
+   "id": "wv3t9q4",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "y₁ = 5 cos(kx − ωt) and y₂ = 5 cos(kx + ωt) make a standing wave on a string 5 m long, fixed at both ends, with v = 20 m/s. The smallest frequency is",
+   "options": [
+    "2 Hz",
+    "10 Hz",
+    "4 Hz",
+    "1 Hz"
+   ],
+   "answer": 0,
+   "solution": [
+    "f = v/2L = 20/10."
+   ],
+   "pyq": "IIT-JAM 2020 (adapted)"
+  },
+  {
+   "id": "wv3t9q5",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "At an antinode of a standing wave made of two waves of amplitude A the amplitude is",
+   "options": [
+    "2A",
+    "A",
+    "4A",
+    "A/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "|2A sin kx| with sin kx = ±1."
+   ]
+  },
+  {
+   "id": "wv3t9q6",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "In a standing wave all points between two neighbouring nodes have",
+   "options": [
+    "zero velocity at all times",
+    "the same amplitude and phase",
+    "the same amplitude, different phases",
+    "the same phase, different amplitudes"
+   ],
+   "answer": 3,
+   "solution": [
+    "y = (2A sin kx) cos ωt."
+   ]
+  },
+  {
+   "id": "wv3t9q7",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "y = 4 sin 3x cos 60t (cm). One of the two travelling waves is",
+   "options": [
+    "8 sin(3x + 60t)",
+    "2 sin(3x − 60t)",
+    "4 sin(3x − 60t)",
+    "2 cos(3x − 60t)"
+   ],
+   "answer": 1,
+   "solution": [
+    "2A = 4, so A = 2."
+   ]
+  },
+  {
+   "id": "wv3t9q8",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "The distance from a node to the next antinode is",
+   "options": [
+    "λ",
+    "λ/8",
+    "λ/4",
+    "λ/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "sin kx goes from 0 to 1."
+   ]
+  },
+  {
+   "id": "wv3t9q9",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "The condition y = 0 at x = 0 for A sin(kx − ωt) + B sin(kx + ωt) + C cos(kx − ωt) + D cos(kx + ωt) gives",
+   "options": [
+    "B = −A and D = C",
+    "B = A and D = −C",
+    "C = D = 0 only",
+    "A = B = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "0 = (B − A) sin ωt + (C + D) cos ωt at all times."
+   ]
+  },
+  {
+   "id": "wv3t9q10",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "A fixed end of a string sends a wave back",
+   "options": [
+    "unchanged",
+    "with half the amplitude",
+    "upside down",
+    "with twice the frequency"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only then is the sum zero at the end at all times."
+   ]
+  },
+  {
+   "id": "wv3t10q1",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The potential energy of an element dx of the string is",
+   "options": [
+    "½ρ(∂y/∂t)²dx",
+    "½Fy²dx",
+    "F(∂y/∂x)dx",
+    "½F(∂y/∂x)²dx"
+   ],
+   "answer": 3,
+   "solution": [
+    "dV = F(ds − dx), and ds − dx ≈ ½(∂y/∂x)²dx."
+   ]
+  },
+  {
+   "id": "wv3t10q2",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The energy of the standing wave y = A sin(πx/L) cos ωt is",
+   "options": [
+    "½A²ρω²L",
+    "¼A²ρω²L",
+    "A²ρω²L",
+    "¼Aρω L²"
+   ],
+   "answer": 1,
+   "solution": [
+    "The factor ½ of the energy and the factor ½ from ∫sin² = L/2."
+   ]
+  },
+  {
+   "id": "wv3t10q3",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The amplitude of a wave is made three times larger. Its energy becomes",
+   "options": [
+    "3 times larger",
+    "√3 times larger",
+    "9 times larger",
+    "27 times larger"
+   ],
+   "answer": 2,
+   "solution": [
+    "E ∝ A²."
+   ]
+  },
+  {
+   "id": "wv3t10q4",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "In a standing wave the energy is all kinetic when",
+   "options": [
+    "the string is straight",
+    "ωt = 0 for y ∝ cos ωt",
+    "the string has its largest displacement",
+    "at no time"
+   ],
+   "answer": 0,
+   "solution": [
+    "cos ωt = 0: the slope is zero everywhere and the speed is largest."
+   ]
+  },
+  {
+   "id": "wv3t10q5",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "In a travelling wave the kinetic and the potential energy of an element are",
+   "options": [
+    "zero where y = 0",
+    "largest at different times",
+    "equal at every moment",
+    "never equal"
+   ],
+   "answer": 2,
+   "solution": [
+    "∂y/∂t = −v ∂y/∂x and F = ρv²."
+   ]
+  },
+  {
+   "id": "wv3t10q6",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "In the travelling wave y = A sin(kx − ωt) the energy density is zero",
+   "options": [
+    "at all points at once",
+    "where y = 0",
+    "nowhere",
+    "at the crests"
+   ],
+   "answer": 3,
+   "solution": [
+    "At a crest the speed and the slope are both zero."
+   ]
+  },
+  {
+   "id": "wv3t10q7",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The average energy per unit length of y = A sin(kx − ωt) is",
+   "options": [
+    "½ρω²A²",
+    "½ρω²A²v",
+    "ρω²A²",
+    "¼ρω²A²"
+   ],
+   "answer": 0,
+   "solution": [
+    "Twice the average kinetic part ¼ρω²A²."
+   ]
+  },
+  {
+   "id": "wv3t10q8",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The string plucked in the middle has A_n ∝ 1/n². Its energy in mode n goes as",
+   "options": [
+    "1/n⁴",
+    "1/n²",
+    "the same for all n",
+    "1/n"
+   ],
+   "answer": 1,
+   "solution": [
+    "E_n ∝ n²A_n²."
+   ]
+  },
+  {
+   "id": "wv3t10q9",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "ρ = 0.005 kg/m, L = 0.65 m, f = 110 Hz and A = 2 mm in the first mode. The energy is about",
+   "options": [
+    "0.16 J",
+    "3.1 mJ",
+    "1.6 mJ",
+    "16 μJ"
+   ],
+   "answer": 2,
+   "solution": [
+    "¼A²ρω²L with ω = 691 rad/s."
+   ]
+  },
+  {
+   "id": "wv3t10q10",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The extra length ds − dx of a tilted element is, for a small slope s,",
+   "options": [
+    "s dx",
+    "s²dx",
+    "2s dx",
+    "½s²dx"
+   ],
+   "answer": 3,
+   "solution": [
+    "√(1 + s²) ≈ 1 + ½s²."
+   ]
+  },
+  {
+   "id": "wv3t11q1",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "A wave passes from one string to a second one tied to it. Which quantity does not change?",
+   "options": [
+    "speed",
+    "frequency",
+    "wave number",
+    "wavelength"
+   ],
+   "answer": 1,
+   "solution": [
+    "The junction moves with the frequency of the source."
+   ]
+  },
+  {
+   "id": "wv3t11q2",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The ratio A_r/A_i at a junction is",
+   "options": [
+    "(v₂ − v₁)²/(v₁ + v₂)²",
+    "(v₁ + v₂)/(v₂ − v₁)",
+    "2v₂/(v₁ + v₂)",
+    "(v₂ − v₁)/(v₁ + v₂)"
+   ],
+   "answer": 3,
+   "solution": [
+    "From A_i + A_r = A_t and (A_i − A_r)/v₁ = A_t/v₂."
+   ]
+  },
+  {
+   "id": "wv3t11q3",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The second string has four times the mass per length. A_r/A_i is",
+   "options": [
+    "−3/5",
+    "1/3",
+    "−1/3",
+    "−1/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "v₂ = v₁/2: (½ − 1)/(½ + 1)."
+   ]
+  },
+  {
+   "id": "wv3t11q4",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "A_t/A_i for a second string that is nine times lighter is",
+   "options": [
+    "3/2",
+    "1/3",
+    "1/2",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "v₂ = 3v₁: 6/4."
+   ]
+  },
+  {
+   "id": "wv3t11q5",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The reflected wave is upside down if the second string is",
+   "options": [
+    "longer",
+    "heavier",
+    "under more tension at the junction",
+    "lighter"
+   ],
+   "answer": 1,
+   "solution": [
+    "v₂ < v₁ makes A_r negative."
+   ]
+  },
+  {
+   "id": "wv3t11q6",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "y and ∂y/∂x are continuous at the junction because",
+   "options": [
+    "the frequency is the same",
+    "the energy is zero there",
+    "the strings are tied together and the massless knot can feel no net force",
+    "the strings have the same density"
+   ],
+   "answer": 2,
+   "solution": [
+    "A corner would give a finite force on zero mass."
+   ]
+  },
+  {
+   "id": "wv3t11q7",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The transmitted amplitude is larger than the incident amplitude when",
+   "options": [
+    "the second string is lighter",
+    "the second string is heavier",
+    "never, by conservation of energy",
+    "both strings are equal"
+   ],
+   "answer": 0,
+   "solution": [
+    "2v₂/(v₁ + v₂) > 1 for v₂ > v₁."
+   ]
+  },
+  {
+   "id": "wv3t11q8",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "The string is nailed down at x = 0. Then A_r/A_i is",
+   "options": [
+    "+1",
+    "0",
+    "2",
+    "−1"
+   ],
+   "answer": 3,
+   "solution": [
+    "v₂ = 0."
+   ]
+  },
+  {
+   "id": "wv3t11q9",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "Both strings are equal. Then",
+   "options": [
+    "A_t = 0",
+    "A_r = 0 and A_t = A_i",
+    "A_r = A_i",
+    "A_r = −A_t"
+   ],
+   "answer": 1,
+   "solution": [
+    "There is no junction at all."
+   ]
+  },
+  {
+   "id": "wv3t11q10",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "A wave has the wavelength 30 cm on string 1. String 2 has nine times the density. The wavelength there is",
+   "options": [
+    "30 cm",
+    "90 cm",
+    "10 cm",
+    "3.3 cm"
+   ],
+   "answer": 2,
+   "solution": [
+    "v₂ = v₁/3 and f is the same."
+   ]
+  },
+  {
+   "id": "wv3t11q11",
+   "unit": "Unit 20",
+   "topic": 11,
+   "question": "A quarter of the amplitude is sent back upside down. ρ₂/ρ₁ is",
+   "options": [
+    "5/3",
+    "4",
+    "9/25",
+    "25/9"
+   ],
+   "answer": 3,
+   "solution": [
+    "v₂/v₁ = (1 − ¼)/(1 + ¼) = 3/5, and ρ ∝ 1/v²."
+   ]
+  },
+  {
+   "id": "wv3t12q1",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The power that passes a point of the string is",
+   "options": [
+    "½F(∂y/∂t)²",
+    "F(∂y/∂x)²",
+    "ρ(∂y/∂t)²",
+    "−F(∂y/∂x)(∂y/∂t)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Force −F∂y/∂x times velocity ∂y/∂t."
+   ]
+  },
+  {
+   "id": "wv3t12q2",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The average power of a sinusoidal travelling wave is",
+   "options": [
+    "Fω²A²/v",
+    "Fω²A/2v",
+    "Fω²A²/2v",
+    "FωA²/2v"
+   ],
+   "answer": 2,
+   "solution": [
+    "The average of sin² is ½."
+   ]
+  },
+  {
+   "id": "wv3t12q3",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "A wave with A = 2 mm and f = 100 Hz runs on a string with ρ = 0.01 kg/m and v = 100 m/s. Its average power is",
+   "options": [
+    "0.79 W",
+    "0.08 W",
+    "1.58 W",
+    "7.9 W"
+   ],
+   "answer": 0,
+   "solution": [
+    "½ρω²A²v with ω = 628 rad/s."
+   ]
+  },
+  {
+   "id": "wv3t12q4",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The part of the power that is reflected at a junction is",
+   "options": [
+    "(v₂ − v₁)/(v₁ + v₂)",
+    "((v₂ − v₁)/(v₁ + v₂))²",
+    "4v₁v₂/(v₁ + v₂)²",
+    "(2v₂/(v₁ + v₂))²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Same string, same v: the power goes as A_r²/A_i²."
+   ]
+  },
+  {
+   "id": "wv3t12q5",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The second string has four times the density. The part of the power that passes on is",
+   "options": [
+    "8/9",
+    "1/9",
+    "4/9",
+    "2/3"
+   ],
+   "answer": 0,
+   "solution": [
+    "R = (1/3)² = 1/9."
+   ]
+  },
+  {
+   "id": "wv3t12q6",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The frequency and the amplitude of a wave are both doubled. The power becomes larger by the factor",
+   "options": [
+    "2",
+    "16",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "solution": [
+    "P ∝ ω²A²."
+   ]
+  },
+  {
+   "id": "wv3t12q7",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The average power that a standing wave carries is",
+   "options": [
+    "Fω²A²/2v",
+    "infinite",
+    "Fω²A²/v",
+    "zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "Two equal flows in opposite directions."
+   ]
+  },
+  {
+   "id": "wv3t12q8",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The energy flow is equal to the energy per length times the",
+   "options": [
+    "wavelength",
+    "frequency",
+    "wave speed",
+    "particle speed"
+   ],
+   "answer": 2,
+   "solution": [
+    "P = (½ρω²A²)v."
+   ]
+  },
+  {
+   "id": "wv3t12q9",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "Light goes from air into glass with v₂ = v₁/1.5. The reflected part of the energy is",
+   "options": [
+    "20 %",
+    "10 %",
+    "1.5 %",
+    "4 %"
+   ],
+   "answer": 3,
+   "solution": [
+    "((1/1.5 − 1)/(1/1.5 + 1))² = 0.2² = 0.04."
+   ]
+  },
+  {
+   "id": "wv3t12q10",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "The transmitted part of the power is (A_t/A_i)² multiplied by",
+   "options": [
+    "v₂/v₁",
+    "1",
+    "v₁/v₂",
+    "(v₁/v₂)²"
+   ],
+   "answer": 2,
+   "solution": [
+    "P = Fω²A²/2v."
+   ]
+  },
+  {
+   "id": "wv3t12q11",
+   "unit": "Unit 20",
+   "topic": 12,
+   "question": "At the junction the average power from the left is",
+   "options": [
+    "Fω²(A_i² − A_r²)/2v₁",
+    "Fω²(A_i² + A_r²)/2v₁",
+    "Fω²(A_i + A_r)²/2v₁",
+    "Fω²(A_i² − A_r²)/2v₂"
+   ],
+   "answer": 0,
+   "solution": [
+    "The reflected wave takes energy back. Both run on string 1."
    ]
   }
  ]
