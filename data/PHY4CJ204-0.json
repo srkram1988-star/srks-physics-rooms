@@ -2,15 +2,25 @@
  "courseCode": "PHY4CJ204",
  "moduleIndex": 0,
  "title": "Central Force Motion: the Kepler Problem",
- "summary": "Kepler's laws, why central forces conserve angular momentum, the effective potential, the orbit equation, and how ellipses fall out of the inverse-square law.",
+ "summary": "Kepler’s laws, central forces and angular momentum, the equation of motion from Newton and from the Lagrangian, the effective potential energy, the equation of the orbit, the ellipse, and the proof of Kepler’s laws.",
+ "unitNames": {
+  "1": "Kepler’s Laws",
+  "2": "Central Forces",
+  "3": "The Equation of Motion",
+  "4": "Energy and the Effective Potential Energy",
+  "5": "Solving the Radial Equation of Motion",
+  "6": "The Equation of the Orbit",
+  "7": "The Equation of an Ellipse",
+  "8": "Kepler’s Laws Revisited"
+ },
  "lessons": [
   {
    "unit": "Unit 1",
-   "title": "Kepler's laws",
+   "title": "Kepler’s laws",
    "blocks": [
     {
      "kind": "text",
-     "text": "From Tycho Brahe's naked-eye observations, Kepler extracted three rules for planetary motion, decades before Newton explained them."
+     "text": "From the measurements of Tycho Brahe, Kepler found three rules for the planets. Newton explained them about 70 years later."
     },
     {
      "kind": "formula",
@@ -22,12 +32,8 @@
     },
     {
      "kind": "formula",
-     "text": "3. T² ∝ a³",
-     "note": "The square of the period is proportional to the cube of the semi-major axis"
-    },
-    {
-     "kind": "text",
-     "text": "This module derives all three from F = ma and an attractive force F = −k/r². For gravity, k = GMm."
+     "text": "3. τ² ∝ a³",
+     "note": "The square of the period is proportional to the cube of the semimajor axis"
     },
     {
      "kind": "sim",
@@ -35,6 +41,14 @@
      "preset": {
       "f": 1.2
      }
+    },
+    {
+     "kind": "solver",
+     "id": "cfperiod"
+    },
+    {
+     "kind": "tip",
+     "text": "In years and AU the third law is simply τ² = a³."
     }
    ]
   },
@@ -44,36 +58,51 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "A central force points along the line joining the particle to a fixed centre, and its size depends only on the distance r: F = F(r) r̂."
-    },
-    {
-     "kind": "text",
-     "text": "Its torque about the centre is r × F = 0, because r and F are parallel. So angular momentum is conserved:"
+     "text": "A central force points to or from a fixed point, and its size depends only on the distance."
     },
     {
      "kind": "formula",
-     "text": "L = r × p = constant"
+     "text": "F = f(r) r̂"
+    },
+    {
+     "kind": "text",
+     "text": "It has no torque about the centre. So the angular momentum is constant in size and direction, and the motion is in a plane."
+    },
+    {
+     "kind": "formula",
+     "text": "l = r × p = constant     l = mr²θ̇"
     },
     {
      "kind": "sim",
      "type": "central",
      "preset": {
       "law": "lin"
-     },
-     "_u": 1
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cfang"
+    },
+    {
+     "kind": "solver",
+     "id": "cfplane"
     },
     {
      "kind": "text",
-     "text": "Two consequences follow. The direction of L is fixed, so the motion stays in one plane. The size of L is fixed, which is Kepler's second law in disguise:"
+     "text": "A central force is conservative. Its potential energy follows by integration."
     },
     {
      "kind": "formula",
-     "text": "dA/dt = L / 2m = constant",
-     "note": "Areal velocity: equal areas in equal times, for ANY central force"
+     "text": "V(r) = −∫f(r) dr     gravitation: V = −GMm/r"
     },
     {
-     "kind": "tip",
-     "text": "In the simulator, the shaded wedges are swept in equal times. Near the star they are short and fat; far away they are long and thin, but their areas match."
+     "kind": "formula",
+     "text": "⟨T⟩ = ½(n + 1)⟨V⟩  for V ∝ rⁿ⁺¹",
+     "note": "The virial theorem. For a planet ⟨T⟩ = −½⟨V⟩"
+    },
+    {
+     "kind": "solver",
+     "id": "cfgpe"
     }
    ]
   },
@@ -83,56 +112,61 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Use polar coordinates (r, θ) in the plane of the orbit. The acceleration has a radial and a sideways part:"
+     "text": "Use plane polar coordinates with the Sun at the origin. Newton’s law gives two coupled equations."
     },
     {
      "kind": "formula",
-     "text": "m [ d²r/dt² − r (dθ/dt)² ] = F(r)",
-     "note": "Radial equation"
+     "text": "r̈ − rθ̇² = −GM/r²     rθ̈ + 2ṙθ̇ = 0"
+    },
+    {
+     "kind": "text",
+     "text": "The second one is the conservation of angular momentum. Put θ̇ = l/mr² into the first."
     },
     {
      "kind": "formula",
-     "text": "m [ r d²θ/dt² + 2 (dr/dt)(dθ/dt) ] = 0",
-     "note": "Transverse equation"
+     "text": "r̈ − l²/m²r³ = −GM/r²",
+     "note": "The radial equation"
     },
     {
      "kind": "sim",
      "type": "twobody",
      "preset": {
       "m2": 0.4
-     },
-     "_u": 1
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cfcirc"
     },
     {
      "kind": "text",
-     "text": "The transverse equation is the same as d/dt (m r² dθ/dt) = 0, so L = m r² dθ/dt is constant. Use this to remove dθ/dt from the radial equation:"
+     "text": "The Lagrangian gives the same with less work."
     },
     {
      "kind": "formula",
-     "text": "m d²r/dt² − L²/(m r³) = F(r)"
+     "text": "L = ½mṙ² + ½mr²θ̇² + GMm/r"
     },
     {
-     "kind": "text",
-     "text": "This is now a one-dimensional problem in r alone. The extra term L²/(mr³) acts like an outward push: the centrifugal term."
+     "kind": "solver",
+     "id": "cflag"
+    },
+    {
+     "kind": "tip",
+     "text": "θ is not in L, so ∂L/∂θ̇ = mr²θ̇ = l is constant."
     }
    ]
   },
   {
    "unit": "Unit 4",
-   "title": "Energy and the effective potential",
+   "title": "Energy and the effective potential energy",
    "blocks": [
     {
+     "kind": "formula",
+     "text": "E = ½mṙ² + V_eff     V_eff = l²/2mr² − GMm/r"
+    },
+    {
      "kind": "text",
-     "text": "Energy is conserved too. Writing the kinetic energy in polar form and using L:"
-    },
-    {
-     "kind": "formula",
-     "text": "E = ½ m (dr/dt)² + L²/(2 m r²) + U(r)"
-    },
-    {
-     "kind": "formula",
-     "text": "U_eff(r) = L²/(2 m r²) − k/r",
-     "note": "Effective potential for gravity"
+     "text": "The planet moves in r like a particle on a line in the potential energy V_eff. It can be only where E is not below V_eff."
     },
     {
      "kind": "sim",
@@ -140,227 +174,2826 @@
      "preset": {
       "L": 1,
       "E": -0.3
-     },
-     "_u": 1
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "cfveff"
     },
     {
      "kind": "text",
-     "text": "The radial motion is like a particle of energy E rolling in the well U_eff. Where E = U_eff, dr/dt = 0: these are the turning points (perihelion and aphelion)."
+     "text": "Where E = V_eff the planet turns: ṙ = 0."
     },
     {
-     "kind": "text",
-     "text": "If E equals the minimum of U_eff, r never changes: a circular orbit at r = L²/(mk). If U_eff_min < E < 0 the orbit is bound between two radii. If E ≥ 0 the particle comes in once and escapes."
+     "kind": "formula",
+     "text": "E > 0 hyperbola     E = 0 parabola     E < 0 ellipse     E = V_min circle"
     },
     {
      "kind": "tip",
-     "text": "Raise the launch speed past about 1.41 × circular speed. The energy turns positive and the planet escapes on a hyperbola."
+     "text": "ṙ = 0 does not mean that the planet stops. It still has its sideways velocity."
     }
    ]
   },
   {
-   "unit": "Units 5 to 6",
-   "title": "Solving for the orbit",
+   "unit": "Unit 5",
+   "title": "Solving the radial equation",
    "blocks": [
     {
      "kind": "text",
-     "text": "We usually want the shape r(θ), not r(t). Substitute u = 1/r and use dθ/dt = L u²/m. The radial equation becomes the Binet equation:"
+     "text": "Solve the energy equation for ṙ, separate the variables and integrate."
     },
     {
      "kind": "formula",
-     "text": "d²u/dθ² + u = − m F(1/u) / (L² u²)"
+     "text": "dr/dt = √((2/m)(E − V_eff))"
     },
     {
      "kind": "text",
-     "text": "For F = −k/r² = −k u², the right-hand side is the constant mk/L². That is a simple harmonic equation in θ with a shifted centre, so"
+     "text": "This gives t as a function of r. The four constants are E, l, r₀ and θ₀."
+    },
+    {
+     "kind": "sim",
+     "type": "mcradial",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "cfrad"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 6",
+   "title": "The equation of the orbit",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "For the shape of the orbit we need r as a function of θ. The trick is the new variable u = 1/r."
+    },
+    {
+     "kind": "formula",
+     "text": "d²u/dθ² + u = GMm²/l²"
+    },
+    {
+     "kind": "text",
+     "text": "It is the equation of simple harmonic motion, moved by a constant."
+    },
+    {
+     "kind": "formula",
+     "text": "r = (l²/GMm²)/(1 + e cos(θ − θ₀))"
     },
     {
      "kind": "sim",
      "type": "conic",
      "preset": {
       "e": 0.5
-     },
-     "_u": 1
+     }
     },
     {
-     "kind": "formula",
-     "text": "u = (mk/L²) (1 + e cos θ)    ⇒    r = α / (1 + e cos θ)",
-     "note": "α = L²/(mk), θ measured from perihelion"
+     "kind": "solver",
+     "id": "cfspiral"
     },
     {
-     "kind": "formula",
-     "text": "e = √(1 + 2 E L² / (m k²))",
-     "note": "Eccentricity is fixed by energy and angular momentum"
-    },
-    {
-     "kind": "text",
-     "text": "e = 0 gives a circle, 0 < e < 1 an ellipse (E < 0), e = 1 a parabola (E = 0), and e > 1 a hyperbola (E > 0)."
+     "kind": "solver",
+     "id": "cfconst"
     }
    ]
   },
   {
-   "unit": "Units 7 to 8",
-   "title": "The ellipse and Kepler's laws revisited",
+   "unit": "Unit 7",
+   "title": "The equation of an ellipse",
    "blocks": [
     {
      "kind": "text",
-     "text": "For 0 < e < 1, r = α/(1 + e cos θ) is an ellipse with one focus at the force centre. Its closest and farthest distances are:"
+     "text": "An ellipse is the curve for which the distances to two fixed points add up to a constant, 2a."
+    },
+    {
+     "kind": "sim",
+     "type": "mcellipse",
+     "preset": {}
     },
     {
      "kind": "formula",
-     "text": "r_min = α/(1 + e),   r_max = α/(1 − e),   a = α/(1 − e²),   b = a √(1 − e²)"
+     "text": "r = a(1 − e²)/(1 + e cos θ)     b = a√(1 − e²)"
+    },
+    {
+     "kind": "solver",
+     "id": "cfellipse"
     },
     {
      "kind": "text",
-     "text": "Energy depends only on a: E = −k/(2a). Integrating the areal velocity over one orbit, (L/2m) T = πab, gives the third law:"
+     "text": "Comparing with the orbit gives the energy and the eccentricity."
+    },
+    {
+     "kind": "formula",
+     "text": "e² = 1 + 2El²/m(GMm)²     E = −GMm/2a"
+    },
+    {
+     "kind": "solver",
+     "id": "cfhal"
+    },
+    {
+     "kind": "solver",
+     "id": "cfcomet"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 8",
+   "title": "Kepler’s laws revisited",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "First law: the 1/r² force gives a conic section, and a bound planet (E < 0) has an ellipse."
+    },
+    {
+     "kind": "formula",
+     "text": "dS/dt = l/2m",
+     "note": "Second law: constant because l is constant"
+    },
+    {
+     "kind": "text",
+     "text": "Third law: integrate dS/dt over one period and use S = πab."
+    },
+    {
+     "kind": "formula",
+     "text": "τ² = (4π²/GM) a³"
     },
     {
      "kind": "sim",
      "type": "kepler3",
      "preset": {
       "a": 1.2
-     },
-     "_u": 1
+     }
     },
     {
-     "kind": "formula",
-     "text": "T² = (4π² m / k) a³ = 4π² a³ / (G M)",
-     "note": "Same a gives the same period, whatever the eccentricity"
+     "kind": "solver",
+     "id": "cfapsis"
     },
     {
      "kind": "tip",
-     "text": "Try speeds of 0.8 and 1.15 in the simulator. They give different shapes, and the period readout tracks a^(3/2)."
+     "text": "The period depends only on a, not on the eccentricity."
     }
    ]
   }
  ],
  "problems": [
   {
-   "id": "cf1",
-   "unit": "Units 7 to 8",
-   "question": "A planet orbits the Sun with semi-major axis 4 AU. What is its period? (Earth: 1 AU, 1 year)",
+   "id": "cf1t1q1",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Kepler's second law says that the line from the Sun to a planet sweeps out",
    "options": [
-    "2 years",
+    "an area that grows with time",
+    "equal lengths in equal times",
+    "equal angles in equal times",
+    "equal areas in equal times"
+   ],
+   "answer": 3,
+   "solution": [
+    "dS/dt is constant. The angular speed is not: it is largest at perihelion."
+   ]
+  },
+  {
+   "id": "cf1t1q2",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Three planets go round a star in circles of radius a, 4a and 9a. The first has the period T. At t = 0 they are in one line. They are in the same positions again for the first time after",
+   "options": [
+    "216T",
+    "36T",
+    "27T",
+    "72T"
+   ],
+   "answer": 0,
+   "solution": [
+    "τ ∝ a^(3/2): the periods are T, 8T and 27T.",
+    "The least common multiple of 1, 8 and 27 is 216."
+   ],
+   "pyq": "IIT-JAM 2018 (adapted)"
+  },
+  {
+   "id": "cf1t1q3",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The semimajor axis of an asteroid's orbit is 4 AU. Its period is",
+   "options": [
     "4 years",
+    "16 years",
     "8 years",
-    "16 years"
+    "2 years"
    ],
    "answer": 2,
    "solution": [
-    "T² ∝ a³, so T = (4)^(3/2) years",
-    "4^(3/2) = (√4)³ = 2³ = 8 years"
+    "τ² = a³ in years and AU, so τ = 4^(3/2) = 8 years."
    ]
   },
   {
-   "id": "cf2",
+   "id": "cf1t1q4",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A planet has the period 1.88 years. Its semimajor axis is about",
+   "options": [
+    "2.58 AU",
+    "1.52 AU",
+    "1.25 AU",
+    "1.88 AU"
+   ],
+   "answer": 1,
+   "solution": [
+    "a = τ^(2/3) = 1.88^(2/3) = 1.52 AU. It is Mars."
+   ]
+  },
+  {
+   "id": "cf1t1q5",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Two moons of a planet have periods in the ratio 1 : 8. Their semimajor axes are in the ratio",
+   "options": [
+    "1 : 8",
+    "1 : 2",
+    "1 : 4",
+    "1 : 16"
+   ],
+   "answer": 2,
+   "solution": [
+    "a ∝ τ^(2/3), and 8^(2/3) = 4."
+   ]
+  },
+  {
+   "id": "cf1t1q6",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Kepler's laws were found from",
+   "options": [
+    "Newton's law of gravitation",
+    "Tycho Brahe's measurements of the planets",
+    "Galileo's experiments with falling bodies",
+    "the conservation of energy"
+   ],
+   "answer": 1,
+   "solution": [
+    "They are empirical laws. Newton explained them about 70 years later."
+   ]
+  },
+  {
+   "id": "cf1t1q7",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "In the orbit of a planet the Sun is at",
+   "options": [
+    "one focus of the ellipse",
+    "the midpoint between focus and centre",
+    "the centre of the ellipse",
+    "the end of the minor axis"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is the first law. The other focus is empty."
+   ]
+  },
+  {
+   "id": "cf1t1q8",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The Earth moves fastest in its orbit",
+   "options": [
+    "at the ends of the minor axis",
+    "at aphelion",
+    "at no point: its speed is constant",
+    "at perihelion"
+   ],
+   "answer": 3,
+   "solution": [
+    "Equal areas in equal times: a short radius needs a fast planet."
+   ]
+  },
+  {
+   "id": "cf1t1q9",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The constant τ²/a³ for the moons of Jupiter is",
+   "options": [
+    "different for every moon",
+    "the same for all its moons, but not the value for the planets",
+    "the same as for the planets",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "τ²/a³ = 4π²/GM, and M is the mass of the body in the middle."
+   ]
+  },
+  {
+   "id": "cf1t1q10",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The mass of a planet is doubled, and its orbit keeps the same semimajor axis (planet ≪ Sun). Its period",
+   "options": [
+    "grows by √2",
+    "doubles",
+    "is halved",
+    "does not change"
+   ],
+   "answer": 3,
+   "solution": [
+    "τ² = 4π²a³/GM contains only the mass of the Sun."
+   ]
+  },
+  {
+   "id": "cf1t1q11",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The Moon goes round the Earth in 27 days. With g = 9.8 m/s² and R = 6.4 × 10⁶ m for the Earth, the distance of the Moon divided by R is nearest to",
+   "options": [
+    "60",
+    "385",
+    "27",
+    "100"
+   ],
+   "answer": 0,
+   "solution": [
+    "GM = gR², so D³ = gR²τ²/4π².",
+    "τ = 2.333 × 10⁶ s gives D = 3.81 × 10⁸ m, and D/R = 59.5."
+   ],
+   "pyq": "IIT-JAM 2018 (adapted)"
+  },
+  {
+   "id": "cf1t2q1",
    "unit": "Unit 2",
-   "question": "A comet is 0.5 AU from the Sun at perihelion and 5 AU at aphelion. How does its aphelion speed compare with its perihelion speed?",
+   "topic": 2,
+   "question": "A particle under a central force always moves in a plane because",
    "options": [
-    "Same",
-    "10 times smaller",
-    "100 times smaller",
-    "√10 times smaller"
+    "the angular momentum has a fixed direction",
+    "the linear momentum is conserved",
+    "the energy is conserved",
+    "the force falls as 1/r²"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
-    "At both apsides the velocity is perpendicular to r, so L = m r v",
-    "Conserving L: v_a = v_p r_p / r_a = v_p × 0.5/5 = v_p/10"
-   ]
+    "r × F = 0, so l is constant. r is always perpendicular to this fixed vector."
+   ],
+   "pyq": "IIT-JAM 2020 (adapted)"
   },
   {
-   "id": "cf3",
-   "unit": "Units 7 to 8",
-   "question": "An orbit has r_min = 1 AU and r_max = 3 AU. What is its eccentricity?",
+   "id": "cf1t2q2",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "Which force is central?",
    "options": [
-    "0.25",
-    "0.33",
-    "0.5",
-    "0.67"
-   ],
-   "answer": 2,
-   "solution": [
-    "r_min = a(1 − e), r_max = a(1 + e)",
-    "e = (r_max − r_min)/(r_max + r_min) = 2/4 = 0.5"
-   ]
-  },
-  {
-   "id": "cf4",
-   "unit": "Unit 4",
-   "question": "For U_eff = L²/(2mr²) − k/r, at what radius is the orbit circular?",
-   "options": [
-    "r = L/(mk)",
-    "r = L²/(mk)",
-    "r = mk/L²",
-    "r = L²/(2mk)"
-   ],
-   "answer": 1,
-   "solution": [
-    "Circular orbit: dU_eff/dr = 0",
-    "−L²/(m r³) + k/r² = 0  ⇒  r = L²/(mk)"
-   ]
-  },
-  {
-   "id": "cf5",
-   "unit": "Units 5 to 6",
-   "question": "A comet has total energy E = 0 in the Sun's field. What shape is its path?",
-   "options": [
-    "Circle",
-    "Ellipse",
-    "Parabola",
-    "Hyperbola"
+    "F = (k/r) θ̂",
+    "F = −kx x̂",
+    "F = −kr³ r̂",
+    "F = −k(r + cos θ) r̂"
    ],
    "answer": 2,
    "solution": [
-    "e = √(1 + 2EL²/(mk²)) = 1 when E = 0",
-    "e = 1 is a parabola: it just escapes with zero speed at infinity"
+    "The force must point along r̂ and depend only on r."
    ]
   },
   {
-   "id": "cf6",
+   "id": "cf1t2q3",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "The torque of a central force about the centre of force is",
+   "options": [
+    "r f(r)",
+    "−dV/dr",
+    "constant but not zero",
+    "zero"
+   ],
+   "answer": 3,
+   "solution": [
+    "r × f(r)r̂ = r f(r)(r̂ × r̂) = 0."
+   ]
+  },
+  {
+   "id": "cf1t2q4",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "How many coordinates are enough to describe the motion of a particle under a central force?",
+   "options": [
+    "six",
+    "two",
+    "three",
+    "one"
+   ],
+   "answer": 1,
+   "solution": [
+    "The motion is in a plane, so r and θ are enough."
+   ]
+  },
+  {
+   "id": "cf1t2q5",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "A particle at r = (1, 2, 0) m has v = (0, 1, 1) m/s. The central force is toward the origin. The motion stays in the plane",
+   "options": [
+    "x + 2y = 0",
+    "x + y + z = 3",
+    "2x − y + z = 0",
+    "2x − y − z = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "r × v = (2·1 − 0·1, 0·0 − 1·1, 1·1 − 2·0) = (2, −1, 1).",
+    "The plane is r · l = 0."
+   ]
+  },
+  {
+   "id": "cf1t2q6",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "The reduced mass of two equal masses m is",
+   "options": [
+    "m",
+    "m/2",
+    "2m",
+    "m/4"
+   ],
+   "answer": 1,
+   "solution": [
+    "μ = m·m/(m + m) = m/2."
+   ]
+  },
+  {
+   "id": "cf1t2q7",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "For a planet and the Sun (m ≪ M) the reduced mass is almost",
+   "options": [
+    "the sum of the masses",
+    "the mass of the Sun",
+    "half the mass of the planet",
+    "the mass of the planet"
+   ],
+   "answer": 3,
+   "solution": [
+    "μ = mM/(M + m) ≈ m."
+   ]
+  },
+  {
+   "id": "cf1t2q8",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "f(r) is positive in F = f(r) r̂. The force is",
+   "options": [
+    "a repulsion",
+    "an attraction",
+    "not central",
+    "zero at the origin"
+   ],
+   "answer": 0,
+   "solution": [
+    "r̂ points away from the centre."
+   ]
+  },
+  {
+   "id": "cf1t2q9",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "Which quantity need NOT be conserved for a particle under a central force F = f(r) r̂?",
+   "options": [
+    "linear momentum",
+    "direction of the angular momentum",
+    "energy",
+    "size of the angular momentum"
+   ],
+   "answer": 0,
+   "solution": [
+    "The force changes the linear momentum all the time. It is conservative and has no torque."
+   ]
+  },
+  {
+   "id": "cf1t2q10",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "The First Point in Aries is used in astronomy as",
+   "options": [
+    "the perihelion of the Earth",
+    "the fixed direction from which the angle θ is measured",
+    "the centre of mass of the solar system",
+    "the unit of distance"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is the line from the Earth to the Sun at the vernal equinox."
+   ]
+  },
+  {
+   "id": "cf1t2q11",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "A particle is acted on by a central force and at one moment its velocity points exactly toward the centre. Its path is",
+   "options": [
+    "a parabola",
+    "a circle",
+    "a straight line through the centre",
+    "an ellipse"
+   ],
+   "answer": 2,
+   "solution": [
+    "r × v = 0, so l = 0 at all times. Then θ̇ = 0."
+   ]
+  },
+  {
+   "id": "cf1t3q1",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "A particle of mass m moves in a circle under F = −(k/r³) r̂. Its angular momentum is",
+   "options": [
+    "√(mk)",
+    "√(k/m)",
+    "√(mkr)",
+    "mk/r"
+   ],
+   "answer": 0,
+   "solution": [
+    "mv²/r = k/r³ gives m²v²r² = mk.",
+    "l = mvr = √(mk), the same for every radius."
+   ],
+   "pyq": "Calicut April 2026 (adapted)"
+  },
+  {
+   "id": "cf1t3q2",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "A particle of mass m moves in a circular orbit of radius r₀ in V = −k/r. Its angular momentum is",
+   "options": [
+    "√(km/r₀)",
+    "√(r₀km)",
+    "r₀km",
+    "√(2r₀km)"
+   ],
+   "answer": 1,
+   "solution": [
+    "mv²/r₀ = k/r₀², so m²v²r₀² = mkr₀."
+   ],
+   "pyq": "GATE 2014"
+  },
+  {
+   "id": "cf1t3q3",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "In plane polar coordinates the angular momentum of a particle is",
+   "options": [
+    "mrθ̇",
+    "½mr²θ̇²",
+    "mrṙ",
+    "mr²θ̇"
+   ],
+   "answer": 3,
+   "solution": [
+    "l = r × m(ṙr̂ + rθ̇θ̂) = mr²θ̇ k̂."
+   ]
+  },
+  {
+   "id": "cf1t3q4",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "A comet is at 0.5 AU at perihelion and 5 AU at aphelion. Its aphelion speed is its perihelion speed divided by",
+   "options": [
+    "√10",
+    "100",
+    "10",
+    "5"
+   ],
+   "answer": 2,
+   "solution": [
+    "At both ends v ⊥ r, so r₁v₁ = r₂v₂."
+   ]
+  },
+  {
+   "id": "cf1t3q5",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "θ does not appear in the Lagrangian of a particle under a central force. Therefore",
+   "options": [
+    "θ is constant",
+    "θ̇ is constant",
+    "∂L/∂θ̇ is constant",
+    "∂L/∂θ̇ is zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "d/dt(∂L/∂θ̇) = ∂L/∂θ = 0. An ignorable coordinate has a constant generalized momentum."
+   ]
+  },
+  {
+   "id": "cf1t3q6",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "If the angular momentum of a planet about the Sun is not zero, the vectors r and v",
+   "options": [
+    "are parallel at perihelion",
+    "can never be parallel",
+    "are parallel at aphelion",
+    "are always perpendicular"
+   ],
+   "answer": 1,
+   "solution": [
+    "If r ∥ v then r × v = 0, and l would be zero at that moment. But l is constant."
+   ]
+  },
+  {
+   "id": "cf1t3q7",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "A planet of mass m is in a circle of radius r₀ round a star of mass M. Its angular momentum is",
+   "options": [
+    "m√(GMr₀)",
+    "√(GMmr₀)",
+    "GMm/r₀",
+    "m√(GM/r₀)"
+   ],
+   "answer": 0,
+   "solution": [
+    "v = √(GM/r₀) and l = mvr₀."
+   ]
+  },
+  {
+   "id": "cf1t3q8",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "A planet moves between the nearest distance r and the farthest distance R from a star of mass M. Its angular momentum is",
+   "options": [
+    "m√(GMrR/(R + r))",
+    "m√(GM(R + r)/2)",
+    "m√(2GM(R + r))",
+    "m√(2GMrR/(R + r))"
+   ],
+   "answer": 3,
+   "solution": [
+    "l² = GMm²a(1 − e²), with a = (R + r)/2 and a(1 − e²) = 2rR/(R + r)."
+   ],
+   "pyq": "IIT-JAM 2022"
+  },
+  {
+   "id": "cf1t3q9",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "A particle moves under a central force. r becomes three times larger. θ̇ becomes",
+   "options": [
+    "nine times smaller",
+    "three times smaller",
+    "unchanged",
+    "three times larger"
+   ],
+   "answer": 0,
+   "solution": [
+    "mr²θ̇ is constant, so θ̇ ∝ 1/r²."
+   ]
+  },
+  {
+   "id": "cf1t3q10",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "A ball on a string moves in a circle on a smooth table. The string is pulled in slowly through a hole at the centre until r is halved. The kinetic energy becomes",
+   "options": [
+    "half as large",
+    "4 times larger",
+    "2 times larger",
+    "unchanged"
+   ],
+   "answer": 1,
+   "solution": [
+    "The pull is central, so l is constant. T = l²/2mr². The hand does the work."
+   ]
+  },
+  {
+   "id": "cf1t3q11",
+   "unit": "Unit 2",
+   "topic": 3,
+   "question": "At a point where the angle between r and v is 30°, l is",
+   "options": [
+    "2mrv",
+    "mrv",
+    "½mrv",
+    "(√3/2)mrv"
+   ],
+   "answer": 2,
+   "solution": [
+    "l = mrv sin 30°."
+   ]
+  },
+  {
+   "id": "cf1t4q1",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "The gravitational force is −GMm/r² r̂. With V = 0 at infinity the potential energy is",
+   "options": [
+    "−2GMm/r³",
+    "GMm/r",
+    "−GMm/r",
+    "−GMm/r²"
+   ],
+   "answer": 2,
+   "solution": [
+    "V = −∫ from ∞ to r of (−GMm/r′²)dr′ = −GMm/r."
+   ]
+  },
+  {
+   "id": "cf1t4q2",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "A particle moves in the potential energy V = ar⁶. Averaged over a bound orbit, the ratio of its kinetic energy to its total energy is",
+   "options": [
+    "3/4",
+    "1/4",
+    "1/2",
+    "2/3"
+   ],
+   "answer": 0,
+   "solution": [
+    "2⟨T⟩ = ⟨r dV/dr⟩ = 6⟨V⟩, so ⟨T⟩ = 3⟨V⟩.",
+    "T/E = 3/(3 + 1)."
+   ],
+   "pyq": "CSIR-NET Dec 2017"
+  },
+  {
+   "id": "cf1t4q3",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "For a planet in an elliptical orbit the time averages of T and V satisfy",
+   "options": [
+    "⟨T⟩ = ⟨V⟩",
+    "⟨T⟩ = ½⟨V⟩",
+    "⟨T⟩ = −2⟨V⟩",
+    "⟨T⟩ = −½⟨V⟩"
+   ],
+   "answer": 3,
+   "solution": [
+    "V ∝ r⁻¹: 2⟨T⟩ = −⟨V⟩."
+   ]
+  },
+  {
+   "id": "cf1t4q4",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "A planet of mass m moves in a circle under gravitation. If T is its kinetic energy, then",
+   "options": [
+    "V = −T and E = 0",
+    "V = −2T and E = −T",
+    "V = 2T and E = 3T",
+    "V = −2T and E = T"
+   ],
+   "answer": 1,
+   "solution": [
+    "mv²/r = GMm/r² gives T = GMm/2r and V = −GMm/r."
+   ],
+   "pyq": "GATE 2015 (adapted)"
+  },
+  {
+   "id": "cf1t4q5",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "The force F = −(k/r³) r̂ has the potential energy (zero at infinity)",
+   "options": [
+    "k/2r²",
+    "−k/r²",
+    "−3k/r⁴",
+    "−k/2r²"
+   ],
+   "answer": 3,
+   "solution": [
+    "V = −∫ from ∞ to r of (−k/r′³)dr′ = k[−1/2r′²] = −k/2r²."
+   ],
+   "pyq": "GATE 2020"
+  },
+  {
+   "id": "cf1t4q6",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "A satellite loses a little energy in the thin air and stays in a nearly circular orbit. Its speed",
+   "options": [
+    "stays the same",
+    "increases",
+    "becomes zero",
+    "decreases"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = −T. E becomes more negative, so T grows. The satellite is lower and faster."
+   ]
+  },
+  {
+   "id": "cf1t4q7",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "For the spring force V = ½kr² the virial theorem gives",
+   "options": [
+    "⟨T⟩ = 2⟨V⟩",
+    "⟨T⟩ = ½⟨V⟩",
+    "⟨T⟩ = ⟨V⟩",
+    "⟨T⟩ = −½⟨V⟩"
+   ],
+   "answer": 2,
+   "solution": [
+    "V ∝ r²: 2⟨T⟩ = 2⟨V⟩."
+   ]
+  },
+  {
+   "id": "cf1t4q8",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "V(r) = a/r¹² − b/r⁶ with positive a and b. The force is zero at r equal to",
+   "options": [
+    "(2a/b)^(1/6)",
+    "(a/2b)^(1/12)",
+    "(b/2a)^(1/6)",
+    "(a/b)^(1/6)"
+   ],
+   "answer": 0,
+   "solution": [
+    "−dV/dr = 12a/r¹³ − 6b/r⁷ = 0 gives r⁶ = 2a/b."
+   ]
+  },
+  {
+   "id": "cf1t4q9",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "A 1000 kg satellite is in a circle of radius 7000 km (GM = 3.99 × 10¹⁴ m³/s²). Its total energy is",
+   "options": [
+    "−2.85 × 10⁷ J",
+    "−2.85 × 10¹⁰ J",
+    "+2.85 × 10¹⁰ J",
+    "−5.70 × 10¹⁰ J"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = −GMm/2r = −3.99 × 10¹⁷/(1.4 × 10⁷)."
+   ]
+  },
+  {
+   "id": "cf1t4q10",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "The virial theorem for a bound orbit follows because over one period",
+   "options": [
+    "the speed is constant",
+    "the force is zero on average",
+    "p · r is zero all the time",
+    "p · r comes back to the same value"
+   ],
+   "answer": 3,
+   "solution": [
+    "G = p · r. ⟨dG/dt⟩ = [G(τ) − G(0)]/τ = 0."
+   ]
+  },
+  {
+   "id": "cf1t4q11",
+   "unit": "Unit 2",
+   "topic": 4,
+   "question": "The work needed to take a mass m from the distance r to infinity, starting and ending at rest, is",
+   "options": [
+    "zero",
+    "GMm/2r",
+    "GMm/r",
+    "−GMm/r"
+   ],
+   "answer": 2,
+   "solution": [
+    "W = V(∞) − V(r) = 0 + GMm/r."
+   ]
+  },
+  {
+   "id": "cf1t5q1",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "The radial component of the acceleration in plane polar coordinates is",
+   "options": [
+    "r̈ + rθ̇²",
+    "r̈ − rθ̇²",
+    "r̈",
+    "rθ̈ + 2ṙθ̇"
+   ],
+   "answer": 1,
+   "solution": [
+    "Differentiate r r̂ twice with dr̂/dt = θ̇θ̂ and dθ̂/dt = −θ̇r̂."
+   ],
+   "pyq": "IIT-JAM 2021"
+  },
+  {
+   "id": "cf1t5q2",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "For a central force the θ component of Newton's law is",
+   "options": [
+    "r̈ − rθ̇² = 0",
+    "θ̈ = 0",
+    "rθ̈ − rθ̇² = 0",
+    "rθ̈ + 2ṙθ̇ = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "There is no force along θ̂. Multiplied by mr it reads d(mr²θ̇)/dt = 0."
+   ]
+  },
+  {
+   "id": "cf1t5q3",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "The radial equation of a planet is r̈ − l²/m²r³ =",
+   "options": [
+    "0",
+    "−GMm/r",
+    "−GM/r²",
+    "GM/r²"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 10.5: the mass of the planet has cancelled on the right side."
+   ]
+  },
+  {
+   "id": "cf1t5q4",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A planet moves in a circle. Then",
+   "options": [
+    "r̈ = 0 but the radial acceleration is −rθ̇²",
+    "r̈ = −rθ̇² and the radial acceleration is zero",
+    "both r̈ and the radial acceleration are zero",
+    "r̈ = −GM/r²"
+   ],
+   "answer": 0,
+   "solution": [
+    "r is constant, so r̈ = 0. The radial acceleration is r̈ − rθ̇² = −v²/r."
+   ]
+  },
+  {
+   "id": "cf1t5q5",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "The radius of the circular orbit with the angular momentum l is",
+   "options": [
+    "l²/GMm²",
+    "l²/GMm",
+    "l/GMm",
+    "GMm²/l²"
+   ],
+   "answer": 0,
+   "solution": [
+    "r̈ = 0: l²/m²r³ = GM/r²."
+   ]
+  },
+  {
+   "id": "cf1t5q6",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "dr̂/dt is equal to",
+   "options": [
+    "zero",
+    "ṙ r̂",
+    "−θ̇ r̂",
+    "θ̇ θ̂"
+   ],
+   "answer": 3,
+   "solution": [
+    "r̂ turns with the angular speed θ̇ toward θ̂."
+   ]
+  },
+  {
+   "id": "cf1t5q7",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "The two equations of motion in r and θ can be decoupled because",
+   "options": [
+    "the energy is zero",
+    "l is constant, so θ̇ can be written with r",
+    "the Sun is at rest",
+    "the orbit is a circle"
+   ],
+   "answer": 1,
+   "solution": [
+    "θ̇ = l/mr² removes θ from the radial equation."
+   ]
+  },
+  {
+   "id": "cf1t5q8",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "The term l²/m²r³ in r̈ = l²/m²r³ − GM/r²",
+   "options": [
+    "is zero for an ellipse",
+    "pulls inwards and wins at small r",
+    "pushes outwards and wins at small r",
+    "pushes outwards and wins at large r"
+   ],
+   "answer": 2,
+   "solution": [
+    "1/r³ grows faster than 1/r² when r becomes small."
+   ]
+  },
+  {
+   "id": "cf1t5q9",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "At the perihelion of an ellipse",
+   "options": [
+    "ṙ = 0 and r̈ < 0",
+    "ṙ > 0 and r̈ = 0",
+    "ṙ = 0 and r̈ = 0",
+    "ṙ = 0 and r̈ > 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "r has a minimum there."
+   ]
+  },
+  {
+   "id": "cf1t5q10",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "At one moment a particle has r = 2 m, ṙ = 3 m/s, θ̇ = 1 rad/s and no force along θ̂. Then θ̈ is",
+   "options": [
+    "0",
+    "−3 rad/s²",
+    "−6 rad/s²",
+    "+3 rad/s²"
+   ],
+   "answer": 1,
+   "solution": [
+    "θ̈ = −2ṙθ̇/r = −2·3·1/2 = −3 rad/s²."
+   ]
+  },
+  {
+   "id": "cf1t5q11",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A particle moves so that r = bt² and θ = ct. Its radial acceleration is",
+   "options": [
+    "2b − bc²t²",
+    "4bct",
+    "2b + bc²t²",
+    "2b"
+   ],
+   "answer": 0,
+   "solution": [
+    "r̈ = 2b and rθ̇² = bt²c²."
+   ]
+  },
+  {
+   "id": "cf1t6q1",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "The Lagrangian of a planet round a fixed Sun is",
+   "options": [
+    "½mṙ² + ½mr²θ̇² − GMm/r",
+    "½mṙ² + ½mrθ̇² + GMm/r",
+    "½mr²θ̇² − GMm/r",
+    "½mṙ² + ½mr²θ̇² + GMm/r"
+   ],
+   "answer": 3,
+   "solution": [
+    "L = T − V with V = −GMm/r."
+   ]
+  },
+  {
+   "id": "cf1t6q2",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "∂L/∂r for L = ½mṙ² + ½mr²θ̇² + GMm/r is",
+   "options": [
+    "mr̈",
+    "mr²θ̇",
+    "mrθ̇² − GMm/r²",
+    "−GMm/r²"
+   ],
+   "answer": 2,
+   "solution": [
+    "Hold θ̇ and ṙ fixed and differentiate."
+   ]
+  },
+  {
+   "id": "cf1t6q3",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "∂L/∂θ̇ for a planet is",
+   "options": [
+    "the angular momentum",
+    "the angular velocity",
+    "the torque",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "∂L/∂θ̇ = mr²θ̇ = l."
+   ]
+  },
+  {
+   "id": "cf1t6q4",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "A particle is tied to a fixed point with a spring: V = ½kr². Its r equation is",
+   "options": [
+    "mr̈ − mrθ̇² − kr = 0",
+    "mr̈ − mrθ̇² + kr = 0",
+    "mr̈ + kr = 0",
+    "mr̈ + mrθ̇² + kr = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "∂L/∂r = mrθ̇² − kr."
+   ]
+  },
+  {
+   "id": "cf1t6q5",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "A coordinate that does not appear in the Lagrangian is called",
+   "options": [
+    "ignorable",
+    "virtual",
+    "generalized",
+    "radial"
+   ],
+   "answer": 0,
+   "solution": [
+    "Its generalized momentum is constant."
+   ]
+  },
+  {
+   "id": "cf1t6q6",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "The kinetic energy of a particle in plane polar coordinates is",
+   "options": [
+    "½m(ṙ + rθ̇)²",
+    "½m(ṙ² + r²θ̇²)",
+    "½mr²θ̇²",
+    "½m(ṙ² + θ̇²)"
+   ],
+   "answer": 1,
+   "solution": [
+    "v = ṙr̂ + rθ̇θ̂, and r̂ · θ̂ = 0."
+   ]
+  },
+  {
+   "id": "cf1t6q7",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "A mass m moves on a smooth table at the distance r from a hole. A string through the hole carries an equal mass m. The r equation is",
+   "options": [
+    "2mr̈ − mrθ̇² = 0",
+    "2mr̈ + mrθ̇² − mg = 0",
+    "2mr̈ − mrθ̇² + mg = 0",
+    "mr̈ − mrθ̇² + mg = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "L = ½mṙ² + ½mr²θ̇² + ½mṙ² − mgr. Both masses move with ṙ."
+   ]
+  },
+  {
+   "id": "cf1t6q8",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "In that system the table mass moves in a circle of radius a while the hanging mass is at rest. Its speed is",
+   "options": [
+    "√(ga/2)",
+    "ga",
+    "√(2ga)",
+    "√(ga)"
+   ],
+   "answer": 3,
+   "solution": [
+    "r̈ = 0: aθ̇² = g, so v² = a²θ̇² = ga."
+   ]
+  },
+  {
+   "id": "cf1t6q9",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "θ̇ = l/mr² must be put in only after the Lagrange equation for r has been found. If it is put into L first,",
+   "options": [
+    "the GMm/r² term is lost",
+    "l is no longer constant",
+    "nothing changes",
+    "the l² term gets the wrong sign"
+   ],
+   "answer": 3,
+   "solution": [
+    "∂L/∂r must be taken at fixed θ̇. Put in first, l²/2mr² would act like −V with the wrong sign."
+   ]
+  },
+  {
+   "id": "cf1t6q10",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "L = ½m(ṙ² + r²θ̇² + r² sin²θ φ̇²) − V(r). Which coordinate is ignorable?",
+   "options": [
+    "φ",
+    "θ",
+    "none",
+    "r"
+   ],
+   "answer": 0,
+   "solution": [
+    "φ does not appear. Its momentum is mr² sin²θ φ̇, the z component of l."
+   ]
+  },
+  {
+   "id": "cf1t7q1",
    "unit": "Unit 4",
-   "question": "A satellite moves in a circular orbit at 7.7 km/s. What speed would it need, at the same height, to escape?",
+   "topic": 7,
+   "question": "The effective potential energy of a planet is",
+   "options": [
+    "l²/mr³ − GMm/r²",
+    "l²/2mr² − GMm/r",
+    "−GMm/r",
+    "l²/2mr² + GMm/r"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 10.10."
+   ]
+  },
+  {
+   "id": "cf1t7q2",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "The term l²/2mr² in V_eff is really",
+   "options": [
+    "the rest energy",
+    "a potential energy of gravitation",
+    "the kinetic energy of the radial motion",
+    "the kinetic energy of the turning motion"
+   ],
+   "answer": 3,
+   "solution": [
+    "½mr²θ̇² = l²/2mr²."
+   ]
+  },
+  {
+   "id": "cf1t7q3",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "V_eff = l²/2mr² − k/r has its minimum at r =",
+   "options": [
+    "l²/2mk",
+    "l/mk",
+    "l²/mk",
+    "mk/l²"
+   ],
+   "answer": 2,
+   "solution": [
+    "−l²/mr³ + k/r² = 0."
+   ]
+  },
+  {
+   "id": "cf1t7q4",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "A particle moves in V = −k/r − β/r³ (k, β > 0). A centrifugal barrier exists only for l larger than",
+   "options": [
+    "(12km²β)^(1/4)",
+    "(6km²β)^(1/4)",
+    "(12km²β)^(1/2)",
+    "(3km²β)^(1/4)"
+   ],
+   "answer": 0,
+   "solution": [
+    "V_eff′ = 0 gives kr² − (l²/m)r + 3β = 0.",
+    "Real roots need l⁴/m² > 12kβ."
+   ],
+   "pyq": "CSIR-NET Dec 2018"
+  },
+  {
+   "id": "cf1t7q5",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "A particle moves in V = −k/r − k′/r² (k, k′ > 0). V_eff keeps a minimum only if",
+   "options": [
+    "l² > mk′",
+    "l² > 2mk",
+    "l² > 2mk′",
+    "l² < 2mk′"
+   ],
+   "answer": 2,
+   "solution": [
+    "V_eff = (l²/2m − k′)/r² − k/r. The factor of 1/r² must be positive."
+   ]
+  },
+  {
+   "id": "cf1t7q6",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "A particle of mass m has V_eff = L²/2mr² + βr² with β > 0. The radius of the stable circle is",
+   "options": [
+    "(L²/2mβ)^(1/4)",
+    "(2mβ/L²)^(1/4)",
+    "(L²/2mβ)^(1/2)",
+    "(L²/mβ)^(1/4)"
+   ],
+   "answer": 0,
+   "solution": [
+    "V_eff′ = −L²/mr³ + 2βr = 0 gives r⁴ = L²/2mβ."
+   ],
+   "pyq": "CSIR-NET Dec 2023 (adapted)"
+  },
+  {
+   "id": "cf1t7q7",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "A particle of mass m moves in V = kr² in a circle of radius r₀. Its angular momentum is",
+   "options": [
+    "r₀²√(mk)",
+    "r₀√(2mk)",
+    "2r₀²√(mk)",
+    "r₀²√(2mk)"
+   ],
+   "answer": 3,
+   "solution": [
+    "L²/mr₀³ = 2kr₀, so L² = 2mkr₀⁴."
+   ],
+   "pyq": "IIT-JAM 2022 (adapted)"
+  },
+  {
+   "id": "cf1t7q8",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "m = 1 kg, l = 2 kg m²/s, GMm = 4 N m². The smallest value of V_eff is",
+   "options": [
+    "−0.5 J",
+    "−2 J",
+    "−4 J",
+    "−1 J"
+   ],
+   "answer": 1,
+   "solution": [
+    "V_min = −m(GMm)²/2l² = −16/8 = −2 J, at r = 1 m."
+   ]
+  },
+  {
+   "id": "cf1t7q9",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "The angular momentum of a planet is doubled by a push. The radius of its circular orbit becomes",
+   "options": [
+    "2 times larger",
+    "√2 times larger",
+    "4 times larger",
+    "half"
+   ],
+   "answer": 2,
+   "solution": [
+    "r = l²/GMm²."
+   ]
+  },
+  {
+   "id": "cf1t7q10",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "For r → ∞ the effective potential energy of a planet goes to zero",
+   "options": [
+    "only if l = 0",
+    "with an oscillation",
+    "from above",
+    "from below"
+   ],
+   "answer": 3,
+   "solution": [
+    "−GMm/r falls off more slowly than l²/2mr², so it wins at large r."
+   ]
+  },
+  {
+   "id": "cf1t7q11",
+   "unit": "Unit 4",
+   "topic": 7,
+   "question": "A particle with l ≠ 0 moves in an attractive V = −k/r. It cannot reach r = 0 because",
+   "options": [
+    "V_eff → +∞ for r → 0",
+    "its energy is negative",
+    "V → −∞ for r → 0",
+    "the force is zero at r = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "The centrifugal term grows as 1/r² and wins against 1/r."
+   ]
+  },
+  {
+   "id": "cf1t8q1",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "A body at perihelion, at the distance R from the Sun, has v² = 2GM/R. Its orbit is",
+   "options": [
+    "a parabola",
+    "a circle",
+    "an ellipse",
+    "a hyperbola"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = ½mv² − GMm/R = 0."
+   ],
+   "pyq": "GATE 2018 (adapted)"
+  },
+  {
+   "id": "cf1t8q2",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "At a turning point of the radial motion",
+   "options": [
+    "θ̇ = 0",
+    "ṙ = 0",
+    "V_eff = 0",
+    "v = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = V_eff there. The sideways velocity rθ̇ is not zero."
+   ]
+  },
+  {
+   "id": "cf1t8q3",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "A planet has V_min < E < 0. Its radial motion has",
+   "options": [
+    "no turning point",
+    "four turning points",
+    "two turning points",
+    "one turning point"
+   ],
+   "answer": 2,
+   "solution": [
+    "Er² + GMmr − l²/2m = 0 has two positive roots for E < 0."
+   ]
+  },
+  {
+   "id": "cf1t8q4",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "A satellite in a circular orbit has the speed 7.7 km/s. To escape from there it needs",
    "options": [
     "7.7 km/s",
-    "10.9 km/s",
+    "11.2 km/s",
     "15.4 km/s",
-    "11.2 km/s exactly"
+    "10.9 km/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v_esc = √2 v_circle = 1.414 × 7.7."
+   ]
+  },
+  {
+   "id": "cf1t8q5",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "A rocket leaves the surface of the Earth straight up with half the escape speed. The greatest height h divided by the Earth's radius R is (no air)",
+   "options": [
+    "1/3",
+    "1/2",
+    "1",
+    "1/4"
+   ],
+   "answer": 0,
+   "solution": [
+    "½m(v_e/2)² = ¼GMm/R. Energy: −(3/4)GMm/R = −GMm/(R + h).",
+    "R + h = 4R/3."
+   ],
+   "pyq": "CSIR-NET Feb 2022"
+  },
+  {
+   "id": "cf1t8q6",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "The energy of a planet on an ellipse with the semimajor axis a is",
+   "options": [
+    "−GMm/2a²",
+    "−GMm/a",
+    "−GMm/2a",
+    "−GMm/2b"
+   ],
+   "answer": 2,
+   "solution": [
+    "r₂ + r₃ = −GMm/E = 2a."
+   ]
+  },
+  {
+   "id": "cf1t8q7",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "A planet is in a circle round a star. The force constant of the star suddenly becomes half. The new orbit is",
+   "options": [
+    "a hyperbola",
+    "a circle",
+    "an ellipse",
+    "a parabola"
+   ],
+   "answer": 3,
+   "solution": [
+    "Before: T = k/2r, V = −k/r. After: V = −k/2r, T unchanged.",
+    "E = 0."
+   ],
+   "pyq": "CSIR-NET Dec 2023"
+  },
+  {
+   "id": "cf1t8q8",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "A parabolic orbit and a circular orbit have the same l. The nearest distance of the parabola divided by the radius of the circle is",
+   "options": [
+    "1",
+    "1/2",
+    "2",
+    "1/4"
    ],
    "answer": 1,
    "solution": [
-    "Circular: v_c² = GM/r. Escape (E = 0): v_e² = 2GM/r",
-    "v_e = √2 v_c = 1.414 × 7.7 ≈ 10.9 km/s"
+    "r₀ = l²/2GMm² and r_c = l²/GMm²."
    ]
   },
   {
-   "id": "cf7",
-   "unit": "Unit 2",
-   "question": "Why does a particle under a central force always move in a plane?",
+   "id": "cf1t8q9",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "m = 1 kg, GMm = 4 N m², l = 2 kg m²/s, E = −1.5 J. The turning points are at",
    "options": [
-    "Energy is conserved",
-    "The force is inverse-square",
-    "The direction of angular momentum is fixed",
-    "Linear momentum is conserved"
+    "1.5 m and 4 m",
+    "1/3 m and 1 m",
+    "1 m and 2 m",
+    "2/3 m and 2 m"
+   ],
+   "answer": 3,
+   "solution": [
+    "−1.5r² + 4r − 2 = 0 gives r = (4 ± 2)/3."
+   ]
+  },
+  {
+   "id": "cf1t8q10",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "A planet is at the distance r₀. Its kinetic energy there is K = |E|/2, with E its total energy. The semimajor axis is a. Then r₀/a is about",
+   "options": [
+    "1.33",
+    "0.75",
+    "1.50",
+    "0.67"
+   ],
+   "answer": 0,
+   "solution": [
+    "V = E − K = −1.5|E| = −k/r₀ and |E| = k/2a.",
+    "r₀ = k/1.5|E| = 2a/1.5 = 1.33a."
+   ],
+   "pyq": "CSIR-NET Feb 2022"
+  },
+  {
+   "id": "cf1t8q11",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "E is a little larger than V_min. The orbit is",
+   "options": [
+    "a long thin ellipse",
+    "a hyperbola",
+    "nearly a circle",
+    "a parabola"
    ],
    "answer": 2,
    "solution": [
-    "Torque r × F = 0 for a central force, so L is constant in direction and size",
-    "r is always perpendicular to the fixed vector L, so r stays in the plane perpendicular to L"
+    "The two turning points are close together near r₄."
    ]
   },
   {
-   "id": "cf8",
-   "unit": "Units 7 to 8",
-   "question": "Find the radius of a geostationary orbit. (GM_earth = 3.99 × 10¹⁴ m³/s², T = 86 164 s)",
+   "id": "cf1t9q1",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "The first integration of the radial equation is done for us by",
    "options": [
-    "6 400 km",
-    "36 000 km",
+    "the virial theorem",
+    "Kepler's third law",
+    "the law of cosines",
+    "the conservation of energy"
+   ],
+   "answer": 3,
+   "solution": [
+    "E = ½mṙ² + V_eff gives ṙ as a function of r."
+   ]
+  },
+  {
+   "id": "cf1t9q2",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "How many constants does the complete solution r(t), θ(t) need?",
+   "options": [
+    "three",
+    "four",
+    "two",
+    "one"
+   ],
+   "answer": 1,
+   "solution": [
+    "r₀, θ₀, E and l."
+   ]
+  },
+  {
+   "id": "cf1t9q3",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "If the Earth were stopped in its orbit, it would fall into the Sun in about",
+   "options": [
+    "65 days",
+    "91 days",
+    "365 days",
+    "183 days"
+   ],
+   "answer": 0,
+   "solution": [
+    "t = τ/(4√2) = 365.25/5.657 = 64.6 days."
+   ]
+  },
+  {
+   "id": "cf1t9q4",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "The radial speed of a particle is",
+   "options": [
+    "l/mr",
+    "√((2/m)(E − V))",
+    "√((2/m)(E − V_eff))",
+    "√(2E/m)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 10.12. √((2/m)(E − V)) would be the total speed."
+   ]
+  },
+  {
+   "id": "cf1t9q5",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "Kepler's equation is",
+   "options": [
+    "𝓔 = 2πt/τ",
+    "𝓔 + e cos 𝓔 = 2πt/τ",
+    "𝓔 − e sin 𝓔 = 2πt/τ",
+    "tan 𝓔 = e sin(2πt/τ)"
+   ],
+   "answer": 2,
+   "solution": [
+    "𝓔 is the eccentric anomaly, measured at the centre. It cannot be solved for 𝓔 with a formula."
+   ]
+  },
+  {
+   "id": "cf1t9q6",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "A planet starts at perihelion. After a quarter of its period its distance from the Sun is",
+   "options": [
+    "larger than a",
+    "smaller than a",
+    "equal to a",
+    "equal to the perihelion distance"
+   ],
+   "answer": 0,
+   "solution": [
+    "It moves fast near the Sun, so after τ/4 it has already passed the end of the minor axis, where r = a."
+   ]
+  },
+  {
+   "id": "cf1t9q7",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "The radial speed of a planet is largest where",
+   "options": [
+    "E = V_eff",
+    "V_eff has its minimum",
+    "r is largest",
+    "r is smallest"
+   ],
+   "answer": 1,
+   "solution": [
+    "½mṙ² = E − V_eff is largest where V_eff is smallest, at r = l²/GMm²."
+   ]
+  },
+  {
+   "id": "cf1t9q8",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "The largest radial speed on an orbit with eccentricity e is",
+   "options": [
+    "GMm(1 + e)/l",
+    "zero",
+    "GMm/l",
+    "GMme/l"
+   ],
+   "answer": 3,
+   "solution": [
+    "r = p/(1 + e cos θ) gives ṙ = (l e/mp) sin θ, and l/mp = GMm/l."
+   ]
+  },
+  {
+   "id": "cf1t9q9",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "A body falls from rest at the distance R straight toward a mass M. Its time of fall is proportional to",
+   "options": [
+    "√R",
+    "R²",
+    "R^(3/2)",
+    "R"
+   ],
+   "answer": 2,
+   "solution": [
+    "t = (π/2)√(R³/2GM). It is the third law for a very thin ellipse with 2a = R."
+   ]
+  },
+  {
+   "id": "cf1t9q10",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "Once r(t) is known, θ(t) follows from",
+   "options": [
+    "θ = arccos(r/a)",
+    "θ = θ₀ + ∫ṙdt",
+    "θ = θ₀ + lt",
+    "θ = θ₀ + ∫(l/mr²)dt"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 10.4."
+   ]
+  },
+  {
+   "id": "cf1t9q11",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "The initial position and velocity of a planet are given. The constants E and l",
+   "options": [
+    "are then fixed by them",
+    "are both zero",
+    "depend on the time",
+    "can still be chosen"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = ½mv₀² − GMm/r₀ and l = m|r₀ × v₀|."
+   ]
+  },
+  {
+   "id": "cf1t10q1",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "With u = 1/r the equation of the orbit of a planet is",
+   "options": [
+    "d²u/dθ² + u = GMm²/l²",
+    "d²u/dθ² − u = GMm²/l²",
+    "d²u/dθ² + u = 0",
+    "d²u/dt² + u = GMm²/l²"
+   ],
+   "answer": 0,
+   "solution": [
+    "Eq. 10.16."
+   ]
+  },
+  {
+   "id": "cf1t10q2",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "With u = 1/r, the radial velocity ṙ is",
+   "options": [
+    "−(l/mr²) du/dθ",
+    "(l/m) du/dθ",
+    "−(l/m) du/dθ",
+    "−(1/u²) du/dθ"
+   ],
+   "answer": 2,
+   "solution": [
+    "ṙ = −(1/u²)(du/dθ)θ̇ and θ̇ = lu²/m."
+   ]
+  },
+  {
+   "id": "cf1t10q3",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "The orbit r = k e^(αθ) is possible for a central force proportional to",
+   "options": [
+    "1/r⁵",
+    "1/r³",
+    "1/r⁴",
+    "1/r²"
+   ],
+   "answer": 1,
+   "solution": [
+    "u″ = α²u, so u″ + u = (1 + α²)u.",
+    "f = −(l²u²/m)(1 + α²)u ∝ u³."
+   ],
+   "pyq": "CSIR-NET June 2026"
+  },
+  {
+   "id": "cf1t10q4",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "A particle moves on the spiral r = r₀θ², with r₀ a constant, under a central force f(r) = −(α/r³ + β/r^b). The value of b is",
+   "options": [
+    "5",
+    "6",
+    "2",
+    "4"
+   ],
+   "answer": 3,
+   "solution": [
+    "u = 1/(r₀θ²), so u″ = 6/(r₀θ⁴) = 6r₀u².",
+    "u″ + u = 6r₀u² + u. f = −(l²u²/m)(u + 6r₀u²), that is 1/r³ and 1/r⁴.",
+    "(The force terms are 1/r³ and 1/r⁴, the potential energy terms 1/r² and 1/r³.)"
+   ],
+   "pyq": "CSIR-NET Feb 2022 (adapted)"
+  },
+  {
+   "id": "cf1t10q5",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "A particle moves on a circle that passes through the centre of force, r = A cos θ. The force is proportional to",
+   "options": [
+    "1/r³",
+    "1/r⁴",
+    "1/r²",
+    "1/r⁵"
+   ],
+   "answer": 3,
+   "solution": [
+    "u″ + u = 2A²u³, so f ∝ u²·u³ = u⁵."
+   ]
+  },
+  {
+   "id": "cf1t10q6",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "The orbit is a closed ellipse with the centre of force at the focus. The force is proportional to",
+   "options": [
+    "1/r",
+    "r",
+    "1/r²",
+    "1/r³"
+   ],
+   "answer": 2,
+   "solution": [
+    "u = (1 + e cos θ)/p gives u″ + u = 1/p, so f ∝ u²."
+   ]
+  },
+  {
+   "id": "cf1t10q7",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "A particle moves under F = −kr. Its orbit is in general",
+   "options": [
+    "a spiral",
+    "an ellipse with the centre of force at its centre",
+    "a parabola",
+    "an ellipse with the centre of force at a focus"
+   ],
+   "answer": 1,
+   "solution": [
+    "x and y are two simple harmonic motions with the same frequency."
+   ],
+   "pyq": "GATE 2016"
+  },
+  {
+   "id": "cf1t10q8",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "For a central force f(r) the orbit obeys d²u/dθ² + u =",
+   "options": [
+    "−(m/l²u²) f(1/u)",
+    "−(l²/mu²) f(1/u)",
+    "(m/l²) f(1/u)",
+    "−(mu²/l²) f(1/u)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Start from mr̈ − l²/mr³ = f and use r̈ = −(l²u²/m²)u″."
+   ]
+  },
+  {
+   "id": "cf1t10q9",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "The orbit of a planet closes after one turn because w = u − GMm²/l² oscillates in θ with the frequency",
+   "options": [
+    "2",
+    "1/2",
+    "1",
+    "2π"
+   ],
+   "answer": 2,
+   "solution": [
+    "d²w/dθ² + w = 0."
+   ]
+  },
+  {
+   "id": "cf1t10q10",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "F = −(k/r³) r̂ with mk = l². The equation of the orbit is u″ = 0. With u = 1/r₀ and ṙ ≠ 0 at the start the particle moves on",
+   "options": [
+    "a straight line",
+    "a circle",
+    "an ellipse",
+    "a spiral u = c + dθ"
+   ],
+   "answer": 3,
+   "solution": [
+    "u″ + u = (mk/l²)u = u, so u″ = 0 and u is linear in θ."
+   ]
+  },
+  {
+   "id": "cf1t10q11",
+   "unit": "Unit 6",
+   "topic": 10,
+   "question": "The quantity l²/GMm² in the equation of the orbit has the unit of",
+   "options": [
+    "a time",
+    "a length",
+    "an energy",
+    "nothing, it is a pure number"
+   ],
+   "answer": 1,
+   "solution": [
+    "(kg m²/s)²/(N m² kg⁻² · kg · kg²) = m."
+   ]
+  },
+  {
+   "id": "cf1t11q1",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "The constants of integration A and θ₀ in u = GMm²/l² + A cos(θ − θ₀) are fixed by",
+   "options": [
+    "A by the period, θ₀ by E",
+    "A by E and l, θ₀ by the direction of the perihelion",
+    "both by the mass of the planet",
+    "A by l only, θ₀ by E"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 10.19 for A. r is smallest at θ = θ₀."
+   ]
+  },
+  {
+   "id": "cf1t11q2",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "The point of an orbit nearest to the Sun is the",
+   "options": [
+    "focus",
+    "apogee",
+    "aphelion",
+    "perihelion"
+   ],
+   "answer": 3,
+   "solution": [
+    "Peri = near, helios = Sun."
+   ]
+  },
+  {
+   "id": "cf1t11q3",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "A = 0 in the equation of the orbit means",
+   "options": [
+    "a circle",
+    "a hyperbola",
+    "a straight line",
+    "a parabola"
+   ],
+   "answer": 0,
+   "solution": [
+    "u is constant, so r is constant."
+   ]
+  },
+  {
+   "id": "cf1t11q4",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "1/r is largest at 1.5 m⁻¹ and smallest at 0.5 m⁻¹. The constant A is",
+   "options": [
+    "0.75 m⁻¹",
+    "2.0 m⁻¹",
+    "0.5 m⁻¹",
+    "1.0 m⁻¹"
+   ],
+   "answer": 2,
+   "solution": [
+    "A = (u₊ − u₋)/2."
+   ]
+  },
+  {
+   "id": "cf1t11q5",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "For the same orbit the eccentricity is",
+   "options": [
+    "0.33",
+    "0.25",
+    "1.0",
+    "0.5"
+   ],
+   "answer": 3,
+   "solution": [
+    "e = A/(GMm²/l²) = 0.5/1.0, since (u₊ + u₋)/2 = 1."
+   ]
+  },
+  {
+   "id": "cf1t11q6",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "The vector A = p × l + αmk r̂ is a constant of the motion for V = k/r. Then α is",
+   "options": [
+    "1/2",
+    "1",
+    "2",
+    "−1"
+   ],
+   "answer": 1,
+   "solution": [
+    "d(p × l)/dt = F × l with F = (k/r²)r̂ gives F × l = −mkθ̇θ̂ = −mk dr̂/dt.",
+    "So p × l + mk r̂ is constant: α = 1. (For attraction k < 0.)"
+   ],
+   "pyq": "CSIR-NET June 2024"
+  },
+  {
+   "id": "cf1t11q7",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "The perihelion of Mercury turns slowly. In the equation of the orbit this means that",
+   "options": [
+    "θ₀ changes slowly",
+    "l is zero",
+    "E is positive",
+    "A changes sign"
+   ],
+   "answer": 0,
+   "solution": [
+    "θ₀ is the direction of the perihelion. For a pure 1/r² force it is fixed."
+   ]
+  },
+  {
+   "id": "cf1t11q8",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "The energy of a circular orbit, written with l, is",
+   "options": [
+    "−l²/2m",
+    "zero",
+    "−m(GMm)²/2l²",
+    "−GMm/l"
+   ],
+   "answer": 2,
+   "solution": [
+    "A = 0 in Eq. 10.19."
+   ]
+  },
+  {
+   "id": "cf1t11q9",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "The Laplace vector p × l − GMm² r̂ of a planet points",
+   "options": [
+    "along the minor axis",
+    "from the Sun to the planet at all times",
+    "from the Sun to the perihelion",
+    "perpendicular to the orbit"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is constant. At perihelion both of its terms are along r̂."
+   ]
+  },
+  {
+   "id": "cf1t11q10",
+   "unit": "Unit 6",
+   "topic": 11,
+   "question": "If l stays the same and E is raised (E < 0), then",
+   "options": [
+    "A does not change",
+    "A grows and the ellipse becomes longer",
+    "A falls and the orbit becomes rounder",
+    "θ₀ changes by 180°"
+   ],
+   "answer": 1,
+   "solution": [
+    "A² = (GMm)²m²/l⁴ + 2mE/l²."
+   ]
+  },
+  {
+   "id": "cf1t12q1",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "For every point of an ellipse the sum of the distances to the two foci is",
+   "options": [
+    "2b",
+    "2a",
+    "a + b",
+    "2ae"
+   ],
+   "answer": 1,
+   "solution": [
+    "At the end of the major axis: r + r′ = a(1 − e) + a(1 + e)."
+   ]
+  },
+  {
+   "id": "cf1t12q2",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The polar equation of an ellipse with the origin at a focus is r =",
+   "options": [
+    "b(1 − e²)/(1 + e cos θ)",
+    "a(1 − e)/(1 + e cos θ)",
+    "a(1 + e²)/(1 + e cos θ)",
+    "a(1 − e²)/(1 + e cos θ)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eq. 10.21."
+   ]
+  },
+  {
+   "id": "cf1t12q3",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The heights of a satellite above the Earth are 2500 km at perigee and 4500 km at apogee. The radius of the Earth is 6500 km. The eccentricity is",
+   "options": [
+    "0.05",
+    "0.2",
+    "0.1",
+    "0.29"
+   ],
+   "answer": 2,
+   "solution": [
+    "r₁ = 9000 km, r₂ = 11000 km, e = 2000/20000."
+   ],
+   "pyq": "IIT-JAM 2022"
+  },
+  {
+   "id": "cf1t12q4",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The ratio b/a for an ellipse with e = 0.8 is",
+   "options": [
+    "0.6",
+    "0.2",
+    "0.36",
+    "0.8"
+   ],
+   "answer": 0,
+   "solution": [
+    "b/a = √(1 − e²) = √0.36."
+   ]
+  },
+  {
+   "id": "cf1t12q5",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "An orbit has r_min = 1 AU and r_max = 3 AU. Its eccentricity is",
+   "options": [
+    "0.67",
+    "0.33",
+    "0.25",
+    "0.5"
+   ],
+   "answer": 3,
+   "solution": [
+    "e = (3 − 1)/(3 + 1)."
+   ]
+  },
+  {
+   "id": "cf1t12q6",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The area of an ellipse is",
+   "options": [
+    "πa²(1 − e²)",
+    "πa²",
+    "πa²√(1 − e²)",
+    "πb²"
+   ],
+   "answer": 2,
+   "solution": [
+    "S = πab and b = a√(1 − e²)."
+   ]
+  },
+  {
+   "id": "cf1t12q7",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The distance between the two foci is",
+   "options": [
+    "2ae",
+    "2a",
+    "2b",
+    "ae"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each focus is at ae from the centre."
+   ]
+  },
+  {
+   "id": "cf1t12q8",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "Tacks are 6 cm apart and the string between them is 10 cm long. The semiminor axis is",
+   "options": [
+    "5 cm",
+    "4 cm",
+    "8 cm",
+    "3 cm"
+   ],
+   "answer": 1,
+   "solution": [
+    "a = 5, ae = 3, b = √(25 − 9) = 4."
+   ]
+  },
+  {
+   "id": "cf1t12q9",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "The distance from the focus at θ = 90° is",
+   "options": [
+    "a",
+    "a(1 − e²)",
+    "a(1 − e)",
+    "b"
+   ],
+   "answer": 1,
+   "solution": [
+    "cos 90° = 0. It is called the semi-latus rectum."
+   ]
+  },
+  {
+   "id": "cf1t12q10",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "r₁ and r₂ are the smallest and the largest distance from the focus. The semiminor axis is",
+   "options": [
+    "√(r₁r₂)",
+    "(r₂ − r₁)/2",
+    "(r₁ + r₂)/2",
+    "r₁r₂/(r₁ + r₂)"
+   ],
+   "answer": 0,
+   "solution": [
+    "r₁r₂ = a²(1 − e)(1 + e) = b²."
+   ]
+  },
+  {
+   "id": "cf1t12q11",
+   "unit": "Unit 7",
+   "topic": 12,
+   "question": "Halley's comet has its perihelion at 88 × 10⁶ km, and e = 0.961. Its aphelion distance is about",
+   "options": [
+    "1.7 × 10⁸ km",
+    "9.0 × 10⁸ km",
+    "2.3 × 10⁹ km",
+    "4.4 × 10⁹ km"
+   ],
+   "answer": 3,
+   "solution": [
+    "a = 88 × 10⁶/0.039 = 2.256 × 10⁹ km.",
+    "a(1 + e) = 4.42 × 10⁹ km."
+   ],
+   "pyq": "Calicut April 2026 (adapted)"
+  },
+  {
+   "id": "cf1t13q1",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The conic section r = p/(1 + e cos θ) with e = 1 is",
+   "options": [
+    "a circle",
+    "an ellipse",
+    "a hyperbola",
+    "a parabola"
+   ],
+   "answer": 3,
+   "solution": [
+    "r → ∞ only at θ = 180°."
+   ],
+   "pyq": "GATE 2012"
+  },
+  {
+   "id": "cf1t13q2",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The eccentricity of a Kepler orbit is e² =",
+   "options": [
+    "1 − 2El²/m(GMm)²",
+    "1 + 2El²/m(GMm)²",
+    "1 + El²/m(GMm)²",
+    "2El²/m(GMm)²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Eq. 10.26. For E < 0 it is smaller than 1."
+   ]
+  },
+  {
+   "id": "cf1t13q3",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The eccentricity of an orbit is 0.2. The orbit is",
+   "options": [
+    "an ellipse",
+    "a circle",
+    "a parabola",
+    "a hyperbola"
+   ],
+   "answer": 0,
+   "solution": [
+    "0 < e < 1."
+   ]
+  },
+  {
+   "id": "cf1t13q4",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "In V = −k/r a particle has the energy E < 0 and the eccentricity e. Its largest kinetic energy is",
+   "options": [
+    "−Ee",
+    "−E(1 + e²)",
+    "E(e + 1)/(e − 1)",
+    "E(e − 1)/(e + 1)"
+   ],
+   "answer": 2,
+   "solution": [
+    "At perihelion T = (k/2a)(1 + e)/(1 − e), and E = −k/2a."
+   ],
+   "pyq": "CSIR-NET June 2018"
+  },
+  {
+   "id": "cf1t13q5",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The path of a particle with E = 0 and its eccentricity in the field of the Sun are",
+   "options": [
+    "a hyperbola, e = 2",
+    "an ellipse, e = 1/2",
+    "a circle, e = 0",
+    "a parabola, e = 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "e² = 1 + 0."
+   ],
+   "pyq": "IIT-JAM 2019"
+  },
+  {
+   "id": "cf1t13q6",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "Two planets have the same semimajor axis but different eccentricities. They have the same",
+   "options": [
+    "perihelion distance",
+    "energy per mass and period",
+    "angular momentum per mass",
+    "largest speed"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = −GMm/2a and τ² = 4π²a³/GM contain only a."
+   ]
+  },
+  {
+   "id": "cf1t13q7",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "At the distance r on an ellipse the speed is given by v² =",
+   "options": [
+    "GM(2/r − 1/a)",
+    "2GM/r",
+    "GM(2/r + 1/a)",
+    "GM(1/r − 1/a)"
+   ],
+   "answer": 0,
+   "solution": [
+    "½mv² − GMm/r = −GMm/2a."
+   ]
+  },
+  {
+   "id": "cf1t13q8",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "Which statement about V = −k/r is false?",
+   "options": [
+    "The angular momentum is conserved",
+    "Orbits with E > 0 are not bound",
+    "Every orbit with E < 0 is a circle",
+    "Orbits with E = 0 are parabolas"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only E = −mk²/2l² gives a circle. The other orbits with E < 0 are ellipses."
+   ],
+   "pyq": "IIT-JAM 2017 (adapted)"
+  },
+  {
+   "id": "cf1t13q9",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "A slow comet comes from infinity with the speed v₀ and the impact parameter b. Its nearest distance to the Sun is about",
+   "options": [
+    "bv₀²/GM",
+    "2GM/v₀²",
+    "b²v₀²/2GM",
+    "b²v₀²/GM"
+   ],
+   "answer": 2,
+   "solution": [
+    "Worked Example 10.3, for b ≪ GM/v₀²."
+   ]
+  },
+  {
+   "id": "cf1t13q10",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The speed of Halley's comet at perihelion (r_p = 8.8 × 10¹⁰ m, e = 0.961, GM = 1.327 × 10²⁰ m³/s²) is",
+   "options": [
+    "76 km/s",
+    "27 km/s",
+    "39 km/s",
+    "54 km/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "v² = GM(1 + e)/r_p = 2.957 × 10⁹ m²/s²."
+   ],
+   "pyq": "Calicut April 2026 (adapted)"
+  },
+  {
+   "id": "cf1t13q11",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The ratio of the perihelion speed to the aphelion speed for e = 0.5 is",
+   "options": [
+    "3",
+    "9",
+    "1.5",
+    "2"
+   ],
+   "answer": 0,
+   "solution": [
+    "(1 + e)/(1 − e) = 1.5/0.5."
+   ]
+  },
+  {
+   "id": "cf1t14q1",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The areal velocity of a planet is",
+   "options": [
+    "2l/m",
+    "l/m",
+    "l/2m",
+    "l²/2m"
+   ],
+   "answer": 2,
+   "solution": [
+    "dS/dt = ½|r × v| = l/2m."
+   ]
+  },
+  {
+   "id": "cf1t14q2",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "Kepler's second law holds for",
+   "options": [
+    "every conservative force",
+    "every central force",
+    "the spring force only",
+    "the 1/r² force only"
+   ],
+   "answer": 1,
+   "solution": [
+    "It needs only that the torque about the centre is zero."
+   ]
+  },
+  {
+   "id": "cf1t14q3",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The closest distance of a planet from its star is 1/300 of the farthest distance. The ratio of its speeds at the two points, closest to farthest, is",
+   "options": [
+    "1/300",
+    "9 × 10⁴",
+    "√300",
+    "300"
+   ],
+   "answer": 3,
+   "solution": [
+    "r₁v₁ = r₂v₂."
+   ],
+   "pyq": "IIT-JAM 2021"
+  },
+  {
+   "id": "cf1t14q4",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The minor axis cuts the orbit of the Earth (e = 0.0167) into two halves. The Earth is longer in the far half by about",
+   "options": [
+    "3.9 days",
+    "0.5 day",
+    "7.8 days",
+    "2.0 days"
+   ],
+   "answer": 0,
+   "solution": [
+    "The areas differ by 2eab, so the times differ by (2e/π)τ = 0.0106 × 365."
+   ],
+   "pyq": "CSIR-NET June 2023"
+  },
+  {
+   "id": "cf1t14q5",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The first law follows from the equation of the orbit because for a planet",
+   "options": [
+    "E < 0, so e < 1",
+    "l = 0",
+    "E > 0, so e > 1",
+    "E = 0, so e = 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "e² = 1 + 2El²/m(GMm)²."
+   ]
+  },
+  {
+   "id": "cf1t14q6",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "In the time dt the radius vector sweeps out the area",
+   "options": [
+    "r² dθ",
+    "½r² dθ",
+    "r dθ",
+    "½r dr"
+   ],
+   "answer": 1,
+   "solution": [
+    "A thin triangle with the base r dθ and the height r."
+   ]
+  },
+  {
+   "id": "cf1t14q7",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "The areal velocity of a planet of mass m on a circle of radius r is",
+   "options": [
+    "½√(GM/r)",
+    "½m√(GMr)",
+    "√(GMr)",
+    "½√(GMr)"
+   ],
+   "answer": 3,
+   "solution": [
+    "½rv with v = √(GM/r)."
+   ]
+  },
+  {
+   "id": "cf1t14q8",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "Winter in the northern half of the Earth is a few days shorter than summer because",
+   "options": [
+    "the axis of the Earth is tilted more in winter",
+    "the Earth rotates faster in winter",
+    "the Earth is near perihelion in January and moves faster",
+    "the Sun is at the centre of the orbit"
+   ],
+   "answer": 2,
+   "solution": [
+    "Second law."
+   ]
+  },
+  {
+   "id": "cf1t14q9",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "A planet sweeps the area S₁ in 30 days near perihelion and S₂ in 60 days near aphelion. Then",
+   "options": [
+    "S₂ = 2S₁",
+    "S₁ = S₂",
+    "S₁ = 2S₂",
+    "S₂ = 4S₁"
+   ],
+   "answer": 0,
+   "solution": [
+    "dS/dt is constant."
+   ]
+  },
+  {
+   "id": "cf1t14q10",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "In one day the radius vector turns through a larger angle at perihelion than at aphelion. The ratio of the two angles is",
+   "options": [
+    "1 + e",
+    "((1 + e)/(1 − e))²",
+    "(1 + e)/(1 − e)",
+    "√((1 + e)/(1 − e))"
+   ],
+   "answer": 1,
+   "solution": [
+    "θ̇ = l/mr², so the ratio is (r_a/r_p)²."
+   ]
+  },
+  {
+   "id": "cf1t15q1",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "Kepler's third law reads τ² =",
+   "options": [
+    "4π²a³/GMm",
+    "GMa³/4π²",
+    "4π²a²/GM",
+    "4π²a³/GM"
+   ],
+   "answer": 3,
+   "solution": [
+    "From S = lτ/2m, S = πab and a(1 − e²) = l²/GMm²."
+   ]
+  },
+  {
+   "id": "cf1t15q2",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "Planet P₁ moves between R and 3R from its star, P₂ between 2R and 4R. The ratio of the periods T₂/T₁ is",
+   "options": [
+    "(4/3)√(4/3)",
+    "(3/2)√(3/2)",
+    "(2/3)√(2/3)",
+    "3/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "a₁ = 2R and a₂ = 3R. τ ∝ a^(3/2)."
+   ],
+   "pyq": "IIT-JAM 2020"
+  },
+  {
+   "id": "cf1t15q3",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The value of G falls slowly to half. The orbit of a planet stays circular and l does not change. The radius of its orbit",
+   "options": [
+    "does not change",
+    "is halved",
+    "is doubled",
+    "becomes four times larger"
+   ],
+   "answer": 2,
+   "solution": [
+    "r = l²/GMm²."
+   ],
+   "pyq": "CSIR-NET June 2019"
+  },
+  {
+   "id": "cf1t15q4",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "A particle moves in V = kr⁴. For circular orbits the angular frequency ω depends on the radius R as",
+   "options": [
+    "ω ∝ R",
+    "ω ∝ R²",
+    "ω does not depend on R",
+    "ω ∝ 1/R"
+   ],
+   "answer": 0,
+   "solution": [
+    "mω²R = 4kR³, so ω² ∝ R²."
+   ],
+   "pyq": "CSIR-NET Dec 2015"
+  },
+  {
+   "id": "cf1t15q5",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "A particle moves in a circle of radius R in V = −k/rⁿ with the period T. In the circle of radius 2R the period is",
+   "options": [
+    "2^(n + 1) T",
+    "2^(n/2) T",
+    "2^(2n) T",
+    "2^(n/2 + 1) T"
+   ],
+   "answer": 3,
+   "solution": [
+    "m(4π²/T²)R = nk/R^(n+1), so T² ∝ R^(n+2)."
+   ],
+   "pyq": "CSIR-NET Dec 2016"
+  },
+  {
+   "id": "cf1t15q6",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The distance of a geostationary satellite from the centre of the Earth is about (GM = 3.99 × 10¹⁴ m³/s², τ = 86 164 s)",
+   "options": [
     "42 200 km",
-    "384 000 km"
+    "384 000 km",
+    "36 000 km",
+    "6 400 km"
+   ],
+   "answer": 0,
+   "solution": [
+    "a³ = GMτ²/4π² = 7.50 × 10²² m³. Its height is 35 800 km."
+   ]
+  },
+  {
+   "id": "cf1t15q7",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "A body of mass 1 kg moves on an ellipse with a = 1000 m and b = 100 m. Its angular momentum is 100 kg m²/s. Its period is about",
+   "options": [
+    "17.5 hours",
+    "1.75 hours",
+    "3.5 hours",
+    "0.87 hour"
+   ],
+   "answer": 1,
+   "solution": [
+    "τ = 2mπab/l = 2π × 10⁵/100 = 6283 s."
+   ],
+   "pyq": "IIT-JAM 2018"
+  },
+  {
+   "id": "cf1t15q8",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "With the motion of the Sun included, the third law contains",
+   "options": [
+    "M − m instead of M",
+    "2M instead of M",
+    "M + m instead of M",
+    "mM/(M + m) instead of M"
    ],
    "answer": 2,
    "solution": [
-    "r³ = GM T² / 4π² = (3.99e14)(86 164)² / 39.48",
-    "r³ ≈ 7.50 × 10²² m³, so r ≈ 4.22 × 10⁷ m = 42 200 km from Earth's centre (about 35 800 km above the surface)"
+    "Use the reduced mass: μr̈ = −GMm/r², and GMm/μ = G(M + m)."
    ]
+  },
+  {
+   "id": "cf1t15q9",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "Halley's comet has a = 17.8 AU. Its period is about",
+   "options": [
+    "36 years",
+    "18 years",
+    "75 years",
+    "317 years"
+   ],
+   "answer": 2,
+   "solution": [
+    "17.8^(3/2) = 75.1."
+   ]
+  },
+  {
+   "id": "cf1t15q10",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The smallest and the largest speed of a planet are v₁ and v₂, the semiaxes a and b. The period is",
+   "options": [
+    "πa(v₁ + v₂)/v₁v₂",
+    "πb(v₁ + v₂)/v₁v₂",
+    "πab/v₁v₂",
+    "2πb/(v₁ + v₂)"
+   ],
+   "answer": 1,
+   "solution": [
+    "l = 2mav₁v₂/(v₁ + v₂) and τ = 2mπab/l."
+   ]
+  },
+  {
+   "id": "cf1t15q11",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "Two stars of one solar mass each go round each other with the semimajor axis 2 AU. The period is",
+   "options": [
+    "2 years",
+    "1.41 years",
+    "4 years",
+    "2.83 years"
+   ],
+   "answer": 0,
+   "solution": [
+    "τ² = a³/(M₁ + M₂) = 8/2 = 4."
+   ]
+  },
+  {
+   "id": "cf1t15q12",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "A particle under the force −kr moves on a circle with the energy E and the angular momentum l. Then E is",
+   "options": [
+    "½l√(k/m)",
+    "2l√(k/m)",
+    "l√(m/k)",
+    "l√(k/m)"
+   ],
+   "answer": 3,
+   "solution": [
+    "mω² = k and l = mωr². E = ½mω²r² + ½kr² = mω²r² = lω."
+   ],
+   "pyq": "CSIR-NET June 2024"
   }
  ]
 }
