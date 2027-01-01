@@ -9494,6 +9494,2388 @@
    "hint": "Eqs. 15.8 to 15.13."
   }
  ],
+ "PHY3CJ202-2": [
+  {
+   "unit": "Unit 10",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define discretisation in numerical methods with an example from experiments.",
+   "topic": 1,
+   "hint": "Discretisation replaces a continuous variable by a finite set of values at separate points, xᵢ = a + ih with h = (b − a)/n. Example: a data logger stores the temperature of cooling tea every 10 minutes: 90, 68.1, 54.2 °C and so on. Between the readings nothing is known."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Describe the role of numerical methods in approximating experimental results.",
+   "topic": 1,
+   "hint": "Experiments give tables, not formulas. Interpolation gives values between readings, curve fitting gives the constants of a law, numerical differentiation gives rates (velocity from positions), numerical integration gives totals (work from force and distance), root finding solves equations without a closed solution. Name one experiment for each."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by the step size? How does it affect the result?",
+   "topic": 1,
+   "hint": "The distance h between neighbouring points. A smaller h follows the real curve better, but needs more readings and more calculations."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the error of a straight line between two readings is proportional to h². What follows for the choice of the interval between readings?",
+   "topic": 1,
+   "hint": "The error of linear interpolation is ½(x − x₀)(x − x₁)f″. It is largest in the middle, where (x − x₀)(x₁ − x) = h²/4, so |error| ≤ h²|f″|/8. Half the interval gives a quarter of the error. Take readings closer together where the curve bends strongly."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the importance of numerical methods in experimental physics. Describe discretisation and its effect on accuracy with a suitable example.",
+   "topic": 1,
+   "hint": "Plan of the answer: (1) what a numerical method is; (2) table of needs: interpolation, curve fitting, differentiation, integration, root finding, with an experiment for each; (3) discretisation of x (sampling) and of y (quantisation), xᵢ = a + ih; (4) derivative and integral in discrete form; (5) example of the cooling tea: with h = 30 min the line misses the curve by 7.4 °C, with 10 min by 1.2 °C, with 5 min by 0.35 °C; (6) error ≤ h²|f″|/8, and the limit set by the instrument."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define accuracy in numerical computations.",
+   "topic": 2,
+   "hint": "Accuracy is the closeness of a calculated value to the true value. It is given by the absolute error |X − x|, the relative error |X − x|/|X| or the percentage error. Precision is something else: the number of digits, or the agreement of repeated results."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are the different types of errors involved while implementing numerical methods in computers?",
+   "topic": 2,
+   "hint": "Inherent errors (in the data), rounding errors (the computer keeps about 16 digits of a float) and truncation errors (an endless process is stopped, for example a series after some terms). Add an example for each."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Estimate Cos(50) using Taylor series with 4 terms.",
+   "topic": 2,
+   "hint": "x = 50π/180 = 0.872665 rad. cos x ≈ 1 − x²/2! + x⁴/4! − x⁶/6! = 1 − 0.380772 + 0.024165 − 0.000613 = 0.64278. The exact value is 0.642788. The error is below the first term left out, x⁸/8! = 8.3 × 10⁻⁶. Remember to change degrees into radians."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between rounding error and truncation error. Explain with examples how each can be reduced.",
+   "topic": 2,
+   "hint": "Rounding error: belongs to the machine, because numbers have a finite number of digits; 0.1 + 0.2 gives 0.30000000000000004. Reduce it with a better order of the calculation and without subtraction of nearly equal numbers. Truncation error: belongs to the method, because an endless process is stopped; reduce it with more terms or a smaller step. A very small step increases the rounding error, so there is a best step."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the errors in numerical calculations. Obtain the rule for the error of a function of two variables and apply it to g = 4π²L/T² with L = 1.000 ± 0.001 m and T = 2.01 ± 0.01 s.",
+   "topic": 2,
+   "hint": "Absolute, relative, percentage error; significant figures; inherent, rounding, truncation error with examples. For u = f(x, y) the Taylor series to first order gives Δu ≈ |∂f/∂x|Δx + |∂f/∂y|Δy. For a product of powers this becomes Δg/g = ΔL/L + 2ΔT/T = 0.001 + 2 × 0.00498 = 0.011. g = 9.77 m/s², Δg = 0.11 m/s². Result: 9.77 ± 0.11 m/s²."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Describe how forward differences are constructed.",
+   "topic": 3,
+   "hint": "Δyᵢ = yᵢ₊₁ − yᵢ for equally spaced x. The second differences are the differences of the first, Δ²yᵢ = Δyᵢ₊₁ − Δyᵢ, and so on. Each column of the table has one value less. Give a small table, for example y = 1, 4, 9: Δ = 3, 5 and Δ² = 2."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Express Δ³y₀ in terms of the values of y.",
+   "topic": 3,
+   "hint": "Δ³y₀ = Δ²y₁ − Δ²y₀ = y₃ − 3y₂ + 3y₁ − y₀."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Construct the forward difference table for y = x³ at x = 0, 1, 2, 3, 4. What do you conclude from it?",
+   "topic": 3,
+   "hint": "y: 0, 1, 8, 27, 64. Δ: 1, 7, 19, 37. Δ²: 6, 12, 18. Δ³: 6, 6. Δ⁴: 0. The third differences are constant, 3! h³ = 6, and the next are zero. So the table belongs to a polynomial of degree 3."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A ball is photographed every 0.1 s. Its distances from the start are 0, 4.9, 19.6, 44.1, 78.4 cm. Use differences to show that the acceleration is constant, and find it.",
+   "topic": 3,
+   "hint": "Δ: 4.9, 14.7, 24.5, 34.3. Δ²: 9.8, 9.8, 9.8 cm. Constant second differences mean s is quadratic in t. Δ²s = gh², so g = 9.8/0.01 = 980 cm/s²."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Newton's forward difference interpolation formula.",
+   "topic": 4,
+   "hint": "y = y₀ + pΔy₀ + p(p − 1)/2! Δ²y₀ + p(p − 1)(p − 2)/3! Δ³y₀ + …, with p = (x − x₀)/h. The x values must be equally spaced."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Describe the meaning of each term in Newton's interpolation formula.",
+   "topic": 4,
+   "hint": "y₀: the first value of the table. pΔy₀: the change along the straight line through the first two points, p = (x − x₀)/h is the distance in steps. p(p − 1)/2! Δ²y₀: the correction for the curvature, from the third point. The next terms are finer corrections from further points."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Given the data: (x, y) = (1,1), (2,4), (3,9). Perform Newton's forward interpolation to find y at x = 2.5.",
+   "topic": 4,
+   "hint": "h = 1, p = (2.5 − 1)/1 = 1.5. Differences: Δy₀ = 3, Δy₁ = 5, Δ²y₀ = 2. y = 1 + 1.5 × 3 + (1.5 × 0.5/2) × 2 = 1 + 4.5 + 0.75 = 6.25. The data are y = x², and 2.5² = 6.25."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Time (s): [0, 1, 2, 3, 4], Height (m): [100, 95, 80, 55, 20]. Describe interpolation for estimating height at 1.7 s.",
+   "topic": 4,
+   "hint": "h = 1 s, p = 1.7. Differences: Δy₀ = −5, Δ²y₀ = −10, Δ³y₀ = 0. y = 100 + 1.7(−5) + (1.7 × 0.7/2)(−10) = 100 − 8.5 − 5.95 = 85.55 m. A straight line between 1 s and 2 s gives 84.5 m, because it does not see the curvature."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive Newton's forward difference formula for interpolation. Use it to find the vapour pressure of water at 25 °C from the values 2.339, 4.247, 7.384, 12.352, 19.946 kPa at 20, 30, 40, 50, 60 °C.",
+   "topic": 4,
+   "hint": "Write yₙ(x) = a₀ + a₁(x − x₀) + a₂(x − x₀)(x − x₁) + …, and ask for yₙ(xᵢ) = yᵢ. This gives a₀ = y₀, a₁ = Δy₀/h, a₂ = Δ²y₀/(2!h²), in general a_k = Δᵏy₀/(k!hᵏ). With p = (x − x₀)/h all powers of h cancel, and the formula follows. Data: leading differences 1.908, 1.229, 0.602, 0.193; p = 0.5. P = 2.339 + 0.954 − 0.1536 + 0.0376 − 0.0075 = 3.169 kPa."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write a Python program to find the first differences of the list y = [1, 4, 9, 16].",
+   "topic": 5,
+   "hint": "```\ny = [1, 4, 9, 16]\nd = [y[i + 1] - y[i] for i in range(len(y) - 1)]\nprint(d)      # [3, 5, 7]\n```"
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The volume of a gas is 1, 2, 3, 4, 5 L and the pressure 10, 5.2, 3.6, 2.9, 2.4 atm. Find the pressure at 1.5 L by interpolation.",
+   "topic": 5,
+   "hint": "Differences: −4.8, −1.6, −0.7, −0.5; 3.2, 0.9, 0.2; −2.3, −0.7; 1.6. p = 0.5. P = 10 − 2.4 − 0.4 − 0.1438 − 0.0625 = 6.99 atm. Boyle's law with pV = 10 would give 6.67 atm. (The wording in the paper may differ slightly.)\n```\nV, P = [1, 2, 3, 4, 5], [10, 5.2, 3.6, 2.9, 2.4]\np, term, total, row = (1.5 - V[0]) / (V[1] - V[0]), 1, 0, P\nfor k in range(len(P)):\n    total += term * row[0]\n    term = term * (p - k) / (k + 1)\n    row = [row[i + 1] - row[i] for i in range(len(row) - 1)]\nprint(round(total, 2), \"atm\")\n```"
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a program that prints the complete forward difference table of a list.",
+   "topic": 5,
+   "hint": "```\ny = [0, 1, 8, 27, 64]\nwhile len(y) > 0:\n    print(y)\n    y = [y[i + 1] - y[i] for i in range(len(y) - 1)]\n```\nEach round replaces the list by its differences. The list becomes shorter by one, so the loop ends."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the algorithm of Newton's forward interpolation and write a Python program for experimental data. Plot the data and the interpolating curve.",
+   "topic": 5,
+   "hint": "Algorithm: (1) read x, y and X; (2) p = (X − x₀)/h; (3) total = 0, term = 1; (4) for each order k: add term × first value of the column, multiply term by (p − k)/(k + 1), replace the column by its differences; (5) print the total.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef newton(x, y, X):\n    p, term, total, row = (X - x[0]) / (x[1] - x[0]), 1, 0, list(y)\n    for k in range(len(y)):\n        total = total + term * row[0]\n        term = term * (p - k) / (k + 1)\n        row = [row[i + 1] - row[i] for i in range(len(row) - 1)]\n    return total\n\nt = [0, 1, 2, 3, 4]\nh = [100, 95, 80, 55, 20]\nT = np.linspace(0, 4, 100)\nplt.plot(t, h, \"o\", T, newton(t, h, T), \"-\")\nplt.xlabel(\"t (s)\"); plt.ylabel(\"height (m)\")\nplt.show()\nprint(newton(t, h, 1.7))\n```"
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the principle behind the least squares method of curve fitting?",
+   "topic": 6,
+   "hint": "The best curve is the one for which the sum of the squares of the vertical distances between readings and curve, S = Σ(yᵢ − f(xᵢ))², is a minimum."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the purpose of the method of least squares.",
+   "topic": 6,
+   "hint": "It finds the constants of a law, such as slope and intercept of a line, from many readings with errors, so that the curve is as close as possible to all readings together."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the general form of a straight line equation used in linear least squares fitting.",
+   "topic": 6,
+   "hint": "y = a₀ + a₁x (or y = mx + c), with the intercept a₀ and the slope a₁. They are found from the normal equations."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Calicut November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Fit a straight line of the form y = ax + b using least squares for the data: (1, 2), (2, 3), (3, 5). Find a and b.",
+   "topic": 6,
+   "hint": "n = 3, Σx = 6, Σy = 10, Σx² = 14, Σxy = 2 + 6 + 15 = 23. a = (3 × 23 − 6 × 10)/(3 × 14 − 36) = 9/6 = 1.5. b = (10 − 1.5 × 6)/3 = 0.333. The line is y = 1.5x + 0.333."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the line of least squares passes through the point of the mean values.",
+   "topic": 6,
+   "hint": "∂S/∂a₀ = −2Σ(yᵢ − a₀ − a₁xᵢ) = 0 gives Σy = ma₀ + a₁Σx. Divide by m: ȳ = a₀ + a₁x̄. So (x̄, ȳ) lies on the line."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the normal equations for fitting a straight line by the method of least squares. A spring has the lengths 12.1, 13.0, 14.1, 15.0, 16.1, 17.0 cm under loads of 0, 20, 40, 60, 80, 100 g. Find the spring constant (g = 9.8 m/s²).",
+   "topic": 6,
+   "hint": "S = Σ(yᵢ − a₀ − a₁xᵢ)². ∂S/∂a₀ = 0 and ∂S/∂a₁ = 0 give ma₀ + a₁Σx = Σy and a₀Σx + a₁Σx² = Σxy, so a₁ = (mΣxy − ΣxΣy)/(mΣx² − (Σx)²). Data: m = 6, Σx = 300, Σy = 87.3, Σx² = 22000, Σxy = 4712. a₁ = (28272 − 26190)/(132000 − 90000) = 2082/42000 = 0.0496 cm/g, a₀ = 12.07 cm. The slope is g/k, and 0.0496 cm/g = 0.496 m/kg, so k = 9.8/0.496 = 19.8 N/m."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can the law y = axᵇ be changed into a straight line?",
+   "topic": 7,
+   "hint": "Take logarithms: ln y = ln a + b ln x. Plot ln y against ln x. The slope is b and the intercept ln a."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is plotted to find the time constant RC from the discharge of a capacitor?",
+   "topic": 7,
+   "hint": "V = V₀e^(−t/RC) gives ln V = ln V₀ − t/RC. Plot ln V against t. The slope is −1/RC."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Linearise these laws and name the meaning of slope and intercept: (a) V = V₀e^(−t/RC), (b) T = 2π√(L/g), (c) pV = C.",
+   "topic": 7,
+   "hint": "(a) ln V against t: slope −1/RC, intercept ln V₀. (b) ln T against ln L: slope ½, intercept ln(2π/√g); or T² against L with the slope 4π²/g. (c) p against 1/V: slope C, intercept 0."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The voltages 9.00, 6.62, 4.95, 3.58, 2.71 V were read at t = 0, 10, 20, 30, 40 s on a discharging capacitor. Find RC by the method of least squares.",
+   "topic": 7,
+   "hint": "ln V: 2.1972, 1.8901, 1.5994, 1.2754, 0.9969. Σt = 100, Σln V = 7.9590, Σt² = 3000, Σt ln V = 129.03. Slope = (5 × 129.03 − 100 × 7.9590)/(5 × 3000 − 10000) = −150.8/5000 = −0.03015 per s. RC = 33.2 s, V₀ = e^2.1949 = 8.98 V."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the linearisation of nonlinear laws for curve fitting. Fit V = V₀e^(−t/RC) to the readings t = 0, 10, 20, 30, 40 s; V = 9.00, 6.62, 4.95, 3.58, 2.71 V.",
+   "topic": 7,
+   "hint": "Idea: choose new variables X and Y so that Y = A + BX. Table: exponential (ln y against x), power law (ln y against ln x), reciprocal (y against 1/x), y = x/(a + bx) (1/y against 1/x). Then use the normal equations. Data: slope −0.03015 per s, intercept 2.1949, so RC = 33.2 s and V₀ = 8.98 V. Remark: the logarithm gives small values more weight."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Which NumPy function fits a straight line? What does it return?",
+   "topic": 8,
+   "hint": "`np.polyfit(x, y, 1)` returns the slope and the intercept, the highest power first.\n```\nimport numpy as np\na, b = np.polyfit([1, 2, 3], [2, 3, 5], 1)\nprint(round(a, 3), round(b, 3))   # 1.5 0.333\n```"
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A student measures the voltages 2, 4, 6, 8, 10 V and the currents 1.0, 2.1, 3.0, 4.1, 5.2 A. Use the method of least squares in Python and find the current at 7 V.",
+   "topic": 8,
+   "hint": "Σx = 30, Σy = 15.4, Σx² = 220, Σxy = 113.2, so the slope is (566 − 462)/(1100 − 900) = 0.52 A/V and the intercept −0.04 A. I(7 V) = 3.60 A. (The wording in the paper may differ slightly.)\n```\nV = [2, 4, 6, 8, 10]\nI = [1.0, 2.1, 3.0, 4.1, 5.2]\nn = len(V)\nSx, Sy = sum(V), sum(I)\nSxx = sum(x * x for x in V)\nSxy = sum(x * y for x, y in zip(V, I))\na = (n * Sxy - Sx * Sy) / (n * Sxx - Sx**2)\nb = (Sy - a * Sx) / n\nprint(f\"I = {a:.3f} V {b:+.3f}\")\nprint(f\"I(7 V) = {a * 7 + b:.2f} A\")\n```"
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a Python program that finds g from the length and the period of a pendulum by a fit of T² against L.",
+   "topic": 8,
+   "hint": "T² = (4π²/g)L, so g = 4π²/slope.\n```\nimport numpy as np\nL = np.array([0.4, 0.6, 0.8, 1.0])\nT = np.array([1.27, 1.56, 1.79, 2.01])\nslope, c = np.polyfit(L, T**2, 1)\nprint(f\"g = {4 * np.pi**2 / slope:.2f} m/s2\")\n```"
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write a Python program that fits V = V₀e^(−t/RC) to measured voltages, prints RC and V₀, and plots the readings with the fitted curve. Explain each step.",
+   "topic": 8,
+   "hint": "Steps: arrays; logarithm; fit of a line; constants from slope and intercept; plot.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nt = np.array([0, 10, 20, 30, 40])\nV = np.array([9.0, 6.62, 4.95, 3.58, 2.71])\nslope, c = np.polyfit(t, np.log(V), 1)   # ln V = ln V0 - t/RC\nRC, V0 = -1 / slope, np.exp(c)\nprint(f\"RC = {RC:.1f} s, V0 = {V0:.2f} V\")\nx = np.linspace(0, 40, 100)\nplt.plot(t, V, \"o\", x, V0 * np.exp(-x / RC), \"-\")\nplt.xlabel(\"t (s)\"); plt.ylabel(\"V (V)\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the forward, backward and central difference formulas for the first derivative.",
+   "topic": 9,
+   "hint": "Forward: [f(x + h) − f(x)]/h. Backward: [f(x) − f(x − h)]/h. Central: [f(x + h) − f(x − h)]/2h. Errors: ∝ h, ∝ h, ∝ h²."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why must the step h not be made extremely small in numerical differentiation?",
+   "topic": 9,
+   "hint": "The numerator becomes the difference of two nearly equal numbers. Significant figures are lost, and the rounding error, about ε/h, grows."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the finite difference formula for the second derivative from the Taylor series.",
+   "topic": 9,
+   "hint": "f(x ± h) = f ± hf′ + h²f″/2 ± h³f‴/6 + h⁴f⁗/24. Add both: f(x + h) + f(x − h) = 2f + h²f″ + h⁴f⁗/12. So f″ = [f(x + h) − 2f(x) + f(x − h)]/h² with an error ∝ h²."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The height of a stone is 100, 95, 80, 55, 20 m at t = 0, 1, 2, 3, 4 s. Find its velocity and acceleration at t = 2 s.",
+   "topic": 9,
+   "hint": "v = (55 − 95)/2 = −20 m/s. a = (55 − 2 × 80 + 95)/1² = −10 m/s². The negative sign means downwards."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the formulas for the first and second derivative by finite differences and compare their errors. Find f′(1) and f″(1) for f(x) = eˣ with h = 0.1.",
+   "topic": 9,
+   "hint": "From the Taylor series: forward error hf″/2, central error h²f‴/6, second derivative error h²f⁗/12. Values: e^0.9 = 2.459603, e = 2.718282, e^1.1 = 3.004166. Forward: 2.8588 (error 5.2 %). Central: 2.7228 (error 0.17 %). Second derivative: (3.004166 − 5.436564 + 2.459603)/0.01 = 2.7205 (error 0.08 %). The exact value of all is 2.7183."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the trapezoidal rule. What is its geometrical meaning?",
+   "topic": 10,
+   "hint": "∫ y dx ≈ (h/2)[y₀ + 2(y₁ + … + yₙ₋₁) + yₙ]. The curve is replaced by straight lines between the points, so each strip is a trapezium."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "On what does the error of the trapezoidal rule depend?",
+   "topic": 10,
+   "hint": "E = −(b − a)h²f″/12. It is proportional to h² and to the curvature, and zero for a straight line."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Calicut November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use the trapezoidal rule to approximate ∫₀¹ eˣ dx using 4 intervals.",
+   "topic": 10,
+   "hint": "h = 0.25. Ordinates: 1, 1.28403, 1.64872, 2.11700, 2.71828. I = (0.25/2)[1 + 2.71828 + 2(1.28403 + 1.64872 + 2.11700)] = 0.125 × 13.81778 = 1.7272. Exact: e − 1 = 1.7183. The error is 0.5 %."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the area under the curve from the table: x = 0, 0.2, 0.4, 0.6, 0.8, 1.0; y = 2.00, 2.04, 2.16, 2.36, 2.64, 3.00.",
+   "topic": 10,
+   "hint": "h = 0.2, five strips. The number of strips is odd, so use the trapezoidal rule: A = 0.1[2.00 + 3.00 + 2(2.04 + 2.16 + 2.36 + 2.64)] = 0.1 × 23.40 = 2.34. The table belongs to y = x² + 2 with the exact area 2.333."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Calicut November 2025",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the importance of numerical integration in experimental physics. Compare trapezoidal and Simpson's 1/3 rule with examples.",
+   "topic": 10,
+   "hint": "Importance: the integrand is known only as a table (force and distance: work; current and time: charge; speed and time: distance), or has no antiderivative (e^(−x²)). Trapezoidal rule: straight lines, factors 1, 2, 2, …, 1, any n, error ∝ h². Simpson: parabolas, factors 1, 4, 2, …, 4, 1, n even, error ∝ h⁴. Example ∫₀¹ eˣ dx with n = 4: trapezoidal 1.72722 (error 0.0089), Simpson 1.71832 (error 0.00004), exact 1.71828. Draw both figures."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is Simpson's rule not accurate for an odd number of subintervals?",
+   "topic": 11,
+   "hint": "Each parabola of the 1/3 rule passes through three points and covers two strips. With an odd number one strip is left over, and the factors 1, 4, 2, …, 4, 1 do not fit. Use the trapezoidal rule (or the 3/8 rule on three strips) for the rest."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Simpson's 1/3 rule.",
+   "topic": 11,
+   "hint": "∫ y dx ≈ (h/3)[y₀ + 4(y₁ + y₃ + …) + 2(y₂ + y₄ + …) + yₙ], with an even number n of strips."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Evaluate ∫₀¹ dx/(1 + x²) by Simpson's 1/3 rule with 4 intervals, and find π from it.",
+   "topic": 11,
+   "hint": "h = 0.25. Ordinates: 1, 0.941176, 0.8, 0.64, 0.5. I = (0.25/3)[1 + 0.5 + 4(0.941176 + 0.64) + 2(0.8)] = 0.785392. The exact value is π/4, so π ≈ 3.14157."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A car has the speeds 0, 5, 9, 12, 14, 15, 15 m/s at intervals of 2 s. Find the distance by Simpson's rule.",
+   "topic": 11,
+   "hint": "Six strips, h = 2 s. s = (2/3)[0 + 15 + 4(5 + 12 + 15) + 2(9 + 14)] = (2/3)(189) = 126 m."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Starting from the general formula, obtain Simpsons 1/3 rule for numerical integration. Write a python code for the numerical integration of a known function.",
+   "topic": 11,
+   "hint": "Integrate Newton's forward formula from x₀ to xₙ with dx = h dp: I = nh[y₀ + (n/2)Δy₀ + n(2n − 3)/12 Δ²y₀ + …]. Put n = 2 and drop the differences above the second: I = 2h[y₀ + Δy₀ + Δ²y₀/6] = 2h[y₀ + (y₁ − y₀) + (y₂ − 2y₁ + y₀)/6] = (h/3)(y₀ + 4y₁ + y₂). Add all pairs of strips: (h/3)[y₀ + 4(odd) + 2(even) + yₙ].\n```\nimport math\n\ndef simpson(f, a, b, n):\n    if n % 2 == 1:\n        return None                     # n must be even\n    h = (b - a) / n\n    s = f(a) + f(b)\n    for i in range(1, n):\n        s = s + (4 if i % 2 == 1 else 2) * f(a + i * h)\n    return h / 3 * s\n\nprint(simpson(math.sin, 0, math.pi, 10))   # exact: 2\n```"
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 10,
+   "section": "Section C",
+   "question": "In a heating process the temperature was read every 5 minutes: 25, 40, 60, 75, 90 °C. Write a Python program that uses Simpson's 1/3 rule to find the average temperature over the 20 minutes.",
+   "topic": 11,
+   "hint": "Average = (1/20)∫T dt. Integral = (5/3)[25 + 90 + 4(40 + 75) + 2(60)] = (5/3)(695) = 1158.33 °C min. Average = 57.92 °C. (The wording in the paper may differ slightly.)\n```\nT = [25, 40, 60, 75, 90]\nh = 5\nn = len(T) - 1\nif n % 2 == 0:\n    s = T[0] + T[-1]\n    for i in range(1, n):\n        s = s + (4 if i % 2 == 1 else 2) * T[i]\n    integral = h / 3 * s\n    print(f\"average = {integral / (n * h):.2f} °C\")\nelse:\n    print(\"The number of intervals must be even.\")\n```"
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the principle of the bisection method?",
+   "topic": 12,
+   "hint": "If a continuous function has opposite signs at a and b, a root lies between them. Take the midpoint, keep the half in which the sign changes, and repeat."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give one advantage and one disadvantage of the bisection method.",
+   "topic": 12,
+   "hint": "It always converges if f(a) and f(b) have opposite signs. It is slow: the interval is only halved in each step, so one decimal needs about 3.3 steps."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the root of x³ − x − 1 = 0 between 1 and 2 by the bisection method, with four iterations.",
+   "topic": 12,
+   "hint": "f(1) = −1, f(2) = 5. 1.5: f = 0.875, so [1, 1.5]. 1.25: f = −0.297, so [1.25, 1.5]. 1.375: f = 0.225, so [1.25, 1.375]. 1.3125: f = −0.052, so [1.3125, 1.375]. After four iterations the root is 1.3125, or about 1.34 as the middle of the last interval. The exact root is 1.3247."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "How many iterations of the bisection method are needed to find a root in [0, 1] with an error below 0.0001?",
+   "topic": 12,
+   "hint": "(b − a)/2ⁿ < 0.0001 gives 2ⁿ > 10⁴, so n > 4/log₁₀2 = 13.3. 14 iterations are needed."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the bisection method with a figure, its algorithm and its convergence. Write a Python program for x³ − x − 1 = 0.",
+   "topic": 12,
+   "hint": "Principle, figure with the halved intervals, algorithm: (1) choose a and b with f(a)f(b) < 0; (2) m = (a + b)/2; (3) if f(a)f(m) < 0 set b = m, otherwise a = m; (4) repeat until b − a is small enough. The error is halved in each step (linear convergence).\n```\ndef f(x):\n    return x**3 - x - 1\n\na, b = 1, 2\nwhile b - a > 1e-6:\n    m = (a + b) / 2\n    if f(a) * f(m) < 0:\n        b = m\n    else:\n        a = m\nprint(f\"root = {(a + b) / 2:.5f}\")\n```"
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the Newton-Raphson formula. What does it mean geometrically?",
+   "topic": 13,
+   "hint": "xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ). Draw the tangent to the curve at xₙ. It cuts the x axis at xₙ₊₁."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When does the Newton-Raphson method fail?",
+   "topic": 13,
+   "hint": "If f′(xₙ) is zero or very small (the tangent is horizontal), if the first guess is far from the root, or if the values repeat in a cycle."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Using Newton Raphson method find √7. Take the initial guess as 1 and do it for 4 iterations.",
+   "topic": 13,
+   "hint": "f = x² − 7, f′ = 2x, so xₙ₊₁ = ½(xₙ + 7/xₙ). x₁ = 4, x₂ = 2.875, x₃ = 2.654891, x₄ = 2.645767. The exact value is 2.645751."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Solve cos x = x by the Newton-Raphson method, starting with x₀ = 1, correct to four decimals.",
+   "topic": 13,
+   "hint": "f = cos x − x, f′ = −sin x − 1. x₁ = 1 − 0.45970/1.84147 = 0.75036. x₂ = 0.73911. x₃ = 0.73909. The root is 0.7391."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Apply Newton-Raphson method to find the root of f(x) = x³ − 2x − 5.",
+   "topic": 13,
+   "hint": "Derivation: Taylor series f(x₁) ≈ f(x₀) + (x₁ − x₀)f′(x₀) = 0 gives x₁ = x₀ − f(x₀)/f′(x₀). Here f(2) = −1 and f(3) = 16, so a root lies near 2. f′ = 3x² − 2. x₀ = 2: x₁ = 2 − (−1)/10 = 2.1. x₂ = 2.1 − 0.061/11.23 = 2.094568. x₃ = 2.094551. The root is 2.0946. (The power 3 is not clearly printed in our copy of the paper.)\n```\nx = 2.0\nfor i in range(10):\n    step = (x**3 - 2*x - 5) / (3*x**2 - 2)\n    x = x - step\n    print(i + 1, round(x, 6))\n    if abs(step) < 1e-6:\n        break\n```"
+  }
+ ],
+ "PHY3CJ202-3": [
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a simulation? Give two examples from physics.",
+   "topic": 1,
+   "hint": "A calculation in which a computer follows a model of a system step by step. Examples: the motion of planets or of a pendulum with a large swing, and the random decay of nuclei."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give three reasons for the use of simulations in physics.",
+   "topic": 1,
+   "hint": "Most equations have no exact solution; some experiments are impossible, dangerous or too expensive; parameters can be changed at will. Also: random processes, and very fast or very slow processes."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the importance of simulation in physics.",
+   "topic": 1,
+   "hint": "Theory, experiment and simulation support each other. Reasons with examples: no exact solution (pendulum with a large swing, three bodies), impossible experiments (inside of a star), free choice of parameters (air resistance off), random processes (decay), learning. Limits: a simulation is only as good as its model, and it has numerical errors."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Describe the steps of a computer simulation with the example of a pendulum.",
+   "topic": 1,
+   "hint": "Model: light rod, no friction, θ″ = −(g/L) sin θ. Initial values θ₀ and ω₀. Method: two first order equations with Euler or Runge-Kutta. Program. Test: at a small angle the period must be 2π√(L/g), and the energy must stay constant. Result: at 90° the period is 18 % longer."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Mention two limitations of Euler's method for solving ODEs.",
+   "topic": 2,
+   "hint": "(1) Low accuracy: the slope at the beginning is used for the whole step, and the global error is only ∝ h. A good result needs very many steps. (2) With a large step it can become unstable: for dy/dx = −2y the solution grows if h > 1. For oscillators the energy increases."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Euler's formula and its geometrical meaning.",
+   "topic": 2,
+   "hint": "yₙ₊₁ = yₙ + h f(xₙ, yₙ). From each point we walk along the tangent for one step h. The curve is replaced by short straight lines."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Calicut November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Apply Euler's method with step size h = 0.1 to solve dy/dx = −2y, y(0) = 1, at x = 0.2.",
+   "topic": 2,
+   "hint": "y₁ = 1 + 0.1(−2 × 1) = 0.8 at x = 0.1. y₂ = 0.8 + 0.1(−2 × 0.8) = 0.64 at x = 0.2. Exact: e^(−0.4) = 0.6703, so the error is −4.5 %."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Solve dy/dx=3x²+1 using Euler method with initial condition y(x=1)=2. Solve it for x=2 with step size of 0.25",
+   "topic": 2,
+   "hint": "y(1.25) = 2 + 0.25 × 4 = 3. y(1.5) = 3 + 0.25 × 5.6875 = 4.421875. y(1.75) = 4.421875 + 0.25 × 7.75 = 6.359375. y(2) = 6.359375 + 0.25 × 10.1875 = 8.90625. The exact solution y = x³ + x gives 10."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain Euler's formula for a first order differential equation, discuss its error, and solve dy/dx = x + y, y(0) = 1 at x = 0.4 with h = 0.1.",
+   "topic": 2,
+   "hint": "y₁ = y₀ + ∫f dx ≈ y₀ + h f(x₀, y₀). Taylor series: the local error is h²y″/2, the global error ∝ h. Values: y(0.1) = 1.1, y(0.2) = 1.22, y(0.3) = 1.362, y(0.4) = 1.5282. Exact: y = 2eˣ − x − 1 = 1.5836. The error is −3.5 %."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Describe how RK2 improves accuracy over the Euler method.",
+   "topic": 3,
+   "hint": "Euler uses only the slope at the beginning of the step. RK2 estimates the end point first, and uses the mean of the slopes at the beginning and at the end. It agrees with the Taylor series up to h², so the global error is ∝ h² instead of ∝ h."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the Runge-Kutta method more accurate than the Euler method?",
+   "topic": 3,
+   "hint": "It uses more than one slope per step and agrees with the Taylor series up to a higher power of h. For RK2 the error falls to 1/4 when h is halved, for Euler only to 1/2. Example dy/dx = −2y, h = 0.1: y(0.2) = 0.6724 against 0.64; exact 0.6703."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain how the choice of step size affects the accuracy in Euler and RK2 methods.",
+   "topic": 3,
+   "hint": "The global error is ∝ h for Euler and ∝ h² for RK2. Half the step gives half the error in Euler’s method, but one quarter in RK2. A very small step needs much time, and rounding errors add up. A very large step can make the solution unstable."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the equations for the 2nd order Runge-Kutta method of solving differential equations.",
+   "topic": 3,
+   "hint": "Put y₁ = y₀ + W₁k₁ + W₂k₂ with k₁ = h f(x₀, y₀), k₂ = h f(x₀ + αh, y₀ + βk₁). Expand k₂: k₂ = h[f₀ + αh ∂f/∂x + βh f₀ ∂f/∂y + …]. Compare with y₁ = y₀ + hf₀ + (h²/2)(∂f/∂x + f₀ ∂f/∂y): W₁ + W₂ = 1, W₂α = ½, W₂β = ½. With W₂ = ½: α = β = 1, so y₁ = y₀ + ½(k₁ + k₂), k₂ = h f(x₀ + h, y₀ + k₁)."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use the second order Runge-Kutta method with h = 0.1 to find y(0.2) for dy/dx = x + y, y(0) = 1.",
+   "topic": 3,
+   "hint": "Step 1: k₁ = 0.1, k₂ = 0.1(0.1 + 1.1) = 0.12, y(0.1) = 1.11. Step 2: k₁ = 0.1(0.1 + 1.11) = 0.121, k₂ = 0.1(0.2 + 1.231) = 0.1431, y(0.2) = 1.11 + 0.13205 = 1.24205. Exact: 1.24281."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the second order Runge-Kutta formula. Write a Python program for dy/dx = −2y, y(0) = 1 and compare it with Euler's method.",
+   "topic": 3,
+   "hint": "The derivation compares y₁ = y₀ + W₁k₁ + W₂k₂ with the Taylor series up to h²: W₁ + W₂ = 1, W₂α = W₂β = ½. With W₂ = ½ the formula is y₁ = y₀ + ½(k₁ + k₂).\n```\nfrom math import exp\nf = lambda x, y: -2 * y\nx, h = 0, 0.1\ne = r = 1                      # Euler, Runge-Kutta\nfor i in range(10):\n    e = e + h * f(x, e)\n    k1 = h * f(x, r)\n    k2 = h * f(x + h, r + k1)\n    r = r + (k1 + k2) / 2\n    x = x + h\nprint(f\"Euler {e:.5f}  RK2 {r:.5f}  exact {exp(-2):.5f}\")\n```"
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State how the Euler formula is implemented in Python for a radioactive decay problem.",
+   "topic": 4,
+   "hint": "dN/dt = −λN gives Nₙ₊₁ = Nₙ − λNₙΔt. In a loop:\n```\nN, lam, dt = 1000, 0.1, 0.5\nfor i in range(10):\n    N = N - lam * N * dt\nprint(round(N, 1))\n```"
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why must λΔt be much smaller than 1 in Euler's method for the decay?",
+   "topic": 4,
+   "hint": "The factor per step is 1 − λΔt. It is a good approximation of e^(−λΔt) only for small λΔt. For λΔt > 1 the number of nuclei would become negative."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write Python code to print only every second iteration's results while solving the radioactive decay using Euler method.",
+   "topic": 4,
+   "hint": "The remainder i % 2 is zero in every second step.\n```\nN, lam, dt = 1000.0, 0.1, 0.5\nfor i in range(1, 13):\n    N = N - lam * N * dt\n    if i % 2 == 0:\n        print(f\"t = {i * dt:4.1f} s   N = {N:7.2f}\")\n```"
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "1000 nuclei decay with λ = 0.1 per second. Find N after 2 s with Euler's method and Δt = 0.5 s. Compare with the exact value.",
+   "topic": 4,
+   "hint": "Factor per step 0.95, four steps: 950, 902.5, 857.4, 814.5. Exact: 1000e^(−0.2) = 818.7. The error is −0.5 %."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write a Python program for radioactive decay by Euler's method. Plot the result together with the exact curve, and explain the program.",
+   "topic": 4,
+   "hint": "Equation dN/dt = −λN, λ = ln 2/T½, step Nₙ₊₁ = Nₙ − λNₙΔt.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nN0, half, dt, steps = 1000, 8.02, 0.5, 80\nlam = np.log(2) / half\nN = np.zeros(steps + 1)\nN[0] = N0\nfor i in range(steps):\n    N[i + 1] = N[i] - lam * N[i] * dt\nt = np.arange(steps + 1) * dt\nplt.plot(t, N, \".\", label=\"Euler\")\nplt.plot(t, N0 * np.exp(-lam * t), label=\"exact\")\nplt.xlabel(\"t (days)\"); plt.ylabel(\"N\"); plt.legend()\nplt.show()\nprint(f\"after {t[16]} days: {N[16]:.1f}\")\n```\nThe Euler points lie a little below the curve, because the activity falls during each step."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Newton's law of cooling and write Euler's formula for it.",
+   "topic": 5,
+   "hint": "dT/dt = −k(T − Tₐ). Tₙ₊₁ = Tₙ − k(Tₙ − Tₐ)Δt."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A body cools from 90 °C in a room at 30 °C with k = 0.05 per minute. Use Euler's method with Δt = 5 min to find its temperature after 20 min.",
+   "topic": 5,
+   "hint": "90, 75, 63.75, 55.31, 48.98 °C. Exact: 30 + 60e^(−1) = 52.07 °C. A smaller step gives a better result."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "How is the cooling constant k found from the readings of an experiment?",
+   "topic": 5,
+   "hint": "T − Tₐ = (T₀ − Tₐ)e^(−kt), so ln(T − Tₐ) against t is a straight line with the slope −k.\n```\nimport numpy as np\nt = np.array([0, 5, 10, 15, 20, 25])\nT = np.array([90, 77, 66, 58.5, 52, 47])\nslope, c = np.polyfit(t, np.log(T - 30), 1)\nprint(f\"k = {-slope:.4f} per minute\")\n```"
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write a Python program that solves Newton's law of cooling by Euler's method for several step sizes, and discuss the effect of the step.",
+   "topic": 5,
+   "hint": "```\nimport numpy as np\nT0, Ta, k = 90, 30, 0.05\nexact = Ta + (T0 - Ta) * np.exp(-k * 20)\nfor dt in (10, 5, 1, 0.1):\n    T = T0\n    for i in range(round(20 / dt)):\n        T = T - k * (T - Ta) * dt\n    print(f\"dt = {dt:4} min   T(20 min) = {T:.2f} °C   error {T - exact:+.2f}\")\n```\nThe error is proportional to Δt. Euler's values are too low, because the largest rate in each step is used. For kΔt > 1 the values would fall below the room temperature, which is impossible."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Describe the impact of increasing the step size on the numerical solution of a second-order ODE using Euler method.",
+   "topic": 6,
+   "hint": "The global error grows in proportion to the step. For oscillations the energy increases in each step by the factor 1 + ω²Δt², so the amplitude grows, and faster with a larger step. With a very large step the solution is useless."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How is a second order differential equation prepared for Euler's method?",
+   "topic": 6,
+   "hint": "Introduce v = dx/dt. Then dx/dt = v and dv/dt = a(x, v, t) are two coupled first order equations with the initial values x(0) and v(0)."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use Euler's method with Δt = 0.5 s to find position and velocity of a stone that falls from rest for 2 s (g = 9.8 m/s²). Compare with the exact values.",
+   "topic": 6,
+   "hint": "x: 0, 0, 2.45, 7.35, 14.7 m. v: 0, 4.9, 9.8, 14.7, 19.6 m/s. Exact: x = 19.6 m, v = 19.6 m/s. The velocity is exact, because a is constant. The distance is 25 % too small."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write Euler's equations for a projectile with air resistance proportional to v².",
+   "topic": 6,
+   "hint": "aₓ = −c v vₓ, a_y = −g − c v v_y, v = √(vₓ² + v_y²). x → x + vₓΔt, y → y + v_yΔt, vₓ → vₓ + aₓΔt, v_y → v_y + a_yΔt, with the old values on the right sides."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the solution of a second order differential equation by Euler's method. Write a Python program for the path of a projectile and compare the range with the theory.",
+   "topic": 6,
+   "hint": "Two first order equations for each direction. Without air the range is v₀² sin 2θ/g.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nv0, angle, g, dt = 25, np.radians(45), 9.8, 0.01\nx, y, vx, vy = 0, 0, v0 * np.cos(angle), v0 * np.sin(angle)\nX, Y = [x], [y]\nwhile y >= 0:\n    x, y, vy = x + vx * dt, y + vy * dt, vy - g * dt\n    X.append(x); Y.append(y)\nplt.plot(X, Y)\nplt.xlabel(\"x (m)\"); plt.ylabel(\"y (m)\")\nplt.show()\nprint(f\"range {x:.1f} m, theory {v0**2 * np.sin(2 * angle) / g:.1f} m\")\n```\nThe error is proportional to Δt."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Calicut November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the advantage of Numerov's method?",
+   "topic": 7,
+   "hint": "For equations y″ = −k²(x)y without a first derivative it is very accurate: the local error is ∝ h⁶ and the global error ∝ h⁴. It needs only one evaluation of k² per step."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the advantage of Numerov's method?",
+   "topic": 7,
+   "hint": "High accuracy (global error ∝ h⁴) with little work, because the term with the fourth derivative is taken from the equation itself."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain why Numerov's method is more accurate than Euler method for second order ODEs.",
+   "topic": 7,
+   "hint": "Euler's method keeps the Taylor series only up to h, so the global error is ∝ h. Numerov's method adds the series for y(x + h) and y(x − h), so all odd terms cancel, and it includes the h⁴ term through the second difference of y″. The global error is ∝ h⁴."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write Numerov's formula for the equation y″ = −k²(x)y. For which problems is it used, and what are its limits?",
+   "topic": 7,
+   "hint": "yₙ₊₁(1 + h²k²ₙ₊₁/12) = 2yₙ(1 − 5h²k²ₙ/12) − yₙ₋₁(1 + h²k²ₙ₋₁/12). Uses: Schrödinger equation, undamped oscillator, standing waves. Limits: no first derivative allowed, and two starting values are needed."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Solve y″ = −y, y(0) = 0, with Numerov's method and h = 0.1. Take y(0.1) = 0.099833 and find y(0.2).",
+   "topic": 7,
+   "hint": "h²/12 = 0.000833333. y₂ = [2(1 − 5 × 0.000833333) × 0.099833 − (1.000833) × 0]/1.000833 = 0.198834/1.000833 = 0.198669. The exact value is sin 0.2 = 0.198669."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive Numerov's formula and apply it to a particle in a box.",
+   "topic": 7,
+   "hint": "Add the Taylor series: yₙ₊₁ − 2yₙ + yₙ₋₁ = h²y″ + (h⁴/12)y⁗. With y″ = F: h²F″ = Fₙ₊₁ − 2Fₙ + Fₙ₋₁. So yₙ₊₁ − 2yₙ + yₙ₋₁ = (h²/12)(Fₙ₊₁ + 10Fₙ + Fₙ₋₁) + O(h⁶). With F = −k²y solve for yₙ₊₁. Box: k² = 2mE/ħ², ψ₀ = 0, ψ₁ small. Calculate to the other wall and change E until ψ = 0 there (shooting method). The result is Eₙ = n²E₁.\n```\nimport math\ndef wall(E, N=50):                 # E in units of E1, box of width 1\n    h = 1 / N\n    c = h * h / 12 * math.pi**2 * E\n    a, b = 0, h\n    for i in range(N - 1):\n        a, b = b, (2 * (1 - 5 * c) * b - (1 + c) * a) / (1 + c)\n    return b\nfor E in (0.9, 1.0, 1.1, 3.9, 4.0, 4.1):\n    print(E, f\"{wall(E):+.5f}\")\n```\nThe sign changes at E = 1 and E = 4."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write a simple python code to plot the configuration space trajectory from two arrays.",
+   "topic": 8,
+   "hint": "```\nimport numpy as np\nimport matplotlib.pyplot as plt\nx = np.array([0, 1, 2, 3, 4])\ny = np.array([0, 3, 4, 3, 0])\nplt.plot(x, y, \"o-\")\nplt.xlabel(\"x (m)\")\nplt.ylabel(\"y (m)\")\nplt.title(\"Trajectory in configuration space\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the difference between configuration space and phase space?",
+   "topic": 8,
+   "hint": "Configuration space contains only the positions. Phase space contains position and velocity (or momentum), so one point gives the complete state."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a simple python code to plot the configuration space trajectory from two lists.",
+   "topic": 8,
+   "hint": "```\nimport matplotlib.pyplot as plt\nx = [0, 1, 2, 3, 4, 5, 6]\ny = [0, 2.5, 4, 4.5, 4, 2.5, 0]\nplt.plot(x, y, \"o-\")\nplt.xlabel(\"x (m)\")\nplt.ylabel(\"y (m)\")\nplt.title(\"Trajectory\")\nplt.show()\n```"
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the phase path of a simple harmonic oscillator is an ellipse. What is its area?",
+   "topic": 8,
+   "hint": "x = A cos ωt, v = −Aω sin ωt, so x²/A² + v²/(Aω)² = 1: an ellipse with the half axes A and Aω. Its area is πA²ω = 2πE/(mω), proportional to the energy."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that Euler's method increases the energy of a harmonic oscillator in every step.",
+   "topic": 8,
+   "hint": "E′ = ½m[(v − ω²xΔt)² + ω²(x + vΔt)²]. The mixed terms −2ω²xvΔt and +2ω²xvΔt cancel, and E′ = E(1 + ω²Δt²) > E. So the phase path is a spiral outwards."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write a Python program for the simple harmonic oscillator with the second order Runge-Kutta method, and plot the configuration space and the phase space. Discuss the plots.",
+   "topic": 8,
+   "hint": "```\nimport matplotlib.pyplot as plt\nw2, x, v, dt = 4.0, 0.5, 0.0, 0.05\nt, X, V = [0], [x], [v]\nfor i in range(130):\n    k1x, k1v = v * dt, -w2 * x * dt\n    k2x, k2v = (v + k1v) * dt, -w2 * (x + k1x) * dt\n    x, v = x + (k1x + k2x) / 2, v + (k1v + k2v) / 2\n    t.append(t[-1] + dt); X.append(x); V.append(v)\nfig, (a, b) = plt.subplots(1, 2, figsize=(9, 4))\na.plot(t, X); a.set_xlabel(\"t (s)\"); a.set_ylabel(\"x (m)\")\nb.plot(X, V); b.set_xlabel(\"x (m)\"); b.set_ylabel(\"v (m/s)\")\nplt.show()\n```\nx(t) is a cosine with the period 2π/ω = 3.14 s. The phase path is a closed ellipse with the half axes 0.5 m and 1 m/s, run through clockwise. Closed means: the energy is constant."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does the phase space plot of an underdamped oscillator look like? Why?",
+   "topic": 9,
+   "hint": "A spiral into the origin. The damping force takes energy away, dE/dt = −bv², so each turn is smaller than the last one."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the phase paths of an undamped, an underdamped, a critically damped and an overdamped oscillator.",
+   "topic": 9,
+   "hint": "Undamped: closed ellipse. Underdamped (b² < 4mk): spiral into the origin. Critical (b² = 4mk): curve that reaches the origin without a turn, in the shortest time. Overdamped: the same kind of curve, but slower. The origin is an attractor for all damped cases."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "m = 0.5 kg, k = 8 N/m, b = 0.8 kg/s. What kind of damping is this? Find the period and the time in which the amplitude falls to 1/e.",
+   "topic": 9,
+   "hint": "b² = 0.64 < 4mk = 16: underdamped. γ = b/2m = 0.8 per s, ω₀ = 4 rad/s, ω = √(16 − 0.64) = 3.919 rad/s, T = 1.603 s. The amplitude falls to 1/e in 1/γ = 1.25 s."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Write a Python program for a damped harmonic oscillator with the second order Runge-Kutta method. Plot x(t) and the phase path, and explain them.",
+   "topic": 9,
+   "hint": "x′ = v, v′ = −(k/m)x − (b/m)v.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nm, k, b = 1.0, 4.0, 0.6\nacc = lambda x, v: -(k * x + b * v) / m\ndt, n = 0.02, 750\nx, v = np.zeros(n + 1), np.zeros(n + 1)\nx[0] = 0.5\nfor i in range(n):\n    k1x, k1v = v[i] * dt, acc(x[i], v[i]) * dt\n    k2x, k2v = (v[i] + k1v) * dt, acc(x[i] + k1x, v[i] + k1v) * dt\n    x[i + 1] = x[i] + (k1x + k2x) / 2\n    v[i + 1] = v[i] + (k1v + k2v) / 2\nt = np.arange(n + 1) * dt\nfig, (p, q) = plt.subplots(1, 2, figsize=(9, 4))\np.plot(t, x); p.set_xlabel(\"t (s)\"); p.set_ylabel(\"x (m)\")\nq.plot(x, v); q.set_xlabel(\"x (m)\"); q.set_ylabel(\"v (m/s)\")\nplt.show()\n```\nx(t) is an oscillation with the decreasing amplitude 0.5e^(−0.3t). The phase path is a spiral into the origin. With b = 0 the program must give an ellipse, which is a good test."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Christ College (Autonomous), Irinjalakuda, minor course, November 2025",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write a note on Monte Carlo Method.",
+   "topic": 10,
+   "hint": "A method that solves problems with random numbers. Many random trials are made and averaged. Uses: integrals (hit or miss, mean value), the value of π, and random processes such as decay and diffusion. The error is ∝ 1/√N, so 100 times more points give one more decimal. It is the best method for integrals over many variables."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are random and pseudo-random numbers?",
+   "topic": 10,
+   "hint": "True random numbers come from chance, such as decay times. A computer makes pseudo-random numbers with a formula. They pass the tests for randomness, but the same seed gives the same sequence."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Christ College (Autonomous), Irinjalakuda, November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how random number generation is used in Monte Carlo integration.",
+   "topic": 10,
+   "hint": "Random numbers r from 0 to 1 are changed to x = a + (b − a)r. Hit or miss: also y = Hr₂; the share of points with y < f(x) times the area of the box is the integral. Mean value: the average of f(x) times (b − a).\n```\nimport random\nN, hits, total = 20000, 0, 0\nfor i in range(N):\n    x = random.random()\n    total += x**2                    # mean value\n    if random.random() < x**2:       # hit or miss\n        hits += 1\nprint(hits / N, total / N)           # exact: 1/3\n```"
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A box from x = 0 to 3 and y = 0 to 10 holds 5000 random points, 1480 of them under the curve. Find the integral and its standard error.",
+   "topic": 10,
+   "hint": "I = 30 × 1480/5000 = 8.88. p = 0.296, σ = 30√(0.296 × 0.704/5000) = 0.19. So I = 8.9 ± 0.2. (The curve y = x² has the exact value 9.)"
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the hit-or-miss method of Monte Carlo integration. Obtain its error and write a Python program for ∫₀¹ x² dx.",
+   "topic": 10,
+   "hint": "Box of area A = H(b − a) around the curve, N random points, N_h hits: I ≈ A N_h/N. The number of hits follows the binomial distribution with p = I/A, so σ_I = A√(p(1 − p)/N) ∝ 1/√N.\n```\nimport random\nN, hits = 100000, 0\nfor i in range(N):\n    x = random.random()\n    y = random.random()\n    if y < x**2:\n        hits = hits + 1\nI = hits / N\nprint(I, \"+/-\", round((I * (1 - I) / N)**0.5, 4))\n```\nExact: 1/3."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the formula of the mean-value method of integration.",
+   "topic": 11,
+   "hint": "I ≈ (b − a)/N Σ f(xᵢ) with random xᵢ between a and b. The integral is the width times the mean height of the curve."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the hit-or-miss method and the mean-value method.",
+   "topic": 11,
+   "hint": "Hit or miss: two random numbers per point, needs the largest value H of f and f ≥ 0, uses only yes or no. Mean value: one random number per point, needs no box, works for negative values, uses f(x) itself. For the same N its error is never larger. For ∫₀¹x²dx and N = 1000: 0.0149 against 0.0094. Both errors are ∝ 1/√N."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Ten random numbers between 0 and 1 are 0.12, 0.57, 0.33, 0.91, 0.78, 0.05, 0.46, 0.69, 0.25, 0.84. Estimate ∫₀¹ x² dx with the mean-value method.",
+   "topic": 11,
+   "hint": "Squares: 0.0144, 0.3249, 0.1089, 0.8281, 0.6084, 0.0025, 0.2116, 0.4761, 0.0625, 0.7056. Sum 3.3430, mean 0.334. The exact value is 0.333. So close a result with 10 points is luck: the expected error is 0.298/√10 = 0.09."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the mean-value method, obtain its error, and write a Python program that gives ∫₀² e^(−x²) dx with its error.",
+   "topic": 11,
+   "hint": "I = (b − a)⟨f⟩. The mean of N independent values has the standard deviation σ_f/√N, with σ_f² = ⟨f²⟩ − ⟨f⟩². So σ_I = (b − a)σ_f/√N.\n```\nimport numpy as np\nrng = np.random.default_rng()\na, b, N = 0, 2, 100000\nf = np.exp(-(a + (b - a) * rng.random(N))**2)\nI = (b - a) * f.mean()\nerror = (b - a) * np.sqrt((f**2).mean() - f.mean()**2) / np.sqrt(N)\nprint(f\"{I:.4f} +/- {error:.4f}\")\n```\nThe value from Simpson's rule is 0.8821."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the principle of the Monte Carlo method for finding π?",
+   "topic": 12,
+   "hint": "A circle in a square has the share πr²/(2r)² = π/4 of its area. The share of random points in the circle is the same, so π ≈ 4N_c/N."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Calicut November 2025",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Discuss the Monte-Carlo method of finding the value of π. Develop a python code for it.",
+   "topic": 12,
+   "hint": "Draw a square of side 2r with a circle of radius r. Ratio of the areas π/4. Throw N random points, count those with x² + y² ≤ r²: π ≈ 4N_c/N. With random numbers from 0 to 1 a quarter circle is used, and the ratio is the same. The error is 1.64/√N.\n```\nimport random\nN = 10000\ninside = 0\nfor i in range(N):\n    x = random.random()\n    y = random.random()\n    if x**2 + y**2 <= 1:\n        inside = inside + 1\nprint(\"pi =\", 4 * inside / N)\n```"
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model paper in the syllabus (2024)",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Discuss the Monte-Carlo method of finding the value of Pi. Develop a python code for it.",
+   "topic": 12,
+   "hint": "The same question as in November 2025: figure, ratio of areas π/4, π ≈ 4N_c/N, error ∝ 1/√N, program.\n```\nimport random\nN = 10000\ninside = 0\nfor i in range(N):\n    x = random.random()\n    y = random.random()\n    if x**2 + y**2 <= 1:\n        inside = inside + 1\nprint(\"pi =\", 4 * inside / N)\n```"
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the Monte Carlo determination of π. Write a program that prints the estimate for N = 100, 1000, 10000 and 100000, and discuss how the error decreases.",
+   "topic": 12,
+   "hint": "N_c follows the binomial distribution with p = π/4, so σ = 4√(p(1 − p)/N) = 1.64/√N: 0.16, 0.052, 0.016, 0.0052.\n```\nimport random\nfor N in (100, 1000, 10000, 100000):\n    inside = 0\n    for i in range(N):\n        if random.random()**2 + random.random()**2 <= 1:\n            inside += 1\n    p = 4 * inside / N\n    print(f\"{N:7d}  {p:.4f}  error {p - 3.14159:+.4f}  expected {1.64 / N**0.5:.4f}\")\n```\nFor one more decimal 100 times more points are needed."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How is the decay of a nucleus decided in a Monte Carlo simulation?",
+   "topic": 13,
+   "hint": "In each step a random number r between 0 and 1 is taken for each remaining nucleus. If r < p = λΔt, it decays."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write a Python program that simulates the decay of 500 nuclei with p = 0.1 for 10 steps with random numbers.",
+   "topic": 13,
+   "hint": "```\nimport random\nN, p = 500, 0.1\nfor step in range(1, 11):\n    decayed = 0\n    for nucleus in range(N):\n        if random.random() < p:\n            decayed = decayed + 1\n    N = N - decayed\n    print(step, N)\n```\nAfter 10 steps about 500 × 0.9¹⁰ = 174 nuclei are left. Each run gives a slightly different number."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the simulation of radioactive decay by Euler's method and by the Monte Carlo method.",
+   "topic": 13,
+   "hint": "Euler: solves dN/dt = −λN, N is a continuous average, every run gives the same curve. Monte Carlo: imitates single nuclei with random numbers, N is a whole number, each run is different, with fluctuations of about √N as in a counter. The mean of many runs follows the exponential law. Both need λΔt much smaller than 1."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the Monte Carlo simulation of radioactive decay. Write a Python program, plot the result with the exponential law, and find the half-life from the simulation.",
+   "topic": 13,
+   "hint": "Each nucleus decays in Δt with the probability p = λΔt, independent of its age.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nrng = np.random.default_rng()\nlam, dt, N0 = 0.1, 0.5, 2000\nN, t = [N0], [0]\nwhile t[-1] < 40:\n    decayed = np.sum(rng.random(N[-1]) < lam * dt)\n    N.append(N[-1] - decayed)\n    t.append(t[-1] + dt)\nt, N = np.array(t), np.array(N)\nplt.plot(t, N, \".\", label=\"Monte Carlo\")\nplt.plot(t, N0 * np.exp(-lam * t), label=\"N0 exp(-lam t)\")\nplt.xlabel(\"t (s)\"); plt.ylabel(\"N\"); plt.legend()\nplt.show()\nprint(\"half-life about\", t[np.argmax(N <= N0 / 2)], \"s, theory 6.93 s\")\n```"
+  }
+ ],
+ "PHY4CJ205-0": [
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the Galilean transformation equations for position, velocity and acceleration.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an inertial frame of reference? Give one example of a frame that is not inertial.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that Newton’s second law has the same form for two observers connected by the Galilean transformation.",
+   "topic": 1,
+   "hint": "The acceleration is the same."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A swimmer whose speed in still water is c swims a distance L upstream and back in a current u, and then the same distance across the stream and back. Compare the two times.",
+   "topic": 1,
+   "hint": "The ratio is 1/√(1 − u²/c²)."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss classical relativity. Obtain the Galilean transformations and show with examples how velocities are added. Explain why the theory fails for light.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What was the aim of the Michelson–Morley experiment?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why was the interferometer turned through 90° during the experiment?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the shift of fringes expected in the Michelson–Morley experiment is 2Lu²/λc².",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In a Michelson interferometer the arms are 11 m long and the wavelength is 550 nm. Find the shift expected for an ether wind of 3.0 × 10⁴ m/s.",
+   "topic": 2,
+   "hint": "0.4 fringe."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut April 2026",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the Michelson–Morley experiment. What was its significance?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the postulates of special theory of relativity.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why do Einstein’s postulates explain the null result of Michelson and Morley?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain why the second postulate cannot agree with the Galilean addition of velocities.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain, with the help of a thought experiment, why time cannot be absolute if the speed of light is the same for all observers.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Einstein’s postulates of special relativity. Discuss how they change our ideas of time, length and simultaneity.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by proper time?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "A clock moves at 0.6c. How much time does it show when 10 s pass on clocks at rest?",
+   "topic": 4,
+   "hint": "8 s."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the expression for time dilation with the help of a light clock.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Muons have a proper life of 2.2 μs. What speed do they need to cross 100 km of atmosphere in one life?",
+   "topic": 4,
+   "hint": "0.999978c."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain time dilation. Derive the formula from Einstein’s postulates and describe one experiment that confirms it.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are meant by proper length and relativistic length? How are they related?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How fast must an object move before its length appears to be contracted to one-half its proper length?",
+   "topic": 5,
+   "hint": "0.866c."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the expression for length contraction.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A rocket just fits a platform of 65 m when it passes at 0.80c. Find its proper length, and the length of the platform for the crew.",
+   "topic": 5,
+   "hint": "108 m; 39 m."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain length contraction and derive its formula. Show that the survival of muons can be explained by time dilation for one observer and by length contraction for another.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the relativistic formula for the addition of velocities and explain the symbols.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the velocity addition formula gives c when one of the velocities is c.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A spaceship moving away from the Earth at 0.80c fires a missile forward at 0.60c relative to itself. Find the speed of the missile measured from the Earth.",
+   "topic": 6,
+   "hint": "0.95c."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two ships approach the Earth from opposite directions at 0.80c and 0.60c. Find the speed of one relative to the other.",
+   "topic": 6,
+   "hint": "0.946c."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the relativistic formula for the addition of velocities. Discuss its limits for small speeds and for light.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the formula for the relativistic Doppler shift and explain the symbols.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the Doppler effect of light differ from that of sound?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "What is relativistic Doppler effect? Find the expression for relativistic Doppler shift.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A galaxy sends hydrogen light of 434 nm, which is received at 600 nm. Find the speed of the galaxy.",
+   "topic": 7,
+   "hint": "0.31c, moving away."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the relativistic Doppler formula. Discuss its use in astronomy and explain how it differs from the classical formula.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the Lorentz transformation equations.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the Lorentz transformation becomes the Galilean transformation for small speeds.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that x² − c²t² has the same value for two observers connected by the Lorentz transformation.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An event has x = 3.0 × 10⁸ m and t = 2.0 s for O. Find its coordinates for O′, who moves at 0.60c.",
+   "topic": 8,
+   "hint": "x′ = −7.5 × 10⁷ m, t′ = 1.75 s."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the Lorentz transformation equations from Einstein’s postulates.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Obtain the time dilation formula from the Lorentz transformation.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does v_y change although y′ = y?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use the Lorentz transformation to derive the formula for length contraction.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Rocket 1 leaves a station at 0.60c and rocket 2 at 0.80c at right angles to it. Find the velocity of rocket 2 measured from rocket 1.",
+   "topic": 9,
+   "hint": "0.88c; components −0.60c and 0.64c."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Starting from the Lorentz transformation, derive the expressions for length contraction, time dilation and the transformation of velocities.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by the relativity of simultaneity?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can two distant clocks be synchronized?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two clocks at rest a distance L apart are synchronized for O. Show that for O′, who moves along the line at u, they differ by (uL/c²)/√(1 − u²/c²).",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two lamps 300 m apart flash at the same time for O. Find the time between the flashes for an observer who moves along the line at 0.60c.",
+   "topic": 10,
+   "hint": "0.75 μs."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss simultaneity and the synchronization of clocks in special relativity. Obtain the expression for the time difference from the Lorentz transformation.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is space–time diagram? What is its significance?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a world line? Draw the world line of a body at rest and of a light signal.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "What is meant by twin paradox? How can it be solved?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Amelia travels to a planet 12 light-years away at 0.6c and returns at once. Find the ages gained by her and by her twin Casper on the Earth.",
+   "topic": 11,
+   "hint": "32 years and 40 years."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and explain the twin paradox. Use a spacetime diagram and the birthday signals of the twins to show that there is no contradiction.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the relativistic expression for momentum. When does it become mv?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "At what speed is the momentum of a particle equal to mc?",
+   "topic": 12,
+   "hint": "0.707c."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show with the example of a collision that the classical momentum is not conserved for all inertial observers.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the momentum of a proton that moves at 0.86c. (m_pc² = 938 MeV)",
+   "topic": 12,
+   "hint": "1580 MeV/c."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain why the definition of momentum has to be changed in special relativity. Obtain the relativistic momentum and discuss its behaviour near the speed of light.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by rest energy and by total energy?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the relation between energy and momentum. What does it give for a particle without mass?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the relation E² = (pc)² + (mc²)².",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the speed and the momentum of an electron with a kinetic energy of 10.0 MeV.",
+   "topic": 13,
+   "hint": "0.9988c; 10.5 MeV/c."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the expression for the relativistic kinetic energy of a particle. Show that it gives ½mv² for small speeds, and explain the equivalence of mass and energy.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the conservation laws in relativistic decays and collisions.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is kinetic energy not conserved in the decay of a particle?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A π⁰ meson (rest energy 135 MeV) moves with a kinetic energy of 1.00 GeV and decays into two photons, one forwards and one backwards. Find their energies.",
+   "topic": 14,
+   "hint": "1131 MeV and 4.0 MeV."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two equal particles of mass M approach each other at 0.8c and stick together. Find the rest mass of the product.",
+   "topic": 14,
+   "hint": "10M/3."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the conservation laws for relativistic decays and collisions. Apply them to the decay of a neutral K meson into two π mesons.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by threshold energy?",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are colliding beams better than a fixed target for making new particles?",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the threshold kinetic energy for p + p → p + p + p + p̄ with the target proton at rest.",
+   "topic": 15,
+   "hint": "6m_pc² = 5.6 GeV."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the threshold kinetic energy for p + p → p + p + π⁰ with a target at rest. (m_πc² = 135 MeV)",
+   "topic": 15,
+   "hint": "280 MeV."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how the antiproton was made and derive the threshold energy of the protons. Compare a fixed target with two colliding beams.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Mention two experiments that test the second postulate of relativity.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the Kennedy–Thorndike experiment?",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the decay of fast π⁰ mesons shows that the speed of light does not depend on the speed of the source.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A neutron and a proton join and send out a gamma ray of 2.224 MeV. Find the mass lost in u.",
+   "topic": 16,
+   "hint": "0.002388 u."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss experiments that test the constancy of the speed of light, the relativistic momentum and energy, and the relation between mass and energy.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Name two experiments that confirm time dilation.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What did Hafele and Keating find?",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Muons in a storage ring have γ = 29.3. Find their mean life in the laboratory and the distance they travel in it. (2.198 μs at rest)",
+   "topic": 17,
+   "hint": "64.4 μs; 19.3 km."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the Ives–Stilwell experiment tests the relativistic Doppler formula.",
+   "topic": 17,
+   "hint": "The middle of the two lines is moved by ½λ₀u²/c² to the red."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the experimental tests of time dilation with muons, with atoms in flight and with atomic clocks.",
+   "topic": 17
+  }
+ ],
+ "PHY4CJ205-1": [
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does the Poynting vector give? Write its expression.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does a detector show the average intensity of light and not its quick changes?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the intensity of a plane electromagnetic wave is E₀²/2μ₀c.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A laser beam of 5.0 mW has a cross section of 1.0 mm². Find the amplitudes of its electric and magnetic fields.",
+   "topic": 1,
+   "hint": "1.94 × 10³ V/m; 6.5 × 10⁻⁶ T."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe a plane electromagnetic wave in free space. Obtain the Poynting vector and the average intensity, and state which properties of light the wave picture explains.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the condition for a maximum and for a minimum in the double-slit experiment.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a diffraction grating?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In Young’s double slit experiment, derive the expression for the distance to the nth maximum from the center of the screen.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Sodium light (589.0 nm and 589.6 nm) falls on a grating with 500 lines per mm. Find the angle between the two lines in the first order.",
+   "topic": 2,
+   "hint": "0.018°."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss interference at two slits and diffraction at a grating. Derive the conditions for the maxima and explain why these results show the wave nature of light.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Bragg’s law and explain the symbols.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are X rays used to study crystals?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive Bragg’s law for the reflection of X rays by a crystal.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "X rays of 0.250 nm are reflected by a crystal with d = 0.282 nm. Find the Bragg angles of all orders that occur.",
+   "topic": 3,
+   "hint": "26.3° and 62.4°."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the diffraction of X rays by crystals. Derive Bragg’s law and explain the Laue pattern and the powder pattern.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define work function and stopping potential.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does the wave theory say about the time needed to free an electron?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "State the predictions of the wave theory for the photoelectric effect and compare them with experiment.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A faint beam gives each atom of a potassium surface 1.0 × 10⁻²¹ W in the wave picture. Estimate the delay before an electron leaves. (φ = 2.30 eV)",
+   "topic": 4,
+   "hint": "About 6 minutes."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe an experiment on the photoelectric effect. Discuss its results and show why the wave theory cannot explain them.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How did Einstein explain photoelectric effect?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the cutoff wavelength? Write its relation to the work function.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The work function for tungsten metal is 4.52 eV. (a) What is the cut off wavelength for tungsten? (b) What is the maximum KE of the electron when radiation of wavelength 198 nm is used? (c) What is the stopping potential in this case?",
+   "topic": 5,
+   "hint": "274 nm; 1.74 eV; 1.74 V."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how Planck’s constant can be measured with the photoelectric effect.",
+   "topic": 5,
+   "hint": "Slope h/e of V_s against f."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain Einstein’s theory of the photoelectric effect. Show how it explains every result of the experiment, and describe Millikan’s measurement of h.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Stefan’s law and Wien’s displacement law.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a blackbody? How can one be made in the laboratory?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the wavelength of the peak of the radiation of a body at (a) 300 K and (b) 6000 K.",
+   "topic": 6,
+   "hint": "9.7 μm; 483 nm."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A cavity at 6000 K has a hole of 1.0 mm radius. Find the power that leaves through the hole.",
+   "topic": 6,
+   "hint": "231 W."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the main experimental facts about thermal radiation. State the laws of Stefan and Wien and explain why the radiation from a cavity is so important.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the ultraviolet catastrophe?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the Rayleigh–Jeans formula and say where it is correct.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the number of standing waves per volume in the range dλ is 8π dλ/λ⁴.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the Rayleigh–Jeans formula from the number of standing waves and the average energy kT.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the classical theory of thermal radiation. Derive the Rayleigh–Jeans formula and explain its failure.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Planck’s assumption about the energy of an oscillator.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write Planck’s radiation formula and explain the symbols.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the average energy of Planck’s oscillator is hf/(e^(hf/kT) − 1).",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that Planck’s formula becomes the Rayleigh–Jeans formula at long wavelengths.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive Planck’s law of thermal radiation. Obtain Wien’s law and Stefan’s law from it.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the Compton effect?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can the Compton shift not depend on the wavelength of the incident X rays?",
+   "topic": 9,
+   "hint": "λ does not appear in the formula."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "X rays of 0.2400 nm are scattered at 60.0°. Find (a) the new wavelength, (b) the energy of the scattered photon and (c) the kinetic energy of the electron.",
+   "topic": 9,
+   "hint": "0.2412 nm; 5141 eV; 26 eV."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A photon of 662 keV is scattered at 90°. Find its energy and the kinetic energy of the electron.",
+   "topic": 9,
+   "hint": "288 keV; 374 keV."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Calicut April 2026",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the relativistic interpretation to the Compton effect with its significance.",
+   "topic": 9,
+   "hint": "Use E + mₑc² = E′ + Eₑ, the two equations for momentum, and Eₑ² = (pₑc)² + (mₑc²)²."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are two peaks seen in the spectrum of the scattered X rays?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the Compton effect not seen with visible light?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Describe Compton’s experiment with a diagram.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the Compton shift at 45°, 90° and 135°.",
+   "topic": 10,
+   "hint": "0.71 pm, 2.43 pm, 4.14 pm."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the experiment of Compton and discuss its results. Explain why it is strong evidence for the photon.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is bremsstrahlung?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the formula for the shortest wavelength of an X-ray tube.",
+   "topic": 11,
+   "hint": "λ_min = hc/eV."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the shortest wavelength of the X rays from a tube at 35 kV.",
+   "topic": 11,
+   "hint": "0.0354 nm."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the recoil energy of an atom of mass M that emits a photon of energy E is about E²/2Mc².",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the processes by which photons act with atoms. Explain bremsstrahlung and the continuous X-ray spectrum.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is pair production? What is its threshold energy?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are two photons, and not one, made in the annihilation of an electron and a positron at rest?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that a photon cannot make an electron–positron pair in empty space.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A photon of 2.50 MeV makes a pair close to a nucleus. The positron has a kinetic energy of 0.80 MeV. Find that of the electron.",
+   "topic": 12,
+   "hint": "0.68 MeV."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain pair production and annihilation. Discuss the conservation of energy, momentum and charge in both, and mention one use.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "List the basic properties of a photon.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a delayed-choice experiment?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the double-slit experiment with single photons. What does it tell us about the nature of light?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the wave picture and the photon picture are connected by probability.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "“Is light a wave or a stream of particles?” Discuss this question with the help of experiments.",
+   "topic": 13
+  }
+ ],
  "PHY6EJ301-2": [
   {
    "unit": "Unit 10",
