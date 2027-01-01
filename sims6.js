@@ -74,29 +74,29 @@
 
   /* Unit 4: energy and the effective potential */
   window.mountEffPot = function (el, preset = {}) {
-    const ui = shell(el, 'Try it: the effective potential', 'U_eff(r) = L²/(2μr²) − k/r. The particle can only be where E ≥ U_eff. Lower E to the minimum for a circle; raise it above zero and the orbit is unbound.',
-      [{ key: 'L', label: 'Angular momentum L', min: 0.6, max: 1.6, step: 0.05, value: preset.L ?? 1 }, { key: 'E', label: 'Energy E', min: -0.6, max: 0.3, step: 0.01, value: preset.E ?? -0.3 }]);
+    const ui = shell(el, 'Try it: the effective potential', 'V_eff(r) = l²/2mr² − GMm/r, in units with m = 1 and GM = 1. The particle can only be where E ≥ V_eff. Lower E to the minimum for a circle; raise it above zero and the orbit is unbound.',
+      [{ key: 'L', label: 'Angular momentum l', min: 0.6, max: 1.6, step: 0.05, value: preset.L ?? 1 }, { key: 'E', label: 'Energy E', min: -0.6, max: 0.3, step: 0.01, value: preset.E ?? -0.3 }]);
     const draw = () => {
       const { L, E } = ui.p, U = r => L * L / (2 * r * r) - 1 / r, r0 = L * L, Umin = -1 / (2 * L * L);
       const Ee = Math.max(E, Umin + 1e-4);
       // turning points: E r² + r − L²/2 = 0
       const disc = 1 + 2 * Ee * L * L, rmin = Ee !== 0 ? (-1 + Math.sqrt(disc)) / (2 * Ee) : L * L / 2, rmax = Ee < 0 ? (-1 - Math.sqrt(disc)) / (2 * Ee) : Infinity;
       const pts = []; for (let r = 0.2; r <= 6; r += 0.02) pts.push([r, U(r)]);
-      let g = plot({ x: 20, y: 16, w: 330, h: H - 32 }, [{ pts, color: C.violet }, { hline: Ee, color: C.gold }, { vline: rmin, color: C.good }, ...(isFinite(rmax) ? [{ vline: rmax, color: C.good }] : []), { dot: [r0, Umin], color: C.sky }], [0, 6], [-0.9, 0.5], { x: 'r', y: 'U_eff(r)' });
+      let g = plot({ x: 20, y: 16, w: 330, h: H - 32 }, [{ pts, color: C.violet }, { hline: Ee, color: C.gold }, { vline: rmin, color: C.good }, ...(isFinite(rmax) ? [{ vline: rmax, color: C.good }] : []), { dot: [r0, Umin], color: C.sky }], [0, 6], [-0.9, 0.5], { x: 'r', y: 'V_eff(r)' });
       // orbit
       const eps = Math.sqrt(Math.max(0, 1 + 2 * Ee * L * L)), p = L * L, cx = 475, cy = H / 2, sc = 22, opts = [];
       for (let th = -Math.PI; th <= Math.PI; th += 0.01) { const den = 1 + eps * Math.cos(th); if (den <= 0.02) continue; const r = p / den; if (r > 8) continue; opts.push([cx + sc * r * Math.cos(th), cy - sc * r * Math.sin(th)]); }
       g += `<rect x="365" y="16" width="${W - 380}" height="${H - 32}" rx="6" fill="rgba(255,255,255,.03)"/>` + poly(opts, C.sky) + `<circle cx="${cx}" cy="${cy}" r="5" fill="${C.gold}"/>`;
       ui.svg.innerHTML = g;
-      readouts(ui.ro, [['Orbit', E <= Umin + 1e-3 ? 'Circle' : E < 0 ? 'Ellipse (bound)' : Math.abs(E) < 1e-3 ? 'Parabola' : 'Hyperbola (unbound)'], ['Eccentricity ε', f2(eps)], ['r_min', f2(rmin)], ['r_max', isFinite(rmax) ? f2(rmax) : '∞']]);
+      readouts(ui.ro, [['Orbit', E <= Umin + 1e-3 ? 'Circle' : E < 0 ? 'Ellipse (bound)' : Math.abs(E) < 1e-3 ? 'Parabola' : 'Hyperbola (unbound)'], ['Eccentricity e', f2(eps)], ['r_min', f2(rmin)], ['r_max', isFinite(rmax) ? f2(rmax) : '∞']]);
     };
     ui.onChange(draw); draw();
   };
 
   /* Units 5 to 6: the orbit equation, conic sections */
   window.mountConic = function (el, preset = {}) {
-    const ui = shell(el, 'Try it: solving for the orbit', 'The orbit equation gives r(θ) = p / (1 + ε cos θ), with the force centre at a focus. One number, the eccentricity ε, picks the shape.',
-      [{ key: 'e', label: 'Eccentricity ε', min: 0, max: 1.8, step: 0.05, value: preset.e ?? 0.5 }, { key: 'p', label: 'Semi-latus rectum p', min: 0.5, max: 1.5, step: 0.05, value: 1 }]);
+    const ui = shell(el, 'Try it: solving for the orbit', 'The orbit equation gives r(θ) = p / (1 + e cos θ), with the force centre at a focus. One number, the eccentricity e, picks the shape.',
+      [{ key: 'e', label: 'Eccentricity e', min: 0, max: 1.8, step: 0.05, value: preset.e ?? 0.5 }, { key: 'p', label: 'Semi-latus rectum p', min: 0.5, max: 1.5, step: 0.05, value: 1 }]);
     const draw = () => {
       const { e, p } = ui.p, pts = [];
       for (let th = -Math.PI; th <= Math.PI + 1e-9; th += 0.005) { const den = 1 + e * Math.cos(th); if (den <= 0.01) { pts.push([NaN, NaN]); continue; } const r = p / den; pts.push([X(r * Math.cos(th) - 0.6), Y(r * Math.sin(th))]); }
@@ -106,7 +106,7 @@
       g += text(X(-0.6), Y(0) + 22, 'focus', '#9aa4c7', 11);
       ui.svg.innerHTML = g;
       const a = e < 1 ? p / (1 - e * e) : Infinity;
-      readouts(ui.ro, [['Shape', e < 0.02 ? 'Circle' : e < 1 ? 'Ellipse' : Math.abs(e - 1) < 0.03 ? 'Parabola' : 'Hyperbola'], ['Energy', e < 1 ? 'Negative (bound)' : Math.abs(e - 1) < 0.03 ? 'Zero' : 'Positive'], ['Semi-major axis a = p/(1−ε²)', isFinite(a) ? f2(a) : '—'], ['Closest approach p/(1+ε)', f2(p / (1 + e))]]);
+      readouts(ui.ro, [['Shape', e < 0.02 ? 'Circle' : e < 1 ? 'Ellipse' : Math.abs(e - 1) < 0.03 ? 'Parabola' : 'Hyperbola'], ['Energy', e < 1 ? 'Negative (bound)' : Math.abs(e - 1) < 0.03 ? 'Zero' : 'Positive'], ['Semi-major axis a = p/(1−e²)', isFinite(a) ? f2(a) : '—'], ['Closest approach p/(1+e)', f2(p / (1 + e))]]);
     };
     ui.onChange(draw); draw();
   };
@@ -219,13 +219,13 @@
 
   /* Unit 24: centrifugal force and the plumb bob */
   window.mountPlumb = function (el, preset = {}) {
-    const ui = shell(el, 'Try it: the plumb bob on a spinning Earth', 'Earth’s rotation adds a centrifugal term −ω × (ω × r), so a plumb line does not point exactly at the centre. The real tilt is tiny (at most about 0.1°); use the slider to exaggerate the spin.',
-      [{ key: 'lat', label: 'Latitude λ (°)', min: 0, max: 90, step: 1, value: preset.lat ?? 45 }, { key: 'x', label: 'Exaggerate the spin (×)', min: 1, max: 17, step: 1, value: 12 }]);
+    const ui = shell(el, 'Try it: the plumb bob on a spinning Earth', 'Earth’s rotation adds a centrifugal term −Ω × (Ω × r), so a plumb line does not point exactly at the centre. The real tilt is tiny (at most about 0.1°); use the slider to exaggerate the spin.',
+      [{ key: 'lat', label: 'Latitude (°)', min: 0, max: 90, step: 1, value: preset.lat ?? 45 }, { key: 'x', label: 'Exaggerate the spin (×)', min: 1, max: 17, step: 1, value: 12 }]);
     const draw = () => {
       const lam = rad(ui.p.lat), w2R = 0.00346 * ui.p.x ** 2, cx = 190, cy = H / 2, R = 115;
       const px = cx + R * Math.cos(lam), py = cy - R * Math.sin(lam);
       const gx = -Math.cos(lam), gy = Math.sin(lam), cfx = w2R * Math.cos(lam), ex = gx + cfx, ey = gy, m = Math.hypot(ex, ey);
-      let g = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(56,189,248,.08)" stroke="${C.sky}"/>` + line(cx, cy - R - 25, cx, cy + R + 25, C.dim, 1, 'stroke-dasharray="4 4"') + text(cx, cy - R - 30, 'ω', C.gold) + line(cx - R, cy, cx + R, cy, 'rgba(255,255,255,.08)');
+      let g = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(56,189,248,.08)" stroke="${C.sky}"/>` + line(cx, cy - R - 25, cx, cy + R + 25, C.dim, 1, 'stroke-dasharray="4 4"') + text(cx, cy - R - 30, 'Ω', C.gold) + line(cx - R, cy, cx + R, cy, 'rgba(255,255,255,.08)');
       g += line(px, py, cx, cy, 'rgba(232,236,255,.3)', 1, 'stroke-dasharray="3 3"') + `<circle cx="${px}" cy="${py}" r="5" fill="${C.ink}"/>`;
       g += arrow(px, py, px + gx * 60, py + gy * 60, C.violet, 1, 2.5) + arrow(px, py, px + cfx * 60, py, C.good, 1, 2.5) + arrow(px, py, px + ex / m * 60, py + ey / m * 60, C.gold, 1, 3);
       const zx = 470, zy = 60, L = 170, dev = Math.atan2(cfx * Math.sin(lam), 1 - cfx * Math.cos(lam));
@@ -233,7 +233,7 @@
       g += line(zx, zy, zx + L * Math.sin(dev), zy + L * Math.cos(dev), C.gold, 2) + `<circle cx="${zx + L * Math.sin(dev)}" cy="${zy + L * Math.cos(dev)}" r="9" fill="${C.gold}"/>` + text(zx, zy + L + 22, 'violet: towards centre', '#9aa4c7', 11);
       ui.svg.innerHTML = g;
       const real = Math.atan2(0.00346 * Math.sin(lam) * Math.cos(lam), 1 - 0.00346 * Math.cos(lam) ** 2) * 180 / Math.PI;
-      readouts(ui.ro, [['Real tilt at this latitude', `${f2(real, 3)}°`], ['Largest at', 'λ = 45°'], ['ω²R / g', '0.0034'], ['Arrows', 'violet g, green centrifugal, yellow g_eff']]);
+      readouts(ui.ro, [['Real tilt at this latitude', `${f2(real, 3)}°`], ['Largest at', 'latitude 45°'], ['Ω²R / g', '0.0034'], ['Arrows', 'violet g, green centrifugal, yellow g_eff']]);
     };
     ui.onChange(draw); draw();
   };

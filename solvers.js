@@ -6,9 +6,9 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Plain-text formulas: a_b, a_{bc}, x^{…} and x^(…) become real subscripts and superscripts. Input must already be escaped.
   // ẋ, θ̈ and the like: the site font has no such letters, so the dots are drawn by CSS
-  const dots = h => h.replace(/ẋ/g, 'x\u0307').replace(/ẍ/g, 'x\u0308').replace(/ẏ/g, 'y\u0307').replace(/([a-zθξ])([\u0307\u0308])/g, (m, a, d) => `<span class="${d === '\u0307' ? 'dt1' : 'dt2'}${a === 'θ' || a === 'ξ' ? '' : ' dtl'}" aria-label="${a} ${d === '\u0307' ? 'dot' : 'double dot'}">${a}</span>`);
+  const dots = h => h.replace(/ẋ/g, 'x\u0307').replace(/ẍ/g, 'x\u0308').replace(/ẏ/g, 'y\u0307').replace(/ṙ/g, 'r\u0307').replace(/ÿ/g, 'y\u0308').replace(/([a-zθξζφ])([\u0307\u0308])/g, (m, a, d) => `<span class="${d === '\u0307' ? 'dt1' : 'dt2'}${'θξζφ'.includes(a) ? '' : ' dtl'}" aria-label="${a} ${d === '\u0307' ? 'dot' : 'double dot'}">${a}</span>`);
   const subsup = h => dots(h.replace(/<[^>]*>|[^<]+/g, t => t[0] === '<' ? t : t
-    .replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/\^\(([^()]+)\)/g, '<sup>$1</sup>').replace(/\^([½∞]|\p{L}(?![\p{L}\d]))/gu, '<sup>$1</sup>')
+    .replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/\^\(((?:[^()]|\([^()]*\))+)\)/g, '<sup>$1</sup>').replace(/\^([½∞]|\p{L}(?![\p{L}\d]))/gu, '<sup>$1</sup>')
     .replace(/([\p{L}*²∮∫Σ)⊥∥])_(?:\{([^{}]+)\}|(eff_min|eff|Th(?![a-z])|[0-3]D(?![a-z])|[A-Z]?[a-z]{2,}(?![A-Za-z_])|[A-Za-z0-9α-ω]))/gu, (m, a, b, c) => `${a}<sub>${(b || c).replace('_', ' ')}</sub>`)));
   const rich = s => esc(s).split(/(```[\s\S]*?```|`[^`\n]+`)/).map((p, i) => !(i % 2) ? subsup(p) : p.startsWith('```') ? `<code class="cblk">${p.slice(3, -3).replace(/^\n|\n$/g, '')}</code>` : `<code>${p.slice(1, -1)}</code>`).join('');   // `code` and ```blocks``` as in app.js
   function n(v, sig = 4) {   // pretty number: 3.14, 2.50 × 10⁻⁶
@@ -1108,7 +1108,7 @@
     const sv = S[id]; if (!sv) { el.textContent = 'Unknown solver'; return; }
     const ins = sv.inputs.map(([k, label, val, type, opts]) => ({ k, label, val, type: type || 'num', opts }));
     el.innerHTML = scrH(`<div class="solver-head"><span class="unit">Problem solver · ${esc(sv.unit)}</span><h3>${rich(sv.title)}</h3><p class="meta">${rich(sv.intro)}</p></div>
-      <form class="solver-in">${ins.map(i => `<label data-f="${i.k}" class="${i.type === 'text' || i.type === 'select' ? 'wide' : ''}">${rich(i.label)}${i.type === 'select'
+      <form class="solver-in">${ins.map(i => `<label data-f="${i.k}" class="${i.type === 'text' || i.type === 'select' ? 'wide' : ''}"><span>${rich(i.label)}</span>${i.type === 'select'
         ? `<select name="${i.k}">${i.opts.map(([v, l]) => `<option value="${v}" ${v === i.val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`
         : `<input name="${i.k}" value="${esc(i.val)}" ${i.type === 'num' ? 'inputmode="decimal"' : 'spellcheck="false" autocomplete="off"'}>`}</label>`).join('')}
         <button class="btn">Solve</button></form>

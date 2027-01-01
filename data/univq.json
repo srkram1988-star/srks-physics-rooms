@@ -2087,49 +2087,56 @@
    "exam": "Calicut April 2026",
    "marks": 3,
    "section": "Section A",
-   "question": "State and explain Kirchhoff’s laws."
+   "question": "State and explain Kirchhoff’s laws.",
+   "topic": 1
   },
   {
    "unit": "Unit 21",
    "exam": "Calicut April 2026",
    "marks": 3,
    "section": "Section A",
-   "question": "Find the expression for the torque acting on a current loop when it is placed in a magnetic field."
+   "question": "Find the expression for the torque acting on a current loop when it is placed in a magnetic field.",
+   "topic": 11
   },
   {
    "unit": "Unit 14",
    "exam": "Calicut April 2026",
    "marks": 6,
    "section": "Section B",
-   "question": "Draw a neat diagram of Wheatstone’s bridge. Apply Kirchhoff’s law to deduce Wheatstone’s condition for balancing the bridge."
+   "question": "Draw a neat diagram of Wheatstone’s bridge. Apply Kirchhoff’s law to deduce Wheatstone’s condition for balancing the bridge.",
+   "topic": 2
   },
   {
    "unit": "Unit 19",
    "exam": "Calicut April 2026",
    "marks": 6,
    "section": "Section B",
-   "question": "State and prove the maximum power transfer theorem."
+   "question": "State and prove the maximum power transfer theorem.",
+   "topic": 9
   },
   {
    "unit": "Unit 22",
    "exam": "Calicut April 2026",
    "marks": 10,
    "section": "Section C",
-   "question": "Discuss in detail the theory of a moving-coil ballistic galvanometer. Define current sensitivity and voltage sensitivity."
+   "question": "Discuss in detail the theory of a moving-coil ballistic galvanometer. Define current sensitivity and voltage sensitivity.",
+   "topic": 12
   },
   {
    "unit": "Unit 14",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State Kirchhoff's current law. On what conservation principle is it based?"
+   "question": "State Kirchhoff's current law. On what conservation principle is it based?",
+   "topic": 1
   },
   {
    "unit": "Unit 14",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State Kirchhoff's voltage law. On what conservation principle is it based?"
+   "question": "State Kirchhoff's voltage law. On what conservation principle is it based?",
+   "topic": 1
   },
   {
    "unit": "Unit 14",
@@ -2137,28 +2144,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "In a Wheatstone bridge P = 10 Ω, Q = 20 Ω and R = 15 Ω. Find the value of S for balance, and explain why the galvanometer current is zero at balance.",
-   "hint": "S = QR/P = 30 Ω."
+   "hint": "S = QR/P = 30 Ω.",
+   "topic": 2
   },
   {
    "unit": "Unit 14",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "State Kirchhoff's laws. Apply them to the Wheatstone bridge to derive the balance condition P/Q = R/S, and discuss the sensitivity of the bridge."
+   "question": "State Kirchhoff's laws. Apply them to the Wheatstone bridge to derive the balance condition P/Q = R/S, and discuss the sensitivity of the bridge.",
+   "topic": 2
   },
   {
    "unit": "Unit 15",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is the principle of the Carey Foster bridge?"
+   "question": "What is the principle of the Carey Foster bridge?",
+   "topic": 3
   },
   {
    "unit": "Unit 15",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Why is the Carey Foster bridge suitable for measuring small differences in resistance?"
+   "question": "Why is the Carey Foster bridge suitable for measuring small differences in resistance?",
+   "topic": 3
   },
   {
    "unit": "Unit 15",
@@ -2166,28 +2177,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "In a Carey Foster bridge, the balance points are at 42.5 cm and 61.3 cm when a 2 Ω resistance and an unknown X are interchanged. The bridge wire has resistance 0.02 Ω/cm. Find X.",
-   "hint": "X − 2 = ρ(l₂ − l₁) = 0.02 × 18.8 = 0.376 Ω; X = 2.376 Ω (taking X as the larger)."
+   "hint": "X − 2 = ρ(l₂ − l₁) = 0.02 × 18.8 = 0.376 Ω; X = 2.376 Ω (taking X as the larger).",
+   "topic": 3
   },
   {
    "unit": "Unit 15",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Describe the Carey Foster bridge. Derive the formula for the difference between two nearly equal resistances, and explain how it is used to find the resistance per unit length of the bridge wire and an unknown low resistance."
+   "question": "Describe the Carey Foster bridge. Derive the formula for the difference between two nearly equal resistances, and explain how it is used to find the resistance per unit length of the bridge wire and an unknown low resistance.",
+   "topic": 3
   },
   {
    "unit": "Unit 16",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is the principle of a potentiometer?"
+   "question": "What is the principle of a potentiometer?",
+   "topic": 4
   },
   {
    "unit": "Unit 16",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Why is a potentiometer preferred to a voltmeter for measuring emf?"
+   "question": "Why is a potentiometer preferred to a voltmeter for measuring emf?",
+   "topic": 4
   },
   {
    "unit": "Unit 16",
@@ -2195,28 +2210,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A potentiometer wire 10 m long has a potential drop of 2 V across it. A cell balances at 6.4 m. Find its emf. When shunted by a 10 Ω resistance the balance shifts to 5.6 m; find the internal resistance.",
-   "hint": "ε = 1.28 V; r = R(l₁ − l₂)/l₂ = 1.43 Ω."
+   "hint": "ε = 1.28 V; r = R(l₁ − l₂)/l₂ = 1.43 Ω.",
+   "topic": 5
   },
   {
    "unit": "Unit 16",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Explain the principle and working of a potentiometer. Describe how it is used to compare the emfs of two cells and to find the internal resistance of a cell, and discuss the factors that affect its sensitivity."
+   "question": "Explain the principle and working of a potentiometer. Describe how it is used to compare the emfs of two cells and to find the internal resistance of a cell, and discuss the factors that affect its sensitivity.",
+   "topic": 4
   },
   {
    "unit": "Unit 17",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State the superposition theorem."
+   "question": "State the superposition theorem.",
+   "topic": 6
   },
   {
    "unit": "Unit 17",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "For what type of networks is the superposition theorem valid?"
+   "question": "For what type of networks is the superposition theorem valid?",
+   "topic": 6
   },
   {
    "unit": "Unit 17",
@@ -2224,28 +2243,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A 12 V source with 2 Ω internal resistance and a 6 V source with 3 Ω internal resistance are connected in parallel across a 6 Ω load. Use superposition to find the current in the load.",
-   "hint": "I = 12/(2 + 3‖6)·(3/(3 + 6)) + 6/(3 + 2‖6)·(2/(2 + 6)) = 1.0 + 0.33 = 1.33 A."
+   "hint": "I = 12/(2 + 3‖6)·(3/(3 + 6)) + 6/(3 + 2‖6)·(2/(2 + 6)) = 1.0 + 0.33 = 1.33 A.",
+   "topic": 6
   },
   {
    "unit": "Unit 17",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "State and explain the superposition theorem. Describe the steps for applying it to a network with several sources, and illustrate with a two-source circuit."
+   "question": "State and explain the superposition theorem. Describe the steps for applying it to a network with several sources, and illustrate with a two-source circuit.",
+   "topic": 6
   },
   {
    "unit": "Unit 18",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State Thevenin's theorem."
+   "question": "State Thevenin's theorem.",
+   "topic": 7
   },
   {
    "unit": "Unit 18",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State Norton's theorem. How are Thevenin and Norton equivalents related?"
+   "question": "State Norton's theorem. How are Thevenin and Norton equivalents related?",
+   "topic": 8
   },
   {
    "unit": "Unit 18",
@@ -2253,28 +2276,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A 10 V source with internal resistance 4 Ω feeds a network: a 6 Ω resistor across the source terminals and a 2 Ω resistor in series towards the load. Find the Thevenin equivalent seen by the load and the current in a 5 Ω load.",
-   "hint": "V_Th = 6 V, R_Th = 2 + (4‖6) = 4.4 Ω; I = 6/9.4 = 0.64 A."
+   "hint": "V_Th = 6 V, R_Th = 2 + (4‖6) = 4.4 Ω; I = 6/9.4 = 0.64 A.",
+   "topic": 7
   },
   {
    "unit": "Unit 18",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "State and prove Thevenin's theorem and Norton's theorem. Explain how to find the Thevenin and Norton equivalents of a network, and show how one is converted into the other."
+   "question": "State and prove Thevenin's theorem and Norton's theorem. Explain how to find the Thevenin and Norton equivalents of a network, and show how one is converted into the other.",
+   "topic": 7
   },
   {
    "unit": "Unit 19",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State the maximum power transfer theorem."
+   "question": "State the maximum power transfer theorem.",
+   "topic": 9
   },
   {
    "unit": "Unit 19",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is the efficiency of a circuit when maximum power is transferred to the load?"
+   "question": "What is the efficiency of a circuit when maximum power is transferred to the load?",
+   "topic": 9
   },
   {
    "unit": "Unit 19",
@@ -2282,28 +2309,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A source of emf 12 V and internal resistance 3 Ω is connected to a variable load. Find the load that draws maximum power and the maximum power.",
-   "hint": "R_L = 3 Ω; P_max = ε²/(4r) = 12 W."
+   "hint": "R_L = 3 Ω; P_max = ε²/(4r) = 12 W.",
+   "topic": 9
   },
   {
    "unit": "Unit 19",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "State and prove the maximum power transfer theorem for a DC network. Find the efficiency at maximum power transfer and discuss where the theorem is used in practice."
+   "question": "State and prove the maximum power transfer theorem for a DC network. Find the efficiency at maximum power transfer and discuss where the theorem is used in practice.",
+   "topic": 9
   },
   {
    "unit": "Unit 20",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is Maxwell's loop current (mesh) method?"
+   "question": "What is Maxwell's loop current (mesh) method?",
+   "topic": 10
   },
   {
    "unit": "Unit 20",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "How is the current in a branch shared by two loops found in the loop current method?"
+   "question": "How is the current in a branch shared by two loops found in the loop current method?",
+   "topic": 10
   },
   {
    "unit": "Unit 20",
@@ -2311,28 +2342,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "Two loops share a 4 Ω resistor. Loop 1 has a 10 V source and 2 Ω; loop 2 has a 5 V source (opposing) and 3 Ω. Using loop currents, find the current in the shared resistor.",
-   "hint": "6I₁ − 4I₂ = 10 and −4I₁ + 7I₂ = −5 give I₁ = 1.92 A, I₂ = 0.38 A; shared current 1.54 A."
+   "hint": "6I₁ − 4I₂ = 10 and −4I₁ + 7I₂ = −5 give I₁ = 1.92 A, I₂ = 0.38 A; shared current 1.54 A.",
+   "topic": 10
   },
   {
    "unit": "Unit 20",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Explain Maxwell's loop current method. Show how it reduces the number of unknowns compared with Kirchhoff's laws, and apply it to the Wheatstone bridge network."
+   "question": "Explain Maxwell's loop current method. Show how it reduces the number of unknowns compared with Kirchhoff's laws, and apply it to the Wheatstone bridge network.",
+   "topic": 10
   },
   {
    "unit": "Unit 21",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Write the torque on a current loop in a uniform magnetic field."
+   "question": "Write the torque on a current loop in a uniform magnetic field.",
+   "topic": 11
   },
   {
    "unit": "Unit 21",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Define the magnetic dipole moment of a current loop."
+   "question": "Define the magnetic dipole moment of a current loop.",
+   "topic": 11
   },
   {
    "unit": "Unit 21",
@@ -2340,28 +2375,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A rectangular coil of 100 turns, 5 cm × 4 cm, carries 2 A in a field of 0.3 T. Find the maximum torque and the torque when the plane of the coil makes 60° with the field.",
-   "hint": "m = NIA = 0.4 A m²; τ_max = 0.12 N m; at 60° between plane and B, τ = mB cos 60° = 0.06 N m."
+   "hint": "m = NIA = 0.4 A m²; τ_max = 0.12 N m; at 60° between plane and B, τ = mB cos 60° = 0.06 N m.",
+   "topic": 11
   },
   {
    "unit": "Unit 21",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Derive the expression for the torque on a rectangular current loop in a uniform magnetic field. Show that τ = m × B, define the magnetic moment, and explain the principle of the moving-coil galvanometer."
+   "question": "Derive the expression for the torque on a rectangular current loop in a uniform magnetic field. Show that τ = m × B, define the magnetic moment, and explain the principle of the moving-coil galvanometer.",
+   "topic": 11
   },
   {
    "unit": "Unit 22",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is a ballistic galvanometer? How does it differ from an ordinary galvanometer?"
+   "question": "What is a ballistic galvanometer? How does it differ from an ordinary galvanometer?",
+   "topic": 12
   },
   {
    "unit": "Unit 22",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Define current sensitivity and voltage sensitivity of a galvanometer."
+   "question": "Define current sensitivity and voltage sensitivity of a galvanometer.",
+   "topic": 12
   },
   {
    "unit": "Unit 22",
@@ -2369,14 +2408,392 @@
    "marks": 6,
    "section": "Section B",
    "question": "A moving-coil galvanometer has 50 turns of area 2 cm², a field of 0.2 T and a torsion constant 10⁻⁷ N m/rad. Find its current sensitivity. If its resistance is 50 Ω, find its voltage sensitivity.",
-   "hint": "θ/I = NBA/k = 2 × 10⁴ rad/A (20 rad/mA); voltage sensitivity 400 rad/V."
+   "hint": "θ/I = NBA/k = 2 × 10⁴ rad/A (20 rad/mA); voltage sensitivity 400 rad/V.",
+   "topic": 12
   },
   {
    "unit": "Unit 22",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Describe the construction and theory of a moving-coil ballistic galvanometer. Show that the charge passing is proportional to the first throw, explain the damping correction, and define its charge sensitivity."
+   "question": "Describe the construction and theory of a moving-coil ballistic galvanometer. Show that the charge passing is proportional to the first throw, explain the damping correction, and define its charge sensitivity.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between a junction, a branch and a loop in an electrical network.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain the sign rules used with Kirchhoff’s second law.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two cells, 12 V with 2 Ω and 6 V with 3 Ω internal resistance, are joined in parallel across a 6 Ω resistor. Use Kirchhoff’s laws to find the current in each branch.",
+   "topic": 1,
+   "hint": "8I₁ + 6I₂ = 12 and 6I₁ + 9I₂ = 6 give I₁ = 2 A, I₂ = −0.67 A, I₃ = 1.33 A."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by a null method? Give one advantage.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the balance of a Wheatstone bridge not depend on the emf of the cell?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Discuss the factors on which the sensitivity of a Wheatstone bridge depends.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive an expression for the galvanometer current in an unbalanced Wheatstone bridge, and obtain the condition for balance from it.",
+   "topic": 2,
+   "hint": "I_G = E(QR − PS)/[G(P + Q)(R + S) + PQ(R + S) + RS(P + Q)]."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are end corrections? How does the Carey Foster bridge remove them?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the resistance per unit length of the bridge wire is found with a Carey Foster bridge.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "How is the temperature coefficient of resistance of a coil found with a Carey Foster bridge?",
+   "topic": 3,
+   "hint": "α = (R₂ − R₁)/(R₁t₂ − R₂t₁)."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define potential gradient. What is its unit?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can the sensitivity of a potentiometer be increased?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Describe how the emfs of two cells are compared with a potentiometer.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 10 m potentiometer wire of resistance 10 Ω is joined to a 2 V accumulator through a 10 Ω resistor. Find the potential gradient and the balance length of a 0.75 V source.",
+   "topic": 4,
+   "hint": "k = 1 mV/cm; l = 750 cm."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the balance length shorter when a resistance is joined across the cell?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a potentiometer suitable for comparing low resistances?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the formula r = S(l₁ − l₂)/l₂ for the internal resistance of a cell.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how an ammeter is calibrated with a potentiometer.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe with circuit diagrams how a potentiometer is used (a) to find the internal resistance of a cell, (b) to compare two resistances and (c) to calibrate an ammeter.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can the superposition theorem not be used to find power?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Prove the superposition theorem for a network with two cells and three resistors.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the Thevenin equivalent of a network?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How is the Thevenin resistance of a network found experimentally?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Prove Thevenin’s theorem.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Apply Thevenin’s theorem to find the galvanometer current in an unbalanced Wheatstone bridge.",
+   "topic": 7,
+   "hint": "V_Th = E(QR − PS)/[(P + Q)(R + S)], R_Th = PQ/(P + Q) + RS/(R + S)."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Norton’s theorem.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between a voltage source and a current source.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Deduce Norton’s theorem from Thevenin’s theorem.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two sources, 12 V with 2 Ω and 6 V with 3 Ω, are in parallel. Find the Norton equivalent and the current in a 6 Ω load.",
+   "topic": 8,
+   "hint": "I_N = 8 A, R_N = 1.2 Ω, I_L = 1.33 A."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and prove Norton’s theorem. Explain how a Norton equivalent is changed into a Thevenin equivalent, with an example.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the condition for maximum power transfer not used in the supply of electric power?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A source gives equal powers to loads of 2 Ω and 8 Ω. Find its internal resistance. If its emf is 12 V, find the maximum power.",
+   "topic": 9,
+   "hint": "r = √(2 × 8) = 4 Ω; P_max = 144/16 = 9 W."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the loop current method satisfy Kirchhoff’s first law?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the balance condition of a Wheatstone bridge by the loop current method.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When is the torque on a current loop (a) a maximum and (b) zero?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the net force on a current loop in a uniform magnetic field zero?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the potential energy of a magnetic dipole in a magnetic field is U = −m · B.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why must the period of a ballistic galvanometer be large?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a radial magnetic field used in a moving-coil galvanometer?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the charge passed through a ballistic galvanometer is proportional to its first throw.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between a ballistic galvanometer and a dead-beat galvanometer.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define logarithmic decrement.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are the causes of damping in a ballistic galvanometer?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the damping correction for the first throw of a ballistic galvanometer.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The 1st and 11th throws of a ballistic galvanometer are 250 mm and 152 mm. Find the logarithmic decrement and the corrected first throw.",
+   "topic": 13,
+   "hint": "λ = (1/10) ln(250/152) = 0.0498; 250 × 1.025 = 256 mm."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how the capacitance of a capacitor is found in absolute measure with a ballistic galvanometer. Derive the formula used, with the correction for damping.",
+   "topic": 13
   }
  ],
  "PHY6EJ301-0": [
@@ -7063,6 +7480,2018 @@
    "question": "Explain the plotting of graphs with Matplotlib: simple plot, multiple plots, subplots, pie chart, histogram, polar plot and 3D plot. Give the main function of each with a short example.",
    "topic": 27,
    "hint": "`plot()`, several `plot()` calls with `legend()`, `subplots()`, `pie()`, `hist()`, `polar()`, and axes with `projection=\"3d\"`.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nt = np.linspace(0, 2*np.pi, 200)\nplt.plot(t, np.sin(t), label=\"sin\"); plt.legend(); plt.show()\nfig, ax = plt.subplots(1, 2)\nax[0].plot(t, t**2); ax[1].plot(t, np.exp(-t)); plt.show()\nplt.pie([3, 5, 2], labels=[\"A\", \"B\", \"C\"]); plt.show()\nplt.hist([1, 2, 2, 3, 3, 3], bins=3); plt.show()\nplt.polar(t, 1 + np.cos(t)); plt.show()\nplt.axes(projection=\"3d\").plot(np.cos(t), np.sin(t), t); plt.show()\n```"
+  }
+ ],
+ "PHY4CJ204-0": [
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Kepler's three laws of planetary motion.",
+   "topic": 1,
+   "hint": "Ellipse with the Sun at a focus; equal areas in equal times; τ² ∝ a³."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "The period of a planet is 1.88 years. Find its semimajor axis in AU.",
+   "topic": 1,
+   "hint": "a = τ^(2/3) = 1.52 AU."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are Kepler's laws called empirical laws? What did Newton add to them?",
+   "topic": 1,
+   "hint": "Found from Tycho Brahe's data; Newton derived them from F = ma and F = GMm/r²."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An asteroid has a period of 4 years. Find its semimajor axis. What would the period be at a = 9 AU?",
+   "topic": 1,
+   "hint": "2.52 AU; 27 years."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two satellites of a planet have periods of 1 day and 8 days. The inner one is at 20 000 km. Find the distance of the outer one and the ratio of their speeds on circular orbits.",
+   "topic": 1,
+   "hint": "80 000 km; v₁/v₂ = 2."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Kepler's laws and explain the physical significance of each. Which of them hold for any central force, and which only for the inverse-square force?",
+   "topic": 1,
+   "hint": "Second law: torque zero. First and third: 1/r²."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define a central force. Show that the motion under a central force is confined to a plane.",
+   "topic": 2,
+   "hint": "F = f(r)r̂; l = r × p is constant, and r · l = 0."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give two examples of central forces and write them in the form f(r) r̂.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define the reduced mass of a two-body system. What is it when one mass is very large?",
+   "topic": 2,
+   "hint": "μ = m₁m₂/(m₁ + m₂); it becomes the small mass."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show in two different ways that a particle under a central force stays in one plane.",
+   "topic": 2,
+   "hint": "(1) a is along r, so there is no component out of the plane of r and v. (2) l is constant and perpendicular to r."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "At one moment a particle under a central force about the origin is at (1, 2, 0) m with the velocity (0, 1, 1) m/s. Find the plane of its motion.",
+   "topic": 2,
+   "hint": "r × v = (2, −1, 1): 2x − y + z = 0."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define a central force. Prove that the angular momentum of a particle under a central force is conserved, that its motion is in a plane, and that its areal velocity is constant.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the torque of a central force about the centre of force is zero.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the angular momentum of a planet in plane polar coordinates and explain the symbols.",
+   "topic": 3,
+   "hint": "l = mr²θ̇."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "A planet of mass m moves in a circle of radius r₀ about a star of mass M. Find its angular momentum.",
+   "topic": 3,
+   "hint": "l = m√(GMr₀)."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A particle moves in a circle under the attractive central force f(r) = −k/r³. Find its angular momentum and show that it is conserved.",
+   "topic": 3,
+   "hint": "l = √(mk), a constant."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use the Lagrangian of a particle under a central force to show that its angular momentum is constant.",
+   "topic": 3,
+   "hint": "θ is ignorable: ∂L/∂θ = 0."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Show that the angular momentum is conserved in size and direction for any central force, (a) from Newton's law and (b) from the Lagrangian. Explain the two consequences for the motion of a planet.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Starting from the gravitational force, obtain the expression for the gravitational potential energy.",
+   "topic": 4,
+   "hint": "V = −∫ from ∞ to r of (−GMm/r′²)dr′ = −GMm/r."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the virial theorem for a particle in the potential energy V = krⁿ⁺¹.",
+   "topic": 4,
+   "hint": "⟨T⟩ = ½(n + 1)⟨V⟩."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the potential energy for the force F = −(k/r³) r̂.",
+   "topic": 4,
+   "hint": "−k/2r², zero at infinity."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Prove the virial theorem for a periodic orbit in a central potential and apply it to a planet.",
+   "topic": 4,
+   "hint": "Average d(p · r)/dt over a period; ⟨T⟩ = −½⟨V⟩."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The potential energy of two molecules is V = a/r¹² − b/r⁶. Find the force, the distance where it is zero, and sketch V.",
+   "topic": 4,
+   "hint": "F = 12a/r¹³ − 6b/r⁷; r = (2a/b)^(1/6)."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 1000 kg satellite is in a circular orbit of radius 7000 km. Find V, T and E. (GM = 3.99 × 10¹⁴ m³/s²)",
+   "topic": 4,
+   "hint": "−5.70, +2.85 and −2.85 × 10¹⁰ J."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Show that a central force is conservative. Obtain the potential energy for gravitation and for a spring, prove the virial theorem, and use it to explain why a satellite goes faster when the air takes energy from it.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the radial and the transverse component of the acceleration in plane polar coordinates.",
+   "topic": 5,
+   "hint": "r̈ − rθ̇²; rθ̈ + 2ṙθ̇."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that rθ̈ + 2ṙθ̇ = 0 is the conservation of angular momentum.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are the r and θ equations of a planet called coupled? How are they decoupled?",
+   "topic": 5,
+   "hint": "θ̇ = l/mr²."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the expression for the acceleration of a particle in plane polar coordinates.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the radial equation of motion of a planet is r̈ − l²/m²r³ = −GM/r². Find the radius of the circular orbit.",
+   "topic": 5,
+   "hint": "r = l²/GMm²."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Starting from Newton's second law and the law of gravitation, obtain the equations of motion of a planet in plane polar coordinates. Show that the angular momentum is conserved, and obtain the decoupled radial equation. Discuss its two terms.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the Lagrangian of a planet moving around a fixed Sun.",
+   "topic": 6,
+   "hint": "L = ½mṙ² + ½mr²θ̇² + GMm/r."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an ignorable coordinate? Which one is ignorable for a planet, and what is conserved?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the kinetic energy in plane polar coordinates is ½m(ṙ² + r²θ̇²).",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Using the Lagrangian method, obtain the equation of motion of a planet.",
+   "topic": 6,
+   "hint": "Eqs. 10.6 to 10.8."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A particle is attached to a fixed point by a spring of constant k and moves in a plane. Write its Lagrangian, find the equations of motion and show that l is conserved.",
+   "topic": 6,
+   "hint": "mr̈ − mrθ̇² + kr = 0; d(mr²θ̇)/dt = 0."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A mass m on a smooth table is tied by a string through a hole to an equal hanging mass. Write the Lagrangian and the equations of motion. What speed keeps the hanging mass at rest when r = a?",
+   "topic": 6,
+   "hint": "2mr̈ − mrθ̇² + mg = 0; v = √(ga)."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the equations of motion of a planet (a) from Newton's law and (b) from the Lagrangian. Compare the two methods and show that they give the same radial equation.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the effective potential energy of a particle under gravitation? Explain its two terms and sketch it.",
+   "topic": 7,
+   "hint": "V_eff = l²/2mr² − GMm/r."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the distance at which the effective potential energy of a planet has its minimum.",
+   "topic": 7,
+   "hint": "r = l²/GMm²."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the effective potential energy of an electron that moves around a proton.",
+   "topic": 7,
+   "hint": "l²/2mr² − e²/4πε₀r."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Starting from the total energy of a planet, obtain the effective potential energy. Find the position and the value of its minimum.",
+   "topic": 7,
+   "hint": "r = l²/GMm², V_min = −m(GMm)²/2l²."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "For m = 1 kg, l = 2 kg m²/s and GMm = 4 N m² find the minimum of V_eff and sketch the curve.",
+   "topic": 7,
+   "hint": "r = 1 m, −2 J."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the idea of the effective potential energy. Show that it turns the motion of a planet into a one-dimensional problem. Sketch the curve and discuss the possible motions for different energies.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a turning point? What is the velocity of the planet there?",
+   "topic": 8,
+   "hint": "ṙ = 0, but rθ̇ is not zero."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What kind of orbit has (a) E > 0, (b) E = 0, (c) E < 0?",
+   "topic": 8,
+   "hint": "Hyperbola, parabola, ellipse."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the escape speed from a circular orbit is √2 times the orbital speed.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the nearest distance of a parabolic orbit in terms of l. Compare it with the circle of the same l.",
+   "topic": 8,
+   "hint": "r₀ = l²/2GMm²; half the radius."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An asteroid moves in a circle at 5 AU. Find its speed. What speed must it get to leave the solar system?",
+   "topic": 8,
+   "hint": "1.33 × 10⁴ m/s; 1.88 × 10⁴ m/s."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the sum of the two turning distances of a planet is −GMm/E, and so E = −GMm/2a.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "With the help of an energy diagram discuss the four types of orbits of a body in the gravitational field of the Sun. Find the turning points for E < 0.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the energy equation of a planet and solve it for dr/dt.",
+   "topic": 9,
+   "hint": "Eq. 10.13."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How many constants of integration has the solution of the equations of motion of a planet? Name them.",
+   "topic": 9,
+   "hint": "E, l, r₀, θ₀."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write Kepler's equation and explain the symbols.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show how the radial equation of motion of a planet is solved by integration. Why is it difficult to find r as a function of t this way?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "If the Earth were stopped in its orbit, how long would it take to fall into the Sun?",
+   "topic": 9,
+   "hint": "t = τ/4√2 = 64.6 days."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Starting from the conservation of energy and angular momentum, obtain t as a function of r for a planet. Explain the meaning of the constants, and discuss the radial fall as a special case.",
+   "topic": 9,
+   "hint": "t = (π/2)√(R³/2GM) for the fall."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that dr/dt = −(l/m) du/dθ, with u = 1/r.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the equation of the orbit of a planet in terms of u = 1/r and its general solution.",
+   "topic": 10,
+   "hint": "Eq. 10.16; u = GMm²/l² + A cos(θ − θ₀)."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the orbit of a planet close after one turn?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "With the substitution u = 1/r show that d²u/dθ² + u = GMm²/l².",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that an elliptical orbit with the centre of force at the focus needs an inverse-square force.",
+   "topic": 10,
+   "hint": "u″ + u = 1/p."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A particle moves on the spiral r = Ae^(bθ) under a central force. Find the force.",
+   "topic": 10,
+   "hint": "f = −l²(1 + b²)/mr³."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A particle moves on a circle that passes through the centre of force. Show that the force varies as 1/r⁵.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the equation of the orbit of a planet under the gravitational force and show that it is a conic section.",
+   "topic": 10,
+   "hint": "Eqs. 10.14 to 10.17."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What do the constants A and θ₀ in the equation of the orbit mean?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define perihelion and aphelion.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the precession of the perihelion?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that A = (m/l²)[(GMm)² + 2l²E/m]^(1/2).",
+   "topic": 11,
+   "hint": "Use E = V_eff at the turning points."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "For GMm = 4 N m², m = 1 kg, l = 2 kg m²/s and E = −1.5 J find A, the eccentricity and the turning points.",
+   "topic": 11,
+   "hint": "0.5 m⁻¹; 0.5; 2/3 m and 2 m."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the vector p × l − GMm² r̂ is a constant of the motion.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Find the constants of integration in the equation of the orbit of a planet in terms of its energy and angular momentum. Show how they decide the shape and the direction of the orbit.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define an ellipse. What are its foci, semimajor axis and eccentricity?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the sum of the distances from the two foci to any point of an ellipse is 2a.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that b = a√(1 − e²).",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the polar equation of an ellipse with the origin at one focus.",
+   "topic": 12,
+   "hint": "Law of cosines with r′ = 2a − r."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Halley's comet has the perihelion distance 88 × 10⁶ km and the eccentricity 0.961. The mass of the Sun is 1.989 × 10³⁰ kg. Find (a) its aphelion distance and (b) its speed at perihelion.",
+   "topic": 12,
+   "hint": "(a) 4.42 × 10⁹ km. (b) v² = GM(1 + e)/r_p gives 5.44 × 10⁴ m/s."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A satellite is 2500 km high at perigee and 4500 km at apogee (R = 6500 km). Find a, e and b.",
+   "topic": 12,
+   "hint": "10 000 km; 0.1; 9950 km."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Define an ellipse and obtain its equation in plane polar coordinates. Find the semiminor axis and the area in terms of a and e, and show that the shape is nearly a circle for the planets.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Name the conic sections with their eccentricities and the sign of the energy.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "The eccentricity of a planet's orbit is 0.2. What kind of orbit is it? Is its total energy positive or negative?",
+   "topic": 13,
+   "hint": "Ellipse; negative."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that E = −GMm/2a for an elliptical orbit.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the eccentricity of an orbit is e = √(1 + 2El²/m(GMm)²). Discuss the cases E < 0, E = 0 and E > 0.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the speed on an elliptical orbit is given by v² = GM(2/r − 1/a).",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A comet comes from infinity with the speed v₀ and the impact parameter b. Find its nearest distance to the Sun.",
+   "topic": 13,
+   "hint": "d = −GM/v₀² + √((GM/v₀²)² + b²)."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Compare the equation of an orbit with the equation of a conic section. Obtain the eccentricity and the semimajor axis in terms of the energy and the angular momentum, and classify the orbits.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State and prove Kepler's second law.",
+   "topic": 14,
+   "hint": "dS/dt = ½|r × v| = l/2m, and l is constant."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the areal velocity? Find it for a planet on a circle of radius r.",
+   "topic": 14,
+   "hint": "½√(GMr)."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the speeds at perihelion and aphelion are in the ratio (1 + e) : (1 − e).",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that Kepler's second law is a consequence of the conservation of angular momentum. Does it hold for a spring force?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "How much longer is the Earth in the half of its orbit far from the Sun than in the near half (cut along the minor axis, e = 0.0167)?",
+   "topic": 14,
+   "hint": "(2e/π)τ = 3.9 days."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Kepler's first law and derive it from Newton's laws.",
+   "topic": 14,
+   "hint": "Radial equation, u = 1/r, u″ + u = GMm²/l², conic section with e < 1 for E < 0."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Kepler's third law and prove it for a circular orbit.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Halley's comet has a = 17.8 AU. Find its period.",
+   "topic": 15,
+   "hint": "75 years."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can the mass of a planet be found from the motion of its moon?",
+   "topic": 15,
+   "hint": "M = 4π²a³/Gτ²."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Prove Kepler's third law for an elliptical orbit.",
+   "topic": 15,
+   "hint": "S = lτ/2m, S = πab, a(1 − e²) = l²/GMm²."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the height of a geostationary satellite. (GM = 3.99 × 10¹⁴ m³/s², R = 6400 km, τ = 86 164 s)",
+   "topic": 15,
+   "hint": "4.22 × 10⁷ m from the centre, about 35 800 km high."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The speed of a planet goes between v₁ and v₂. Show that τ = πa(1 − e²)^(1/2)(v₁ + v₂)/v₁v₂.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Calicut April 2026",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Kepler's laws of planetary motion. Prove the second and the third law.",
+   "topic": 15,
+   "hint": "dS/dt = l/2m; τ² = 4π²a³/GM."
+  }
+ ],
+ "PHY4CJ204-2": [
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between transverse and longitudinal waves. Give an example of each.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define wavelength, wave number and angular frequency, and give the relations between them and the speed.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that a string of length L with fixed ends can carry only the wavelengths 2L/n.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A wave is given by y = 0.02 sin(4x − 200t) in SI units. Find the amplitude, wavelength, frequency, speed and the largest speed of a particle.",
+   "topic": 1,
+   "hint": "2 cm, 1.57 m, 31.8 Hz, 50 m/s, 4 m/s."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the parameters of a wave with a sketch. Discuss the difference between the speed of the wave and the speed of a particle of the medium.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the one-dimensional wave equation and explain the symbols.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "The tension of a string is 100 N and its mass per unit length 0.01 kg/m. Find the speed of a wave.",
+   "topic": 2,
+   "hint": "100 m/s."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Which assumptions are made in the derivation of the wave equation of a string?",
+   "topic": 2,
+   "hint": "Uniform tension, small slopes, gravity left out."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the speed of a transverse wave in a stretched string is √(F/ρ).",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A rope of length L hangs from a ceiling. Show that a pulse needs the time 2√(L/g) from the lower end to the top.",
+   "topic": 2,
+   "hint": "v = √(gy)."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Consider a small element of a stretched string and derive the wave equation. Explain the physical meaning of its two sides.",
+   "topic": 2,
+   "hint": "Eq. 13.1."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the method of separation of variables?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the separation constant of the wave equation taken to be negative?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that A sin kx + B cos kx can be written as C cos(kx + α).",
+   "topic": 3,
+   "hint": "C = √(A² + B²), α = arctan(−A/B)."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Solve the one-dimensional wave equation by the method of separation of variables.",
+   "topic": 3,
+   "hint": "Eq. 13.2."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "State the principle of superposition. Show that the sum of two solutions of the wave equation is a solution.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the general solution of the wave equation of a string by separation of variables and explain how the constants are determined.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Fourier's theorem. Write the conditions for the expansion of a function in a Fourier series.",
+   "topic": 4,
+   "hint": "Single-valued, finite, a finite number of jumps and of maxima and minima in a period."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define a Fourier series. What is the meaning of the term a₀/2?",
+   "topic": 4,
+   "hint": "The average."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the orthogonality relations of sines and cosines on −π < x < π.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the expressions for the Fourier coefficients a₀, a_n and b_n.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the Fourier series of the square wave f = −π/2 for −π < x < 0 and f = π/2 for 0 < x < π.",
+   "topic": 4,
+   "hint": "2 sin x + (2/3) sin 3x + (2/5) sin 5x + …"
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Expand f(x) = x for −π < x < π in a Fourier series.",
+   "topic": 4,
+   "hint": "2(sin x − ½ sin 2x + ⅓ sin 3x − …)."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Fourier's theorem, obtain the coefficients, and find the series of a square wave. Use it to show that π/4 = 1 − 1/3 + 1/5 − 1/7 + …",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that an even function has no sine terms in its Fourier series.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a half-range sine series? Why is it used for a string with fixed ends?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Which Fourier coefficients of f(x) = |x|, −π < x < π, are zero?",
+   "topic": 5,
+   "hint": "All b_n."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that a string pulled up by b at its midpoint has the Fourier series (8b/π²)[sin(πx/L) − (1/9) sin(3πx/L) + …].",
+   "topic": 5,
+   "hint": "Problem 13.1, Eq. 13.6."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the Fourier series of x² for −π < x < π and show that Σ1/n² = π²/6.",
+   "topic": 5,
+   "hint": "π²/3 + 4Σ(−1)ⁿ cos nx/n²."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the Fourier series of odd and even functions. Obtain the half-range coefficients on 0 < x < L and apply them to a string with the parabolic shape y = ax(L − x).",
+   "topic": 5,
+   "hint": "A_n = 8aL²/n³π³ for odd n."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are the boundary conditions of a string that is fixed at both ends? What do they require of k?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a normal mode? How many nodes has the n-th mode?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the frequencies of a string with fixed ends are nv/2L.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A string of length 6 m is fixed at both ends. Its mass is 0.1 kg and the tension is 50 N. Find (a) the longest wavelength of a standing wave and (b) its frequency.",
+   "topic": 6,
+   "hint": "v = √(50 × 6/0.1) = 54.8 m/s. (a) 12 m. (b) 4.56 Hz."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "One end of a string is fixed, the other can slide on a smooth rod. Find the allowed frequencies.",
+   "topic": 6,
+   "hint": "(2n − 1)v/4L."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Apply the boundary conditions to the general solution of the wave equation and obtain the standing waves of a string with fixed ends. Sketch the first four harmonics.",
+   "topic": 6,
+   "hint": "Eqs. 13.4 and 13.5."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "A string is released from rest. What does this say about the coefficients B_n?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are the even harmonics missing when a string is plucked in the middle?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A string of length 1 m and mass 50 g under a tension of 50 N is pulled up by 2 cm in the middle and released. Find f₁ and the amplitudes of the first three harmonics that appear.",
+   "topic": 7,
+   "hint": "15.8 Hz; 1.62, −0.18 and 0.065 cm."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A string is released from rest with the shape y = A sin(πx/L). Find y(x, t).",
+   "topic": 7,
+   "hint": "A sin(πx/L) cos(πvt/L)."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "A string of length L is pulled up by b at its midpoint and released. Find its displacement at any later time.",
+   "topic": 7,
+   "hint": "Worked Example 13.1."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that y = A sin(kx − ωt) represents a travelling wave.",
+   "topic": 8,
+   "hint": "Write it as A sin k(x − vt) with v = ω/k, a function of x − vt, and check the wave equation."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "In which direction does the wave f(x + vt) move? Explain.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write a sinusoidal travelling wave in complex form. How is the real displacement found?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that any function of x − vt satisfies the wave equation.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A wave moves toward −x with the amplitude 5 mm, the frequency 50 Hz and the speed 20 m/s. Write its equation.",
+   "topic": 8,
+   "hint": "y = 0.005 sin(15.7x + 314t)."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that y = A e^(i(kx − ωt)) with a complex k and a real ω is a damped wave.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain a travelling wave. Show that f(x − vt) + g(x + vt) is a solution of the wave equation, and discuss the sinusoidal wave and its complex form.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write two differences between a standing wave and a travelling wave.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that sin(kx − ωt) + sin(kx + ωt) is a standing wave.",
+   "topic": 9,
+   "hint": "2 sin kx cos ωt."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are nodes and antinodes? What is the distance between two neighbouring nodes?",
+   "topic": 9,
+   "hint": "λ/2."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that a standing wave is the superposition of two travelling waves that move in opposite directions.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Neighbouring nodes of a standing wave of 250 Hz are 12 cm apart. Find the speed.",
+   "topic": 9,
+   "hint": "60 m/s."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Start from two sinusoidal waves in opposite directions. Use the boundary conditions of a string with fixed ends and show that their sum is the standing wave found by separation of variables.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the kinetic and the potential energy of a small element of a vibrating string.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the energy of a wave depend on its amplitude and its frequency?",
+   "topic": 10,
+   "hint": "E ∝ A²ω²."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how standing waves are formed in a string. Obtain the expression for the total energy of a standing wave.",
+   "topic": 10,
+   "hint": "Two waves in opposite directions; E = ¼A²ρω²L."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the kinetic and the potential energy of an element are equal at every moment in a travelling wave.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A guitar string (ρ = 0.005 kg/m, 0.65 m) vibrates in its first mode of 110 Hz with the amplitude 2 mm. Find its energy.",
+   "topic": 10,
+   "hint": "1.55 mJ."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the kinetic and the potential energy of a vibrating string and show that the total energy of a standing wave is constant and proportional to the square of its amplitude.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Which quantities of a wave change when it passes from one string to another? Which one does not?",
+   "topic": 11,
+   "hint": "v and λ change, f does not."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the boundary conditions at the junction of two strings.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two strings with the densities ρ₁ and ρ₂ are joined. Find the ratios of the reflected and the transmitted amplitude to the incident one.",
+   "topic": 11,
+   "hint": "(v₂ − v₁)/(v₁ + v₂) and 2v₂/(v₁ + v₂)."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A wave meets a string of four times the density. Find the amplitudes and the energy shares.",
+   "topic": 11,
+   "hint": "−1/3, 2/3; 11.1 % and 88.9 %."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the reflection and the transmission of a wave at the junction of two strings. Consider the cases of a heavier and a lighter second string, a fixed end and a free end.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the power passed along a string is −F(∂y/∂x)(∂y/∂t).",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does a standing wave carry no energy on average?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the average energy flow of a sinusoidal wave is Fω²A²/2v.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the average power of a wave with A = 2 mm and f = 100 Hz on a string with ρ = 0.01 kg/m and v = 100 m/s.",
+   "topic": 12,
+   "hint": "0.79 W."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that no energy is lost at the junction of two strings.",
+   "topic": 12,
+   "hint": "(A_i² − A_r²)/v₁ = A_t²/v₂."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the energy flow in a travelling wave. Use it to find the shares of the energy that are reflected and transmitted at the junction of two strings and show that their sum is 1.",
+   "topic": 12
+  }
+ ],
+ "PHY4CJ204-3": [
+  {
+   "unit": "Unit 21",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Are Newton's laws of motion valid in a linearly accelerating frame of reference? Explain.",
+   "topic": 1,
+   "hint": "Only if the fictitious force −mr̈ is added; it has no reaction partner."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a fictitious force? Give two examples.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "A mass of 2 kg is in a rocket that accelerates at 9.8 m/s². Find the fictitious force on it.",
+   "topic": 1,
+   "hint": "19.6 N, opposite to the acceleration."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the equation of motion of a particle in a linearly accelerating frame of reference.",
+   "topic": 1,
+   "hint": "r_O = r + r_O′; ma′ = F − mr̈."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 60 kg person stands on scales in a lift. Find the reading when the lift (a) is at rest, (b) speeds up upwards at 2 m/s², (c) speeds up downwards at 2 m/s², (d) falls freely.",
+   "topic": 1,
+   "hint": "588, 708, 468 and 0 N."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A bob hangs in a car with the acceleration a. Find its angle with the vertical and the tension, using the frame of the car.",
+   "topic": 1,
+   "hint": "tan θ = a/g; T = m√(g² + a²)."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Distinguish between inertial and noninertial frames. Derive the equation of motion in a linearly accelerating frame and apply it to a lift and to a pendulum in a car.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the operator equation that connects the time derivatives in an inertial and a rotating frame.",
+   "topic": 2,
+   "hint": "Eq. 15.4."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the rate of change of Ω is the same in the rotating and in the inertial frame.",
+   "topic": 2,
+   "hint": "Ω × Ω = 0."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a steadily rotating frame an accelerated frame?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that (dU/dt)_inertial = (dU/dt)_rot + Ω × U for any vector U.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A child sits on a merry-go-round at the distance R from the axis. Find its velocity and acceleration in the rotating and in the inertial frame.",
+   "topic": 2,
+   "hint": "0 and 0; ΩRφ̂ and −Ω²Rρ̂."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the relation between the rates of change of a vector in an inertial and in a rotating frame. Use it to find the relation between the velocities and between the accelerations.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between the centrifugal force and the Coriolis force.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the Coriolis force do no work?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When is the Coriolis force on a moving body zero?",
+   "topic": 3,
+   "hint": "When v_r is parallel to the axis of rotation."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A particle is at rest in an inertial frame. Find the centrifugal and the Coriolis force on it in a frame that rotates with ω, and show that they explain its circular motion.",
+   "topic": 3,
+   "hint": "+mω²R and −2mω²R along ρ̂."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the largest Coriolis acceleration of a car at 100 km/h and compare it with g.",
+   "topic": 3,
+   "hint": "4 × 10⁻³ m/s², g/2400."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Obtain the equation of motion of a particle in a rotating frame of reference. Identify the centrifugal and the Coriolis force and discuss their properties.",
+   "topic": 3,
+   "hint": "Eqs. 15.5 and 15.6."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "A bug runs on a turning record. Name the three parts of its acceleration toward the axis.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "In which direction does the Coriolis force act on a child who runs outward on a platform that turns anticlockwise?",
+   "topic": 4,
+   "hint": "To the right of the path."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A bug crawls with the constant speed v_b along a groove of radius r on a record that turns with Ω₀. Find its velocity and acceleration relative to the room with the operator equation.",
+   "topic": 4,
+   "hint": "(v_b + Ω₀r)φ̂; −r(Ω_b + Ω₀)²ρ̂."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the fictitious forces on a child who runs (a) radially and (b) along a circle on a rotating platform.",
+   "topic": 4,
+   "hint": "Problem 15.4."
+  },
+  {
+   "unit": "Unit 23",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the surface of water in a steadily turning bucket is a paraboloid.",
+   "topic": 4,
+   "hint": "z = Ω²r²/2g."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the effective gravitational acceleration?",
+   "topic": 5,
+   "hint": "g_e = g − Ω × (Ω × r)."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Where on the Earth does a plumb line point to the centre?",
+   "topic": 5,
+   "hint": "At the poles and at the equator (sphere)."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the centrifugal acceleration at the equator.",
+   "topic": 5,
+   "hint": "0.034 m/s²."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that a plumb bob on the rotating Earth does not point to the centre of the Earth.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the angle between a plumb line and the line to the centre of the Earth at the colatitude 45°.",
+   "topic": 5,
+   "hint": "(Ω²R/2g) sin 2λ = 0.10°."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "How long would a day be if bodies at the equator had no weight?",
+   "topic": 5,
+   "hint": "2π√(R/g) = 84 min."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the effect of the centrifugal force on a plumb bob. Obtain the effective gravitational acceleration and the angle of deflection as a function of the colatitude.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the Earth not a perfect sphere?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is g smaller at the equator than at the poles? Give two reasons.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Draw the forces on a particle at rest on a smooth, spherical, rotating planet and show that it moves toward the equator.",
+   "topic": 6,
+   "hint": "Exercise 15.3."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that g_e ≈ g − Ω²R sin²λ. Find the change of weight of a 70 kg person from the pole to the equator of a sphere.",
+   "topic": 6,
+   "hint": "2.4 N."
+  },
+  {
+   "unit": "Unit 24",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how the centrifugal force causes the equatorial bulge of the Earth and the variation of g with the latitude.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the components of the angular velocity of the Earth in a frame with x east, y north and z up.",
+   "topic": 7,
+   "hint": "(0, Ω sin λ, Ω cos λ), λ the colatitude."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "In which direction is a projectile deflected in the northern and in the southern hemisphere?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why do the winds of a cyclone turn anticlockwise in the northern hemisphere?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Work out −2Ω × v in the frame fixed to the Earth and obtain the three components of the Coriolis acceleration.",
+   "topic": 7,
+   "hint": "Eq. 15.7."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A projectile at 60° N is fired due east at 300 m/s, 25° above the horizontal. Find the initial components of the Coriolis acceleration.",
+   "topic": 7,
+   "hint": "−9.2 × 10⁻³, −3.4 × 10⁻² and +2.0 × 10⁻² m/s²."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 400 tonne train goes north at 30 m/s at the latitude 11°. Find the sideways force on the rails.",
+   "topic": 7,
+   "hint": "334 N to the east."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "What is the Coriolis force? Obtain its components in a frame fixed to the Earth and discuss its effect on motion to the north, to the east and along the vertical, and on the winds.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does a falling body land to the east? Explain with the angular momentum.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the method of successive approximations?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A stone is dropped from a height of 50 m at the latitude 60° N. Find its eastward deflection.",
+   "topic": 8,
+   "hint": "0.39 cm."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Estimate the southward deflection of a falling body in the second-order approximation.",
+   "topic": 8,
+   "hint": "y = −(2/3)(h²/g)Ω² cos λ sin λ."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "A body is dropped from the height h. Find its deflection due to the Coriolis force at the colatitude λ.",
+   "topic": 8,
+   "hint": "x = ⅓gt³Ω sin λ with t = √(2h/g)."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "A ball is thrown straight up. Does it come back to the same point? Explain.",
+   "topic": 9,
+   "hint": "No, it lands a little to the west."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why has a projectile fired to the east a slightly larger range?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A cannon at the equator fires a shell due north with the speed 200 m/s at 45°. Find the deflection due to the Coriolis force. How does it change with the colatitude?",
+   "topic": 9,
+   "hint": "x = −(4/3)Ω(v₀ sin θ)³/g² = −2.9 m (west). In general x = Ω cos λ v₀ cos θ t_f² − (4/3)Ω sin λ (v₀ sin θ)³/g²."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that a body thrown straight up with the speed v₀ lands to the west by (4/3)Ω sin λ v₀³/g².",
+   "topic": 9,
+   "hint": "Problem 15.6."
+  },
+  {
+   "unit": "Unit 25",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "A cannon at the colatitude λ fires a shell with the speed v₀ at the elevation θ in a direction φ east of north. Obtain the components of its acceleration and velocity in the first-order approximation.",
+   "topic": 9,
+   "hint": "Worked Example 15.3."
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does the Foucault pendulum show?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the plane of a pendulum not turn at the equator?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a long wire used for a Foucault pendulum?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Set up the equations of motion of a Foucault pendulum and state the approximations.",
+   "topic": 10,
+   "hint": "Eqs. 15.8 to 15.11."
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Draw the forces on the bob of a Foucault pendulum at the colatitude λ and obtain the coupled equations ẍ − 2Kẏ + ω²x = 0 and ÿ + 2Kẋ + ω²y = 0.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the rate at which the plane of a Foucault pendulum turns at the colatitude λ. What is it at the poles and at the equator?",
+   "topic": 11,
+   "hint": "Ω cos λ; Ω and 0."
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Find the time for one full turn of the plane at the latitude 30°.",
+   "topic": 11,
+   "hint": "47.9 h."
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A Foucault pendulum is at the colatitude 45°. Find (a) the rate at which its plane turns, (b) the angle in 12 hours and (c) the time for a full turn.",
+   "topic": 11,
+   "hint": "5.16 × 10⁻⁵ rad/s; 127.6°; 33.9 h."
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Solve the equations of the Foucault pendulum with ζ = x + iy.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that in a frame that turns with Ω cos λ a Foucault pendulum swings on a fixed line.",
+   "topic": 11,
+   "hint": "Worked Example 15.5."
+  },
+  {
+   "unit": "Unit 26",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Show that the plane of swing of a Foucault pendulum turns with the rate Ω cos λ, where λ is the colatitude.",
+   "topic": 11,
+   "hint": "Eqs. 15.8 to 15.13."
   }
  ],
  "PHY4CJ205-0": [
