@@ -2,11 +2,11 @@
  "courseCode": "PHY4CJ203",
  "moduleIndex": 3,
  "title": "Electrical Measurements",
- "summary": "Kirchhoff's laws and bridges, the potentiometer, network theorems (superposition, Thévenin, Norton, loop currents), and the moving-coil ballistic galvanometer.",
+ "summary": "Kirchhoff's laws and bridges, the potentiometer, network theorems (superposition, Thevenin, Norton, maximum power, loop currents), the torque on a current loop and the moving-coil ballistic galvanometer.",
  "lessons": [
   {
-   "unit": "Units 14 to 15",
-   "title": "Kirchhoff's laws, Wheatstone and Carey Foster bridges",
+   "unit": "Unit 14",
+   "title": "Kirchhoff’s laws and the Wheatstone bridge",
    "blocks": [
     {
      "kind": "formula",
@@ -15,8 +15,13 @@
     },
     {
      "kind": "formula",
-     "text": "Loop rule:  Σ ΔV = 0",
+     "text": "Loop rule:  Σ IR = Σ E",
      "note": "Energy is conserved"
+    },
+    {
+     "kind": "sim",
+     "type": "kirch",
+     "preset": {}
     },
     {
      "kind": "text",
@@ -28,8 +33,8 @@
      "note": "Balance condition"
     },
     {
-     "kind": "text",
-     "text": "The Carey Foster bridge is a metre-bridge version for comparing two nearly equal resistances. Swapping them and measuring the shift of the balance point removes end corrections: P − Q = ρ(l₂ − l₁), where ρ is the wire's resistance per unit length."
+     "kind": "tip",
+     "text": "The balance does not depend on the cell or on the galvanometer. They may even be interchanged."
     },
     {
      "kind": "sim",
@@ -38,6 +43,34 @@
       "R": 20,
       "X": 47
      }
+    },
+    {
+     "kind": "solver",
+     "id": "emunbal"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 15",
+   "title": "Carey Foster bridge",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The Carey Foster bridge is a metre bridge with four gaps. It compares two nearly equal resistances. Balance at l₁, interchange X and Y, and balance again at l₂. The end corrections are the same both times, so they cancel:"
+    },
+    {
+     "kind": "formula",
+     "text": "X − Y = ρ (l₂ − l₁)",
+     "note": "ρ is the resistance per unit length of the wire"
+    },
+    {
+     "kind": "sim",
+     "type": "carey",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "emcarey"
     }
    ]
   },
@@ -47,11 +80,16 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "A long uniform wire carries a steady current, so the voltage along it is proportional to length. Balance an unknown emf against a length of wire: at balance no current flows through the cell, so you measure its true emf, not its terminal voltage."
+     "text": "A long uniform wire carries a steady current, so the voltage along it is proportional to length. Balance an unknown emf against a length of wire. At balance no current flows through the cell, so you measure its true emf, not its terminal voltage."
     },
     {
      "kind": "formula",
      "text": "E₁ / E₂ = l₁ / l₂"
+    },
+    {
+     "kind": "formula",
+     "text": "r = S (l₁ − l₂) / l₂",
+     "note": "Internal resistance: l₁ with the shunt S open, l₂ with it closed"
     },
     {
      "kind": "tip",
@@ -60,75 +98,167 @@
     {
      "kind": "sim",
      "type": "potentiometer",
-     "preset": {},
-     "_u": 1
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "emintr"
     }
    ]
   },
   {
-   "unit": "Units 17 to 20",
-   "title": "Network theorems",
+   "unit": "Unit 17",
+   "title": "Superposition theorem",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "In a linear circuit with several sources, the current in a branch is the algebraic sum of the currents that each source would give alone. The other sources are replaced by their internal resistances."
+    },
+    {
+     "kind": "formula",
+     "text": "I = I′ + I″ + …",
+     "note": "True for currents and voltages, not for power"
+    },
+    {
+     "kind": "sim",
+     "type": "superp",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "emsuper"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 18",
+   "title": "Thevenin’s and Norton’s theorems",
    "blocks": [
     {
      "kind": "formula",
-     "text": "Superposition",
-     "note": "In a linear circuit, the response to several sources is the sum of the responses to each alone (others replaced by their internal resistance)"
+     "text": "Thevenin:  any two-terminal linear network = V_Th in series with R_Th",
+     "note": "V_Th = open-circuit voltage; R_Th = resistance seen with the sources turned off"
     },
     {
      "kind": "formula",
-     "text": "Thévenin:  any two-terminal linear network = V_th in series with R_th",
-     "note": "V_th = open-circuit voltage; R_th = resistance seen with sources turned off"
-    },
-    {
-     "kind": "formula",
-     "text": "Norton:  = I_N in parallel with R_th,   I_N = V_th / R_th"
+     "text": "Norton:  = I_N in parallel with R_Th,   I_N = V_Th / R_Th",
+     "note": "I_N = short-circuit current"
     },
     {
      "kind": "sim",
      "type": "thevenin",
-     "preset": {},
-     "_u": 1
+     "preset": {}
     },
     {
-     "kind": "formula",
-     "text": "Maximum power transfer:  R_load = R_th,   P_max = V_th² / (4 R_th)",
-     "note": "Half the power is then lost inside the source"
-    },
-    {
-     "kind": "text",
-     "text": "Maxwell's loop-current method assigns a current to each independent loop and writes one loop equation per loop. It usually needs fewer unknowns than writing every branch current."
+     "kind": "solver",
+     "id": "emthev"
     }
    ]
   },
   {
-   "unit": "Units 21 to 22",
-   "title": "Torque on a coil and the ballistic galvanometer",
+   "unit": "Unit 19",
+   "title": "Maximum power transfer",
    "blocks": [
     {
      "kind": "formula",
-     "text": "τ = N I A B sin θ",
-     "note": "θ between the coil's normal and B"
+     "text": "R_L = r  (or R_Th),   P_max = E² / (4r)",
+     "note": "Half the power is then lost inside the source"
     },
     {
      "kind": "text",
-     "text": "A moving-coil galvanometer uses a radial field so that τ = NIAB at every angle, balanced by a torsion spring. Steady current gives a steady deflection proportional to I."
+     "text": "The load gets little power if it is very small (most heat is then in the source) and little power if it is very large (the current is then small). The best load lies between: it equals the internal resistance."
+    },
+    {
+     "kind": "sim",
+     "type": "maxpow",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "emmaxp"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 20",
+   "title": "Maxwell’s loop current method",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Maxwell’s method assigns a current to each independent loop and writes one loop equation for each. It needs fewer unknowns than writing every branch current, and the junction rule holds by itself."
+    },
+    {
+     "kind": "formula",
+     "text": "(R₁ + R₃) I₁ − R₃ I₂ = E₁",
+     "note": "Own resistances positive, shared resistances negative"
+    },
+    {
+     "kind": "sim",
+     "type": "mesh",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "emloop2"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 21",
+   "title": "Torque on a current loop",
+   "blocks": [
+    {
+     "kind": "formula",
+     "text": "τ = N I A B sin θ,   τ = m × B",
+     "note": "θ is the angle between the normal of the coil and B; m = NIA"
     },
     {
      "kind": "text",
-     "text": "In a ballistic galvanometer the coil has a large moment of inertia and little damping. A short pulse of charge q gives the coil a kick, and the first maximum swing θ₀ is proportional to the charge:"
+     "text": "The forces on two opposite sides are equal and opposite but do not lie in one line. They form a couple that turns the normal of the coil towards B. The net force is zero in a uniform field."
+    },
+    {
+     "kind": "sim",
+     "type": "looptq",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "emtorq"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 22",
+   "title": "Moving coil ballistic galvanometer",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A moving-coil galvanometer uses a radial field so that τ = NIAB at every angle, balanced by the twist of the suspension. A steady current gives a steady deflection proportional to I."
+    },
+    {
+     "kind": "formula",
+     "text": "I = (c / NAB) θ",
+     "note": "c = torque for unit twist"
+    },
+    {
+     "kind": "text",
+     "text": "In a ballistic galvanometer the coil has a large moment of inertia and little damping. A short pulse of charge q gives the coil a kick, and the first throw θ₁ is proportional to the charge:"
     },
     {
      "kind": "sim",
      "type": "galvo",
      "preset": {
       "mode": "steady"
-     },
-     "_u": 1
+     }
     },
     {
      "kind": "formula",
-     "text": "q = (C T / 2π N A B) θ₀",
-     "note": "C = torsion constant, T = period of free swings"
+     "text": "q = (T / 2π)(c / NAB) θ₁ (1 + λ/2)",
+     "note": "T = period of free swings, λ = logarithmic decrement"
+    },
+    {
+     "kind": "solver",
+     "id": "embg"
     }
    ]
   }
@@ -136,7 +266,7 @@
  "problems": [
   {
    "id": "em1",
-   "unit": "Units 14 to 15",
+   "unit": "Unit 14",
    "question": "A Wheatstone bridge balances with P = 10 Ω, Q = 100 Ω and R = 47 Ω. What is S?",
    "options": [
     "4.7 Ω",
@@ -147,7 +277,8 @@
    "answer": 2,
    "solution": [
     "P/Q = R/S, so S = RQ/P = 47 × 100/10 = 470 Ω"
-   ]
+   ],
+   "topic": 2
   },
   {
    "id": "em2",
@@ -163,11 +294,12 @@
    "solution": [
     "E₁/E₂ = l₁/l₂",
     "E = 1.5 × 240/300 = 1.2 V"
-   ]
+   ],
+   "topic": 4
   },
   {
    "id": "em3",
-   "unit": "Units 17 to 20",
+   "unit": "Unit 18",
    "question": "A 12 V battery feeds two 4 Ω resistors in series. What is the Thévenin equivalent across the lower resistor?",
    "options": [
     "12 V, 8 Ω",
@@ -179,12 +311,13 @@
    "solution": [
     "V_th = open-circuit voltage = 12 × 4/8 = 6 V",
     "R_th: battery shorted, the two 4 Ω are in parallel = 2 Ω"
-   ]
+   ],
+   "topic": 7
   },
   {
    "id": "em4",
-   "unit": "Units 17 to 20",
-   "question": "What is the Norton current for that same network?",
+   "unit": "Unit 18",
+   "question": "A 12 V battery feeds two 4 Ω resistors in series. The output is taken across the lower resistor. What is the Norton current?",
    "options": [
     "1.5 A",
     "3 A",
@@ -194,11 +327,12 @@
    "answer": 1,
    "solution": [
     "I_N = V_th/R_th = 6/2 = 3 A"
-   ]
+   ],
+   "topic": 8
   },
   {
    "id": "em5",
-   "unit": "Units 14 to 15",
+   "unit": "Unit 14",
    "question": "Kirchhoff's junction rule is a statement of…",
    "options": [
     "energy conservation",
@@ -209,11 +343,12 @@
    "answer": 1,
    "solution": [
     "Charge cannot pile up at a junction in a steady state, so current in = current out"
-   ]
+   ],
+   "topic": 1
   },
   {
    "id": "em6",
-   "unit": "Units 21 to 22",
+   "unit": "Unit 21",
    "question": "A 100-turn coil of area 10 cm² carries 10 mA in a 0.5 T field, with its plane parallel to B. What torque acts?",
    "options": [
     "5 × 10⁻⁴ N m",
@@ -225,7 +360,8 @@
    "solution": [
     "Plane parallel to B means the normal is perpendicular: sin θ = 1",
     "τ = NIAB = 100 × 0.01 × 10⁻³ × 0.5 = 5 × 10⁻⁴ N m"
-   ]
+   ],
+   "topic": 11
   },
   {
    "id": "em7",
@@ -240,11 +376,12 @@
    "answer": 1,
    "solution": [
     "At balance the galvanometer reads zero, so no current is drawn and there is no drop across the internal resistance"
-   ]
+   ],
+   "topic": 4
   },
   {
    "id": "em8",
-   "unit": "Units 21 to 22",
+   "unit": "Unit 22",
    "question": "A ballistic galvanometer's first throw is proportional to…",
    "options": [
     "the current",
@@ -256,6 +393,2370 @@
    "solution": [
     "A short pulse delivers angular impulse ∝ ∫NIAB dt = NAB q",
     "So the first swing θ₀ ∝ q"
+   ],
+   "topic": 12
+  },
+  {
+   "id": "m4t1q1",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "Kirchhoff’s voltage law for steady currents follows from",
+   "options": [
+    "Ohm’s law",
+    "∇ · B = 0",
+    "∮E · dl = 0, energy conservation",
+    "∇ · J = 0, charge conservation"
+   ],
+   "answer": 2,
+   "solution": [
+    "The electrostatic field is conservative, so a charge taken once round a loop gains no net energy."
+   ]
+  },
+  {
+   "id": "m4t1q2",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "A network has 6 branches and 4 junctions. How many independent loop equations can be written?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "Independent loops = b − n + 1 = 6 − 4 + 1 = 3.",
+    "The other 3 equations come from n − 1 = 3 junctions."
+   ]
+  },
+  {
+   "id": "m4t1q3",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "Cells of 12 V (2 Ω) and 6 V (3 Ω) are joined in parallel, like terminals together, and feed a 6 Ω load. The load current is",
+   "options": [
+    "0.67 A",
+    "2.00 A",
+    "3.60 A",
+    "1.33 A"
+   ],
+   "answer": 3,
+   "solution": [
+    "I₃ = (E₁R₂ + E₂R₁)/(R₁R₂ + R₂R₃ + R₃R₁) = (36 + 12)/(6 + 18 + 12) = 48/36 = 1.33 A."
+   ]
+  },
+  {
+   "id": "m4t1q4",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "In the circuit of a 12 V cell (2 Ω) and a 6 V cell (3 Ω) in parallel with a 6 Ω load, the 6 V cell",
+   "options": [
+    "is charged by 0.67 A",
+    "carries no current",
+    "gives 2 A",
+    "gives 0.67 A"
+   ],
+   "answer": 0,
+   "solution": [
+    "The load voltage is 1.333 × 6 = 8 V, more than 6 V.",
+    "So a current (8 − 6)/3 = 0.67 A enters the positive terminal of the 6 V cell."
+   ]
+  },
+  {
+   "id": "m4t1q5",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "Twelve equal wires, each of resistance R, form a cube. The resistance between opposite corners of the cube (along the body diagonal) is",
+   "options": [
+    "3R/4",
+    "5R/6",
+    "7R/12",
+    "R/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "A current I entering splits as I/3, then I/6, then I/3.",
+    "V = IR(1/3 + 1/6 + 1/3) = 5IR/6."
+   ]
+  },
+  {
+   "id": "m4t1q6",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "An infinite ladder is made of series resistances R and shunt resistances R (one series arm in each section). Its input resistance is",
+   "options": [
+    "R(√5 − 1)/2",
+    "2R",
+    "R√5",
+    "R(1 + √5)/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "Adding one section changes nothing: x = R + Rx/(R + x).",
+    "x² − Rx − R² = 0, so x = R(1 + √5)/2 = 1.618R."
+   ]
+  },
+  {
+   "id": "m4t1q7",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "A 14 V charger drives 5 A into a battery of emf 12 V and internal resistance 0.05 Ω. The terminal voltage of the battery is",
+   "options": [
+    "11.75 V",
+    "12.00 V",
+    "12.25 V",
+    "14.00 V"
+   ],
+   "answer": 2,
+   "solution": [
+    "While it is being charged V = E + Ir = 12 + 5 × 0.05 = 12.25 V."
+   ]
+  },
+  {
+   "id": "m4t1q8",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "Three resistors of 2 Ω, 3 Ω and 6 Ω meet at a point O. Their outer ends are at 12 V, 6 V and 0 V. The potential of O is",
+   "options": [
+    "8 V",
+    "7.2 V",
+    "6 V",
+    "9 V"
+   ],
+   "answer": 0,
+   "solution": [
+    "Junction rule: (12 − V)/2 + (6 − V)/3 = V/6.",
+    "6 + 2 = V(1/2 + 1/3 + 1/6) = V, so V = 8 V."
+   ]
+  },
+  {
+   "id": "m4t1q9",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "For time-varying currents, ΣI = 0 at a junction holds if",
+   "options": [
+    "B is uniform",
+    "charge does not collect at the junction",
+    "the emf is constant",
+    "the circuit has only resistors"
+   ],
+   "answer": 1,
+   "solution": [
+    "∇ · J = −∂ρ/∂t. The rule needs the charge at the junction to stay constant."
+   ]
+  },
+  {
+   "id": "m4t1q10",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "Kirchhoff’s loop rule in its usual form fails for a loop that",
+   "options": [
+    "encloses a changing magnetic flux",
+    "contains two cells",
+    "contains a capacitor carrying a steady charge",
+    "has more than three resistors"
+   ],
+   "answer": 0,
+   "solution": [
+    "Then ∮E · dl = −dΦ/dt is not zero. The flux term must be added as an induced emf."
+   ]
+  },
+  {
+   "id": "m4t1q11",
+   "unit": "Unit 14",
+   "topic": 1,
+   "question": "An infinite square grid is made of equal resistors r. The resistance between two neighbouring points is",
+   "options": [
+    "r/√2",
+    "r",
+    "r/2",
+    "r/4"
+   ],
+   "answer": 2,
+   "solution": [
+    "Feed I in at one point and take it out at infinity: each neighbour branch gets I/4.",
+    "Take I out at the next point: again I/4 in the same branch. By superposition the branch has I/2, so V = Ir/2."
+   ]
+  },
+  {
+   "id": "m4t2q1",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "In a Wheatstone bridge P = 10 Ω (AB), Q = 20 Ω (BC), R = 15 Ω (AD). For balance S (DC) is",
+   "options": [
+    "7.5 Ω",
+    "60 Ω",
+    "30 Ω",
+    "13.3 Ω"
+   ],
+   "answer": 2,
+   "solution": [
+    "P/Q = R/S, so S = QR/P = 20 × 15/10 = 30 Ω."
+   ]
+  },
+  {
+   "id": "m4t2q2",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "At balance the cell and the galvanometer are interchanged. The bridge",
+   "options": [
+    "is balanced only if the cell is ideal",
+    "stays balanced",
+    "is balanced only if P = Q",
+    "is out of balance"
+   ],
+   "answer": 1,
+   "solution": [
+    "The condition becomes P/R = Q/S, which is the same as PS = QR."
+   ]
+  },
+  {
+   "id": "m4t2q3",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "Five resistors of 4 Ω each form a bridge: four arms and the galvanometer branch. The resistance between the cell points is",
+   "options": [
+    "2 Ω",
+    "5 Ω",
+    "8 Ω",
+    "4 Ω"
+   ],
+   "answer": 3,
+   "solution": [
+    "The bridge is balanced, so the middle resistor carries nothing.",
+    "(4 + 4) ∥ (4 + 4) = 4 Ω."
+   ]
+  },
+  {
+   "id": "m4t2q4",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "All four arms are R and the galvanometer resistance is G. One arm changes by a small ΔR. With an ideal cell E the galvanometer current is about",
+   "options": [
+    "E ΔR/[4R(R + G)]",
+    "E ΔR/[2R(R + G)]",
+    "E ΔR/[R(4R + G)]",
+    "E ΔR/(4R²)"
+   ],
+   "answer": 0,
+   "solution": [
+    "V_Th = E ΔR/4R and R_Th = R/2 + R/2 = R.",
+    "I = V_Th/(R_Th + G)."
+   ]
+  },
+  {
+   "id": "m4t2q5",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "A bridge with P = Q = R = 100 Ω and S = 101 Ω is fed by 4 V. The open-circuit voltage between B and D is nearly",
+   "options": [
+    "1 mV",
+    "10 mV",
+    "40 mV",
+    "20 mV"
+   ],
+   "answer": 1,
+   "solution": [
+    "V = E ΔR/4R = 4 × 1/400 = 10 mV."
+   ]
+  },
+  {
+   "id": "m4t2q6",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "A strain gauge of 120 Ω with gauge factor 2 is one arm of an equal-arm bridge with E = 6 V. A strain of 5 × 10⁻⁴ gives an output voltage of about",
+   "options": [
+    "6.0 mV",
+    "0.18 mV",
+    "1.5 mV",
+    "3.0 mV"
+   ],
+   "answer": 2,
+   "solution": [
+    "ΔR/R = 2 × 5 × 10⁻⁴ = 10⁻³.",
+    "V = (E/4)(ΔR/R) = 1.5 mV."
+   ]
+  },
+  {
+   "id": "m4t2q7",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "Which change does NOT alter the balance point of a Wheatstone bridge?",
+   "options": [
+    "Joining a resistor across R",
+    "Heating S only",
+    "Doubling P only",
+    "Replacing the cell by one of larger emf"
+   ],
+   "answer": 3,
+   "solution": [
+    "E and G do not appear in P/Q = R/S."
+   ]
+  },
+  {
+   "id": "m4t2q8",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "A metre bridge balances at 40 cm from the end next to X, with Y = 30 Ω in the other gap. X is",
+   "options": [
+    "20 Ω",
+    "18 Ω",
+    "12 Ω",
+    "45 Ω"
+   ],
+   "answer": 0,
+   "solution": [
+    "X/Y = 40/60, so X = 20 Ω."
+   ]
+  },
+  {
+   "id": "m4t2q9",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "In a metre bridge the balance is at 40 cm from the X side. X is then shunted by an equal resistance. The new balance point is at",
+   "options": [
+    "25 cm",
+    "50 cm",
+    "57 cm",
+    "20 cm"
+   ],
+   "answer": 0,
+   "solution": [
+    "X/Y = 2/3. Then X′/Y = 1/3, so l = 100/4 = 25 cm."
+   ]
+  },
+  {
+   "id": "m4t2q10",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "P = Q = 100 Ω, R = 90 Ω, S = 47 Ω, G = 50 Ω, E = 2 V (ideal). The galvanometer current is about",
+   "options": [
+    "0.24 mA",
+    "3.9 mA",
+    "6.3 mA",
+    "2.4 mA"
+   ],
+   "answer": 3,
+   "solution": [
+    "V_Th = 2(100 × 90 − 100 × 47)/(200 × 137) = 0.314 V.",
+    "R_Th = 50 + 90 × 47/137 = 80.9 Ω.",
+    "I = 0.314/(80.9 + 50) = 2.4 mA."
+   ]
+  },
+  {
+   "id": "m4t2q11",
+   "unit": "Unit 14",
+   "topic": 2,
+   "question": "The Wheatstone bridge is unsuitable for a resistance of 10⁻³ Ω mainly because",
+   "options": [
+    "the cell runs down",
+    "the resistances of leads and contacts are comparable with it",
+    "the galvanometer would burn",
+    "Ohm’s law fails"
+   ],
+   "answer": 1,
+   "solution": [
+    "A four-terminal method, such as the potentiometer or the Kelvin bridge, is used instead."
+   ]
+  },
+  {
+   "id": "m4t3q1",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "In a Carey Foster bridge X is first in the left gap. The balance lengths before and after interchange are l₁ and l₂. With ρ the resistance per unit length,",
+   "options": [
+    "X + Y = ρ(l₁ + l₂)",
+    "X − Y = ρ(l₁ − l₂)",
+    "X/Y = l₁/l₂",
+    "X − Y = ρ(l₂ − l₁)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Equal denominators in the two balance equations: Y + ρ(100 − l₁) = X + ρ(100 − l₂)."
+   ]
+  },
+  {
+   "id": "m4t3q2",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "Y = 2 Ω, ρ = 0.02 Ω/cm, l₁ = 42.5 cm (X on the left) and l₂ = 61.3 cm. X is",
+   "options": [
+    "2.188 Ω",
+    "2.376 Ω",
+    "1.624 Ω",
+    "3.76 Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "X = 2 + 0.02 × 18.8 = 2.376 Ω."
+   ]
+  },
+  {
+   "id": "m4t3q3",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "The chief advantage of the Carey Foster bridge over the metre bridge is that",
+   "options": [
+    "the end corrections cancel",
+    "it works with a non-uniform wire",
+    "it needs no galvanometer",
+    "P and Q must be known exactly"
+   ],
+   "answer": 0,
+   "solution": [
+    "α and β appear equally in both balances and drop out of the difference."
+   ]
+  },
+  {
+   "id": "m4t3q4",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "With a copper strip in the left gap and 0.5 Ω in the right gap the balance is at 62 cm. After interchange it is at 37 cm. ρ is",
+   "options": [
+    "0.0135 Ω/cm",
+    "0.01 Ω/cm",
+    "0.02 Ω/cm",
+    "0.05 Ω/cm"
+   ],
+   "answer": 2,
+   "solution": [
+    "X = 0, Y = 0.5: 0 − 0.5 = ρ(37 − 62), so ρ = 0.5/25 = 0.02 Ω/cm."
+   ]
+  },
+  {
+   "id": "m4t3q5",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "A bridge wire of 100 cm has ρ = 0.02 Ω/cm, and P = Q. The largest |X − Y| that can be measured is about",
+   "options": [
+    "4 Ω",
+    "1 Ω",
+    "0.02 Ω",
+    "2 Ω"
+   ],
+   "answer": 3,
+   "solution": [
+    "|l₂ − l₁| can be at most 100 cm: 0.02 × 100 = 2 Ω."
+   ]
+  },
+  {
+   "id": "m4t3q6",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "X and Y are equal. On interchange the balance point",
+   "options": [
+    "moves to the other end",
+    "does not move",
+    "moves to the middle",
+    "disappears"
+   ],
+   "answer": 1,
+   "solution": [
+    "l₂ − l₁ = (X − Y)/ρ = 0. It need not be at 50 cm if P and Q differ or the end corrections differ."
+   ]
+  },
+  {
+   "id": "m4t3q7",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "The end correction at A is 1 cm of wire and at B 2 cm. The value of X − Y found from ρ(l₂ − l₁) is",
+   "options": [
+    "unaffected",
+    "too large by 3 cm × ρ",
+    "too large by 1 cm × ρ",
+    "too small by 2 cm × ρ"
+   ],
+   "answer": 0,
+   "solution": [
+    "Both balance points shift by the same amount, so their difference is unchanged."
+   ]
+  },
+  {
+   "id": "m4t3q8",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "P = Q and there are no end corrections. X = 2.35 Ω (left), Y = 2.00 Ω, ρ = 0.02 Ω/cm. The first balance length is",
+   "options": [
+    "50.00 cm",
+    "58.75 cm",
+    "41.25 cm",
+    "45.00 cm"
+   ],
+   "answer": 2,
+   "solution": [
+    "X + ρl = Y + ρ(100 − l), so l = 50 − (X − Y)/2ρ = 50 − 8.75 = 41.25 cm."
+   ]
+  },
+  {
+   "id": "m4t3q9",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "The sensitivity of the Carey Foster bridge (shift for a given X − Y) is increased by",
+   "options": [
+    "a larger P with Q fixed",
+    "a wire of smaller resistance per unit length",
+    "a galvanometer of larger resistance",
+    "a wire of larger resistance per unit length"
+   ],
+   "answer": 1,
+   "solution": [
+    "l₂ − l₁ = (X − Y)/ρ. A smaller ρ gives a larger shift."
+   ]
+  },
+  {
+   "id": "m4t3q10",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "A coil has 5.00 Ω at 0 °C and 5.98 Ω at 100 °C. Its temperature coefficient is",
+   "options": [
+    "9.8 × 10⁻³ /°C",
+    "3.9 × 10⁻³ /°C",
+    "1.96 × 10⁻³ /°C",
+    "1.64 × 10⁻³ /°C"
+   ],
+   "answer": 2,
+   "solution": [
+    "α = (R₂ − R₁)/(R₁t₂ − R₂t₁) = 0.98/(500) = 1.96 × 10⁻³ per °C."
+   ]
+  },
+  {
+   "id": "m4t3q11",
+   "unit": "Unit 15",
+   "topic": 3,
+   "question": "A wire of length 50 cm and diameter 0.40 mm has a resistance of 1.95 Ω. Its resistivity is about",
+   "options": [
+    "4.9 × 10⁻⁷ Ω m",
+    "4.9 × 10⁻⁵ Ω m",
+    "1.96 × 10⁻⁶ Ω m",
+    "1.2 × 10⁻⁷ Ω m"
+   ],
+   "answer": 0,
+   "solution": [
+    "ρ_s = Xπr²/L = 1.95 × π × (2 × 10⁻⁴)²/0.5 = 4.9 × 10⁻⁷ Ω m (constantan)."
+   ]
+  },
+  {
+   "id": "m4t4q1",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "The fall of potential along a potentiometer wire is proportional to the length if",
+   "options": [
+    "the galvanometer has zero resistance",
+    "the wire is exactly 10 m long",
+    "the cell has no internal resistance",
+    "the current is steady and the wire uniform"
+   ],
+   "answer": 3,
+   "solution": [
+    "V = Iρ_s l/a with I, ρ_s and a constant."
+   ]
+  },
+  {
+   "id": "m4t4q2",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "A 10 m wire has 2 V across it. A cell balances at 6.4 m. Its emf is",
+   "options": [
+    "1.56 V",
+    "3.13 V",
+    "1.28 V",
+    "0.64 V"
+   ],
+   "answer": 2,
+   "solution": [
+    "E = (2/10) × 6.4 = 1.28 V."
+   ]
+  },
+  {
+   "id": "m4t4q3",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "A 10 m wire of 10 Ω is fed by 2 V (ideal) through a resistance R. For a gradient of 1 mV/cm, R must be",
+   "options": [
+    "10 Ω",
+    "5 Ω",
+    "20 Ω",
+    "1 Ω"
+   ],
+   "answer": 0,
+   "solution": [
+    "The wire must have 1000 cm × 1 mV = 1 V across it. The other 1 V is across R at the same current, so R = 10 Ω."
+   ]
+  },
+  {
+   "id": "m4t4q4",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "The potentiometer is made more sensitive by",
+   "options": [
+    "using a cell of smaller internal resistance",
+    "using a longer wire with the same voltage",
+    "using a shorter wire",
+    "raising the current in the wire"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δl = ΔE/k; k must be small."
+   ]
+  },
+  {
+   "id": "m4t4q5",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "Two cells in series help each other and balance at 600 cm. When one is reversed they balance at 200 cm. The ratio of the emfs is",
+   "options": [
+    "2 : 1",
+    "3 : 1",
+    "3 : 2",
+    "4 : 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "E₁ + E₂ = 600k and E₁ − E₂ = 200k.",
+    "E₁ = 400k, E₂ = 200k."
+   ]
+  },
+  {
+   "id": "m4t4q6",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "At balance, the resistance of the galvanometer is doubled. The balance length",
+   "options": [
+    "increases slightly",
+    "doubles",
+    "is halved",
+    "does not change"
+   ],
+   "answer": 3,
+   "solution": [
+    "No current passes through the galvanometer at balance."
+   ]
+  },
+  {
+   "id": "m4t4q7",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "The galvanometer deflects to the same side for every position of the jockey. A possible reason is that",
+   "options": [
+    "the rheostat is zero",
+    "the wire is too long",
+    "the emf of the driving cell is less than the emf under test",
+    "the cell has a large internal resistance"
+   ],
+   "answer": 2,
+   "solution": [
+    "Then the full fall along AB is less than E and no point can balance it. Wrong polarity has the same effect."
+   ]
+  },
+  {
+   "id": "m4t4q8",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "Two potentiometer wires of the same material and length carry the same current. Their diameters are in the ratio 1 : 2. Their potential gradients are in the ratio",
+   "options": [
+    "1 : 2",
+    "4 : 1",
+    "2 : 1",
+    "1 : 4"
+   ],
+   "answer": 1,
+   "solution": [
+    "k = Iρ_s/a, so k is inversely proportional to d²."
+   ]
+  },
+  {
+   "id": "m4t4q9",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "A Daniell cell (1.08 V) balances at 525 cm. Another cell balances at 710 cm. Its emf is",
+   "options": [
+    "1.46 V",
+    "1.53 V",
+    "1.35 V",
+    "0.80 V"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = 1.08 × 710/525 = 1.46 V."
+   ]
+  },
+  {
+   "id": "m4t4q10",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "The driving current of a potentiometer falls slowly because the accumulator is running down. During the experiment the balance length of a given cell",
+   "options": [
+    "does not change",
+    "first increases and then decreases",
+    "decreases",
+    "increases"
+   ],
+   "answer": 3,
+   "solution": [
+    "k = E₀′/L falls, and l = E/k rises."
+   ]
+  },
+  {
+   "id": "m4t4q11",
+   "unit": "Unit 16",
+   "topic": 4,
+   "question": "A potentiometer wire AB (100 cm) has 2 V across it. The jockey rests at 40 cm, and a 1.5 V cell of zero internal resistance with a galvanometer is connected from A. To reach balance the jockey must move",
+   "options": [
+    "25 cm further from A",
+    "35 cm further from A",
+    "60 cm further from A",
+    "15 cm towards A"
+   ],
+   "answer": 1,
+   "solution": [
+    "k = 0.02 V/cm; l = 1.5/0.02 = 75 cm; 75 − 40 = 35 cm."
+   ]
+  },
+  {
+   "id": "m4t5q1",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "A cell balances at l₁ on open circuit and at l₂ when shunted by S. Its internal resistance is",
+   "options": [
+    "Sl₂/(l₁ − l₂)",
+    "S(l₁ − l₂)/l₂",
+    "S(l₁ − l₂)/l₁",
+    "S(l₁ + l₂)/l₂"
+   ],
+   "answer": 1,
+   "solution": [
+    "E/V = (S + r)/S = l₁/l₂."
+   ]
+  },
+  {
+   "id": "m4t5q2",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "A cell balances at 640 cm. With 10 Ω across it, it balances at 560 cm. r is",
+   "options": [
+    "8.75 Ω",
+    "0.70 Ω",
+    "1.25 Ω",
+    "1.43 Ω"
+   ],
+   "answer": 3,
+   "solution": [
+    "r = 10 × 80/560 = 1.43 Ω."
+   ]
+  },
+  {
+   "id": "m4t5q3",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "A cell of internal resistance 2 Ω balances at 500 cm. With a shunt of 8 Ω it balances at",
+   "options": [
+    "400 cm",
+    "375 cm",
+    "625 cm",
+    "450 cm"
+   ],
+   "answer": 0,
+   "solution": [
+    "V/E = S/(S + r) = 8/10, so l₂ = 400 cm."
+   ]
+  },
+  {
+   "id": "m4t5q4",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "With a shunt of 5 Ω a cell balances at 500 cm, and with 15 Ω at 600 cm. The internal resistance is",
+   "options": [
+    "1.00 Ω",
+    "2.50 Ω",
+    "1.67 Ω",
+    "3.00 Ω"
+   ],
+   "answer": 2,
+   "solution": [
+    "The balance length is l = l₁S/(S + r).",
+    "500(5 + r)/5 = 600(15 + r)/15, so 100(5 + r) = 40(15 + r).",
+    "60r = 100, r = 1.67 Ω."
+   ]
+  },
+  {
+   "id": "m4t5q5",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "The voltage across a 0.1 Ω standard resistance balances at 75 cm where k = 2 mV/cm. The current is",
+   "options": [
+    "1.5 A",
+    "15 A",
+    "0.75 A",
+    "0.15 A"
+   ],
+   "answer": 0,
+   "solution": [
+    "V = 0.15 V; I = 0.15/0.1 = 1.5 A."
+   ]
+  },
+  {
+   "id": "m4t5q6",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "Two resistances in series carry the same current and balance at 240 cm and 360 cm. If the second is 1.5 Ω the first is",
+   "options": [
+    "2.25 Ω",
+    "1.0 Ω",
+    "0.9 Ω",
+    "0.6 Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "R₁ = 1.5 × 240/360 = 1.0 Ω."
+   ]
+  },
+  {
+   "id": "m4t5q7",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "The potentiometer is better than a Wheatstone bridge for a very low resistance because",
+   "options": [
+    "the wire is long",
+    "the galvanometer is more sensitive",
+    "no current is drawn at balance, so contact resistances do not matter",
+    "it uses a larger current"
+   ],
+   "answer": 2,
+   "solution": [
+    "The voltage is taken from two separate points, as in any four-terminal method."
+   ]
+  },
+  {
+   "id": "m4t5q8",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "A voltmeter of 1000 Ω reads 1.45 V across a cell, and a potentiometer gives 1.48 V. The internal resistance of the cell is about",
+   "options": [
+    "2.07 Ω",
+    "14.5 Ω",
+    "30 Ω",
+    "20.7 Ω"
+   ],
+   "answer": 3,
+   "solution": [
+    "I = 1.45/1000 = 1.45 mA; r = 0.03/0.00145 = 20.7 Ω."
+   ]
+  },
+  {
+   "id": "m4t5q9",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "A standard cell of 1.018 V balances at 509 cm. A voltmeter joined across a source reads 0.65 V, and the source balances at 320 cm. The correction to the voltmeter is",
+   "options": [
+    "−0.01 V",
+    "+0.01 V",
+    "+0.05 V",
+    "−0.05 V"
+   ],
+   "answer": 0,
+   "solution": [
+    "True value: 320 × 2 mV = 0.64 V.",
+    "Correction = true − reading = −0.01 V."
+   ]
+  },
+  {
+   "id": "m4t5q10",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "In the internal resistance experiment the shunt S is made very large. The second balance length",
+   "options": [
+    "approaches zero",
+    "approaches l₁",
+    "becomes l₁/2",
+    "becomes larger than l₁"
+   ],
+   "answer": 1,
+   "solution": [
+    "l₂ = l₁S/(S + r) → l₁."
+   ]
+  },
+  {
+   "id": "m4t5q11",
+   "unit": "Unit 16",
+   "topic": 5,
+   "question": "The terminal voltage of a cell falls to half its emf when the external resistance is",
+   "options": [
+    "2r",
+    "zero",
+    "r/2",
+    "r"
+   ],
+   "answer": 3,
+   "solution": [
+    "V = ES/(S + r) = E/2 at S = r. Then l₂ = l₁/2."
+   ]
+  },
+  {
+   "id": "m4t6q1",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "The superposition theorem is valid for",
+   "options": [
+    "networks with one source only",
+    "linear networks only",
+    "all networks",
+    "networks with diodes"
+   ],
+   "answer": 1,
+   "solution": [
+    "It follows from the linearity of Kirchhoff’s equations."
+   ]
+  },
+  {
+   "id": "m4t6q2",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "To find the effect of one source, the other ideal voltage sources and current sources are replaced by",
+   "options": [
+    "open circuits and short circuits",
+    "short circuits in both cases",
+    "open circuits in both cases",
+    "short circuits and open circuits"
+   ],
+   "answer": 3,
+   "solution": [
+    "V = 0 is a wire; I = 0 is a break."
+   ]
+  },
+  {
+   "id": "m4t6q3",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "Acting alone, two sources send 1.0 A and 0.5 A in the same direction through a 4 Ω resistor. With both acting, the power in it is",
+   "options": [
+    "9 W",
+    "5 W",
+    "4 W",
+    "6.25 W"
+   ],
+   "answer": 0,
+   "solution": [
+    "I = 1.5 A, P = 2.25 × 4 = 9 W.",
+    "The separate powers, 4 W and 1 W, do not add up to it."
+   ]
+  },
+  {
+   "id": "m4t6q4",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "E₁ = 12 V with 2 Ω and E₂ = 6 V with 3 Ω are in parallel with a 6 Ω load. The part of the load current due to E₂ alone is",
+   "options": [
+    "1.33 A",
+    "0.67 A",
+    "0.33 A",
+    "1.00 A"
+   ],
+   "answer": 2,
+   "solution": [
+    "I = 6/(3 + 2∥6) = 6/4.5 = 1.33 A from the cell.",
+    "The load gets 1.33 × 2/8 = 0.33 A."
+   ]
+  },
+  {
+   "id": "m4t6q5",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "A 10 V source in series with 5 Ω feeds node A. A current source of 2 A also feeds A. From A a 5 Ω resistor goes to ground. The potential of A is",
+   "options": [
+    "20 V",
+    "10 V",
+    "15 V",
+    "5 V"
+   ],
+   "answer": 1,
+   "solution": [
+    "10 V alone: 5 V. 2 A alone: 2 × 2.5 = 5 V. The sum is 10 V."
+   ]
+  },
+  {
+   "id": "m4t6q6",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "All the sources in a linear network are doubled. The power in every resistor becomes",
+   "options": [
+    "unchanged",
+    "√2 times",
+    "2 times",
+    "4 times"
+   ],
+   "answer": 3,
+   "solution": [
+    "All the currents double and P ∝ I²."
+   ]
+  },
+  {
+   "id": "m4t6q7",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "With a 10 V source acting, the current in a branch is 2 A. With the same source and a second one it is −1 A. The second source alone gives",
+   "options": [
+    "−3 A",
+    "1 A",
+    "3 A",
+    "−1 A"
+   ],
+   "answer": 0,
+   "solution": [
+    "−1 = 2 + I″, so I″ = −3 A."
+   ]
+  },
+  {
+   "id": "m4t6q8",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "Which quantity can NOT be found by adding the results of separate sources?",
+   "options": [
+    "Voltage across a resistor",
+    "Potential of a node",
+    "Power in a resistor",
+    "Current in a branch"
+   ],
+   "answer": 2,
+   "solution": [
+    "Power is quadratic in the current."
+   ]
+  },
+  {
+   "id": "m4t6q9",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "A linear box with two inputs gives V = 3 V for (V₁, V₂) = (1, 0) and 4 V for (1, 1). For (2, 5) it gives",
+   "options": [
+    "10 V",
+    "8 V",
+    "13 V",
+    "11 V"
+   ],
+   "answer": 3,
+   "solution": [
+    "V = 3V₁ + 1·V₂ = 6 + 5 = 11 V."
+   ]
+  },
+  {
+   "id": "m4t6q10",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "The theorem is used for an a.c. source and a d.c. source in series with a resistor R: v = V₀ + V₁ cos ωt. The average power is",
+   "options": [
+    "(V₀² + V₁²)/2R",
+    "(V₀ + V₁)²/R",
+    "V₀²/R + V₁²/2R",
+    "V₀²/R + V₁²/R"
+   ],
+   "answer": 2,
+   "solution": [
+    "The cross term 2V₀V₁ cos ωt has zero average. In this special case the mean powers do add."
+   ]
+  },
+  {
+   "id": "m4t6q11",
+   "unit": "Unit 17",
+   "topic": 6,
+   "question": "In a two-cell circuit I₃ = (E₁R₂ + E₂R₁)/Δ. If E₂ is reversed, I₃ is zero when",
+   "options": [
+    "E₁/E₂ = R₂/R₁",
+    "E₁/E₂ = R₁/R₂",
+    "R₁ = R₂",
+    "E₁ = E₂"
+   ],
+   "answer": 1,
+   "solution": [
+    "E₁R₂ = E₂R₁."
+   ]
+  },
+  {
+   "id": "m4t7q1",
+   "unit": "Unit 18",
+   "topic": 7,
+   "pyq": "CSIR-NET June 2020",
+   "question": "A 20 V source in series with 100 Ω is connected across 150 Ω. From their junction a 200 Ω resistor leads to a 100 Ω resistor R that goes back to the other side of the source. The voltage across R is read first with voltmeter A (2 MΩ) and then with voltmeter B (0.1 kΩ). The ratio V_A/V_B is closest to",
+   "options": [
+    "1.73",
+    "2",
+    "1",
+    "0.58"
+   ],
+   "answer": 0,
+   "solution": [
+    "The part before the 200 Ω has V_Th = 20 × 150/250 = 12 V and R_Th = 100∥150 = 60 Ω.",
+    "Voltmeter A: R stays 100 Ω; V_A = 12 × 100/(60 + 200 + 100) = 3.33 V.",
+    "Voltmeter B: 100∥100 = 50 Ω; V_B = 12 × 50/(260 + 50) = 1.94 V.",
+    "The ratio is 1.72, closest to 1.73."
+   ]
+  },
+  {
+   "id": "m4t7q2",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "E = 12 V, R₁ = 6 Ω in series, R₂ = 12 Ω across, then R₃ = 2 Ω to the terminal. V_Th and R_Th are",
+   "options": [
+    "8 V, 20 Ω",
+    "8 V, 6 Ω",
+    "4 V, 4 Ω",
+    "12 V, 6 Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "V_Th = 12 × 12/18 = 8 V.",
+    "R_Th = 2 + 6∥12 = 6 Ω."
+   ]
+  },
+  {
+   "id": "m4t7q3",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A network gives 12 V on open circuit and 3 A on short circuit. With a 2 Ω load the current is",
+   "options": [
+    "3 A",
+    "1.5 A",
+    "6 A",
+    "2 A"
+   ],
+   "answer": 3,
+   "solution": [
+    "R_Th = 12/3 = 4 Ω; I = 12/6 = 2 A."
+   ]
+  },
+  {
+   "id": "m4t7q4",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "The voltage across the terminals is 10 V on open circuit and 8 V with a 20 Ω load. R_Th is",
+   "options": [
+    "25 Ω",
+    "2.5 Ω",
+    "5 Ω",
+    "4 Ω"
+   ],
+   "answer": 2,
+   "solution": [
+    "I = 8/20 = 0.4 A; R_Th = (10 − 8)/0.4 = 5 Ω."
+   ]
+  },
+  {
+   "id": "m4t7q5",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "The Thevenin equivalent of a network gives correctly",
+   "options": [
+    "the power lost inside the network",
+    "all of these",
+    "the current in each inner branch",
+    "the current and voltage of the load only"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is equivalent only as seen from the terminals."
+   ]
+  },
+  {
+   "id": "m4t7q6",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "In finding R_Th an ideal voltage source is",
+   "options": [
+    "replaced by a short circuit",
+    "replaced by an open circuit",
+    "left in the circuit",
+    "replaced by the load"
+   ],
+   "answer": 0,
+   "solution": [
+    "Its internal resistance is zero."
+   ]
+  },
+  {
+   "id": "m4t7q7",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "For a Wheatstone bridge with an ideal cell, the Thevenin resistance seen by the galvanometer is",
+   "options": [
+    "P + Q + R + S",
+    "(P + R)(Q + S)/(P + Q + R + S)",
+    "PQ/(P + Q) + RS/(R + S)",
+    "(P + Q)(R + S)/(P + Q + R + S)"
+   ],
+   "answer": 2,
+   "solution": [
+    "With the cell shorted, A and C coincide. Then P∥Q is in series with R∥S."
+   ]
+  },
+  {
+   "id": "m4t7q8",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "An ideal 10 V source has a 5 Ω resistor directly across it. Terminals A and B are taken across the source through a 2 Ω series resistor. R_Th is",
+   "options": [
+    "1.43 Ω",
+    "2 Ω",
+    "3.43 Ω",
+    "7 Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "With the source shorted, the 5 Ω resistor is shorted as well. Only 2 Ω is left."
+   ]
+  },
+  {
+   "id": "m4t7q9",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A network contains only a resistor R and a dependent source that makes V = 3IR at its terminals when a current I is fed in. Its Thevenin equivalent is",
+   "options": [
+    "a resistance R/3",
+    "a resistance R with emf 3IR",
+    "a resistance 3R with zero emf",
+    "an emf with zero resistance"
+   ],
+   "answer": 2,
+   "solution": [
+    "There is no independent source, so V_Th = 0 and R_Th = V/I = 3R."
+   ]
+  },
+  {
+   "id": "m4t7q10",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A 9 V source with 3 kΩ and 6 kΩ forms a divider; the output is across 6 kΩ. A 2 kΩ load is added. The output falls from 6 V to",
+   "options": [
+    "4.5 V",
+    "4 V",
+    "2 V",
+    "3 V"
+   ],
+   "answer": 3,
+   "solution": [
+    "R_Th = 3∥6 = 2 kΩ, V_Th = 6 V. With 2 kΩ the output is 3 V."
+   ]
+  },
+  {
+   "id": "m4t7q11",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "A voltmeter of resistance R_V reads V_Th/2 across the open terminals of a network. Then R_Th is",
+   "options": [
+    "R_V",
+    "2R_V",
+    "R_V/2",
+    "zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "V = V_Th R_V/(R_V + R_Th)."
+   ]
+  },
+  {
+   "id": "m4t7q12",
+   "unit": "Unit 18",
+   "topic": 7,
+   "question": "P = Q = 100 Ω, R = 90 Ω, S = 47 Ω, E = 2 V. The Thevenin voltage and resistance seen by the galvanometer are",
+   "options": [
+    "0.628 V, 80.9 Ω",
+    "0.314 V, 80.9 Ω",
+    "0.314 V, 68.5 Ω",
+    "0.157 V, 40.4 Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "V_Th = 2(0.5 − 47/137) = 0.314 V.",
+    "R_Th = 50 + 90 × 47/137 = 80.9 Ω."
+   ]
+  },
+  {
+   "id": "m4t8q1",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "Norton’s current is the current",
+   "options": [
+    "in a short circuit across the terminals",
+    "in the open circuit",
+    "in the load",
+    "of the largest source"
+   ],
+   "answer": 0,
+   "solution": [
+    "I_N = V_Th/R_Th."
+   ]
+  },
+  {
+   "id": "m4t8q2",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "V_Th = 8 V and R_Th = 6 Ω. The Norton equivalent is",
+   "options": [
+    "48 A in parallel with 6 Ω",
+    "0.75 A in parallel with 6 Ω",
+    "1.33 A in parallel with 6 Ω",
+    "1.33 A in series with 6 Ω"
+   ],
+   "answer": 2,
+   "solution": [
+    "I_N = 8/6 = 1.33 A, R_N = R_Th."
+   ]
+  },
+  {
+   "id": "m4t8q3",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "An ideal current source has an internal resistance that is",
+   "options": [
+    "equal to the load",
+    "zero",
+    "1 Ω",
+    "infinite"
+   ],
+   "answer": 3,
+   "solution": [
+    "Its current does not depend on the load voltage."
+   ]
+  },
+  {
+   "id": "m4t8q4",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "Two sources, 12 V with 2 Ω and 6 V with 3 Ω, are in parallel (like terminals together). The Norton equivalent is",
+   "options": [
+    "3.6 A, 5 Ω",
+    "8 A, 1.2 Ω",
+    "8 A, 5 Ω",
+    "4 A, 1.2 Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "6 A + 2 A = 8 A; 2∥3 = 1.2 Ω."
+   ]
+  },
+  {
+   "id": "m4t8q5",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "A 5 A source with 4 Ω in parallel is changed into a voltage source. It is",
+   "options": [
+    "20 V in parallel with 4 Ω",
+    "20 V in series with 4 Ω",
+    "5 V in series with 4 Ω",
+    "1.25 V in series with 4 Ω"
+   ],
+   "answer": 1,
+   "solution": [
+    "V = IR = 20 V."
+   ]
+  },
+  {
+   "id": "m4t8q6",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "Norton’s equivalent of an ideal voltage source",
+   "options": [
+    "does not exist",
+    "is infinite resistance only",
+    "is a unit current source",
+    "is zero current with infinite resistance"
+   ],
+   "answer": 0,
+   "solution": [
+    "R_Th = 0 makes I_N = V/0 infinite."
+   ]
+  },
+  {
+   "id": "m4t8q7",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "I_N = 2 A and R_N = 10 Ω. The load current is 0.5 A when R_L is",
+   "options": [
+    "5 Ω",
+    "20 Ω",
+    "40 Ω",
+    "30 Ω"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.5 = 2 × 10/(10 + R_L), so R_L = 30 Ω."
+   ]
+  },
+  {
+   "id": "m4t8q8",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "With nothing connected to the terminals, the power lost in the Norton equivalent is I_N²R_N, and in the Thevenin equivalent it is zero. This shows that",
+   "options": [
+    "R_N is not equal to R_Th",
+    "energy is not conserved",
+    "equivalent circuits agree only outside the terminals",
+    "one of the theorems is wrong"
+   ],
+   "answer": 2,
+   "solution": [
+    "The two boxes agree in V and I at the terminals for all loads, not in what happens inside."
+   ]
+  },
+  {
+   "id": "m4t8q9",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "The V–I line of a source cuts the axes at 10 V and 4 A. R_N is",
+   "options": [
+    "2.5 Ω",
+    "10 Ω",
+    "0.4 Ω",
+    "40 Ω"
+   ],
+   "answer": 0,
+   "solution": [
+    "R_N = 10/4 = 2.5 Ω."
+   ]
+  },
+  {
+   "id": "m4t8q10",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "A 3 A source and a 1 A source point the same way in parallel, with 6 Ω and 3 Ω also in parallel. The voltage across the combination is",
+   "options": [
+    "2 V",
+    "4 V",
+    "8 V",
+    "36 V"
+   ],
+   "answer": 2,
+   "solution": [
+    "I_N = 4 A; 6∥3 = 2 Ω; V = 8 V."
+   ]
+  },
+  {
+   "id": "m4t8q11",
+   "unit": "Unit 18",
+   "topic": 8,
+   "question": "E = 12 V, R₁ = 6 Ω, R₂ = 12 Ω (shunt), R₃ = 2 Ω. The short-circuit current at the output is",
+   "options": [
+    "1.56 A",
+    "1.33 A",
+    "0.67 A",
+    "2.00 A"
+   ],
+   "answer": 1,
+   "solution": [
+    "12/(6 + 12∥2) = 1.556 A from the cell; the share of R₃ is 1.556 × 12/14 = 1.33 A."
+   ]
+  },
+  {
+   "id": "m4t9q1",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "A source of emf 12 V and internal resistance 4 Ω gives at most the power",
+   "options": [
+    "18 W",
+    "36 W",
+    "4.5 W",
+    "9 W"
+   ],
+   "answer": 3,
+   "solution": [
+    "P_max = E²/4r = 144/16 = 9 W."
+   ]
+  },
+  {
+   "id": "m4t9q2",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "At maximum power transfer the efficiency is",
+   "options": [
+    "25%",
+    "75%",
+    "50%",
+    "100%"
+   ],
+   "answer": 2,
+   "solution": [
+    "Equal resistances take equal powers."
+   ]
+  },
+  {
+   "id": "m4t9q3",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "With R_L = 3r the power in the load, as a part of the maximum power, is",
+   "options": [
+    "56%",
+    "75%",
+    "25%",
+    "50%"
+   ],
+   "answer": 1,
+   "solution": [
+    "P/P_max = 4rR_L/(r + R_L)² = 12/16 = 0.75."
+   ]
+  },
+  {
+   "id": "m4t9q4",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "A source gives equal powers to loads of 2 Ω and 8 Ω. Its internal resistance is",
+   "options": [
+    "4 Ω",
+    "5 Ω",
+    "3.2 Ω",
+    "10 Ω"
+   ],
+   "answer": 0,
+   "solution": [
+    "r = √(R₁R₂) = 4 Ω."
+   ]
+  },
+  {
+   "id": "m4t9q5",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "R_L is fixed at 10 Ω and the internal resistance r of the source can be chosen. The power in the load is largest for",
+   "options": [
+    "r = 0",
+    "r → ∞",
+    "r = 5 Ω",
+    "r = 10 Ω"
+   ],
+   "answer": 0,
+   "solution": [
+    "P = E²R_L/(r + R_L)² falls as r grows. Matching is for a variable load."
+   ]
+  },
+  {
+   "id": "m4t9q6",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "N equal cells (emf E, internal resistance r) are joined as m rows in parallel with n cells in series in each row. The current in R is greatest when",
+   "options": [
+    "R = nmr",
+    "R = r",
+    "R = nr/m",
+    "R = mr/n"
+   ],
+   "answer": 2,
+   "solution": [
+    "The internal resistance of the battery is nr/m; the greatest current means the greatest power in the fixed R, at matching for fixed N = mn."
+   ]
+  },
+  {
+   "id": "m4t9q7",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "24 cells, each of 1.5 V and 1 Ω, feed a 6 Ω load. For the largest current the cells in series in each row should be",
+   "options": [
+    "8",
+    "24",
+    "6",
+    "12"
+   ],
+   "answer": 3,
+   "solution": [
+    "n/m = 6 and nm = 24, so n = 12, m = 2.",
+    "I = 18/(6 + 6) = 1.5 A."
+   ]
+  },
+  {
+   "id": "m4t9q8",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "V_Th = 8 V and R_Th = 6 Ω. The largest power that a load can take is",
+   "options": [
+    "5.33 W",
+    "2.67 W",
+    "10.67 W",
+    "1.33 W"
+   ],
+   "answer": 1,
+   "solution": [
+    "64/24 = 2.67 W."
+   ]
+  },
+  {
+   "id": "m4t9q9",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "For an a.c. source of impedance Z = R + jX, the maximum power goes to a load",
+   "options": [
+    "jX",
+    "R − jX",
+    "R + jX",
+    "|Z| + 0j, for any kind of load"
+   ],
+   "answer": 1,
+   "solution": [
+    "The reactances must cancel and the resistances be equal: the complex conjugate."
+   ]
+  },
+  {
+   "id": "m4t9q10",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "An a.c. source has an impedance 3 + 4j Ω. If the load must be a pure resistance, the maximum power is for",
+   "options": [
+    "7 Ω",
+    "3 Ω",
+    "5 Ω",
+    "4 Ω"
+   ],
+   "answer": 2,
+   "solution": [
+    "For a resistive load R_L = |Z| = 5 Ω."
+   ]
+  },
+  {
+   "id": "m4t9q11",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "The maximum power transfer condition is NOT used in",
+   "options": [
+    "signal generator and cable",
+    "aerial and receiver",
+    "amplifier and loudspeaker",
+    "the electric power supply"
+   ],
+   "answer": 3,
+   "solution": [
+    "A loss of 50% in the generator would be a great waste."
+   ]
+  },
+  {
+   "id": "m4t9q12",
+   "unit": "Unit 19",
+   "topic": 9,
+   "question": "Near R_L = r, if R_L is 10% larger than r the power falls below the maximum by about",
+   "options": [
+    "0.23%",
+    "10%",
+    "5%",
+    "1%"
+   ],
+   "answer": 0,
+   "solution": [
+    "P/P_max = 4 × 1.1/(2.1)² = 0.9977. The maximum is flat."
+   ]
+  },
+  {
+   "id": "m4t10q1",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "In the loop current method the current in a resistor shared by loops 1 and 2 (both clockwise) is",
+   "options": [
+    "I₁ + I₂",
+    "I₁ − I₂",
+    "(I₁ + I₂)/2",
+    "√(I₁I₂)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The two loop currents pass through it in opposite directions."
+   ]
+  },
+  {
+   "id": "m4t10q2",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The loop current method satisfies automatically",
+   "options": [
+    "Ohm’s law",
+    "the power law",
+    "the loop law",
+    "the junction law"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each loop current that enters a junction also leaves it."
+   ]
+  },
+  {
+   "id": "m4t10q3",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The number of loop currents needed for a Wheatstone bridge with its cell is",
+   "options": [
+    "3",
+    "4",
+    "2",
+    "6"
+   ],
+   "answer": 0,
+   "solution": [
+    "b − n + 1 = 6 − 4 + 1 = 3."
+   ]
+  },
+  {
+   "id": "m4t10q4",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "Loop 1 has 10 V and 2 Ω, loop 2 has 5 V (opposing) and 3 Ω, and they share 4 Ω. The current in the shared resistor is",
+   "options": [
+    "2.31 A",
+    "0.38 A",
+    "1.54 A",
+    "1.92 A"
+   ],
+   "answer": 2,
+   "solution": [
+    "6I₁ − 4I₂ = 10; −4I₁ + 7I₂ = −5.",
+    "I₁ = 50/26, I₂ = 10/26; the difference is 40/26 = 1.54 A."
+   ]
+  },
+  {
+   "id": "m4t10q5",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "For resistors and independent voltage sources only, with all loop currents clockwise, the coefficient matrix is",
+   "options": [
+    "diagonal",
+    "symmetric, with positive off-diagonal terms",
+    "antisymmetric",
+    "symmetric, with negative off-diagonal terms"
+   ],
+   "answer": 3,
+   "solution": [
+    "R₁₂ = R₂₁ is the shared resistance, and it enters with a minus sign."
+   ]
+  },
+  {
+   "id": "m4t10q6",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The mesh equations are 5I₁ − 2I₂ = 8 and −2I₁ + 4I₂ = 0. The shared resistor carries",
+   "options": [
+    "0 A",
+    "1 A",
+    "3 A",
+    "2 A"
+   ],
+   "answer": 1,
+   "solution": [
+    "I₂ = I₁/2; 4I₁ = 8, so I₁ = 2 A, I₂ = 1 A; I₁ − I₂ = 1 A."
+   ]
+  },
+  {
+   "id": "m4t10q7",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "A loop current comes out negative. This means that",
+   "options": [
+    "the loop has no cell",
+    "the resistances must be changed",
+    "the real current goes round the other way",
+    "an equation is wrong"
+   ],
+   "answer": 2,
+   "solution": [
+    "The direction was only assumed."
+   ]
+  },
+  {
+   "id": "m4t10q8",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "An ideal current source of 2 A lies in the outer edge of loop 1 only, directed clockwise. Then",
+   "options": [
+    "I₁ = 2 A at once",
+    "its voltage is zero",
+    "the method cannot be used",
+    "I₁ − I₂ = 2 A"
+   ],
+   "answer": 0,
+   "solution": [
+    "The branch belongs to loop 1 only, so its current is I₁."
+   ]
+  },
+  {
+   "id": "m4t10q9",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "The mesh method in its simple form needs a network that is",
+   "options": [
+    "symmetrical",
+    "balanced",
+    "without shared branches",
+    "planar"
+   ],
+   "answer": 3,
+   "solution": [
+    "Meshes are the windows of a circuit that can be drawn without crossing wires."
+   ]
+  },
+  {
+   "id": "m4t10q10",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "For the mesh equations R I = E, a network of resistors obeys R₁₂ = R₂₁. This is the basis of the",
+   "options": [
+    "reciprocity theorem",
+    "superposition theorem",
+    "maximum power theorem",
+    "Norton’s theorem"
+   ],
+   "answer": 0,
+   "solution": [
+    "The inverse matrix is symmetric too: an emf in loop 1 gives in loop 2 the current that it would give in loop 1 if moved to loop 2."
+   ]
+  },
+  {
+   "id": "m4t10q11",
+   "unit": "Unit 20",
+   "topic": 10,
+   "question": "In a bridge the loop currents I₁ (loop ABD) and I₂ (loop BCD) are equal. Then",
+   "options": [
+    "the cell current is zero",
+    "the galvanometer current is zero",
+    "the cell is shorted",
+    "P = Q = R = S"
+   ],
+   "answer": 1,
+   "solution": [
+    "The galvanometer carries I₁ − I₂ = 0: the bridge is balanced."
+   ]
+  },
+  {
+   "id": "m4t11q1",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "A 100-turn coil, 5 cm × 4 cm, carries 2 A in B = 0.3 T. The largest torque is",
+   "options": [
+    "0.012 N m",
+    "1.2 N m",
+    "0.12 N m",
+    "0.06 N m"
+   ],
+   "answer": 2,
+   "solution": [
+    "NIAB = 100 × 2 × 2 × 10⁻³ × 0.3 = 0.12 N m."
+   ]
+  },
+  {
+   "id": "m4t11q2",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "The plane of a coil makes 60° with B. The torque is",
+   "options": [
+    "NIAB/2",
+    "NIAB",
+    "zero",
+    "NIAB √3/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "The normal makes 30° with B: sin 30° = 1/2."
+   ]
+  },
+  {
+   "id": "m4t11q3",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "A wire of length L carrying I is bent into a one-turn circle in a field B. The greatest torque is",
+   "options": [
+    "BIL²/8π",
+    "BIL²/16",
+    "BIL²/2π",
+    "BIL²/4π"
+   ],
+   "answer": 3,
+   "solution": [
+    "r = L/2π, A = L²/4π."
+   ]
+  },
+  {
+   "id": "m4t11q4",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "The same wire of length L is wound into a circle of N turns. The greatest torque is proportional to",
+   "options": [
+    "N²",
+    "1/N",
+    "independent of N",
+    "N"
+   ],
+   "answer": 1,
+   "solution": [
+    "r = L/2πN, A = L²/4πN², so NIA ∝ 1/N."
+   ]
+  },
+  {
+   "id": "m4t11q5",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "The net force on a closed current loop in a uniform field is",
+   "options": [
+    "BIl",
+    "NIAB",
+    "zero for any shape",
+    "zero only if the plane is normal to B"
+   ],
+   "answer": 2,
+   "solution": [
+    "F = I(∮dl) × B = 0."
+   ]
+  },
+  {
+   "id": "m4t11q6",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "The work needed to turn a magnetic moment m from along B to opposite to B is",
+   "options": [
+    "2mB",
+    "mB/2",
+    "zero",
+    "mB"
+   ],
+   "answer": 0,
+   "solution": [
+    "W = mB(cos 0 − cos 180°) = 2mB."
+   ]
+  },
+  {
+   "id": "m4t11q7",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "A current loop (moment m, moment of inertia J) makes small oscillations in a field B with angular frequency",
+   "options": [
+    "mB/J",
+    "√(mB/J)",
+    "√(2mB/J)",
+    "√(J/mB)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Jθ″ = −mBθ."
+   ]
+  },
+  {
+   "id": "m4t11q8",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "A disc of radius R with uniform surface charge σ spins about its axis at ω. Its magnetic moment is",
+   "options": [
+    "πσωR³/3",
+    "πσωR⁴/2",
+    "πσωR⁴",
+    "πσωR⁴/4"
+   ],
+   "answer": 3,
+   "solution": [
+    "dI = σωr dr and dm = πr² dI.",
+    "m = πσω∫r³dr = πσωR⁴/4."
+   ]
+  },
+  {
+   "id": "m4t11q9",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "The ratio of the magnetic moment to the angular momentum of a charge q and mass M moving in a circle is",
+   "options": [
+    "2q/M",
+    "q/M",
+    "q/2M",
+    "q/4M"
+   ],
+   "answer": 2,
+   "solution": [
+    "m = qvr/2 and L = Mvr."
+   ]
+  },
+  {
+   "id": "m4t11q10",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "A square loop of side a and a circular loop of radius a carry the same current in the same field. The ratio of the greatest torques (square : circle) is",
+   "options": [
+    "1 : π",
+    "π : 1",
+    "1 : 1",
+    "1 : 2π"
+   ],
+   "answer": 0,
+   "solution": [
+    "The areas are a² and πa²."
+   ]
+  },
+  {
+   "id": "m4t11q11",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "The poles of a galvanometer magnet are cylindrical, with a soft iron core in the coil, so that",
+   "options": [
+    "the field is uniform",
+    "the torque does not depend on the angle",
+    "the coil is lighter",
+    "the damping is small"
+   ],
+   "answer": 1,
+   "solution": [
+    "The field is radial, and the plane of the coil is always parallel to B."
+   ]
+  },
+  {
+   "id": "m4t11q12",
+   "unit": "Unit 21",
+   "topic": 11,
+   "question": "A loop in the xy plane carries I anticlockwise seen from +z; its area is A. In B = B x̂ the torque is",
+   "options": [
+    "−IAB ŷ",
+    "IAB ẑ",
+    "IAB x̂",
+    "IAB ŷ"
+   ],
+   "answer": 3,
+   "solution": [
+    "m = IA ẑ; ẑ × x̂ = ŷ."
+   ]
+  },
+  {
+   "id": "m4t12q1",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "A ballistic galvanometer measures",
+   "options": [
+    "an alternating voltage",
+    "a charge passed in a short time",
+    "a steady current",
+    "a resistance"
+   ],
+   "answer": 1,
+   "solution": [
+    "The throw is proportional to q = ∫i dt."
+   ]
+  },
+  {
+   "id": "m4t12q2",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The time of discharge must be",
+   "options": [
+    "much smaller than the period of the coil",
+    "equal to the period of the coil",
+    "equal to half the period",
+    "much larger than the period of the coil"
+   ],
+   "answer": 0,
+   "solution": [
+    "The coil must still be at zero when the whole impulse has been given."
+   ]
+  },
+  {
+   "id": "m4t12q3",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "Without damping the charge is related to the throw θ by",
+   "options": [
+    "q = (T/2π)(NAB/c)θ",
+    "q = (c/NAB)θ",
+    "q = (T/2π)(c/NAB)θ",
+    "q = (2π/T)(c/NAB)θ"
+   ],
+   "answer": 2,
+   "solution": [
+    "NABq = Jω; Jω² = cθ²; T = 2π√(J/c)."
+   ]
+  },
+  {
+   "id": "m4t12q4",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "c/NAB = 2 × 10⁻⁵ A/rad, T = 10 s and θ = 0.15 rad. The charge is",
+   "options": [
+    "1.9 μC",
+    "3.0 μC",
+    "30 μC",
+    "4.8 μC"
+   ],
+   "answer": 3,
+   "solution": [
+    "q = (10/6.283) × 2 × 10⁻⁵ × 0.15 = 4.8 × 10⁻⁶ C."
+   ]
+  },
+  {
+   "id": "m4t12q5",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "N = 50, A = 2 cm², B = 0.2 T, c = 10⁻⁷ N m/rad. The current sensitivity is",
+   "options": [
+    "5 × 10⁻⁵ rad/A",
+    "4 × 10⁴ rad/A",
+    "2 × 10⁴ rad/A",
+    "2 × 10³ rad/A"
+   ],
+   "answer": 2,
+   "solution": [
+    "NAB/c = 50 × 2 × 10⁻⁴ × 0.2/10⁻⁷."
+   ]
+  },
+  {
+   "id": "m4t12q6",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The number of turns of a galvanometer coil is doubled with the same wire and the same area. Its voltage sensitivity",
+   "options": [
+    "does not change",
+    "doubles",
+    "is halved",
+    "becomes four times"
+   ],
+   "answer": 0,
+   "solution": [
+    "S_I doubles, but R_g doubles too."
+   ]
+  },
+  {
+   "id": "m4t12q7",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The moment of inertia of the coil is made four times larger, and nothing else is changed. The throw for a given charge becomes",
+   "options": [
+    "double",
+    "one quarter",
+    "unchanged",
+    "one half"
+   ],
+   "answer": 3,
+   "solution": [
+    "θ = NABq/√(Jc)."
+   ]
+  },
+  {
+   "id": "m4t12q8",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The suspension constant c is made four times larger. The steady deflection for a given current and the throw for a given charge become",
+   "options": [
+    "1/2 and 1/4",
+    "1/4 and 1/2",
+    "1/4 and 1/4",
+    "1/2 and 1/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "Steady: θ = NABI/c. Throw: θ = NABq/√(Jc)."
+   ]
+  },
+  {
+   "id": "m4t12q9",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The mirror of a galvanometer turns by 0.03 rad. The light spot on a scale 1 m away moves",
+   "options": [
+    "30 mm",
+    "15 mm",
+    "60 mm",
+    "120 mm"
+   ],
+   "answer": 2,
+   "solution": [
+    "The reflected ray turns by 2θ = 0.06 rad."
+   ]
+  },
+  {
+   "id": "m4t12q10",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The coil of a ballistic galvanometer is wound on a non-conducting frame in order to",
+   "options": [
+    "reduce electromagnetic damping",
+    "make the scale uniform",
+    "increase the field",
+    "reduce its weight"
+   ],
+   "answer": 0,
+   "solution": [
+    "Eddy currents in a metal frame would stop the swing quickly."
+   ]
+  },
+  {
+   "id": "m4t12q11",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "N = 200, A = 5 cm², B = 0.2 T, J = 10⁻⁷ kg m². A charge of 1.5 μC gives the coil an initial angular velocity of",
+   "options": [
+    "3.0 rad/s",
+    "0.15 rad/s",
+    "0.03 rad/s",
+    "0.30 rad/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "ω = NABq/J = 0.02 × 1.5 × 10⁻⁶/10⁻⁷ = 0.30 rad/s."
+   ]
+  },
+  {
+   "id": "m4t13q1",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "The corrected formula for small damping multiplies the first throw by",
+   "options": [
+    "1 + 2λ",
+    "1 − λ/2",
+    "1 + λ",
+    "1 + λ/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "The first throw is reached after T/4, half of the time between throws."
+   ]
+  },
+  {
+   "id": "m4t13q2",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "The first throw is 250 mm and the eleventh 152 mm. The logarithmic decrement is about",
+   "options": [
+    "0.022",
+    "0.045",
+    "0.050",
+    "0.50"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = (1/10) ln(250/152) = 0.0498."
+   ]
+  },
+  {
+   "id": "m4t13q3",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "λ = 0.06 and the first throw is 150 mm. The throw without damping would be about",
+   "options": [
+    "150.9 mm",
+    "154.5 mm",
+    "159 mm",
+    "145.5 mm"
+   ],
+   "answer": 1,
+   "solution": [
+    "150 × 1.03 = 154.5 mm."
+   ]
+  },
+  {
+   "id": "m4t13q4",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "Each throw (on alternate sides) is 0.9 of the one before. λ is",
+   "options": [
+    "0.105",
+    "0.900",
+    "0.053",
+    "0.211"
+   ],
+   "answer": 0,
+   "solution": [
+    "ln(1/0.9) = 0.105."
+   ]
+  },
+  {
+   "id": "m4t13q5",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "Two capacitors charged to the same voltage give throws of 120 mm and 180 mm. If the first is 1 μF, the second is",
+   "options": [
+    "3 μF",
+    "1.5 μF",
+    "2.25 μF",
+    "0.67 μF"
+   ],
+   "answer": 1,
+   "solution": [
+    "C₁/C₂ = θ₁/θ₂."
+   ]
+  },
+  {
+   "id": "m4t13q6",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "The electromagnetic damping of a ballistic galvanometer is least when",
+   "options": [
+    "the field is stronger",
+    "a small resistance is joined across it",
+    "it is short-circuited",
+    "its circuit is open"
+   ],
+   "answer": 3,
+   "solution": [
+    "With an open circuit no induced current flows."
+   ]
+  },
+  {
+   "id": "m4t13q7",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "With a damping torque b dθ/dt, half-period decrement λ and period T, the damping constant γ = b/2J equals",
+   "options": [
+    "4λ/T",
+    "λ/T",
+    "2λ/T",
+    "λ/2T"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = γT/2."
+   ]
+  },
+  {
+   "id": "m4t13q8",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "A steady current of 2 μA deflects the spot by 100 mm. T = 8 s. A capacitor charged to 2 V gives a first throw of 150 mm with λ = 0.06. Its capacitance is",
+   "options": [
+    "1.97 μF",
+    "0.98 μF",
+    "1.91 μF",
+    "3.93 μF"
+   ],
+   "answer": 0,
+   "solution": [
+    "C = (8/2π)(2 × 10⁻⁶/2)(1.5)(1.03) = 1.97 μF."
+   ]
+  },
+  {
+   "id": "m4t13q9",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "A search coil of 50 turns and area 2 cm² is pulled out of a field. The circuit resistance is 100 Ω, and the charge measured is 20 μC. The field was",
+   "options": [
+    "0.20 T",
+    "2.0 T",
+    "0.10 T",
+    "0.02 T"
+   ],
+   "answer": 0,
+   "solution": [
+    "q = NAB/R, so B = 20 × 10⁻⁶ × 100/(50 × 2 × 10⁻⁴) = 0.20 T."
+   ]
+  },
+  {
+   "id": "m4t13q10",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "For a light damping with λ = 0.1, the energy of the coil at the second throw, compared with that at the first throw, is about",
+   "options": [
+    "95%",
+    "67%",
+    "90%",
+    "82%"
+   ],
+   "answer": 3,
+   "solution": [
+    "The energy is ½cθ², and θ₂/θ₁ = e^(−0.1).",
+    "e^(−0.2) = 0.82."
+   ]
+  },
+  {
+   "id": "m4t13q11",
+   "unit": "Unit 22",
+   "topic": 13,
+   "question": "As the resistance joined across a ballistic galvanometer is lowered, its motion finally stops being oscillatory. The resistance of the circuit at which this just happens gives",
+   "options": [
+    "zero damping",
+    "critical damping",
+    "maximum power",
+    "resonance"
+   ],
+   "answer": 1,
+   "solution": [
+    "γ = ω₀: the coil returns to zero in the shortest time without swinging."
    ]
   }
  ]
