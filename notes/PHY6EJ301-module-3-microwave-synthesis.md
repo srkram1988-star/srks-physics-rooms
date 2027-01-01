@@ -40,7 +40,7 @@ Waves reflected from the walls of the oven make **standing waves**. At the loops
 | **Multimode** (kitchen type) | many standing waves; a turning plate smooths them | many vessels |
 | **Single mode** | one standing wave; the sample stands at the loop | small samples, repeatable |
 
-The wave also becomes weaker inside the liquid. In water at room temperature the power falls to 37 % in about 1.9 cm. A large pot is not heated evenly.
+The wave also becomes weaker inside the liquid. In water at room temperature the power falls to 37 % in a little less than 2 cm. A large pot is not heated evenly.
 
 ## 4. Why are the particles more alike?
 

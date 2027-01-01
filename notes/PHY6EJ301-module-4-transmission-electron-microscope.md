@@ -95,7 +95,7 @@ Gold (200) has $d=0.204$ nm: $R=2.96/0.204=$ **14.5 mm**.
 
 ### Example C: atoms in a particle
 
-Gold has 59 atoms in 1 nm³. A 5 nm ball has the volume 65.4 nm³ and about **3900 atoms**. An image along a row shows about 5/0.204 = 24 planes.
+Gold has 59 atoms in 1 nm³. A 5 nm ball has the volume 65.4 nm³ and about **3900 atoms**. An image along a row shows about 5/0.204 ≈ 25 planes.
 
 ## 7. Summary
 
