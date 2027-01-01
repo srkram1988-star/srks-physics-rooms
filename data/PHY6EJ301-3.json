@@ -1,0 +1,2567 @@
+{
+ "courseCode": "PHY6EJ301",
+ "moduleIndex": 3,
+ "title": "Analysis Techniques",
+ "summary": "Optical and confocal microscopes, SEM, TEM, STM, AFM, X-ray diffraction, the Scherrer formula, and photoelectron spectroscopy.",
+ "unitNames": {
+  "16": "Optical and Confocal Microscopes",
+  "17": "Scanning Electron Microscope",
+  "18": "Transmission Electron Microscope",
+  "19": "Scanning Probe Microscopes: STM and AFM",
+  "20": "X-Ray Diffraction",
+  "21": "Diffraction from Nanoparticles",
+  "22": "Photoelectron Spectroscopy: XPS and UPS"
+ },
+ "lessons": [
+  {
+   "unit": "Unit 16",
+   "title": "Optical microscope and confocal microscope",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A lens makes the image of a point as a small disc, because light is a wave. Two points closer than about half a wavelength cannot be seen apart."
+    },
+    {
+     "kind": "formula",
+     "text": "M = −(x/f₁)(25/f₂)     R = λ/2NA,  NA = n sin θ"
+    },
+    {
+     "kind": "sim",
+     "type": "nopt",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Magnification makes a picture bigger. Resolution makes it richer."
+    },
+    {
+     "kind": "solver",
+     "id": "nares"
+    },
+    {
+     "kind": "text",
+     "text": "A confocal microscope looks at one point at a time through a pinhole. Light from other depths is stopped, so each scan shows one thin layer."
+    },
+    {
+     "kind": "sim",
+     "type": "nconfocal",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "napin"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 17",
+   "title": "Scanning electron microscope",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Fast electrons have wavelengths of some picometres. Inside a solid they scatter many times and give different signals."
+    },
+    {
+     "kind": "formula",
+     "text": "λ = 1.226/√V nm",
+     "note": "V in volts; 0.0037 nm at 100 kV with the relativistic correction"
+    },
+    {
+     "kind": "sim",
+     "type": "nebeam",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nalam"
+    },
+    {
+     "kind": "text",
+     "text": "In an SEM a fine electron spot scans the surface and the number of electrons that come out draws the picture."
+    },
+    {
+     "kind": "formula",
+     "text": "M = screen width ÷ scan width"
+    },
+    {
+     "kind": "sim",
+     "type": "nsem",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Secondary electrons show shape. Back-scattered electrons show heavy and light atoms."
+    },
+    {
+     "kind": "solver",
+     "id": "nasem"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 18",
+   "title": "Transmission electron microscope",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Electrons go through a sample thinner than 300 nm. Magnetic lenses show either a magnified image or the diffraction pattern."
+    },
+    {
+     "kind": "formula",
+     "text": "R d = L λ",
+     "note": "Ring radius × distance of planes = camera length × wavelength"
+    },
+    {
+     "kind": "sim",
+     "type": "ntem",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Spots: one crystal. Rings: many crystals. Halo: no long-range order."
+    },
+    {
+     "kind": "solver",
+     "id": "natemd"
+    },
+    {
+     "kind": "sim",
+     "type": "ntem",
+     "preset": {
+      "m": "dif",
+      "q": "many"
+     }
+    }
+   ]
+  },
+  {
+   "unit": "Unit 19",
+   "title": "Scanning probe microscopes: STM and AFM",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A sharp tip moves over the surface, held by piezo crystals. No lens is needed. In the STM the tip feels a tunnelling current."
+    },
+    {
+     "kind": "formula",
+     "text": "I = C e^(−kd)     k = 2√(2mφ)/ħ",
+     "note": "About ten times less current for each 0.1 nm"
+    },
+    {
+     "kind": "sim",
+     "type": "nstmmode",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nastm"
+    },
+    {
+     "kind": "text",
+     "text": "In the AFM the tip feels a force, so insulators can be studied. The tip sits on a thin strip which bends like a spring."
+    },
+    {
+     "kind": "formula",
+     "text": "F = −Kδz     ω = √((K − ∂F/∂z)/m)"
+    },
+    {
+     "kind": "sim",
+     "type": "nafm",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Contact: rub. Non-contact: hover. Tapping: knock."
+    },
+    {
+     "kind": "solver",
+     "id": "nacanti"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 20",
+   "title": "X-ray diffraction and different types of samples",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "X-rays reflected from parallel planes add up only at certain angles."
+    },
+    {
+     "kind": "formula",
+     "text": "nλ = 2d sin θ",
+     "note": "θ is measured from the planes; the detector is at 2θ"
+    },
+    {
+     "kind": "sim",
+     "type": "nbragg",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nabragg"
+    },
+    {
+     "kind": "text",
+     "text": "The pattern shows the order of the atoms: none in a gas, short range in a liquid, long range in a crystal."
+    },
+    {
+     "kind": "sim",
+     "type": "nxrdkind",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "sin²θ in the ratio 3 : 4 : 8 : 11 means fcc."
+    },
+    {
+     "kind": "solver",
+     "id": "nalatt"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 21",
+   "title": "Diffraction from nanoparticles",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A small crystal has too few planes to cancel the waves beside the Bragg angle. Its peaks are broad, and the width gives the size."
+    },
+    {
+     "kind": "formula",
+     "text": "T = 0.9λ/(β cos θ_B)",
+     "note": "β in radians, full width at half height on the 2θ axis"
+    },
+    {
+     "kind": "sim",
+     "type": "nscherrer",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Change β from degrees to radians, and use θ, not 2θ, in the cosine."
+    },
+    {
+     "kind": "solver",
+     "id": "nasch"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 22",
+   "title": "X-ray and ultraviolet photoelectron spectroscopies",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Photons of known energy knock electrons out of atoms. Their kinetic energy tells how strongly they were bound, and this names the element."
+    },
+    {
+     "kind": "formula",
+     "text": "hν = E_K + E_B + φ_sp",
+     "note": "φ_sp is the work function of the spectrometer"
+    },
+    {
+     "kind": "sim",
+     "type": "nxps",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "naxps"
+    },
+    {
+     "kind": "text",
+     "text": "Shifted lines, pairs and small side peaks tell about the chemical state, spin–orbit action, magnetic moment and plasmons."
+    },
+    {
+     "kind": "sim",
+     "type": "nxpsfine",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Change the photon source: photoelectron lines keep their binding energy, Auger lines keep their kinetic energy."
+    },
+    {
+     "kind": "solver",
+     "id": "naplas"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "n4t1q1",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "The resolution of a light microscope is R =",
+   "options": [
+    "2n sin θ/λ",
+    "λ/(2n sin θ)",
+    "λn/(2 sin θ)",
+    "λ sin θ/2n"
+   ],
+   "answer": 1,
+   "solution": [
+    "NA = n sin θ, R = λ/2NA."
+   ]
+  },
+  {
+   "id": "n4t1q2",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "λ = 560 nm and NA = 1.4. R is",
+   "options": [
+    "100 nm",
+    "400 nm",
+    "784 nm",
+    "200 nm"
+   ],
+   "answer": 3,
+   "solution": [
+    "560/2.8."
+   ]
+  },
+  {
+   "id": "n4t1q3",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "Oil between the sample and the lens improves the resolution because",
+   "options": [
+    "it makes the light longer",
+    "it cools the lens",
+    "it increases n and so NA",
+    "it magnifies more"
+   ],
+   "answer": 2,
+   "solution": [
+    "NA = n sin θ can become larger than 1."
+   ]
+  },
+  {
+   "id": "n4t1q4",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "The normal eye at 25 cm separates two points about",
+   "options": [
+    "0.1 mm apart",
+    "0.1 μm apart",
+    "1 nm apart",
+    "1 cm apart"
+   ],
+   "answer": 0,
+   "solution": [
+    "100 μm."
+   ]
+  },
+  {
+   "id": "n4t1q5",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "A microscope has x = 16 cm, f₁ = 8 mm, f₂ = 5 cm. |M| is",
+   "options": [
+    "1000",
+    "400",
+    "100",
+    "20"
+   ],
+   "answer": 2,
+   "solution": [
+    "(16/0.8) × (25/5) = 20 × 5."
+   ]
+  },
+  {
+   "id": "n4t1q6",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "The minus sign in M = −(x/f₁)(25/f₂) means that the image is",
+   "options": [
+    "upside down",
+    "smaller",
+    "blurred",
+    "virtual and green"
+   ],
+   "answer": 0,
+   "solution": [
+    "The objective makes a real image, and a real image is inverted."
+   ]
+  },
+  {
+   "id": "n4t1q7",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "Magnification above about 1000 in a light microscope is called empty because",
+   "options": [
+    "the sample moves",
+    "it shows no new detail",
+    "the field is dark",
+    "the lens breaks"
+   ],
+   "answer": 1,
+   "solution": [
+    "The resolution is fixed by λ and NA."
+   ]
+  },
+  {
+   "id": "n4t1q8",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "Two points that are not resolved with red light may be resolved with",
+   "options": [
+    "a stronger eyepiece",
+    "a longer tube",
+    "infrared light",
+    "blue light"
+   ],
+   "answer": 3,
+   "solution": [
+    "R ∝ λ."
+   ]
+  },
+  {
+   "id": "n4t1q9",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "The image of a single point in a perfect microscope is",
+   "options": [
+    "an exact point",
+    "a straight line",
+    "nothing",
+    "a small disc with faint rings"
+   ],
+   "answer": 3,
+   "solution": [
+    "The Airy pattern, due to diffraction."
+   ]
+  },
+  {
+   "id": "n4t1q10",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "When NA increases, the depth of focus",
+   "options": [
+    "does not change",
+    "becomes infinite",
+    "becomes smaller",
+    "becomes larger"
+   ],
+   "answer": 2,
+   "solution": [
+    "A wide cone is sharp only in a thin layer."
+   ]
+  },
+  {
+   "id": "n4t1q11",
+   "unit": "Unit 16",
+   "topic": 1,
+   "question": "A particle of 20 nm cannot be resolved by visible light mainly because",
+   "options": [
+    "it is much smaller than λ/2",
+    "it moves",
+    "it is black",
+    "it has no mass"
+   ],
+   "answer": 0,
+   "solution": [
+    "R ≈ 200 nm."
+   ]
+  },
+  {
+   "id": "n4t2q1",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "The pinhole in a confocal microscope",
+   "options": [
+    "stops light from other depths",
+    "cools the sample",
+    "makes the light stronger",
+    "changes the wavelength"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only light from the focus passes."
+   ]
+  },
+  {
+   "id": "n4t2q2",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "Confocal pictures are formed by",
+   "options": [
+    "one flash of the whole field",
+    "electrons",
+    "scanning point by point",
+    "tunnelling"
+   ],
+   "answer": 2,
+   "solution": [
+    "Raster scan."
+   ]
+  },
+  {
+   "id": "n4t2q3",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "An optical section is",
+   "options": [
+    "a part of the lens",
+    "a sharp picture of one thin layer, without cutting",
+    "an eyepiece",
+    "a slice cut by a knife"
+   ],
+   "answer": 1,
+   "solution": [
+    "Light from other depths is stopped by the pinhole."
+   ]
+  },
+  {
+   "id": "n4t2q4",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "Putting many optical sections together gives",
+   "options": [
+    "a diffraction pattern",
+    "a spectrum",
+    "a shorter wavelength",
+    "a three-dimensional picture"
+   ],
+   "answer": 3,
+   "solution": [
+    "The focus is moved down step by step and a computer joins the sections."
+   ]
+  },
+  {
+   "id": "n4t2q5",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "If the pinhole is opened very wide, the instrument behaves like",
+   "options": [
+    "an ordinary microscope",
+    "an STM",
+    "a spectrometer",
+    "a TEM"
+   ],
+   "answer": 0,
+   "solution": [
+    "Light from all depths reaches the detector."
+   ]
+  },
+  {
+   "id": "n4t2q6",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "The best size of the pinhole is about",
+   "options": [
+    "1 cm",
+    "one atom",
+    "the size of the image of a point",
+    "the size of the whole image"
+   ],
+   "answer": 2,
+   "solution": [
+    "Smaller loses light, larger lets haze in."
+   ]
+  },
+  {
+   "id": "n4t2q7",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "The word confocal means that",
+   "options": [
+    "the light is not focused",
+    "the lens has no focus",
+    "two microscopes are used",
+    "the source, the lit point and the detector are in focus together"
+   ],
+   "answer": 3,
+   "solution": [
+    "All three lie at focus points that belong together."
+   ]
+  },
+  {
+   "id": "n4t2q8",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "A picture of 1000 × 1000 points at 1 μs each needs",
+   "options": [
+    "0.1 s",
+    "1 s",
+    "1 min",
+    "1 ms"
+   ],
+   "answer": 1,
+   "solution": [
+    "10⁶ × 10⁻⁶ s."
+   ]
+  },
+  {
+   "id": "n4t2q9",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "The thickness of a section is about 1.4nλ/NA². If NA is halved, it becomes",
+   "options": [
+    "2 times larger",
+    "4 times larger",
+    "half",
+    "the same"
+   ],
+   "answer": 1,
+   "solution": [
+    "∝ 1/NA²."
+   ]
+  },
+  {
+   "id": "n4t2q10",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "The book says that the confocal microscope improves the resolution by",
+   "options": [
+    "using electrons",
+    "heating the sample",
+    "using a longer wavelength",
+    "limiting the field of view"
+   ],
+   "answer": 3,
+   "solution": [
+    "Point source and small detector."
+   ]
+  },
+  {
+   "id": "n4t2q11",
+   "unit": "Unit 16",
+   "topic": 2,
+   "question": "The final limit of a confocal microscope is still set by",
+   "options": [
+    "the wavelength of light",
+    "the vacuum",
+    "the mass of the sample",
+    "the work function"
+   ],
+   "answer": 0,
+   "solution": [
+    "The pinhole removes haze, but diffraction remains."
+   ]
+  },
+  {
+   "id": "n4t3q1",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "The de Broglie wavelength of an electron accelerated through V volts is (non-relativistic)",
+   "options": [
+    "h/√(2meV)",
+    "h/2meV",
+    "hc/eV",
+    "√(2meV)/h"
+   ],
+   "answer": 0,
+   "solution": [
+    "p = √(2meV)."
+   ]
+  },
+  {
+   "id": "n4t3q2",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "The voltage is raised from 20 kV to 80 kV. The wavelength (simple formula) becomes",
+   "options": [
+    "one fourth",
+    "one sixteenth",
+    "twice",
+    "half"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ ∝ 1/√V."
+   ]
+  },
+  {
+   "id": "n4t3q3",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "The wavelength of 100 keV electrons is about",
+   "options": [
+    "0.12 nm",
+    "0.37 nm",
+    "0.0037 nm",
+    "3.7 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "Table 7.1."
+   ]
+  },
+  {
+   "id": "n4t3q4",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "The relativistic wavelength is smaller than the simple one because",
+   "options": [
+    "the charge is larger",
+    "the momentum is larger than √(2meV)",
+    "the electron stops",
+    "h changes"
+   ],
+   "answer": 1,
+   "solution": [
+    "p² c² = (eV)² + 2eV mc²."
+   ]
+  },
+  {
+   "id": "n4t3q5",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "An electron accelerated through 150 V has a wavelength of about",
+   "options": [
+    "0.01 nm",
+    "10 nm",
+    "0.1 nm",
+    "1 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "1.226/√150 = 0.100 nm."
+   ]
+  },
+  {
+   "id": "n4t3q6",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Secondary electrons have energies",
+   "options": [
+    "equal to the beam energy",
+    "below about 50 eV",
+    "of exactly 1486 eV",
+    "above 100 keV"
+   ],
+   "answer": 1,
+   "solution": [
+    "They are knocked out of the outer shells of the solid, so they are slow."
+   ]
+  },
+  {
+   "id": "n4t3q7",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Back-scattered electrons are more numerous for",
+   "options": [
+    "heavy elements",
+    "light elements",
+    "hydrogen only",
+    "vacuum"
+   ],
+   "answer": 0,
+   "solution": [
+    "Strong nuclear charge turns electrons round."
+   ]
+  },
+  {
+   "id": "n4t3q8",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Electron microscopes need vacuum because",
+   "options": [
+    "light would stop",
+    "electrons need oxygen",
+    "air is a magnet",
+    "air scatters electrons"
+   ],
+   "answer": 3,
+   "solution": [
+    "At atmospheric pressure an electron beam would be scattered after a very short path."
+   ]
+  },
+  {
+   "id": "n4t3q9",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "The range of electrons grows as E^1.67. If E is doubled, the range becomes about",
+   "options": [
+    "2 times larger",
+    "8 times larger",
+    "3.2 times larger",
+    "1.67 times larger"
+   ],
+   "answer": 2,
+   "solution": [
+    "2^1.67 = 3.18."
+   ]
+  },
+  {
+   "id": "n4t3q10",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "X-rays that come out of a sample in an electron microscope tell",
+   "options": [
+    "the work function of the gun",
+    "which elements are present",
+    "the vacuum",
+    "the colour of the sample"
+   ],
+   "answer": 1,
+   "solution": [
+    "EDAX."
+   ]
+  },
+  {
+   "id": "n4t3q11",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Which signal is used in a TEM image?",
+   "options": [
+    "Transmitted electrons",
+    "Photoelectrons",
+    "Secondary electrons",
+    "Ions"
+   ],
+   "answer": 0,
+   "solution": [
+    "The sample must be thin."
+   ]
+  },
+  {
+   "id": "n4t3q12",
+   "unit": "Unit 17",
+   "topic": 3,
+   "question": "Electrons can be focused by",
+   "options": [
+    "pinholes only",
+    "mirrors of silver",
+    "glass lenses",
+    "magnetic coils"
+   ],
+   "answer": 3,
+   "solution": [
+    "The force −ev × B."
+   ]
+  },
+  {
+   "id": "n4t4q1",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The magnification of an SEM is",
+   "options": [
+    "λ ÷ 2NA",
+    "the voltage ÷ 1000",
+    "f₁ ÷ f₂",
+    "screen width ÷ scan width"
+   ],
+   "answer": 3,
+   "solution": [
+    "The picture is drawn on the screen while the beam moves on the sample."
+   ]
+  },
+  {
+   "id": "n4t4q2",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The screen is 20 cm wide and the scan 2 μm. M is",
+   "options": [
+    "4 × 10⁵",
+    "10⁵",
+    "10⁴",
+    "10⁶"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.2/2 × 10⁻⁶."
+   ]
+  },
+  {
+   "id": "n4t4q3",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "To double the magnification of an SEM one must",
+   "options": [
+    "halve the scan width",
+    "halve the vacuum",
+    "use a second eyepiece",
+    "double the voltage"
+   ],
+   "answer": 0,
+   "solution": [
+    "The screen stays the same and M = screen/scan."
+   ]
+  },
+  {
+   "id": "n4t4q4",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "Which signal shows the shape of the surface best?",
+   "options": [
+    "X-rays",
+    "Transmitted electrons",
+    "Secondary electrons",
+    "Light"
+   ],
+   "answer": 2,
+   "solution": [
+    "They come from the top few nm."
+   ]
+  },
+  {
+   "id": "n4t4q5",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "In a back-scattered picture gold on silicon looks",
+   "options": [
+    "invisible",
+    "bright",
+    "blue",
+    "dark"
+   ],
+   "answer": 1,
+   "solution": [
+    "Z = 79 against 14."
+   ]
+  },
+  {
+   "id": "n4t4q6",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "An insulating sample is coated with a thin metal film in order to",
+   "options": [
+    "increase the wavelength",
+    "cool the gun",
+    "make it heavier",
+    "carry away the charge"
+   ],
+   "answer": 3,
+   "solution": [
+    "Au or Pt, below 10 nm."
+   ]
+  },
+  {
+   "id": "n4t4q7",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The gas pressure round the sample in an environmental SEM is about",
+   "options": [
+    "100 to 500 Pa",
+    "10⁻⁸ Pa",
+    "10⁵ Pa",
+    "10⁹ Pa"
+   ],
+   "answer": 0,
+   "solution": [
+    "Ions of the gas remove the charge."
+   ]
+  },
+  {
+   "id": "n4t4q8",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "FE-SEM differs from an ordinary SEM in",
+   "options": [
+    "having no lenses",
+    "using light",
+    "its electron source",
+    "its screen"
+   ],
+   "answer": 2,
+   "solution": [
+    "Field emission from a sharp tip gives a finer and brighter spot."
+   ]
+  },
+  {
+   "id": "n4t4q9",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "SEM pictures look three-dimensional because of the",
+   "options": [
+    "large depth of focus",
+    "high vacuum",
+    "colour",
+    "small screen"
+   ],
+   "answer": 0,
+   "solution": [
+    "The beam is a very narrow cone."
+   ]
+  },
+  {
+   "id": "n4t4q10",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "A surface tilted by 60° gives, compared with a flat one, secondary electrons",
+   "options": [
+    "4 times more",
+    "the same",
+    "half as many",
+    "2 times more"
+   ],
+   "answer": 3,
+   "solution": [
+    "1/cos 60° = 2."
+   ]
+  },
+  {
+   "id": "n4t4q11",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "At M = 50 000 with a 25 cm screen and 1000 points in a line, one point is",
+   "options": [
+    "0.5 nm",
+    "50 nm",
+    "5 nm",
+    "25 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "Scan 5 μm/1000."
+   ]
+  },
+  {
+   "id": "n4t4q12",
+   "unit": "Unit 17",
+   "topic": 4,
+   "question": "The scanning coils of an SEM",
+   "options": [
+    "make the electrons",
+    "move the beam over the sample",
+    "pump the column",
+    "detect X-rays"
+   ],
+   "answer": 1,
+   "solution": [
+    "Their magnetic field bends the beam line by line."
+   ]
+  },
+  {
+   "id": "n4t5q1",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "The sample for a TEM should be thinner than about",
+   "options": [
+    "0.01 nm",
+    "3 mm",
+    "300 nm",
+    "30 μm"
+   ],
+   "answer": 2,
+   "solution": [
+    "Better below 100 nm."
+   ]
+  },
+  {
+   "id": "n4t5q2",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "In the relation Rd = Lλ, L is the",
+   "options": [
+    "lattice constant",
+    "camera length",
+    "width of the lens",
+    "length of the sample"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is the effective distance from the sample to the screen."
+   ]
+  },
+  {
+   "id": "n4t5q3",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Lλ = 2.0 mm nm and the ring has R = 10 mm. d is",
+   "options": [
+    "0.20 nm",
+    "5 nm",
+    "0.05 nm",
+    "20 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "2.0/10."
+   ]
+  },
+  {
+   "id": "n4t5q4",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Many small crystals in all directions give",
+   "options": [
+    "a straight line",
+    "no pattern",
+    "one spot",
+    "rings"
+   ],
+   "answer": 3,
+   "solution": [
+    "The spots of all the crystals together fill a circle."
+   ]
+  },
+  {
+   "id": "n4t5q5",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "A broad halo in the diffraction pattern means the sample is",
+   "options": [
+    "a large-grained polycrystal",
+    "amorphous",
+    "a single crystal",
+    "magnetic"
+   ],
+   "answer": 1,
+   "solution": [
+    "SiO₂ in Fig. 7.9."
+   ]
+  },
+  {
+   "id": "n4t5q6",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "To change from image to diffraction pattern one changes",
+   "options": [
+    "the vacuum",
+    "the electron source",
+    "the strength of a lens below the sample",
+    "the sample"
+   ],
+   "answer": 2,
+   "solution": [
+    "It then looks at the back focal plane of the objective."
+   ]
+  },
+  {
+   "id": "n4t5q7",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "The resolution of an ordinary TEM is limited mainly by",
+   "options": [
+    "the wavelength of 100 keV electrons",
+    "the speed of light",
+    "the screen",
+    "spherical aberration of the lenses"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ is only 0.0037 nm."
+   ]
+  },
+  {
+   "id": "n4t5q8",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "The Nobel Prize of 1986 for the electron microscope went to",
+   "options": [
+    "Ernst Ruska",
+    "William Bragg",
+    "Kai Siegbahn",
+    "Max von Laue"
+   ],
+   "answer": 0,
+   "solution": [
+    "Shared with Binnig and Rohrer for the STM."
+   ]
+  },
+  {
+   "id": "n4t5q9",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Nanoparticles are usually held in a TEM on",
+   "options": [
+    "a glass slide 1 mm thick",
+    "a piece of wood",
+    "a copper grid with a thin carbon film",
+    "a mirror"
+   ],
+   "answer": 2,
+   "solution": [
+    "The film is about 5 nm thick."
+   ]
+  },
+  {
+   "id": "n4t5q10",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "For an fcc crystal the values of R² of the first rings are in the ratio",
+   "options": [
+    "1 : 4 : 9 : 16",
+    "3 : 4 : 8 : 11",
+    "1 : 2 : 3 : 4",
+    "2 : 4 : 6 : 8"
+   ],
+   "answer": 1,
+   "solution": [
+    "R ∝ 1/d ∝ √(h² + k² + l²)."
+   ]
+  },
+  {
+   "id": "n4t5q11",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "If the voltage is raised, the rings in the pattern become",
+   "options": [
+    "unchanged",
+    "larger",
+    "square",
+    "smaller"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ falls and R = Lλ/d."
+   ]
+  },
+  {
+   "id": "n4t5q12",
+   "unit": "Unit 18",
+   "topic": 5,
+   "question": "Soft biological matter is cut into thin slices with",
+   "options": [
+    "an ultramicrotome",
+    "a cold finger",
+    "an autoclave",
+    "a ball mill"
+   ],
+   "answer": 0,
+   "solution": [
+    "It cuts slices thinner than 100 nm with a glass or diamond knife."
+   ]
+  },
+  {
+   "id": "n4t6q1",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "The STM was made in 1982 by",
+   "options": [
+    "Knoll and Ruska",
+    "Bragg and Bragg",
+    "Nuzzo and Allara",
+    "Binnig and Rohrer"
+   ],
+   "answer": 3,
+   "solution": [
+    "They shared the Nobel Prize of 1986."
+   ]
+  },
+  {
+   "id": "n4t6q2",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "The tunnelling current changes with the gap as",
+   "options": [
+    "1/d²",
+    "1/d",
+    "e^(−kd)",
+    "kd"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eq. 7.5."
+   ]
+  },
+  {
+   "id": "n4t6q3",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "If the gap grows by 0.1 nm the current falls about",
+   "options": [
+    "ten times",
+    "two times",
+    "10 %",
+    "a million times"
+   ],
+   "answer": 0,
+   "solution": [
+    "k ≈ 20 per nm for usual metals."
+   ]
+  },
+  {
+   "id": "n4t6q4",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "The usual gap in an STM is",
+   "options": [
+    "50 to 100 nm",
+    "0.5 to 1 nm",
+    "1 mm",
+    "1 μm"
+   ],
+   "answer": 1,
+   "solution": [
+    "At this distance the current is some pA to nA."
+   ]
+  },
+  {
+   "id": "n4t6q5",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "In constant current mode the picture is made from",
+   "options": [
+    "the mass of the sample",
+    "the vacuum",
+    "the movement of the tip",
+    "the light from the tip"
+   ],
+   "answer": 2,
+   "solution": [
+    "Feedback moves the tip."
+   ]
+  },
+  {
+   "id": "n4t6q6",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "In constant height mode",
+   "options": [
+    "the scan is fast but the surface must be flat",
+    "the sample must be an insulator",
+    "the current is kept constant",
+    "the tip follows the surface"
+   ],
+   "answer": 0,
+   "solution": [
+    "Otherwise the tip crashes."
+   ]
+  },
+  {
+   "id": "n4t6q7",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "An ordinary STM cannot be used for",
+   "options": [
+    "graphite",
+    "glass",
+    "silicon",
+    "gold"
+   ],
+   "answer": 1,
+   "solution": [
+    "The sample must conduct."
+   ]
+  },
+  {
+   "id": "n4t6q8",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "The tip of an SPM is moved by",
+   "options": [
+    "magnets of iron",
+    "electric motors only",
+    "steam",
+    "piezoelectric crystals"
+   ],
+   "answer": 3,
+   "solution": [
+    "PZT."
+   ]
+  },
+  {
+   "id": "n4t6q9",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "The work function rises from 1 eV to 4 eV. The decay constant k becomes",
+   "options": [
+    "the same",
+    "half",
+    "2 times larger",
+    "4 times larger"
+   ],
+   "answer": 2,
+   "solution": [
+    "k ∝ √φ."
+   ]
+  },
+  {
+   "id": "n4t6q10",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "k = 20 per nm. The gap grows by 0.05 nm. The current falls to about",
+   "options": [
+    "5 %",
+    "37 %",
+    "50 %",
+    "95 %"
+   ],
+   "answer": 1,
+   "solution": [
+    "e⁻¹."
+   ]
+  },
+  {
+   "id": "n4t6q11",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "When the tip is negative compared with the sample, electrons go",
+   "options": [
+    "nowhere",
+    "both ways equally",
+    "from the sample to the tip",
+    "from filled levels of the tip to empty levels of the sample"
+   ],
+   "answer": 3,
+   "solution": [
+    "So the empty levels of the sample are measured."
+   ]
+  },
+  {
+   "id": "n4t6q12",
+   "unit": "Unit 19",
+   "topic": 6,
+   "question": "The limit λ/2NA does not hold for an STM because",
+   "options": [
+    "it uses no wave to form an image through lenses",
+    "its wavelength is zero",
+    "it is in vacuum",
+    "its tip is red"
+   ],
+   "answer": 0,
+   "solution": [
+    "The picture comes from a local probe."
+   ]
+  },
+  {
+   "id": "n4t7q1",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The AFM measures",
+   "options": [
+    "the X-rays",
+    "the light from the sample",
+    "the force between tip and sample",
+    "the tunnelling current"
+   ],
+   "answer": 2,
+   "solution": [
+    "Force acts between all atoms, so every solid can be studied."
+   ]
+  },
+  {
+   "id": "n4t7q2",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The great advantage of AFM over STM is that",
+   "options": [
+    "it has no feedback",
+    "it needs no tip",
+    "it uses electrons",
+    "the sample need not conduct"
+   ],
+   "answer": 3,
+   "solution": [
+    "Force does not need free electrons. An STM needs a current."
+   ]
+  },
+  {
+   "id": "n4t7q3",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "In the potential A/R¹² − B/R⁶ the term A/R¹² describes",
+   "options": [
+    "gravity",
+    "repulsion at short distance",
+    "attraction at large distance",
+    "friction"
+   ],
+   "answer": 1,
+   "solution": [
+    "It grows fastest as R becomes small."
+   ]
+  },
+  {
+   "id": "n4t7q4",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The bend of the cantilever is usually measured with",
+   "options": [
+    "a laser beam and a photodiode",
+    "a voltmeter on the tip",
+    "a ruler",
+    "an eyepiece"
+   ],
+   "answer": 0,
+   "solution": [
+    "A tiny bend moves the reflected spot by a much larger distance."
+   ]
+  },
+  {
+   "id": "n4t7q5",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "K = 0.5 N/m and F = 5 nN. The bend is",
+   "options": [
+    "2.5 nm",
+    "10 nm",
+    "100 nm",
+    "0.1 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "5 × 10⁻⁹/0.5."
+   ]
+  },
+  {
+   "id": "n4t7q6",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "Which mode is best for a soft biological sample?",
+   "options": [
+    "Contact with large force",
+    "Back-scattering",
+    "Constant current",
+    "Tapping"
+   ],
+   "answer": 3,
+   "solution": [
+    "The tip touches only for a moment in each swing."
+   ]
+  },
+  {
+   "id": "n4t7q7",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "In non-contact mode the force on the tip is",
+   "options": [
+    "weak attraction",
+    "strong repulsion",
+    "zero at all distances",
+    "only friction"
+   ],
+   "answer": 0,
+   "solution": [
+    "The tip stays some nanometres away, where the van der Waals attraction acts."
+   ]
+  },
+  {
+   "id": "n4t7q8",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "If ∂F/∂z is positive the resonance frequency of the cantilever",
+   "options": [
+    "becomes infinite",
+    "does not change",
+    "falls",
+    "rises"
+   ],
+   "answer": 2,
+   "solution": [
+    "ω = √((K − ∂F/∂z)/m)."
+   ]
+  },
+  {
+   "id": "n4t7q9",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The thickness of a cantilever is doubled. K becomes",
+   "options": [
+    "8 times larger",
+    "2 times larger",
+    "4 times larger",
+    "half"
+   ],
+   "answer": 0,
+   "solution": [
+    "K = Ewt³/4L³."
+   ]
+  },
+  {
+   "id": "n4t7q10",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "A small ball looks wider than it is in an AFM picture because",
+   "options": [
+    "the laser is red",
+    "the piezo is hot",
+    "the tip has a finite radius",
+    "the ball grows"
+   ],
+   "answer": 2,
+   "solution": [
+    "Use its height for the size."
+   ]
+  },
+  {
+   "id": "n4t7q11",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "The size of a nanoparticle in an AFM picture is best taken from",
+   "options": [
+    "its width",
+    "its shadow",
+    "its colour",
+    "its height"
+   ],
+   "answer": 3,
+   "solution": [
+    "The height is not enlarged by the tip."
+   ]
+  },
+  {
+   "id": "n4t7q12",
+   "unit": "Unit 19",
+   "topic": 7,
+   "question": "K becomes 4 times larger with the same mass. The frequency becomes",
+   "options": [
+    "4 times larger",
+    "2 times larger",
+    "half",
+    "16 times larger"
+   ],
+   "answer": 1,
+   "solution": [
+    "ω ∝ √K."
+   ]
+  },
+  {
+   "id": "n4t8q1",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "Bragg's law is",
+   "options": [
+    "nλ = 2d sin θ",
+    "nd = 2λ sin θ",
+    "nλ = 2d cos θ",
+    "nλ = d sin 2θ"
+   ],
+   "answer": 0,
+   "solution": [
+    "θ is measured from the planes."
+   ]
+  },
+  {
+   "id": "n4t8q2",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "λ = 1.5 Å and d = 3 Å. The first Bragg angle is",
+   "options": [
+    "30°",
+    "29°",
+    "14.5°",
+    "7.2°"
+   ],
+   "answer": 2,
+   "solution": [
+    "sin θ = 0.25. This is the example in the book."
+   ]
+  },
+  {
+   "id": "n4t8q3",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "For the same values the largest order that can be seen is",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "solution": [
+    "n = 4 needs θ = 90°, which cannot be used."
+   ]
+  },
+  {
+   "id": "n4t8q4",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "X-rays in a crystal are scattered by",
+   "options": [
+    "protons mainly",
+    "neutrons",
+    "empty space",
+    "electrons"
+   ],
+   "answer": 3,
+   "solution": [
+    "Thomson scattering ∝ 1/m²."
+   ]
+  },
+  {
+   "id": "n4t8q5",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "Visible light gives no Bragg reflection from ordinary crystals because",
+   "options": [
+    "crystals are black",
+    "light has no energy",
+    "light is not a wave",
+    "λ > 2d"
+   ],
+   "answer": 3,
+   "solution": [
+    "sin θ would be greater than 1."
+   ]
+  },
+  {
+   "id": "n4t8q6",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "The wavelength of Cu Kα is about",
+   "options": [
+    "15.4 nm",
+    "0.0154 nm",
+    "0.154 nm",
+    "1.54 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is close to the distance between atoms. That is why it is used so often."
+   ]
+  },
+  {
+   "id": "n4t8q7",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "A detector stands at 60° from the direct beam. θ in Bragg's law is",
+   "options": [
+    "30°",
+    "120°",
+    "60°",
+    "15°"
+   ],
+   "answer": 0,
+   "solution": [
+    "The detector is at 2θ."
+   ]
+  },
+  {
+   "id": "n4t8q8",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "If the peak is at θ = 30° for n = 1, d is equal to",
+   "options": [
+    "λ/2",
+    "λ",
+    "4λ",
+    "2λ"
+   ],
+   "answer": 1,
+   "solution": [
+    "2d × 0.5 = λ."
+   ]
+  },
+  {
+   "id": "n4t8q9",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "X-ray diffraction by crystals was discovered in 1912 by",
+   "options": [
+    "Laue and his co-workers",
+    "Ruska",
+    "Röntgen",
+    "Siegbahn"
+   ],
+   "answer": 0,
+   "solution": [
+    "Spots on a film behind a crystal."
+   ]
+  },
+  {
+   "id": "n4t8q10",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "For a cubic crystal of side a, the distance of the (111) planes is",
+   "options": [
+    "a√3",
+    "a/3",
+    "a/√2",
+    "a/√3"
+   ],
+   "answer": 3,
+   "solution": [
+    "a/√(1 + 1 + 1)."
+   ]
+  },
+  {
+   "id": "n4t8q11",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "d(200) = 0.204 nm. The side of the cube is",
+   "options": [
+    "0.102 nm",
+    "0.408 nm",
+    "0.204 nm",
+    "0.288 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "a = d√4 = 2d. This is gold."
+   ]
+  },
+  {
+   "id": "n4t8q12",
+   "unit": "Unit 20",
+   "topic": 8,
+   "question": "The peaks of a large perfect crystal are very sharp because",
+   "options": [
+    "the crystal is cold",
+    "X-rays are weak",
+    "thousands of planes cancel at every other angle",
+    "the detector is small"
+   ],
+   "answer": 2,
+   "solution": [
+    "A small change of angle adds up over thousands of planes until each plane finds a partner that cancels it."
+   ]
+  },
+  {
+   "id": "n4t9q1",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "A monatomic gas gives",
+   "options": [
+    "one sharp peak",
+    "no diffraction peaks",
+    "sharp rings",
+    "sharp spots"
+   ],
+   "answer": 1,
+   "solution": [
+    "There is no order among the atoms."
+   ]
+  },
+  {
+   "id": "n4t9q2",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "Liquids and amorphous solids show one or two broad humps because of",
+   "options": [
+    "short-range order",
+    "their colour",
+    "long-range order",
+    "the container"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only the distance to the neighbours is fixed."
+   ]
+  },
+  {
+   "id": "n4t9q3",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "A single crystal in a fixed position gives",
+   "options": [
+    "rings",
+    "a halo",
+    "spots",
+    "nothing at any angle"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the few sets of planes at a Bragg angle reflect, each in one direction."
+   ]
+  },
+  {
+   "id": "n4t9q4",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "A powder of many crystals gives rings because",
+   "options": [
+    "each crystal is round",
+    "X-rays move in circles",
+    "the beam is round",
+    "the crystals lie in all directions"
+   ],
+   "answer": 3,
+   "solution": [
+    "The reflected rays form a cone of half angle 2θ."
+   ]
+  },
+  {
+   "id": "n4t9q5",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "Nanocrystals give broader peaks than large crystals because",
+   "options": [
+    "their d is zero",
+    "they have only a few planes",
+    "they have no atoms",
+    "they are heavier"
+   ],
+   "answer": 1,
+   "solution": [
+    "With few planes the waves beside the Bragg angle are not cancelled completely."
+   ]
+  },
+  {
+   "id": "n4t9q6",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "sin²θ values are in the ratio 3 : 4 : 8. The lattice is",
+   "options": [
+    "bcc",
+    "hexagonal",
+    "simple cubic",
+    "fcc"
+   ],
+   "answer": 3,
+   "solution": [
+    "h² + k² + l² = 3, 4, 8 for the planes 111, 200, 220."
+   ]
+  },
+  {
+   "id": "n4t9q7",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "The ratio of sin²θ for the first two lines of a bcc crystal is",
+   "options": [
+    "1 : 2",
+    "1 : 3",
+    "3 : 4",
+    "3 : 8"
+   ],
+   "answer": 0,
+   "solution": [
+    "h² + k² + l² = 2 and 4."
+   ]
+  },
+  {
+   "id": "n4t9q8",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "The ring of a peak at 2θ = 45° falls on a flat screen 10 cm away with a radius of",
+   "options": [
+    "7.1 cm",
+    "4.1 cm",
+    "10 cm",
+    "5 cm"
+   ],
+   "answer": 2,
+   "solution": [
+    "L tan 2θ."
+   ]
+  },
+  {
+   "id": "n4t9q9",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "The width of the peaks of an ideal large single crystal comes from",
+   "options": [
+    "the small size",
+    "the colour",
+    "the gas",
+    "the instrument"
+   ],
+   "answer": 3,
+   "solution": [
+    "Section 7.5.4."
+   ]
+  },
+  {
+   "id": "n4t9q10",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "In Debye's formula the pattern depends on",
+   "options": [
+    "the mass of nuclei",
+    "the distances between pairs of atoms",
+    "the colour of atoms",
+    "the speed of atoms only"
+   ],
+   "answer": 1,
+   "solution": [
+    "Σ sin(qr)/(qr)."
+   ]
+  },
+  {
+   "id": "n4t9q11",
+   "unit": "Unit 20",
+   "topic": 9,
+   "question": "Which order is right, from no order to perfect order?",
+   "options": [
+    "liquid, gas, single crystal, polycrystal",
+    "polycrystal, liquid, gas, single crystal",
+    "gas, liquid, polycrystal, single crystal",
+    "single crystal, gas, liquid, polycrystal"
+   ],
+   "answer": 2,
+   "solution": [
+    "The gas has no order, the liquid has short-range order, and the crystals have long-range order."
+   ]
+  },
+  {
+   "id": "n4t10q1",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "The Scherrer formula is",
+   "options": [
+    "T = λ/(2 sin θ)",
+    "T = 0.9λβ/cos θ",
+    "T = 0.9β/(λ cos θ)",
+    "T = 0.9λ/(β cos θ)"
+   ],
+   "answer": 3,
+   "solution": [
+    "β in radians, on the 2θ axis."
+   ]
+  },
+  {
+   "id": "n4t10q2",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "The width β is measured at",
+   "options": [
+    "half of the height of the peak",
+    "the top of the peak",
+    "one tenth of the height",
+    "the foot of the peak"
+   ],
+   "answer": 0,
+   "solution": [
+    "Full width at half maximum."
+   ]
+  },
+  {
+   "id": "n4t10q3",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "If the peak becomes twice as broad, the crystal size is",
+   "options": [
+    "twice",
+    "four times",
+    "half",
+    "unchanged"
+   ],
+   "answer": 2,
+   "solution": [
+    "T ∝ 1/β."
+   ]
+  },
+  {
+   "id": "n4t10q4",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "In the Scherrer formula β must be in",
+   "options": [
+    "degrees",
+    "radians",
+    "nanometres",
+    "minutes"
+   ],
+   "answer": 1,
+   "solution": [
+    "The derivation uses sin x ≈ x, which is true only in radians."
+   ]
+  },
+  {
+   "id": "n4t10q5",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "λ = 0.154 nm, β = 0.0139 rad, cos θ ≈ 1. T is about",
+   "options": [
+    "1 nm",
+    "50 nm",
+    "10 nm",
+    "100 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.1386/0.0139 = 10."
+   ]
+  },
+  {
+   "id": "n4t10q6",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "Measured width 0.5°, instrument 0.3° (Gaussian). The true width is",
+   "options": [
+    "0.4°",
+    "0.8°",
+    "0.58°",
+    "0.2°"
+   ],
+   "answer": 0,
+   "solution": [
+    "√(0.25 − 0.09)."
+   ]
+  },
+  {
+   "id": "n4t10q7",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "The Scherrer formula is not reliable above about 100 nm because",
+   "options": [
+    "cos θ becomes zero",
+    "λ becomes larger",
+    "the crystal melts",
+    "the width becomes as small as that of the instrument"
+   ],
+   "answer": 3,
+   "solution": [
+    "For 100 nm the width is only about 0.08°."
+   ]
+  },
+  {
+   "id": "n4t10q8",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "In the derivation (m + 1)λ = 2T sin θ₁ and (m − 1)λ = 2T sin θ₂. Subtracting gives",
+   "options": [
+    "2λ = T(sin θ₁ − sin θ₂)",
+    "λ = T(sin θ₁ − sin θ₂)",
+    "λ = 2T(sin θ₁ − sin θ₂)",
+    "λ = T(sin θ₁ + sin θ₂)"
+   ],
+   "answer": 1,
+   "solution": [
+    "2λ = 2T(sin θ₁ − sin θ₂)."
+   ]
+  },
+  {
+   "id": "n4t10q9",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "The Scherrer size is the size of",
+   "options": [
+    "the atom",
+    "the crystals, on average",
+    "the whole particle with its skin",
+    "the X-ray tube"
+   ],
+   "answer": 1,
+   "solution": [
+    "A particle may hold several crystals."
+   ]
+  },
+  {
+   "id": "n4t10q10",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "Peaks are also broadened by",
+   "options": [
+    "a longer counting time",
+    "low pressure",
+    "a bright screen",
+    "strain"
+   ],
+   "answer": 3,
+   "solution": [
+    "Strain broadening grows as tan θ."
+   ]
+  },
+  {
+   "id": "n4t10q11",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "For the same size T, the peak at a larger θ is",
+   "options": [
+    "broader",
+    "narrower",
+    "equally broad",
+    "absent"
+   ],
+   "answer": 0,
+   "solution": [
+    "β ∝ 1/cos θ."
+   ]
+  },
+  {
+   "id": "n4t10q12",
+   "unit": "Unit 21",
+   "topic": 10,
+   "question": "β = 0.9° at 2θ = 60° with λ = 0.154 nm. T is about",
+   "options": [
+    "1 nm",
+    "20 nm",
+    "10 nm",
+    "5 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.1386/(0.0157 × 0.866) = 10.2 nm."
+   ]
+  },
+  {
+   "id": "n4t11q1",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "XPS is based on",
+   "options": [
+    "tunnelling",
+    "thermionic emission",
+    "the photoelectric effect",
+    "the Compton effect"
+   ],
+   "answer": 2,
+   "solution": [
+    "Explained by Einstein in 1905."
+   ]
+  },
+  {
+   "id": "n4t11q2",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "hν = 1486.6 eV, E_K = 1197.3 eV, φ_sp = 4.5 eV. E_B is",
+   "options": [
+    "289.3 eV",
+    "293.8 eV",
+    "1197.3 eV",
+    "284.8 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "1486.6 − 1197.3 − 4.5: carbon 1s."
+   ]
+  },
+  {
+   "id": "n4t11q3",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "The source is changed from Al Kα to Mg Kα. For a photoelectron line",
+   "options": [
+    "both stay",
+    "E_B stays and E_K falls by 233 eV",
+    "both rise",
+    "E_K stays and E_B falls"
+   ],
+   "answer": 1,
+   "solution": [
+    "1486.6 − 1253.6 = 233.0 eV."
+   ]
+  },
+  {
+   "id": "n4t11q4",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "The work function of the sample is not needed because",
+   "options": [
+    "the Fermi levels of sample and spectrometer are at the same height",
+    "X-rays have no energy",
+    "the sample is heated",
+    "it is always zero"
+   ],
+   "answer": 0,
+   "solution": [
+    "They are joined electrically."
+   ]
+  },
+  {
+   "id": "n4t11q5",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "The energy of He I photons is",
+   "options": [
+    "1253.6 eV",
+    "21.2 eV",
+    "40.8 eV",
+    "13.6 eV"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is the 2p to 1s line of helium at 58.4 nm."
+   ]
+  },
+  {
+   "id": "n4t11q6",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "UPS gives information mainly about",
+   "options": [
+    "the 1s level of gold",
+    "the thickness of the vacuum",
+    "the valence band",
+    "the nucleus"
+   ],
+   "answer": 2,
+   "solution": [
+    "21 or 41 eV can free only loosely bound electrons."
+   ]
+  },
+  {
+   "id": "n4t11q7",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "XPS was developed by",
+   "options": [
+    "K. Siegbahn",
+    "P. Scherrer",
+    "H. Rohrer",
+    "E. Ruska"
+   ],
+   "answer": 0,
+   "solution": [
+    "He called it ESCA and received the Nobel Prize in 1981."
+   ]
+  },
+  {
+   "id": "n4t11q8",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "The spectrum of a metal taken with He I is 16.5 eV wide. Its work function is",
+   "options": [
+    "16.5 eV",
+    "37.7 eV",
+    "21.2 eV",
+    "4.7 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "21.2 − 16.5."
+   ]
+  },
+  {
+   "id": "n4t11q9",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "XPS sees only the top few nanometres because",
+   "options": [
+    "atoms below are neutral",
+    "the surface is a mirror",
+    "X-rays stop at the surface",
+    "electrons from deeper lose energy on the way"
+   ],
+   "answer": 3,
+   "solution": [
+    "X-rays themselves go micrometres deep."
+   ]
+  },
+  {
+   "id": "n4t11q10",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "XPS needs ultra-high vacuum",
+   "options": [
+    "to keep the surface clean and let electrons pass",
+    "to make the sample conduct",
+    "to cool the X-rays",
+    "to raise the work function"
+   ],
+   "answer": 0,
+   "solution": [
+    "Electrons are scattered by gas, and gas atoms soon cover a clean surface."
+   ]
+  },
+  {
+   "id": "n4t11q11",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "EDC stands for",
+   "options": [
+    "electron density chart",
+    "energy distribution curve",
+    "energy dispersive crystal",
+    "electric dipole constant"
+   ],
+   "answer": 1,
+   "solution": [
+    "Number of electrons against energy."
+   ]
+  },
+  {
+   "id": "n4t11q12",
+   "unit": "Unit 22",
+   "topic": 11,
+   "question": "Why does XPS name an element?",
+   "options": [
+    "All elements have the same lines",
+    "Each element has its own colour",
+    "Each element has its own binding energies",
+    "The photon changes its energy"
+   ],
+   "answer": 2,
+   "solution": [
+    "The inner levels depend on the charge of the nucleus."
+   ]
+  },
+  {
+   "id": "n4t12q1",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The Si 2p line of SiO₂ lies at higher binding energy than that of pure Si because",
+   "options": [
+    "SiO₂ is colder",
+    "the photon is different",
+    "oxygen is a gas",
+    "silicon has given electrons to oxygen"
+   ],
+   "answer": 3,
+   "solution": [
+    "Less screening, stronger binding. This is the chemical shift."
+   ]
+  },
+  {
+   "id": "n4t12q2",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The areas of the 2p₃/₂ and 2p₁/₂ lines are in the ratio",
+   "options": [
+    "1 : 2",
+    "2 : 1",
+    "3 : 2",
+    "4 : 3"
+   ],
+   "answer": 1,
+   "solution": [
+    "2j + 1 = 4 and 2."
+   ]
+  },
+  {
+   "id": "n4t12q3",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The ratio 4f₇/₂ : 4f₅/₂ is",
+   "options": [
+    "4 : 3",
+    "3 : 2",
+    "7 : 5",
+    "2 : 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "8 and 6 states."
+   ]
+  },
+  {
+   "id": "n4t12q4",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "When the X-ray source is changed, the kinetic energy of an Auger electron",
+   "options": [
+    "falls",
+    "rises",
+    "does not change",
+    "becomes zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "It depends only on levels of the atom."
+   ]
+  },
+  {
+   "id": "n4t12q5",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "Plasmon loss peaks lie",
+   "options": [
+    "at zero energy",
+    "on the side of higher binding energy",
+    "on the side of lower binding energy",
+    "exactly on the main line"
+   ],
+   "answer": 1,
+   "solution": [
+    "The electron has lost kinetic energy."
+   ]
+  },
+  {
+   "id": "n4t12q6",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "In CGS units the plasma frequency is given by ω_p² =",
+   "options": [
+    "4πNe²/m",
+    "4πm/Ne²",
+    "Ne²m",
+    "Ne/m"
+   ],
+   "answer": 0,
+   "solution": [
+    "Eq. 7.40."
+   ]
+  },
+  {
+   "id": "n4t12q7",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The density of conduction electrons becomes 4 times larger. The plasmon energy becomes",
+   "options": [
+    "4 times larger",
+    "16 times larger",
+    "half",
+    "2 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "∝ √N."
+   ]
+  },
+  {
+   "id": "n4t12q8",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "Shake-off means that, as the photoelectron leaves, a second electron",
+   "options": [
+    "stays at rest",
+    "goes to a higher bound level",
+    "leaves the atom",
+    "falls into the nucleus"
+   ],
+   "answer": 2,
+   "solution": [
+    "Going to a bound level is shake-up."
+   ]
+  },
+  {
+   "id": "n4t12q9",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "Multiplet splitting of the 3s line of Fe³⁺ tells about",
+   "options": [
+    "the X-ray source",
+    "the thickness of the film",
+    "unpaired 3d electrons",
+    "the crystal size"
+   ],
+   "answer": 2,
+   "solution": [
+    "3s spin parallel or antiparallel to the 3d spins."
+   ]
+  },
+  {
+   "id": "n4t12q10",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The escape depth is smallest for electrons of about",
+   "options": [
+    "0.01 eV",
+    "100 to 200 eV",
+    "10 000 eV",
+    "1 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "Less than 1 nm, Fig. 7.46."
+   ]
+  },
+  {
+   "id": "n4t12q11",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "A layer of thickness Λ covers a solid. At normal emission the signal of the solid falls to",
+   "options": [
+    "37 %",
+    "5 %",
+    "14 %",
+    "50 %"
+   ],
+   "answer": 0,
+   "solution": [
+    "e⁻¹."
+   ]
+  },
+  {
+   "id": "n4t12q12",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "To make XPS more sensitive to the surface one collects electrons",
+   "options": [
+    "after heating",
+    "along the normal",
+    "from behind",
+    "at a low angle to the surface"
+   ],
+   "answer": 3,
+   "solution": [
+    "The depth seen is 3Λ cos θ with θ from the normal."
+   ]
+  },
+  {
+   "id": "n4t12q13",
+   "unit": "Unit 22",
+   "topic": 12,
+   "question": "The surface plasmon of a free-electron metal with ħω_p = 15 eV has the energy",
+   "options": [
+    "15 eV",
+    "10.6 eV",
+    "21.2 eV",
+    "7.5 eV"
+   ],
+   "answer": 1,
+   "solution": [
+    "15/√2."
+   ]
+  }
+ ]
+}
