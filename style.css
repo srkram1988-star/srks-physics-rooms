@@ -509,3 +509,6 @@ button.thmeq-half { cursor: pointer; }
 
 .notebody code,.problem code{white-space:pre-wrap;overflow-wrap:anywhere}
 code.cblk{display:block;white-space:pre;overflow-x:auto;overflow-wrap:normal;text-align:left;margin:10px 0 4px;padding:12px 14px;border-radius:10px;background:#050a16;border:1px solid rgba(255,255,255,.12);line-height:1.55;font-size:14px}
+
+/* links from a single note to the other sections of its module */
+.notenext{margin-top:22px}.notenext h2{font-size:17px;text-align:left;margin:0 0 10px}.nextbtns{display:flex;flex-wrap:wrap;gap:10px}

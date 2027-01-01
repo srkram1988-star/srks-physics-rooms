@@ -170,6 +170,301 @@
  ],
  "problems": [
   {
+   "pyq": "GATE CS 2026",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "“When the teacher is in the room, all students stand silently.” Which statement is NOT necessarily true?",
+   "options": [
+    "If a student is not standing silently, then the teacher is not in the room.",
+    "When the teacher is in the room, all students are silent.",
+    "If all students are standing, then the teacher is in the room.",
+    "When the teacher is in the room, all students are standing."
+   ],
+   "answer": 2,
+   "solution": [
+    "Write T for “teacher in the room” and S for “all stand silently”. Given: T IMPLIES S.",
+    "The first option is NOT S IMPLIES NOT T, the contrapositive. It is always true together with T IMPLIES S.",
+    "Options 2 and 4 are parts of S.",
+    "Option 3 goes backwards from standing to T. Students may stand for another reason.",
+    "Source: GATE 2026, Computer Science, set 1, Q.5, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq1"
+  },
+  {
+   "pyq": "GATE CS 2026",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "“When it is raining, peacocks dance.” From this statement alone, which conclusion must hold?",
+   "options": [
+    "Peacocks dance only when it is raining.",
+    "If peacocks are dancing, then it is raining.",
+    "If peacocks are not dancing, then it is not raining.",
+    "If it is not raining, then peacocks do not dance."
+   ],
+   "answer": 2,
+   "solution": [
+    "Given: R IMPLIES D. If D is false, R cannot be true. So NOT D IMPLIES NOT R.",
+    "Options 1 and 2 say D IMPLIES R, option 4 says NOT R IMPLIES NOT D. Neither follows: peacocks may also dance on a dry day.",
+    "Source: GATE 2026, Computer Science, set 2, Q.5, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq2"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "P is the brother of Q. S is the daughter of Q. T is the sister of S. R is the mother of Q. Consider: (1) R is the grandmother of S. (2) P is the uncle of S and T. (3) R has only one son. (4) Q has only one daughter. Which of these follow?",
+   "options": [
+    "Both (1) and (2)",
+    "Both (1) and (3)",
+    "Only (3)",
+    "Only (4)"
+   ],
+   "answer": 0,
+   "solution": [
+    "R is the mother of Q and Q is a parent of S, so R is the grandmother of S: (1) is true.",
+    "P is the brother of a parent of S and T, so P is their uncle: (2) is true.",
+    "Nothing is said about other sons of R, so (3) does not follow.",
+    "S and T are both daughters of Q, so (4) is false.",
+    "Source: GATE 2025, Computer Science, set 1, Q.4, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq3"
+  },
+  {
+   "pyq": "GATE PH 2026",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "A school has 100 students in the standards 1 to 10. Which statement is always true?",
+   "options": [
+    "There are at least 10 students who are in the same standard.",
+    "Every standard has at least one student.",
+    "There are at most 10 students in the 10th standard.",
+    "The standards 1 to 5 together have at least 50 students."
+   ],
+   "answer": 0,
+   "solution": [
+    "Suppose every standard had at most 9 students. Then there would be at most 10 × 9 = 90 students. But there are 100. So one standard has 10 or more.",
+    "One case destroys each of the others: put all 100 students in the 10th standard.",
+    "Source: GATE 2026, Physics, Q.3, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq4"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2023",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "Three medals were given in each of 5 subjects. Three candidates won exactly four medals each. No one won exactly one medal. How many candidates won medals?",
+   "options": [
+    "Exactly 4",
+    "Exactly 5",
+    "Either 5 or 6",
+    "Exactly 6"
+   ],
+   "answer": 0,
+   "solution": [
+    "Total: 5 × 3 = 15 medals. The three candidates have 3 × 4 = 12 of them.",
+    "Three medals are left. If they went to two or three persons, someone would have exactly one medal. That is not allowed.",
+    "So one more candidate has all three: 4 medal winners.",
+    "Source: CSIR-NET Life Sciences, December 2023, Part A (General Aptitude), from the solved paper of Pathfinder Academy. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq5"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 1",
+   "topic": 2,
+   "question": "P(x) is any statement about the natural number x. Which of these always holds?",
+   "options": [
+    "If P(0) is true, and for every x P(x) IMPLIES P(x + 1), then P(x) is true for every x.",
+    "If P(0) is true, and for every x P(x) IMPLIES P(x − 1), then P(x) is true for every x.",
+    "If P(1000) is true, and for every x P(x) IMPLIES P(x − 1), then P(x) is true for every x.",
+    "If P(1000) is true, and for every x P(x) IMPLIES P(x + 1), then P(x) is true for every x."
+   ],
+   "answer": 0,
+   "solution": [
+    "P(0) gives P(1), P(1) gives P(2), and so on. Every number is reached. This is mathematical induction, a deductive argument.",
+    "Option 2 stays at 0. Option 3 reaches only the numbers up to 1000. Option 4 reaches only the numbers from 1000 on.",
+    "Source: GATE 2025, Computer Science, set 2, Q.15, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq6"
+  },
+  {
+   "pyq": "GATE CS 2026",
+   "unit": "Unit 1",
+   "topic": 4,
+   "question": "Here + means OR, · means AND and a′ means NOT a. Which of these is NOT a property of Boolean algebra?",
+   "options": [
+    "a + b = b + a",
+    "a · a′ = 1",
+    "a + a′ = 1",
+    "a · b = b · a"
+   ],
+   "answer": 1,
+   "solution": [
+    "a AND NOT a can never be true: a · a′ = 0, not 1.",
+    "a OR NOT a is always true, so option 3 is right. Options 1 and 4: the order does not matter.",
+    "Source: GATE 2026, Computer Science, set 2, Q.16, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq7"
+  },
+  {
+   "pyq": "GATE DA 2025",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "S1: p IMPLIES q. S2: (NOT p) AND q. S3: (NOT p) OR q. S4: (NOT p) OR (NOT q). Which two are equivalent?",
+   "options": [
+    "S1 and S3",
+    "S2 and S3",
+    "S2 and S4",
+    "S1 and S4"
+   ],
+   "answer": 0,
+   "solution": [
+    "Columns for (p, q) = TT, TF, FT, FF:",
+    "S1: T F T T. S2: F F T F. S3: T F T T. S4: F T T T.",
+    "Only S1 and S3 have the same column.",
+    "Source: GATE 2025, Data Science and AI, as listed on ExamSIDE. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq8"
+  },
+  {
+   "pyq": "GATE DA 2024",
+   "unit": "Unit 1",
+   "topic": 5,
+   "question": "x and y are propositions. Three of these statements are true in every case (tautologies). Which one is NOT?",
+   "options": [
+    "((NOT x) AND y) IMPLIES (y IMPLIES x)",
+    "(x AND (NOT y)) IMPLIES ((NOT x) IMPLIES y)",
+    "((NOT x) AND y) IMPLIES ((NOT x) IMPLIES y)",
+    "(x AND (NOT y)) IMPLIES (y IMPLIES x)"
+   ],
+   "answer": 0,
+   "solution": [
+    "An implication fails only if its left side is true and its right side is false.",
+    "Option 1: the left side is true for x = F, y = T. Then y IMPLIES x is T IMPLIES F = F. So it fails.",
+    "The same test shows that the right side is true in the other three.",
+    "Source: GATE 2024, Data Science and AI, Q.29, official question paper. The wording is shortened; the answer was worked out again here. In the paper one had to mark all tautologies."
+   ],
+   "id": "cp1pyq9"
+  },
+  {
+   "pyq": "GATE DA 2024",
+   "unit": "Unit 1",
+   "topic": 8,
+   "question": "Follow this algorithm for X = [6, 3, 5, 4, 10].\n```\nS[1] = 1\nfor i from 2 to length(X):\n    S[i] = 1\n    if X[i-1] <= X[i]:\n        S[i] = S[i] + S[i-1]\nreturn S\n```\nWhat is S?",
+   "options": [
+    "`[1, 1, 2, 3, 4]`",
+    "`[1, 1, 2, 3, 3]`",
+    "`[1, 1, 2, 1, 2]`",
+    "`[1, 1, 2, 1, 5]`"
+   ],
+   "answer": 2,
+   "solution": [
+    "i = 2: 6 ≤ 3 is false, S = 1.",
+    "i = 3: 3 ≤ 5 is true, S = 1 + 1 = 2.",
+    "i = 4: 5 ≤ 4 is false, S = 1.",
+    "i = 5: 4 ≤ 10 is true, S = 1 + 1 = 2.",
+    "Source: GATE 2024, Data Science and AI, Q.39, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq10"
+  },
+  {
+   "pyq": "GATE DA 2024",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "The list [4, 3, 2, 1, 5] is sorted in increasing order. Which method has it completely sorted after exactly two passes? (i) Bubble sort (ii) Insertion sort (iii) Selection sort",
+   "options": [
+    "(i) only",
+    "(iii) only",
+    "(i) and (iii) only",
+    "(ii) and (iii) only"
+   ],
+   "answer": 1,
+   "solution": [
+    "Bubble sort: after pass 1: 3, 2, 1, 4, 5. After pass 2: 2, 1, 3, 4, 5. Not sorted.",
+    "Insertion sort: after pass 1: 3, 4, 2, 1, 5. After pass 2: 2, 3, 4, 1, 5. Not sorted.",
+    "Selection sort puts the smallest in front: 1, 3, 2, 4, 5, then 1, 2, 3, 4, 5. Sorted.",
+    "Source: GATE 2024, Data Science and AI, Q.45, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq11"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 2",
+   "topic": 12,
+   "question": "A bubble sort exchanges A[j] and A[j + 1] whenever A[j] > A[j + 1]. The list has 30 different numbers in descending order. How many exchanges are made?",
+   "options": [
+    "435",
+    "30",
+    "900",
+    "465"
+   ],
+   "answer": 0,
+   "solution": [
+    "In a descending list every pair stands in the wrong order, and every exchange repairs one pair.",
+    "Pairs: 30 × 29/2 = 435.",
+    "Source: GATE 2025, Computer Science, set 1, Q.33, official question paper. The wording is shortened; the answer was worked out again here. In the paper the answer was typed as a number; the options were added here."
+   ],
+   "id": "cp1pyq12"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "What does this algorithm print?\n```\nx = 126, y = 105\nrepeat\n    if x > y then x = x - y\n    else y = y - x\nuntil x = y\nprint x\n```",
+   "options": [
+    "21",
+    "1",
+    "105",
+    "630"
+   ],
+   "answer": 0,
+   "solution": [
+    "(126, 105) → (21, 105) → (21, 84) → (21, 63) → (21, 42) → (21, 21).",
+    "This is Euclid’s method with subtraction. It gives the greatest common divisor of 126 and 105.",
+    "Source: GATE 2025, Computer Science, set 2, Q.33, official question paper. The wording is shortened; the answer was worked out again here. In the paper the answer was typed as a number; the options were added here."
+   ],
+   "id": "cp1pyq13"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "A list holds N different whole numbers in no order. What is the smallest number of comparisons needed to find some number that is NOT the largest?",
+   "options": [
+    "1",
+    "N − 1",
+    "N",
+    "2N − 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "Compare any two numbers. The smaller one cannot be the largest of the list.",
+    "To find the largest itself, N − 1 comparisons are needed. Read the question exactly.",
+    "Source: GATE 2025, Computer Science, set 2, Q.20, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp1pyq14"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 2",
+   "topic": 14,
+   "question": "An algorithm goes through the digits of n from left to right. It leaves out the first digit, keeps the second, leaves out the third, keeps the fourth, and so on. The kept digits form the new number: new = 10 × new + digit. What is the result for n = 14362?",
+   "options": [
+    "46",
+    "132",
+    "64",
+    "1362"
+   ],
+   "answer": 0,
+   "solution": [
+    "Digits: 1, 4, 3, 6, 2. Kept: 4 and 6.",
+    "new = 0 → 10 × 0 + 4 = 4 → 10 × 4 + 6 = 46.",
+    "Source: GATE 2025, Computer Science, set 1, Q.63, official question paper. The wording is shortened; the answer was worked out again here. In the paper the answer was typed as a number; the options were added here. The paper gives it as a C program."
+   ],
+   "id": "cp1pyq15"
+  },
+  {
    "id": "cp1t1q1",
    "unit": "Unit 1",
    "topic": 1,
