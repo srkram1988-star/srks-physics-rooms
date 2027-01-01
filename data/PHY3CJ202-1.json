@@ -64,6 +64,10 @@
     {
      "kind": "tip",
      "text": "Read the last line of an error message first. It names the type of the error and its reason."
+    },
+    {
+     "kind": "solver",
+     "id": "pycast"
     }
    ]
   },
@@ -115,6 +119,10 @@
      "preset": {
       "t": 7
      }
+    },
+    {
+     "kind": "solver",
+     "id": "pyexpr"
     }
    ]
   },
@@ -169,6 +177,10 @@
     {
      "kind": "tip",
      "text": "[ ] list, ( ) tuple, { } set, { : } dictionary."
+    },
+    {
+     "kind": "solver",
+     "id": "pyset"
     }
    ]
   },
@@ -212,6 +224,10 @@
      "preset": {
       "t": 14
      }
+    },
+    {
+     "kind": "solver",
+     "id": "pyrange"
     }
    ]
   },
@@ -266,6 +282,10 @@
     {
      "kind": "tip",
      "text": "The functions `math.sin()` and `np.sin()` take the angle in radians."
+    },
+    {
+     "kind": "solver",
+     "id": "pyargs"
     }
    ]
   },
@@ -324,6 +344,10 @@
     {
      "kind": "tip",
      "text": "`A * B` multiplies element by element. `A @ B` is the matrix product."
+    },
+    {
+     "kind": "solver",
+     "id": "npmatrix2"
     }
    ]
   },
@@ -393,11 +417,559 @@
     {
      "kind": "tip",
      "text": "Both lists in `plot()` must have the same length."
+    },
+    {
+     "kind": "solver",
+     "id": "mpfmt"
     }
    ]
   }
  ],
  "problems": [
+  {
+   "pyq": "GATE DA 2025",
+   "unit": "Unit 5",
+   "topic": 8,
+   "question": "A = [1, 2, 3] and B = [4, 5, 6]. Which statement makes A equal to [1, 2, 3, 4, 5, 6]?",
+   "options": [
+    "`A.extend(B)`",
+    "`A.append(B)`",
+    "`A.update(B)`",
+    "`A.insert(B)`"
+   ],
+   "answer": 0,
+   "solution": [
+    "`extend()` adds every element of B at the end of A.",
+    "`append(B)` gives [1, 2, 3, [4, 5, 6]]. Lists have no `update()`. `insert()` needs an index as well.",
+    "Source: GATE 2025, Data Science and AI, as listed on ExamSIDE. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq1"
+  },
+  {
+   "pyq": "GATE DA 2025",
+   "unit": "Unit 5",
+   "topic": 9,
+   "question": "After this program has run, which of the sets contain `\"this\"`?\n```\nA = {\"this\", \"that\"}\nB = {\"that\", \"other\"}\nC = {\"other\", \"this\"}\nwhile \"other\" in C:\n    if \"this\" in A:\n        A, B, C = A - B, B - C, C - A\n    if \"that\" in B:\n        A, B, C = C | A, A | B, B | C\n```",
+   "options": [
+    "Only A",
+    "Only B",
+    "Only C",
+    "A and C"
+   ],
+   "answer": 1,
+   "solution": [
+    "The right side is always worked out with the old A, B, C.",
+    "Turn 1: the differences are {this}, {that}, {other}. Then \"that\" is in B, so the unions give A = {this, other}, B = {this, that}, C = {that, other}.",
+    "Turn 2: the differences are A = {other}, B = {this}, C = {that}. Now \"that\" is not in B, so the second if is left out.",
+    "\"other\" is not in C any more, so the loop ends. Only B contains \"this\".",
+    "Source: GATE 2025, Data Science and AI, as listed on ExamSIDE. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq2"
+  },
+  {
+   "pyq": "GATE DA 2024",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "What is the output of this program?\n```\ndef count(child_dict, i):\n    if i not in child_dict.keys():\n        return 1\n    ans = 1\n    for j in child_dict[i]:\n        ans += count(child_dict, j)\n    return ans\n\nchild_dict = dict()\nchild_dict[0] = [1, 2]\nchild_dict[1] = [3, 4, 5]\nchild_dict[2] = [6, 7, 8]\nprint(count(child_dict, 0))\n```",
+   "options": [
+    "`6`",
+    "`1`",
+    "`8`",
+    "`9`"
+   ],
+   "answer": 3,
+   "solution": [
+    "Numbers 3 to 8 are not keys, so each gives 1.",
+    "count(1) = 1 + 1 + 1 + 1 = 4, and count(2) = 4 in the same way.",
+    "count(0) = 1 + 4 + 4 = 9. The function counts all members of the tree.",
+    "Source: GATE 2024, Data Science and AI, Q.38, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq3"
+  },
+  {
+   "pyq": "GATE DA 2026",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\ndef add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nprint(add_item(1))\nprint(add_item(2))\nprint(add_item(3, []))\n```",
+   "options": [
+    "```[1]\n[2]\n[3]```",
+    "```[1]\n[1, 2]\n[3]```",
+    "```[1]\n[2]\n[1, 2, 3]```",
+    "```[1]\n[1, 2]\n[1, 3]```"
+   ],
+   "answer": 1,
+   "solution": [
+    "The default list is made only once, when the function is defined.",
+    "The first call changes it to [1]. The second call finds this same list and makes [1, 2].",
+    "The third call brings its own empty list: [3].",
+    "For this reason do not use a list as a default value.",
+    "Source: GATE 2026, Data Science and AI, Q.16, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq4"
+  },
+  {
+   "pyq": "GATE DA 2024",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What does `fun(D, s1, s2)` do with the list D?\n```\ndef fun(D, s1, s2):\n    if s1 < s2:\n        D[s1], D[s2] = D[s2], D[s1]\n        fun(D, s1 + 1, s2 - 1)\n```",
+   "options": [
+    "It finds the smallest element of D from index s1 to s2.",
+    "It does a merge sort of D between s1 and s2.",
+    "It reverses D between the indices s1 and s2, both included.",
+    "It exchanges the elements at s1 and s2 and leaves the others."
+   ],
+   "answer": 2,
+   "solution": [
+    "First the two ends are exchanged, then the function calls itself for the part inside.",
+    "This goes on until the two indices meet, so the whole part is reversed.",
+    "Source: GATE 2024, Data Science and AI, Q.41, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq5"
+  },
+  {
+   "pyq": "GATE DA 2025",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "What is the output of this program?\n```\ndef f(a, b):\n    if a == 0:\n        return b\n    if a % 2 == 1:\n        return 2 * f((a - 1) / 2, b)\n    return b + f(a - 1, b)\n\nprint(f(15, 10))\n```",
+   "options": [
+    "`160`",
+    "`150`",
+    "`80`",
+    "`320`"
+   ],
+   "answer": 0,
+   "solution": [
+    "f(15, 10) = 2 f(7, 10) = 4 f(3, 10) = 8 f(1, 10) = 16 f(0, 10).",
+    "f(0, 10) = 10, so the answer is 160. The second branch is never used here.",
+    "Source: GATE 2025, Data Science and AI, as listed on ExamSIDE. The wording is shortened; the answer was worked out again here. In the paper the answer was typed as a number; the options were added here."
+   ],
+   "id": "cp2pyq6"
+  },
+  {
+   "pyq": "GATE DA 2026",
+   "unit": "Unit 7",
+   "topic": 17,
+   "question": "How many times is `mystery` called in total for `mystery(4)`, with the first call included?\n```\ndef mystery(n):\n    if n <= 0:\n        return 1\n    return mystery(n - 1) + mystery(n - 2)\n```",
+   "options": [
+    "5",
+    "9",
+    "15",
+    "17"
+   ],
+   "answer": 2,
+   "solution": [
+    "C(n) = 1 for n ≤ 0, and C(n) = 1 + C(n − 1) + C(n − 2).",
+    "C(1) = 3, C(2) = 1 + 3 + 1 = 5, C(3) = 1 + 5 + 3 = 9, C(4) = 1 + 9 + 5 = 15.",
+    "Source: GATE 2026, Data Science and AI, Q.39, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq7"
+  },
+  {
+   "pyq": "GATE DA 2024",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What is true for the eigenvalues of the matrix with the rows (2, −1) and (3, 1)?",
+   "options": [
+    "They are real and not negative.",
+    "They are a pair of complex conjugates.",
+    "One is positive, the other is zero.",
+    "One is not negative, the other is negative."
+   ],
+   "answer": 1,
+   "solution": [
+    "Trace = 3, determinant = 2 × 1 − (−1) × 3 = 5.",
+    "λ² − 3λ + 5 = 0 has the discriminant 9 − 20 = −11 < 0, so λ = (3 ± i√11)/2.",
+    "Check: `np.linalg.eigvals([[2, -1], [3, 1]])`.",
+    "Source: GATE 2024, Data Science and AI, Q.13, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq8"
+  },
+  {
+   "pyq": "GATE DA 2024",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "M is the 3 × 3 matrix with the rows (1, 2, 3), (3, 1, 3) and (4, 3, 6). What is the determinant of M² + 12M?",
+   "options": [
+    "0",
+    "12",
+    "15",
+    "−144"
+   ],
+   "answer": 0,
+   "solution": [
+    "M² + 12M = M(M + 12I), so its determinant is det M × det(M + 12I).",
+    "Row 3 is the sum of rows 1 and 2, so det M = 0. The product is 0.",
+    "Source: GATE 2024, Data Science and AI, Q.35, official question paper. The wording is shortened; the answer was worked out again here. In the paper the answer was typed as a number; the options were added here."
+   ],
+   "id": "cp2pyq9"
+  },
+  {
+   "pyq": "GATE DA 2026",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "M has the rows (cos θ, −sin θ) and (sin θ, cos θ), with θ = 2π/5. Which matrix is M²⁰²⁶?",
+   "options": [
+    "M²",
+    "M",
+    "the inverse of M",
+    "the identity matrix"
+   ],
+   "answer": 1,
+   "solution": [
+    "M turns a vector by the angle θ = 72°. Five turns make a full circle, so M⁵ = I.",
+    "2026 = 5 × 405 + 1, so M²⁰²⁶ = M.",
+    "Check: `np.linalg.matrix_power(M, 2026)`.",
+    "Source: GATE 2026, Data Science and AI, Q.21, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq10"
+  },
+  {
+   "pyq": "GATE DA 2026",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "For which t in [−π, π] is the sum of the eigenvalues of the matrix with the rows (1, 0, 0), (0, cos t, sin t), (0, −sin t, cos t) equal to 1 + √2?",
+   "options": [
+    "π/3 and −π/4",
+    "π/4 and −π/3",
+    "π/4 and −π/4",
+    "π/3 and −π/3"
+   ],
+   "answer": 2,
+   "solution": [
+    "The sum of the eigenvalues is the trace: 1 + 2 cos t.",
+    "1 + 2 cos t = 1 + √2 gives cos t = 1/√2, so t = π/4 or −π/4.",
+    "Source: GATE 2026, Data Science and AI, Q.46, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq11"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "A has the rows (1, 1) and (1, −1). What are the eigenvalues of A¹³?",
+   "options": [
+    "1 and −1",
+    "2√2 and −2√2",
+    "4√2 and −4√2",
+    "64√2 and −64√2"
+   ],
+   "answer": 3,
+   "solution": [
+    "Trace 0, determinant −2: λ² = 2, so λ = ±√2.",
+    "The eigenvalues of A¹³ are λ¹³ = ±(√2)¹² √2 = ±64√2.",
+    "Source: GATE 2025, Computer Science, set 1, Q.41, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq12"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "A has the rows (1, 2) and (2, −1). I is the 2 × 2 identity matrix. What is A⁸?",
+   "options": [
+    "25 I",
+    "125 I",
+    "625 I",
+    "3125 I"
+   ],
+   "answer": 2,
+   "solution": [
+    "A² has the rows (5, 0) and (0, 5), that is 5 I.",
+    "A⁸ = (A²)⁴ = 5⁴ I = 625 I.",
+    "Source: GATE 2025, Computer Science, set 2, Q.11, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq13"
+  },
+  {
+   "pyq": "GATE CS 2025",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "L, M and N are non-singular 3 × 3 matrices with L² = L⁻¹, M = L⁸ and N = L². What is the determinant of M − N?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "L² = L⁻¹ means L³ = I.",
+    "M = L⁸ = L³ L³ L² = L² = N. So M − N is the zero matrix, and its determinant is 0.",
+    "Source: GATE 2025, Computer Science, set 2, Q.14, official question paper. The wording is shortened; the answer was worked out again here."
+   ],
+   "id": "cp2pyq14"
+  },
+  {
+   "pyq": "GATE CS 2026",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "The determinant of a 4 × 4 matrix A is 3. What is the determinant of 2A?",
+   "options": [
+    "48",
+    "6",
+    "24",
+    "12"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every row is multiplied by 2, and each of the 4 rows gives a factor 2.",
+    "det(2A) = 2⁴ × 3 = 48.",
+    "Source: GATE 2026, Computer Science, set 2, Q.62, official question paper. The wording is shortened; the answer was worked out again here. In the paper the answer was typed as a number; the options were added here."
+   ],
+   "id": "cp2pyq15"
+  },
+  {
+   "pyq": "CSIR-NET June 2011",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "All elements of a 3 × 3 matrix M are 1. What are its eigenvalues?",
+   "options": [
+    "0, 1, 2",
+    "0, 0, 3",
+    "1, 1, 1",
+    "−1, 1, 3"
+   ],
+   "answer": 1,
+   "solution": [
+    "All rows are equal, so the rank is 1 and two eigenvalues are 0.",
+    "The trace is 3, so the third eigenvalue is 3.",
+    "Check: `np.linalg.eigvalsh(np.ones((3, 3)))`.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET June 2011. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq16"
+  },
+  {
+   "pyq": "CSIR-NET June 2011",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "All elements of a 3 × 3 matrix M are 1. What is the exponential of M?",
+   "options": [
+    "I + ((e³ − 1)/3) M",
+    "I + M + M²/2!",
+    "I + M + M³",
+    "(1/e) M"
+   ],
+   "answer": 0,
+   "solution": [
+    "M² = 3M, so Mᵏ = 3ᵏ⁻¹ M.",
+    "exp(M) = I + M + 3M/2! + 9M/3! + … = I + (M/3)(3 + 3²/2! + 3³/3! + …) = I + ((e³ − 1)/3) M.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET June 2011. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq17"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2011",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "For a 3 × 3 matrix Tr M = 6, Tr M² = 26 and Tr M³ = 90. Which can be its eigenvalues?",
+   "options": [
+    "1, 1, 4",
+    "−1, 0, 7",
+    "−1, 3, 4",
+    "2, 2, 2"
+   ],
+   "answer": 2,
+   "solution": [
+    "Tr Mᵏ is the sum of the k-th powers of the eigenvalues. All four sets have the sum 6.",
+    "Squares: 1 + 9 + 16 = 26 only for −1, 3, 4.",
+    "Cubes: −1 + 27 + 64 = 90.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET December 2011. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq18"
+  },
+  {
+   "pyq": "CSIR-NET June 2012",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "What are the eigenvalues of the matrix with the rows (1, 2, 3), (2, 4, 6) and (3, 6, 9)?",
+   "options": [
+    "1, 4, 9",
+    "0, 7, 7",
+    "0, 1, 13",
+    "0, 0, 14"
+   ],
+   "answer": 3,
+   "solution": [
+    "Rows 2 and 3 are multiples of row 1, so the rank is 1 and two eigenvalues are 0.",
+    "The trace is 1 + 4 + 9 = 14, so the third is 14.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET June 2012. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq19"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2016",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "Which equation does the matrix M with the rows (1, 3, 2), (3, −1, 0) and (0, 0, 1) satisfy?",
+   "options": [
+    "M³ − M² − 10M + 12I = 0",
+    "M³ + M² − 12M + 10I = 0",
+    "M³ − M² − 10M + 10I = 0",
+    "M³ + M² − 10M + 10I = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "A matrix satisfies its own characteristic equation (Cayley and Hamilton).",
+    "det(M − λI) = (1 − λ)[(1 − λ)(−1 − λ) − 9] = (1 − λ)(λ² − 10).",
+    "So (λ − 1)(λ² − 10) = λ³ − λ² − 10λ + 10 = 0.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET December 2016. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq20"
+  },
+  {
+   "pyq": "CSIR-NET June 2017",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "Which of these can NOT be the eigenvalues of a real 3 × 3 matrix?",
+   "options": [
+    "2i, 0, −2i",
+    "1, 1, 1",
+    "e^{iθ}, e^{−iθ}, 1",
+    "i, 1, 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "The characteristic equation of a real matrix has real coefficients. So complex eigenvalues come in pairs, λ and λ*.",
+    "In the last set i stands without −i. Its sum, the trace, would be 1 + i, which is not real.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET June 2017. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq21"
+  },
+  {
+   "pyq": "CSIR-NET June 2018",
+   "unit": "Unit 8",
+   "topic": 21,
+   "question": "Which statement is true for every 3 × 3 real orthogonal matrix with determinant +1?",
+   "options": [
+    "The moduli of the eigenvalues need not be 1, but their product is 1.",
+    "At least one of its eigenvalues is +1.",
+    "All of its eigenvalues are real.",
+    "None of its eigenvalues is real."
+   ],
+   "answer": 1,
+   "solution": [
+    "Such a matrix is a rotation. A vector along the axis does not change, so it is an eigenvector with λ = 1.",
+    "The other two are e^{iθ} and e^{−iθ}, with modulus 1.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET June 2018. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq22"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2011",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "Three fair dice are thrown. What is the probability that the sum is 16?",
+   "options": [
+    "1/16",
+    "1/36",
+    "1/108",
+    "1/216"
+   ],
+   "answer": 1,
+   "solution": [
+    "16 = 6 + 6 + 4 (3 orders) = 6 + 5 + 5 (3 orders): 6 cases of 216.",
+    "6/216 = 1/36.",
+    "Try it: `(rng.integers(1, 7, (100000, 3)).sum(axis=1) == 16).mean()` gives about 0.028.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET December 2011. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq23"
+  },
+  {
+   "pyq": "CSIR-NET June 2012",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "Box I has 2 black and 3 white balls, box II has 3 black and 4 white balls. A box is chosen at random and one ball is drawn. What is the probability that it is white?",
+   "options": [
+    "34/70",
+    "41/70",
+    "36/70",
+    "29/70"
+   ],
+   "answer": 1,
+   "solution": [
+    "½ × 3/5 + ½ × 4/7 = 3/10 + 2/7 = 21/70 + 20/70 = 41/70.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET June 2012. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq24"
+  },
+  {
+   "pyq": "CSIR-NET June 2012",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "A bag holds balls with numbers from 1 to N. The number k stands on k balls. A ball is drawn many times and put back each time. What is the average of the numbers?",
+   "options": [
+    "(2N + 1)/3",
+    "2N",
+    "N + 1/2",
+    "N(N + 1)/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "There are Σk = N(N + 1)/2 balls.",
+    "The sum of all numbers is Σk·k = N(N + 1)(2N + 1)/6.",
+    "Divide: (2N + 1)/3.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET June 2012. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq25"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2012",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "A fair coin is tossed at the beginning of each of five matches. What is the probability that one captain wins the toss exactly three times?",
+   "options": [
+    "1/8",
+    "5/8",
+    "3/16",
+    "5/16"
+   ],
+   "answer": 3,
+   "solution": [
+    "⁵C₃ = 10 of the 2⁵ = 32 results.",
+    "10/32 = 5/16.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET December 2012. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq26"
+  },
+  {
+   "pyq": "CSIR-NET Dec 2015",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "A random walker on a square lattice goes in every step to one of the four neighbouring places, each with the same probability. What is the probability that no place is visited more than once in three steps?",
+   "options": [
+    "12/27",
+    "27/64",
+    "3/8",
+    "9/16"
+   ],
+   "answer": 3,
+   "solution": [
+    "All walks: 4³ = 64.",
+    "The first step is free (4). The second must not go back (3). The third must not go back (3), and after two steps the start cannot be reached in one step.",
+    "4 × 3 × 3 = 36, and 36/64 = 9/16.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET December 2015. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq27"
+  },
+  {
+   "pyq": "CSIR-NET June 2017",
+   "unit": "Unit 8",
+   "topic": 22,
+   "question": "For a Poisson distribution the probability of zero events is 10⁻⁶. The mean is nearest to",
+   "options": [
+    "14",
+    "10⁶",
+    "e",
+    "10²"
+   ],
+   "answer": 0,
+   "solution": [
+    "P(0) = e^{−μ} = 10⁻⁶, so μ = 6 ln 10 = 13.8.",
+    "Radioactive counts follow this distribution: `rng.poisson(13.8, 1000)`.",
+    "Source: NET/JRF previous-year compilation (Payyanur College), CSIR-NET June 2017. Wording may differ slightly from the original paper; the answer was worked out again here."
+   ],
+   "id": "cp2pyq28"
+  },
   {
    "id": "cp2t1q1",
    "unit": "Unit 3",
