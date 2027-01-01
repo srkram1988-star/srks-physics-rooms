@@ -70,7 +70,7 @@
   };
 
   /* ---------- a program with its output ---------- */
-  const program = (host, { label = 'Python program', saved = '', base = '', onEdit, extra } = {}) => {
+  const program = (host, { label = 'Python program', saved = '', base = '', onEdit, onRan, extra } = {}) => {
     const bar = mk('div', 'py-bar'), out = mk('div', 'py-out'), foot = mk('div', 'py-foot'), stat = mk('span', 'py-stat');
     const btn = (t, f, c = 'btn ghost') => { const b = mk('button', c, t); b.type = 'button'; b.addEventListener('click', f); return b; };
     let job = null, first = '', con, inputs = [], seed = 1, limit = 0;
@@ -128,7 +128,7 @@
         if (r.asks) { if (tr) text('out', r.out); askFor(r.need); api.wantTrace = tr; return; }
         if (tr && r.steps.length) stepper(r.steps, r.out, r.note, r.error);
         else { if (r.error) error(r.error); if (r.note) out.append(mk('p', 'py-empty', r.note)); if (!r.error && !limit && !r.note) out.append(mk('p', 'py-empty', 'The program ran without an error. It printed nothing: use print() to see a result.')); }
-        files(r.files);
+        files(r.files); if (!r.error && onRan) onRan(ed.value);
       });
     };
     const go = trace => { if (job) return; inputs = []; seed = Math.floor(Math.random() * 1e9); clear(trace ? 'Step by step' : 'Output'); api.wantTrace = !!trace; out.append(mk('p', 'py-empty', Py.warm ? 'Running…' : 'Python is starting. The first run takes a few seconds.')); send(!!trace, true); };
@@ -155,13 +155,16 @@
     el.append(head, box);
     const body = mk('div'); el.append(body);
     const chk = mk('button', 'btn py-check', 'Check my answer'), hin = mk('button', 'btn ghost', 'Hint'), sol = mk('button', 'btn ghost', 'Show a solution'); [chk, hin, sol].forEach(b => { b.type = 'button'; }); chk.dataset.check = 1;
-    const a = program(body, { label: 'Write your Python program here', extra: [chk, hin, sol], onEdit: v => store.set(key(i), v === items[i].c ? null : v) });
+    const a = program(body, { label: 'Write your Python program here', extra: [chk, hin, sol], onRan: code => items[i].m && quiet(i, code), onEdit: v => store.set(key(i), v === items[i].c ? null : v) });
     el.append(help);
     const names = () => { const v = sel.value; sel.replaceChildren(...items.map((x, k) => { const o = mk('option', '', k ? `${ok.has(String(k)) ? '✓ ' : ''}Practice ${k}: ${x.t}` : x.t); o.value = k; return o; })); sel.value = v || i; done.textContent = `${ok.size} of ${L.tasks.length} solved`; };
     const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
-    const open = k => { i = k; const x = items[k]; hints = 0; box.innerHTML = `<p>${rich(x.q)}</p>${x.o ? `<div class="py-cap">The output should look like this</div><pre class="py-con">${esc(x.o)}</pre>` : ''}`; help.replaceChildren(); [chk, hin, sol].forEach(b => { b.hidden = !k; }); a.load(x.c, store.get(key(k))); };
+    const open = k => { i = k; const x = items[k]; hints = 0; box.innerHTML = `<p>${rich(x.q)}</p>${x.o ? `<div class="py-cap">The output should look like this</div><pre class="py-con">${esc(x.o)}</pre>` : ''}`; help.replaceChildren(); [chk, sol].forEach(b => { b.hidden = !k || !!x.m; }); hin.hidden = !k; a.load(x.c, store.get(key(k))); };
     sel.addEventListener('change', () => open(+sel.value));
-    chk.addEventListener('click', () => { const k = i; a.check(items[k].k, items[k].in, good => { if (good) { ok.add(String(k)); store.set(okKey, [...ok].join(',')); names(); } }); });
+    const solved = k => { ok.add(String(k)); store.set(okKey, [...ok].join(',')); names(); };
+    // "find the mistake" tasks (m: 1) have only the hint. A run without an error is tested silently, and a word appears only when everything is corrected.
+    const quiet = (k, code) => Py.add(el, { type: 'check', code, test: items[k].k, inputs: items[k].in || [], seed: 7 }, m => { if (m.type !== 'checked' || !m.ok) return; solved(k); if (i === k && a.ed.value === code) { const n = mk('div', 'py-verdict ok', '✓ You have corrected everything. Well done!'); n.setAttribute('role', 'status'); help.replaceChildren(n); } });
+    chk.addEventListener('click', () => { const k = i; a.check(items[k].k, items[k].in, good => { if (good) solved(k); }); });
     hin.addEventListener('click', () => { const n = mk('p', 'py-hint'); n.innerHTML = '<b>Hint:</b> ' + rich(items[i].h); help.replaceChildren(n); });
     sol.addEventListener('click', () => { const d = mk('div', 'py-sol'), pr = mk('pre', 'py-con'); pr.innerHTML = paint(items[i].s).trimEnd(); d.append(mk('b', '', 'One possible solution. Read it, then write it again on your own.'), pr); help.replaceChildren(d); });
     names(); sel.value = p.i || 0; open(+p.i || 0);
