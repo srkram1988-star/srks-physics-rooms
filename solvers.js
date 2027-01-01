@@ -10,7 +10,7 @@
   const subsup = h => dots(h.replace(/<[^>]*>|[^<]+/g, t => t[0] === '<' ? t : t
     .replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/\^\(([^()]+)\)/g, '<sup>$1</sup>').replace(/\^([½∞]|\p{L}(?![\p{L}\d]))/gu, '<sup>$1</sup>')
     .replace(/([\p{L}*²∮∫Σ)⊥∥])_(?:\{([^{}]+)\}|(eff_min|eff|Th(?![a-z])|[0-3]D(?![a-z])|[A-Z]?[a-z]{2,}(?![A-Za-z_])|[A-Za-z0-9α-ω]))/gu, (m, a, b, c) => `${a}<sub>${(b || c).replace('_', ' ')}</sub>`)));
-  const rich = s => subsup(esc(s));
+  const rich = s => esc(s).split(/(```[\s\S]*?```|`[^`\n]+`)/).map((p, i) => !(i % 2) ? subsup(p) : p.startsWith('```') ? `<code class="cblk">${p.slice(3, -3).replace(/^\n|\n$/g, '')}</code>` : `<code>${p.slice(1, -1)}</code>`).join('');   // `code` and ```blocks``` as in app.js
   function n(v, sig = 4) {   // pretty number: 3.14, 2.50 × 10⁻⁶
     if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '—';
     if (v === 0) return '0';
