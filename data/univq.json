@@ -2087,49 +2087,56 @@
    "exam": "Calicut April 2026",
    "marks": 3,
    "section": "Section A",
-   "question": "State and explain Kirchhoff’s laws."
+   "question": "State and explain Kirchhoff’s laws.",
+   "topic": 1
   },
   {
    "unit": "Unit 21",
    "exam": "Calicut April 2026",
    "marks": 3,
    "section": "Section A",
-   "question": "Find the expression for the torque acting on a current loop when it is placed in a magnetic field."
+   "question": "Find the expression for the torque acting on a current loop when it is placed in a magnetic field.",
+   "topic": 11
   },
   {
    "unit": "Unit 14",
    "exam": "Calicut April 2026",
    "marks": 6,
    "section": "Section B",
-   "question": "Draw a neat diagram of Wheatstone’s bridge. Apply Kirchhoff’s law to deduce Wheatstone’s condition for balancing the bridge."
+   "question": "Draw a neat diagram of Wheatstone’s bridge. Apply Kirchhoff’s law to deduce Wheatstone’s condition for balancing the bridge.",
+   "topic": 2
   },
   {
    "unit": "Unit 19",
    "exam": "Calicut April 2026",
    "marks": 6,
    "section": "Section B",
-   "question": "State and prove the maximum power transfer theorem."
+   "question": "State and prove the maximum power transfer theorem.",
+   "topic": 9
   },
   {
    "unit": "Unit 22",
    "exam": "Calicut April 2026",
    "marks": 10,
    "section": "Section C",
-   "question": "Discuss in detail the theory of a moving-coil ballistic galvanometer. Define current sensitivity and voltage sensitivity."
+   "question": "Discuss in detail the theory of a moving-coil ballistic galvanometer. Define current sensitivity and voltage sensitivity.",
+   "topic": 12
   },
   {
    "unit": "Unit 14",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State Kirchhoff's current law. On what conservation principle is it based?"
+   "question": "State Kirchhoff's current law. On what conservation principle is it based?",
+   "topic": 1
   },
   {
    "unit": "Unit 14",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State Kirchhoff's voltage law. On what conservation principle is it based?"
+   "question": "State Kirchhoff's voltage law. On what conservation principle is it based?",
+   "topic": 1
   },
   {
    "unit": "Unit 14",
@@ -2137,28 +2144,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "In a Wheatstone bridge P = 10 Ω, Q = 20 Ω and R = 15 Ω. Find the value of S for balance, and explain why the galvanometer current is zero at balance.",
-   "hint": "S = QR/P = 30 Ω."
+   "hint": "S = QR/P = 30 Ω.",
+   "topic": 2
   },
   {
    "unit": "Unit 14",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "State Kirchhoff's laws. Apply them to the Wheatstone bridge to derive the balance condition P/Q = R/S, and discuss the sensitivity of the bridge."
+   "question": "State Kirchhoff's laws. Apply them to the Wheatstone bridge to derive the balance condition P/Q = R/S, and discuss the sensitivity of the bridge.",
+   "topic": 2
   },
   {
    "unit": "Unit 15",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is the principle of the Carey Foster bridge?"
+   "question": "What is the principle of the Carey Foster bridge?",
+   "topic": 3
   },
   {
    "unit": "Unit 15",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Why is the Carey Foster bridge suitable for measuring small differences in resistance?"
+   "question": "Why is the Carey Foster bridge suitable for measuring small differences in resistance?",
+   "topic": 3
   },
   {
    "unit": "Unit 15",
@@ -2166,28 +2177,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "In a Carey Foster bridge, the balance points are at 42.5 cm and 61.3 cm when a 2 Ω resistance and an unknown X are interchanged. The bridge wire has resistance 0.02 Ω/cm. Find X.",
-   "hint": "X − 2 = ρ(l₂ − l₁) = 0.02 × 18.8 = 0.376 Ω; X = 2.376 Ω (taking X as the larger)."
+   "hint": "X − 2 = ρ(l₂ − l₁) = 0.02 × 18.8 = 0.376 Ω; X = 2.376 Ω (taking X as the larger).",
+   "topic": 3
   },
   {
    "unit": "Unit 15",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Describe the Carey Foster bridge. Derive the formula for the difference between two nearly equal resistances, and explain how it is used to find the resistance per unit length of the bridge wire and an unknown low resistance."
+   "question": "Describe the Carey Foster bridge. Derive the formula for the difference between two nearly equal resistances, and explain how it is used to find the resistance per unit length of the bridge wire and an unknown low resistance.",
+   "topic": 3
   },
   {
    "unit": "Unit 16",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is the principle of a potentiometer?"
+   "question": "What is the principle of a potentiometer?",
+   "topic": 4
   },
   {
    "unit": "Unit 16",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Why is a potentiometer preferred to a voltmeter for measuring emf?"
+   "question": "Why is a potentiometer preferred to a voltmeter for measuring emf?",
+   "topic": 4
   },
   {
    "unit": "Unit 16",
@@ -2195,28 +2210,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A potentiometer wire 10 m long has a potential drop of 2 V across it. A cell balances at 6.4 m. Find its emf. When shunted by a 10 Ω resistance the balance shifts to 5.6 m; find the internal resistance.",
-   "hint": "ε = 1.28 V; r = R(l₁ − l₂)/l₂ = 1.43 Ω."
+   "hint": "ε = 1.28 V; r = R(l₁ − l₂)/l₂ = 1.43 Ω.",
+   "topic": 5
   },
   {
    "unit": "Unit 16",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Explain the principle and working of a potentiometer. Describe how it is used to compare the emfs of two cells and to find the internal resistance of a cell, and discuss the factors that affect its sensitivity."
+   "question": "Explain the principle and working of a potentiometer. Describe how it is used to compare the emfs of two cells and to find the internal resistance of a cell, and discuss the factors that affect its sensitivity.",
+   "topic": 4
   },
   {
    "unit": "Unit 17",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State the superposition theorem."
+   "question": "State the superposition theorem.",
+   "topic": 6
   },
   {
    "unit": "Unit 17",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "For what type of networks is the superposition theorem valid?"
+   "question": "For what type of networks is the superposition theorem valid?",
+   "topic": 6
   },
   {
    "unit": "Unit 17",
@@ -2224,28 +2243,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A 12 V source with 2 Ω internal resistance and a 6 V source with 3 Ω internal resistance are connected in parallel across a 6 Ω load. Use superposition to find the current in the load.",
-   "hint": "I = 12/(2 + 3‖6)·(3/(3 + 6)) + 6/(3 + 2‖6)·(2/(2 + 6)) = 1.0 + 0.33 = 1.33 A."
+   "hint": "I = 12/(2 + 3‖6)·(3/(3 + 6)) + 6/(3 + 2‖6)·(2/(2 + 6)) = 1.0 + 0.33 = 1.33 A.",
+   "topic": 6
   },
   {
    "unit": "Unit 17",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "State and explain the superposition theorem. Describe the steps for applying it to a network with several sources, and illustrate with a two-source circuit."
+   "question": "State and explain the superposition theorem. Describe the steps for applying it to a network with several sources, and illustrate with a two-source circuit.",
+   "topic": 6
   },
   {
    "unit": "Unit 18",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State Thevenin's theorem."
+   "question": "State Thevenin's theorem.",
+   "topic": 7
   },
   {
    "unit": "Unit 18",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State Norton's theorem. How are Thevenin and Norton equivalents related?"
+   "question": "State Norton's theorem. How are Thevenin and Norton equivalents related?",
+   "topic": 8
   },
   {
    "unit": "Unit 18",
@@ -2253,28 +2276,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A 10 V source with internal resistance 4 Ω feeds a network: a 6 Ω resistor across the source terminals and a 2 Ω resistor in series towards the load. Find the Thevenin equivalent seen by the load and the current in a 5 Ω load.",
-   "hint": "V_Th = 6 V, R_Th = 2 + (4‖6) = 4.4 Ω; I = 6/9.4 = 0.64 A."
+   "hint": "V_Th = 6 V, R_Th = 2 + (4‖6) = 4.4 Ω; I = 6/9.4 = 0.64 A.",
+   "topic": 7
   },
   {
    "unit": "Unit 18",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "State and prove Thevenin's theorem and Norton's theorem. Explain how to find the Thevenin and Norton equivalents of a network, and show how one is converted into the other."
+   "question": "State and prove Thevenin's theorem and Norton's theorem. Explain how to find the Thevenin and Norton equivalents of a network, and show how one is converted into the other.",
+   "topic": 7
   },
   {
    "unit": "Unit 19",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "State the maximum power transfer theorem."
+   "question": "State the maximum power transfer theorem.",
+   "topic": 9
   },
   {
    "unit": "Unit 19",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is the efficiency of a circuit when maximum power is transferred to the load?"
+   "question": "What is the efficiency of a circuit when maximum power is transferred to the load?",
+   "topic": 9
   },
   {
    "unit": "Unit 19",
@@ -2282,28 +2309,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A source of emf 12 V and internal resistance 3 Ω is connected to a variable load. Find the load that draws maximum power and the maximum power.",
-   "hint": "R_L = 3 Ω; P_max = ε²/(4r) = 12 W."
+   "hint": "R_L = 3 Ω; P_max = ε²/(4r) = 12 W.",
+   "topic": 9
   },
   {
    "unit": "Unit 19",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "State and prove the maximum power transfer theorem for a DC network. Find the efficiency at maximum power transfer and discuss where the theorem is used in practice."
+   "question": "State and prove the maximum power transfer theorem for a DC network. Find the efficiency at maximum power transfer and discuss where the theorem is used in practice.",
+   "topic": 9
   },
   {
    "unit": "Unit 20",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is Maxwell's loop current (mesh) method?"
+   "question": "What is Maxwell's loop current (mesh) method?",
+   "topic": 10
   },
   {
    "unit": "Unit 20",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "How is the current in a branch shared by two loops found in the loop current method?"
+   "question": "How is the current in a branch shared by two loops found in the loop current method?",
+   "topic": 10
   },
   {
    "unit": "Unit 20",
@@ -2311,28 +2342,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "Two loops share a 4 Ω resistor. Loop 1 has a 10 V source and 2 Ω; loop 2 has a 5 V source (opposing) and 3 Ω. Using loop currents, find the current in the shared resistor.",
-   "hint": "6I₁ − 4I₂ = 10 and −4I₁ + 7I₂ = −5 give I₁ = 1.92 A, I₂ = 0.38 A; shared current 1.54 A."
+   "hint": "6I₁ − 4I₂ = 10 and −4I₁ + 7I₂ = −5 give I₁ = 1.92 A, I₂ = 0.38 A; shared current 1.54 A.",
+   "topic": 10
   },
   {
    "unit": "Unit 20",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Explain Maxwell's loop current method. Show how it reduces the number of unknowns compared with Kirchhoff's laws, and apply it to the Wheatstone bridge network."
+   "question": "Explain Maxwell's loop current method. Show how it reduces the number of unknowns compared with Kirchhoff's laws, and apply it to the Wheatstone bridge network.",
+   "topic": 10
   },
   {
    "unit": "Unit 21",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Write the torque on a current loop in a uniform magnetic field."
+   "question": "Write the torque on a current loop in a uniform magnetic field.",
+   "topic": 11
   },
   {
    "unit": "Unit 21",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Define the magnetic dipole moment of a current loop."
+   "question": "Define the magnetic dipole moment of a current loop.",
+   "topic": 11
   },
   {
    "unit": "Unit 21",
@@ -2340,28 +2375,32 @@
    "marks": 6,
    "section": "Section B",
    "question": "A rectangular coil of 100 turns, 5 cm × 4 cm, carries 2 A in a field of 0.3 T. Find the maximum torque and the torque when the plane of the coil makes 60° with the field.",
-   "hint": "m = NIA = 0.4 A m²; τ_max = 0.12 N m; at 60° between plane and B, τ = mB cos 60° = 0.06 N m."
+   "hint": "m = NIA = 0.4 A m²; τ_max = 0.12 N m; at 60° between plane and B, τ = mB cos 60° = 0.06 N m.",
+   "topic": 11
   },
   {
    "unit": "Unit 21",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Derive the expression for the torque on a rectangular current loop in a uniform magnetic field. Show that τ = m × B, define the magnetic moment, and explain the principle of the moving-coil galvanometer."
+   "question": "Derive the expression for the torque on a rectangular current loop in a uniform magnetic field. Show that τ = m × B, define the magnetic moment, and explain the principle of the moving-coil galvanometer.",
+   "topic": 11
   },
   {
    "unit": "Unit 22",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "What is a ballistic galvanometer? How does it differ from an ordinary galvanometer?"
+   "question": "What is a ballistic galvanometer? How does it differ from an ordinary galvanometer?",
+   "topic": 12
   },
   {
    "unit": "Unit 22",
    "exam": "Model question",
    "marks": 3,
    "section": "Section A",
-   "question": "Define current sensitivity and voltage sensitivity of a galvanometer."
+   "question": "Define current sensitivity and voltage sensitivity of a galvanometer.",
+   "topic": 12
   },
   {
    "unit": "Unit 22",
@@ -2369,14 +2408,392 @@
    "marks": 6,
    "section": "Section B",
    "question": "A moving-coil galvanometer has 50 turns of area 2 cm², a field of 0.2 T and a torsion constant 10⁻⁷ N m/rad. Find its current sensitivity. If its resistance is 50 Ω, find its voltage sensitivity.",
-   "hint": "θ/I = NBA/k = 2 × 10⁴ rad/A (20 rad/mA); voltage sensitivity 400 rad/V."
+   "hint": "θ/I = NBA/k = 2 × 10⁴ rad/A (20 rad/mA); voltage sensitivity 400 rad/V.",
+   "topic": 12
   },
   {
    "unit": "Unit 22",
    "exam": "Model question",
    "marks": 10,
    "section": "Section C",
-   "question": "Describe the construction and theory of a moving-coil ballistic galvanometer. Show that the charge passing is proportional to the first throw, explain the damping correction, and define its charge sensitivity."
+   "question": "Describe the construction and theory of a moving-coil ballistic galvanometer. Show that the charge passing is proportional to the first throw, explain the damping correction, and define its charge sensitivity.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between a junction, a branch and a loop in an electrical network.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Explain the sign rules used with Kirchhoff’s second law.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two cells, 12 V with 2 Ω and 6 V with 3 Ω internal resistance, are joined in parallel across a 6 Ω resistor. Use Kirchhoff’s laws to find the current in each branch.",
+   "topic": 1,
+   "hint": "8I₁ + 6I₂ = 12 and 6I₁ + 9I₂ = 6 give I₁ = 2 A, I₂ = −0.67 A, I₃ = 1.33 A."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by a null method? Give one advantage.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does the balance of a Wheatstone bridge not depend on the emf of the cell?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Discuss the factors on which the sensitivity of a Wheatstone bridge depends.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive an expression for the galvanometer current in an unbalanced Wheatstone bridge, and obtain the condition for balance from it.",
+   "topic": 2,
+   "hint": "I_G = E(QR − PS)/[G(P + Q)(R + S) + PQ(R + S) + RS(P + Q)]."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are end corrections? How does the Carey Foster bridge remove them?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the resistance per unit length of the bridge wire is found with a Carey Foster bridge.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "How is the temperature coefficient of resistance of a coil found with a Carey Foster bridge?",
+   "topic": 3,
+   "hint": "α = (R₂ − R₁)/(R₁t₂ − R₂t₁)."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define potential gradient. What is its unit?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can the sensitivity of a potentiometer be increased?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Describe how the emfs of two cells are compared with a potentiometer.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 10 m potentiometer wire of resistance 10 Ω is joined to a 2 V accumulator through a 10 Ω resistor. Find the potential gradient and the balance length of a 0.75 V source.",
+   "topic": 4,
+   "hint": "k = 1 mV/cm; l = 750 cm."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the balance length shorter when a resistance is joined across the cell?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a potentiometer suitable for comparing low resistances?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the formula r = S(l₁ − l₂)/l₂ for the internal resistance of a cell.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how an ammeter is calibrated with a potentiometer.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe with circuit diagrams how a potentiometer is used (a) to find the internal resistance of a cell, (b) to compare two resistances and (c) to calibrate an ammeter.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can the superposition theorem not be used to find power?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Prove the superposition theorem for a network with two cells and three resistors.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the Thevenin equivalent of a network?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How is the Thevenin resistance of a network found experimentally?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Prove Thevenin’s theorem.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Apply Thevenin’s theorem to find the galvanometer current in an unbalanced Wheatstone bridge.",
+   "topic": 7,
+   "hint": "V_Th = E(QR − PS)/[(P + Q)(R + S)], R_Th = PQ/(P + Q) + RS/(R + S)."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Norton’s theorem.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between a voltage source and a current source.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Deduce Norton’s theorem from Thevenin’s theorem.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two sources, 12 V with 2 Ω and 6 V with 3 Ω, are in parallel. Find the Norton equivalent and the current in a 6 Ω load.",
+   "topic": 8,
+   "hint": "I_N = 8 A, R_N = 1.2 Ω, I_L = 1.33 A."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and prove Norton’s theorem. Explain how a Norton equivalent is changed into a Thevenin equivalent, with an example.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the condition for maximum power transfer not used in the supply of electric power?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A source gives equal powers to loads of 2 Ω and 8 Ω. Find its internal resistance. If its emf is 12 V, find the maximum power.",
+   "topic": 9,
+   "hint": "r = √(2 × 8) = 4 Ω; P_max = 144/16 = 9 W."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the loop current method satisfy Kirchhoff’s first law?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the balance condition of a Wheatstone bridge by the loop current method.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "When is the torque on a current loop (a) a maximum and (b) zero?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the net force on a current loop in a uniform magnetic field zero?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the potential energy of a magnetic dipole in a magnetic field is U = −m · B.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why must the period of a ballistic galvanometer be large?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a radial magnetic field used in a moving-coil galvanometer?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the charge passed through a ballistic galvanometer is proportional to its first throw.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between a ballistic galvanometer and a dead-beat galvanometer.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define logarithmic decrement.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are the causes of damping in a ballistic galvanometer?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the damping correction for the first throw of a ballistic galvanometer.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The 1st and 11th throws of a ballistic galvanometer are 250 mm and 152 mm. Find the logarithmic decrement and the corrected first throw.",
+   "topic": 13,
+   "hint": "λ = (1/10) ln(250/152) = 0.0498; 250 × 1.025 = 256 mm."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how the capacitance of a capacitor is found in absolute measure with a ballistic galvanometer. Derive the formula used, with the correction for damping.",
+   "topic": 13
   }
  ],
  "PHY6EJ301-0": [
