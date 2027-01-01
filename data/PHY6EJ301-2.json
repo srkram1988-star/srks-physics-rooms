@@ -1,0 +1,2911 @@
+{
+ "courseCode": "PHY6EJ301",
+ "moduleIndex": 2,
+ "title": "Synthesis of Nanomaterials",
+ "summary": "Ball milling, evaporation, laser ablation, sputtering, CVD, ion implantation, molecular beam epitaxy, sol–gel, hydrothermal, sonochemical and microwave synthesis, and self-assembly.",
+ "unitNames": {
+  "10": "Ball Milling",
+  "11": "Evaporation, Ablation and Sputtering",
+  "12": "CVD, Ion Implantation and MBE",
+  "13": "Sol–Gel and Hydrothermal Synthesis",
+  "14": "Sonochemical and Microwave Synthesis",
+  "15": "Self-Assembly"
+ },
+ "lessons": [
+  {
+   "unit": "Unit 10",
+   "title": "Mechanical methods: high-energy ball milling",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Nanoparticles can be made by breaking a large piece (top-down) or by joining atoms (bottom-up). In a ball mill hard balls in a turning jar crash into a coarse powder until its grains are a few nanometres wide."
+    },
+    {
+     "kind": "formula",
+     "text": "E = ½mv²     a = ω²R     P ∝ ω³",
+     "note": "Energy of a hit, acceleration at the rim, power given to the powder"
+    },
+    {
+     "kind": "sim",
+     "type": "nmill",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Balls : powder = 2 : 1, jar less than half full. Larger balls give smaller grains but more defects."
+    },
+    {
+     "kind": "solver",
+     "id": "nkimpact"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 11",
+   "title": "Physical vapour deposition, laser ablation and sputtering",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A hot solid in vacuum sends out atoms. They fly straight to a cool plate if the mean free path is longer than the distance."
+    },
+    {
+     "kind": "formula",
+     "text": "dN/dt = Aα(p* − p)/√(2πmkT)",
+     "note": "Hertz–Knudsen equation"
+    },
+    {
+     "kind": "sim",
+     "type": "nevap",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nkhk"
+    },
+    {
+     "kind": "text",
+     "text": "With a little inert gas the atoms cool, meet and form clusters. They collect on a cold finger and are pressed into a pellet without touching air."
+    },
+    {
+     "kind": "sim",
+     "type": "npvd",
+     "preset": {}
+    },
+    {
+     "kind": "text",
+     "text": "Pulses of ultraviolet light turn the skin of a target into a plume. All elements of the target leave together."
+    },
+    {
+     "kind": "sim",
+     "type": "nablate",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nkpulse"
+    },
+    {
+     "kind": "text",
+     "text": "Fast argon ions knock atoms out of a target. Conductors can be sputtered with DC. Insulators need RF, which removes the charge in every cycle."
+    },
+    {
+     "kind": "formula",
+     "text": "Y = (3α/4π²) · 4M₁M₂/(M₁ + M₂)² · E₁/E_b",
+     "note": "Sputter yield below 1 keV"
+    },
+    {
+     "kind": "sim",
+     "type": "nsputter",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "RF sputtering uses 13.56 MHz."
+    },
+    {
+     "kind": "solver",
+     "id": "nkyield"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 12",
+   "title": "CVD, ion implantation and molecular beam epitaxy",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "In chemical vapour deposition a gas reacts on a hot surface and leaves a solid film. At low temperature the reaction is slow, in the middle the supply of gas is the limit, and at high temperature molecules leave before they react."
+    },
+    {
+     "kind": "formula",
+     "text": "1/r = 1/r_reaction + 1/r_transport"
+    },
+    {
+     "kind": "sim",
+     "type": "ncvd",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nkarr"
+    },
+    {
+     "kind": "text",
+     "text": "Ions of some keV to hundreds of keV go into a solid. Energy sets the depth, current × time sets the number. On heating the extra atoms join into buried nanoparticles."
+    },
+    {
+     "kind": "formula",
+     "text": "C(x) = D/(√(2π)ΔR_p) · exp[−(x − R_p)²/2ΔR_p²]"
+    },
+    {
+     "kind": "sim",
+     "type": "nimplant",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nkprof"
+    },
+    {
+     "kind": "text",
+     "text": "In molecular beam epitaxy beams of atoms build a crystal layer by layer in ultra-high vacuum, about one layer in a second."
+    },
+    {
+     "kind": "sim",
+     "type": "nmbe",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "One RHEED oscillation = one atomic layer."
+    },
+    {
+     "kind": "solver",
+     "id": "nkmbe"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 13",
+   "title": "Sol–gel and hydrothermal synthesis",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Alkoxides react with water and join through oxygen. First there are separate particles in a liquid (sol), then one network through the whole vessel (gel). Dried in air it shrinks to a xerogel. Dried above the critical point it stays open: an aerogel."
+    },
+    {
+     "kind": "formula",
+     "text": "Δp = 2γ/r",
+     "note": "Pull of the liquid on the walls of a pore"
+    },
+    {
+     "kind": "sim",
+     "type": "nsolgel",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nkpore"
+    },
+    {
+     "kind": "text",
+     "text": "In a closed autoclave water stays liquid far above 100 °C and dissolves many solids, which come out again as small, good crystals."
+    },
+    {
+     "kind": "sim",
+     "type": "nhydro",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "While steam is present the pressure depends only on the temperature. Never fill the vessel completely."
+    },
+    {
+     "kind": "solver",
+     "id": "nkauto"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 14",
+   "title": "Sonochemical and microwave synthesis",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Ultrasound makes bubbles in a liquid. They grow and collapse, and for some nanoseconds the gas inside reaches about 5000 °C. Molecules break and nanoparticles form."
+    },
+    {
+     "kind": "formula",
+     "text": "T_max = T₀ (R_max/R_min)^(3(γ − 1))",
+     "note": "Adiabatic collapse"
+    },
+    {
+     "kind": "sim",
+     "type": "nsono",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nkcoll"
+    },
+    {
+     "kind": "text",
+     "text": "Microwaves turn the dipoles of a polar liquid and heat it from inside. Nuclei form everywhere at the same time, so the particles are alike."
+    },
+    {
+     "kind": "formula",
+     "text": "P = 2πf ε₀ ε″ E²",
+     "note": "Power in unit volume"
+    },
+    {
+     "kind": "sim",
+     "type": "nmicro",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Microwave photons (10⁻⁵ eV) only heat. They cannot break a bond."
+    },
+    {
+     "kind": "solver",
+     "id": "nkmwp"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 15",
+   "title": "Self-assembly",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Parts can join into an ordered structure by themselves, if the bonds are weak enough to open and correct mistakes."
+    },
+    {
+     "kind": "formula",
+     "text": "ΔG = ΔH − TΔS < 0"
+    },
+    {
+     "kind": "sim",
+     "type": "nself",
+     "preset": {}
+    },
+    {
+     "kind": "tip",
+     "text": "Many weak bonds: each can open, all together are strong."
+    },
+    {
+     "kind": "solver",
+     "id": "nkgibbs"
+    },
+    {
+     "kind": "text",
+     "text": "Organic molecules with two active ends hold nanoparticles on a surface. Particles with a coat of thiols order themselves when a drop dries."
+    },
+    {
+     "kind": "formula",
+     "text": "a ≈ d + ℓ     N/A = 2/(√3 a²)",
+     "note": "Spacing and number in a hexagonal layer"
+    },
+    {
+     "kind": "sim",
+     "type": "nlink",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "nkhex"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "n3t1q1",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "High-energy ball milling is a",
+   "options": [
+    "biological method",
+    "bottom-up chemical method",
+    "vapour deposition method",
+    "top-down mechanical method"
+   ],
+   "answer": 3,
+   "solution": [
+    "A coarse powder is broken into smaller grains, so it is top-down."
+   ]
+  },
+  {
+   "id": "n3t1q2",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The usual ratio of balls to material by mass is about",
+   "options": [
+    "2 : 1",
+    "1 : 10",
+    "100 : 1",
+    "1 : 2"
+   ],
+   "answer": 0,
+   "solution": [
+    "The book recommends 2 : 1."
+   ]
+  },
+  {
+   "id": "n3t1q3",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The jar of a ball mill should be",
+   "options": [
+    "90 % full",
+    "less than half full",
+    "filled with balls only, without powder",
+    "completely full"
+   ],
+   "answer": 1,
+   "solution": [
+    "The balls need space to fly and gain speed."
+   ]
+  },
+  {
+   "id": "n3t1q4",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Larger balls in a mill give",
+   "options": [
+    "smaller grains and fewer defects",
+    "larger grains and no defects",
+    "smaller grains but more defects",
+    "no change at all"
+   ],
+   "answer": 2,
+   "solution": [
+    "A heavy ball brings more energy in each hit. It breaks grains better and damages them more."
+   ]
+  },
+  {
+   "id": "n3t1q5",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The speed of a mill is raised from 200 to 400 rpm. The power given to the powder rises about",
+   "options": [
+    "4 times",
+    "2 times",
+    "16 times",
+    "8 times"
+   ],
+   "answer": 3,
+   "solution": [
+    "Energy of a hit ∝ ω² and number of hits ∝ ω, so P ∝ ω³ = 2³."
+   ]
+  },
+  {
+   "id": "n3t1q6",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A disc of radius 0.20 m turns at 10 rad/s. The acceleration at its edge is",
+   "options": [
+    "200 m/s²",
+    "20 m/s²",
+    "2 m/s²",
+    "40 m/s²"
+   ],
+   "answer": 1,
+   "solution": [
+    "a = ω²R = 100 × 0.20 = 20 m/s²."
+   ]
+  },
+  {
+   "id": "n3t1q7",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A grain 20 μm wide is broken into grains 20 nm wide. The total surface increases",
+   "options": [
+    "1000 times",
+    "100 times",
+    "10⁹ times",
+    "10⁶ times"
+   ],
+   "answer": 0,
+   "solution": [
+    "Area for a fixed volume ∝ 1/d, and 20 μm/20 nm = 1000."
+   ]
+  },
+  {
+   "id": "n3t1q8",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "In the same case the number of grains formed from one grain is",
+   "options": [
+    "10³",
+    "10¹²",
+    "10⁹",
+    "10⁶"
+   ],
+   "answer": 2,
+   "solution": [
+    "(D/d)³ = 1000³."
+   ]
+  },
+  {
+   "id": "n3t1q9",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Why is a mill sometimes cooled with liquid nitrogen?",
+   "options": [
+    "Heat would let the small grains grow again",
+    "To make the balls magnetic",
+    "To make the balls lighter",
+    "To increase the oxidation"
+   ],
+   "answer": 0,
+   "solution": [
+    "Milling can raise the temperature by 100 to 1100 °C. Hot grains join and grow."
+   ]
+  },
+  {
+   "id": "n3t1q10",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Which balls are suitable for milling a hard powder?",
+   "options": [
+    "Lead",
+    "Wood",
+    "Tungsten carbide",
+    "Aluminium"
+   ],
+   "answer": 2,
+   "solution": [
+    "The balls must be harder than the powder."
+   ]
+  },
+  {
+   "id": "n3t1q11",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A main drawback of ball milling is",
+   "options": [
+    "only micrograms can be made",
+    "it works only for gases",
+    "it needs ultra-high vacuum",
+    "dirt from the balls and the jar enters the powder"
+   ],
+   "answer": 3,
+   "solution": [
+    "The hard impacts also wear the balls and the walls."
+   ]
+  },
+  {
+   "id": "n3t1q12",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A 4 g ball at 5 m/s carries the energy",
+   "options": [
+    "0.5 J",
+    "0.05 J",
+    "0.01 J",
+    "50 J"
+   ],
+   "answer": 1,
+   "solution": [
+    "½ × 0.004 × 25 = 0.05 J."
+   ]
+  },
+  {
+   "id": "n3t2q1",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "The Hertz–Knudsen equation gives",
+   "options": [
+    "the number of atoms that evaporate in one second",
+    "the wavelength of an electron",
+    "the thickness of a grain boundary",
+    "the density of states"
+   ],
+   "answer": 0,
+   "solution": [
+    "dN/dt = Aα(p* − p)/√(2πmkT)."
+   ]
+  },
+  {
+   "id": "n3t2q2",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "In the Hertz–Knudsen equation the rate becomes zero when",
+   "options": [
+    "p = 0",
+    "p = p*",
+    "α = 1",
+    "T rises"
+   ],
+   "answer": 1,
+   "solution": [
+    "Then as many atoms return as leave."
+   ]
+  },
+  {
+   "id": "n3t2q3",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "Molecules of a gas at pressure p hit unit area in unit time at the rate",
+   "options": [
+    "pkT/m",
+    "p√(2πmkT)",
+    "√(p/2πmkT)",
+    "p/√(2πmkT)"
+   ],
+   "answer": 3,
+   "solution": [
+    "This is the kinetic theory result nv̄/4 with n = p/kT and v̄ = √(8kT/πm)."
+   ]
+  },
+  {
+   "id": "n3t2q4",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "The pressure in a chamber is made ten times lower. The mean free path becomes",
+   "options": [
+    "unchanged",
+    "10 times shorter",
+    "10 times longer",
+    "100 times longer"
+   ],
+   "answer": 2,
+   "solution": [
+    "λ = kT/√2πd²p ∝ 1/p."
+   ]
+  },
+  {
+   "id": "n3t2q5",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "Which group contains only elements that sublime under usual conditions of vacuum evaporation?",
+   "options": [
+    "Ti, Mo, Fe, Si",
+    "Au, Ag, Cu, Al",
+    "Pb, Sn, In, Ga",
+    "Au, Ti, Ag, Mo"
+   ],
+   "answer": 0,
+   "solution": [
+    "The book lists Ti, Mo, Fe and Si. Gold and silver must be melted."
+   ]
+  },
+  {
+   "id": "n3t2q6",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "The main gain of electron-beam heating is that",
+   "options": [
+    "no vacuum is needed",
+    "the atoms become charged",
+    "only insulators can be evaporated",
+    "the crucible stays cold and does not dirty the film"
+   ],
+   "answer": 3,
+   "solution": [
+    "The beam heats only the middle of the metal."
+   ]
+  },
+  {
+   "id": "n3t2q7",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "Two gases at the same p and T have molecular masses 4 and 64. Their numbers of hits on a wall are in the ratio",
+   "options": [
+    "1 : 16",
+    "1 : 4",
+    "4 : 1",
+    "16 : 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "Flux ∝ 1/√m: √(64/4) = 4."
+   ]
+  },
+  {
+   "id": "n3t2q8",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "An alloy film made by simple evaporation often has a wrong composition because",
+   "options": [
+    "alloys cannot be heated",
+    "the part with higher vapour pressure leaves first",
+    "the vacuum melts one part",
+    "all atoms have equal mass"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each element has its own p*(T)."
+   ]
+  },
+  {
+   "id": "n3t2q9",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "A vapour pressure of the source useful for deposition is about",
+   "options": [
+    "10⁵ Pa",
+    "10⁻¹² Pa",
+    "10⁹ Pa",
+    "10⁻¹ Pa"
+   ],
+   "answer": 3,
+   "solution": [
+    "The book gives about 10⁻¹ Pa."
+   ]
+  },
+  {
+   "id": "n3t2q10",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "The rate of evaporation depends very strongly on temperature mainly because",
+   "options": [
+    "p* ∝ e^(−L/kT)",
+    "the area expands",
+    "m changes with T",
+    "of the factor √T"
+   ],
+   "answer": 0,
+   "solution": [
+    "The square root changes slowly, the exponential quickly."
+   ]
+  },
+  {
+   "id": "n3t2q11",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "The mean free path is 7 cm at 0.1 Pa. At 10⁻³ Pa it is",
+   "options": [
+    "0.7 m",
+    "0.07 cm",
+    "7 m",
+    "70 m"
+   ],
+   "answer": 2,
+   "solution": [
+    "100 times lower pressure gives a 100 times longer path."
+   ]
+  },
+  {
+   "id": "n3t2q12",
+   "unit": "Unit 11",
+   "topic": 2,
+   "question": "The mass leaving a small flat source is fixed. If the substrate is moved from 10 cm to 20 cm straight above, the rate of growth becomes",
+   "options": [
+    "unchanged",
+    "one fourth",
+    "one half",
+    "twice"
+   ],
+   "answer": 1,
+   "solution": [
+    "Mass on unit area ∝ 1/h²."
+   ]
+  },
+  {
+   "id": "n3t3q1",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "In PVD with consolidation, the cold finger is cooled with",
+   "options": [
+    "hot water",
+    "liquid nitrogen",
+    "dry air at 300 K",
+    "molten salt"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is a metal tube at 77 K."
+   ]
+  },
+  {
+   "id": "n3t3q2",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "Inert gas is let into the chamber in order to",
+   "options": [
+    "burn the metal",
+    "heat the source",
+    "cool the vapour so that clusters form",
+    "remove the cold finger"
+   ],
+   "answer": 2,
+   "solution": [
+    "Collisions with cold gas atoms take away the energy of the metal atoms."
+   ]
+  },
+  {
+   "id": "n3t3q3",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "Which choice gives the smallest particles?",
+   "options": [
+    "Low pressure of helium",
+    "Fast evaporation in argon",
+    "High pressure of xenon",
+    "High pressure of argon"
+   ],
+   "answer": 0,
+   "solution": [
+    "Fewer collisions and a light gas give less time for growth."
+   ]
+  },
+  {
+   "id": "n3t3q4",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "Pellets pressed in the chamber have a density of about",
+   "options": [
+    "5 to 10 % of the bulk",
+    "exactly 100 % of the bulk",
+    "150 % of the bulk",
+    "70 to 90 % of the bulk"
+   ],
+   "answer": 3,
+   "solution": [
+    "Some pores always remain."
+   ]
+  },
+  {
+   "id": "n3t3q5",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "The powder is pressed without opening the chamber so that",
+   "options": [
+    "it gets larger grains",
+    "it becomes liquid",
+    "it cools the source",
+    "its surface stays clean"
+   ],
+   "answer": 3,
+   "solution": [
+    "Reactive metal powder would oxidise in air."
+   ]
+  },
+  {
+   "id": "n3t3q6",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "To make oxide particles one should add",
+   "options": [
+    "more helium",
+    "oxygen as a reactive gas",
+    "liquid nitrogen in the chamber",
+    "a magnetic field"
+   ],
+   "answer": 1,
+   "solution": [
+    "The metal vapour reacts with oxygen."
+   ]
+  },
+  {
+   "id": "n3t3q7",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "TiH₂ particles of about 12 nm were changed by oxygen to TiO₂ in the form",
+   "options": [
+    "rutile",
+    "zinc blende",
+    "fullerene",
+    "graphite"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is the example in the book."
+   ]
+  },
+  {
+   "id": "n3t3q8",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "A pellet of mass 1.57 g has an area of 1 cm² and a thickness of 2 mm. Its density is",
+   "options": [
+    "0.785 g/cm³",
+    "3.14 g/cm³",
+    "7.85 g/cm³",
+    "15.7 g/cm³"
+   ],
+   "answer": 2,
+   "solution": [
+    "V = 0.2 cm³, ρ = 1.57/0.2."
+   ]
+  },
+  {
+   "id": "n3t3q9",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "Its bulk density is 8.96 g/cm³. The pores are about",
+   "options": [
+    "12 %",
+    "1 %",
+    "88 %",
+    "50 %"
+   ],
+   "answer": 0,
+   "solution": [
+    "7.85/8.96 = 0.876, so 12.4 % is empty."
+   ]
+  },
+  {
+   "id": "n3t3q10",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "A force of 10⁴ N acts on a pellet of area 10⁻⁴ m². The pressure is",
+   "options": [
+    "1 GPa",
+    "100 MPa",
+    "10 kPa",
+    "1 MPa"
+   ],
+   "answer": 1,
+   "solution": [
+    "10⁴/10⁻⁴ = 10⁸ Pa."
+   ]
+  },
+  {
+   "id": "n3t3q11",
+   "unit": "Unit 11",
+   "topic": 3,
+   "question": "Particles close to the source are smaller than those far away because",
+   "options": [
+    "the source repels large ones",
+    "the gas is colder at the source",
+    "gravity pulls the large ones up",
+    "they have had less time to collide and grow"
+   ],
+   "answer": 3,
+   "solution": [
+    "Growth goes on during the flight."
+   ]
+  },
+  {
+   "id": "n3t4q1",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Excimer lasers are used for ablation of metals because",
+   "options": [
+    "they cool the target",
+    "their light is red",
+    "metals reflect visible and infrared light strongly, but ultraviolet less",
+    "they give continuous light"
+   ],
+   "answer": 2,
+   "solution": [
+    "Reflected light is lost. Ultraviolet is absorbed in a thin skin."
+   ]
+  },
+  {
+   "id": "n3t4q2",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The wavelength of a KrF laser is about",
+   "options": [
+    "308 nm",
+    "193 nm",
+    "633 nm",
+    "249 nm"
+   ],
+   "answer": 3,
+   "solution": [
+    "Table 3.1: ArF 193, KrF 249, XeCl 308 nm."
+   ]
+  },
+  {
+   "id": "n3t4q3",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The photon energy at 193 nm is about",
+   "options": [
+    "1.9 eV",
+    "6.4 eV",
+    "12.8 eV",
+    "3.2 eV"
+   ],
+   "answer": 1,
+   "solution": [
+    "1240/193 = 6.4 eV."
+   ]
+  },
+  {
+   "id": "n3t4q4",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The plume in laser ablation is",
+   "options": [
+    "a hot cloud of atoms, ions and clusters",
+    "the cold substrate",
+    "the cooling water",
+    "the reflected laser beam"
+   ],
+   "answer": 0,
+   "solution": [
+    "It leaves the target at right angles to the surface."
+   ]
+  },
+  {
+   "id": "n3t4q5",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "A pulse of 100 mJ lasts 10 ns. Its peak power is",
+   "options": [
+    "1 MW",
+    "100 MW",
+    "10 kW",
+    "10 MW"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.1/10⁻⁸ = 10⁷ W."
+   ]
+  },
+  {
+   "id": "n3t4q6",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The same pulse falls on 2 mm². The fluence is",
+   "options": [
+    "5 J/cm²",
+    "50 J/cm²",
+    "0.05 J/cm²",
+    "0.5 J/cm²"
+   ],
+   "answer": 0,
+   "solution": [
+    "2 mm² = 0.02 cm², and 0.1/0.02 = 5."
+   ]
+  },
+  {
+   "id": "n3t4q7",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Ablation keeps the composition of an alloy target because",
+   "options": [
+    "the target melts completely",
+    "a thin skin is removed at once with all its elements",
+    "the gas adds the missing part",
+    "only light atoms leave"
+   ],
+   "answer": 1,
+   "solution": [
+    "The heat has no time to separate the elements."
+   ]
+  },
+  {
+   "id": "n3t4q8",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The pressure of the gas in the chamber is raised. The plume becomes",
+   "options": [
+    "unchanged",
+    "longer and the particles larger",
+    "shorter and the particles larger",
+    "longer and the particles smaller"
+   ],
+   "answer": 2,
+   "solution": [
+    "More collisions stop the plume sooner and let clusters grow."
+   ]
+  },
+  {
+   "id": "n3t4q9",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Which material can be made very well by ablating graphite with a little metal catalyst in a hot tube?",
+   "options": [
+    "Rutile",
+    "Single-wall carbon nanotubes",
+    "Zeolite",
+    "Silica aerogel"
+   ],
+   "answer": 1,
+   "solution": [
+    "Section 3.3.3 mentions them."
+   ]
+  },
+  {
+   "id": "n3t4q10",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "An excimer molecule such as KrF",
+   "options": [
+    "is a metal",
+    "is stable in the ground state",
+    "exists only in an excited state",
+    "is a solid at room temperature"
+   ],
+   "answer": 2,
+   "solution": [
+    "After the photon is given out the molecule falls apart."
+   ]
+  },
+  {
+   "id": "n3t4q11",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "If 40 % of a 500 mJ pulse is reflected, the energy absorbed is",
+   "options": [
+    "300 mJ",
+    "500 mJ",
+    "200 mJ",
+    "125 mJ"
+   ],
+   "answer": 0,
+   "solution": [
+    "(1 − 0.4) × 500 mJ."
+   ]
+  },
+  {
+   "id": "n3t5q1",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "In sputtering, atoms leave the target because of",
+   "options": [
+    "light",
+    "heating above the boiling point",
+    "a chemical reaction",
+    "momentum given by fast ions"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is a chain of collisions, like billiard balls."
+   ]
+  },
+  {
+   "id": "n3t5q2",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The sputter yield is",
+   "options": [
+    "the average number of target atoms ejected by one ion",
+    "the energy of the ion",
+    "the number of ions in one second",
+    "the thickness of the film"
+   ],
+   "answer": 0,
+   "solution": [
+    "Y = atoms out/ions in."
+   ]
+  },
+  {
+   "id": "n3t5q3",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The factor 4M₁M₂/(M₁ + M₂)² is largest when",
+   "options": [
+    "M₁ ≫ M₂",
+    "M₁ = M₂",
+    "M₁ ≪ M₂",
+    "M₁ = 2M₂"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is then 1: in a head-on collision all the energy is given."
+   ]
+  },
+  {
+   "id": "n3t5q4",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "For M₂ = 3M₁ this factor is",
+   "options": [
+    "0.33",
+    "0.25",
+    "0.75",
+    "1.0"
+   ],
+   "answer": 2,
+   "solution": [
+    "4 × 3/(4)² = 0.75."
+   ]
+  },
+  {
+   "id": "n3t5q5",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "According to Eq. 3.2, doubling both E₁ and E_b (E₁ still below 1 keV) changes the yield by a factor",
+   "options": [
+    "2",
+    "1/2",
+    "4",
+    "1"
+   ],
+   "answer": 3,
+   "solution": [
+    "Y ∝ E₁/E_b."
+   ]
+  },
+  {
+   "id": "n3t5q6",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "DC sputtering cannot be used for an insulating target because",
+   "options": [
+    "positive charge collects on it and stops the ions",
+    "argon does not ionise",
+    "the target melts",
+    "insulators have no atoms"
+   ],
+   "answer": 0,
+   "solution": [
+    "The charge cannot flow away."
+   ]
+  },
+  {
+   "id": "n3t5q7",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The usual frequency in RF sputtering is",
+   "options": [
+    "2.45 GHz",
+    "13.56 MHz",
+    "20 kHz",
+    "50 Hz"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is kept free for industrial use."
+   ]
+  },
+  {
+   "id": "n3t5q8",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "In RF sputtering the target gets a negative self-bias because",
+   "options": [
+    "ions are lighter than electrons",
+    "the target is heated",
+    "electrons are much more mobile than ions",
+    "argon is radioactive"
+   ],
+   "answer": 2,
+   "solution": [
+    "More electrons than ions reach it in each cycle."
+   ]
+  },
+  {
+   "id": "n3t5q9",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The share of argon atoms that are ionised in a sputtering plasma is about",
+   "options": [
+    "10⁻⁴",
+    "10⁻¹²",
+    "1",
+    "0.5"
+   ],
+   "answer": 0,
+   "solution": [
+    "Nearly all the gas stays neutral."
+   ]
+  },
+  {
+   "id": "n3t5q10",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The target in DC sputtering is",
+   "options": [
+    "the anode",
+    "without any voltage",
+    "the cathode",
+    "earthed through a lens"
+   ],
+   "answer": 2,
+   "solution": [
+    "Positive argon ions must run to it."
+   ]
+  },
+  {
+   "id": "n3t5q11",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "An ion current of 0.16 mA falls on a target with Y = 2. Atoms ejected in one second (single charged ions):",
+   "options": [
+    "2 × 10¹²",
+    "5 × 10¹⁴",
+    "1 × 10¹⁵",
+    "2 × 10¹⁵"
+   ],
+   "answer": 3,
+   "solution": [
+    "Ions: 1.6 × 10⁻⁴/1.6 × 10⁻¹⁹ = 10¹⁵. Times 2."
+   ]
+  },
+  {
+   "id": "n3t5q12",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "Above some keV the sputter yield stops growing with energy because",
+   "options": [
+    "the target becomes an insulator",
+    "the ion goes deep and loses its energy below the surface",
+    "the mass of the ion falls",
+    "the ion becomes neutral"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only energy given near the surface ejects atoms."
+   ]
+  },
+  {
+   "id": "n3t5q13",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "1 torr is equal to",
+   "options": [
+    "0.0013 Pa",
+    "133 Pa",
+    "1 Pa",
+    "1.013 × 10⁵ Pa"
+   ],
+   "answer": 1,
+   "solution": [
+    "760 torr = 1.013 × 10⁵ Pa."
+   ]
+  },
+  {
+   "id": "n3t6q1",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "In CVD the film comes from",
+   "options": [
+    "a ball mill",
+    "a falling drop",
+    "a solid hit by ions",
+    "a gas that reacts at a hot surface"
+   ],
+   "answer": 3,
+   "solution": [
+    "The gas is called the precursor."
+   ]
+  },
+  {
+   "id": "n3t6q2",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "At low temperature the rate of CVD is limited by",
+   "options": [
+    "the supply of gas",
+    "the reaction at the surface",
+    "the size of the pump",
+    "desorption"
+   ],
+   "answer": 1,
+   "solution": [
+    "Then r ∝ e^(−E_a/kT)."
+   ]
+  },
+  {
+   "id": "n3t6q3",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "In the mass-transport region the rate of growth",
+   "options": [
+    "depends only weakly on temperature",
+    "rises as e^(−E_a/kT)",
+    "is zero",
+    "falls as e^(−E_a/kT)"
+   ],
+   "answer": 0,
+   "solution": [
+    "The gas supply decides."
+   ]
+  },
+  {
+   "id": "n3t6q4",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "At very high temperature the growth rate falls because",
+   "options": [
+    "the pressure becomes zero",
+    "the surface is covered by A",
+    "the molecules are desorbed before they react",
+    "the gas freezes"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is the desorption region."
+   ]
+  },
+  {
+   "id": "n3t6q5",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "In the Langmuir–Hinshelwood mechanism",
+   "options": [
+    "no reactant is adsorbed",
+    "both reactants are adsorbed before they react",
+    "the reaction takes place far from the surface",
+    "only one reactant is adsorbed"
+   ],
+   "answer": 1,
+   "solution": [
+    "They move on the surface and meet."
+   ]
+  },
+  {
+   "id": "n3t6q6",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "In the Eley–Rideal mechanism",
+   "options": [
+    "both molecules stay in the gas",
+    "ions sputter the surface",
+    "both molecules are adsorbed",
+    "an adsorbed molecule reacts with one coming from the gas"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only one of the two needs a place."
+   ]
+  },
+  {
+   "id": "n3t6q7",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "For r = k a b/(1 + a + b)² with b = 3 fixed, the rate is largest at a =",
+   "options": [
+    "4",
+    "1",
+    "3",
+    "8"
+   ],
+   "answer": 0,
+   "solution": [
+    "dr/da = 0 gives a = 1 + b."
+   ]
+  },
+  {
+   "id": "n3t6q8",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "A cold-wall reactor has the advantage that",
+   "options": [
+    "it needs no gas",
+    "no heating is needed",
+    "the film does not grow on the walls",
+    "many wafers are heated evenly in a furnace"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the substrate is hot."
+   ]
+  },
+  {
+   "id": "n3t6q9",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "PECVD allows a lower temperature of the substrate because",
+   "options": [
+    "the film is thicker",
+    "the walls are hot",
+    "the pressure is zero",
+    "a plasma breaks the gas molecules"
+   ],
+   "answer": 3,
+   "solution": [
+    "Fast electrons of the plasma do the work of heat."
+   ]
+  },
+  {
+   "id": "n3t6q10",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "MOCVD stands for CVD with",
+   "options": [
+    "magnetic objects",
+    "metal–organic precursors",
+    "molecular oxygen",
+    "monatomic oxides"
+   ],
+   "answer": 1,
+   "solution": [
+    "Example: trimethyl gallium."
+   ]
+  },
+  {
+   "id": "n3t6q11",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "E_a = 1.0 eV. Going from 1000 K to 1100 K the rate rises about (k = 8.62 × 10⁻⁵ eV/K)",
+   "options": [
+    "2.9 times",
+    "10 times",
+    "1.1 times",
+    "29 times"
+   ],
+   "answer": 0,
+   "solution": [
+    "1/8.62×10⁻⁵ × (1/1000 − 1/1100) = 1.055, e^1.055 = 2.87."
+   ]
+  },
+  {
+   "id": "n3t6q12",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "The usual range of pressure in CVD is",
+   "options": [
+    "below 10⁻⁸ Pa",
+    "above 10⁹ Pa",
+    "100 to 10⁵ Pa",
+    "10⁻⁵ to 10⁻³ Pa"
+   ],
+   "answer": 2,
+   "solution": [
+    "From low pressure up to one atmosphere."
+   ]
+  },
+  {
+   "id": "n3t7q1",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "In ion implantation the depth of the atoms is decided mainly by",
+   "options": [
+    "the energy of the ions",
+    "the beam current",
+    "the time",
+    "the area"
+   ],
+   "answer": 0,
+   "solution": [
+    "Energy fixes the range. Current and time fix the dose."
+   ]
+  },
+  {
+   "id": "n3t7q2",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "A beam of 1 μA of single charged ions falls on 1 cm² for 16 s. The dose is",
+   "options": [
+    "10¹⁶ per cm²",
+    "10¹⁹ per cm²",
+    "10¹² per cm²",
+    "10¹⁴ per cm²"
+   ],
+   "answer": 3,
+   "solution": [
+    "It/q = 1.6 × 10⁻⁵/1.6 × 10⁻¹⁹ = 10¹⁴."
+   ]
+  },
+  {
+   "id": "n3t7q3",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The depth distribution of implanted ions is nearly",
+   "options": [
+    "a step",
+    "constant",
+    "a Gaussian",
+    "an exponential from the surface"
+   ],
+   "answer": 2,
+   "solution": [
+    "Centre R_p, spread ΔR_p."
+   ]
+  },
+  {
+   "id": "n3t7q4",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "Heating after implantation (annealing)",
+   "options": [
+    "raises the dose",
+    "repairs damage and lets atoms join into particles",
+    "removes all ions",
+    "stops diffusion"
+   ],
+   "answer": 1,
+   "solution": [
+    "Atoms can move only when it is warm."
+   ]
+  },
+  {
+   "id": "n3t7q5",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The mass analyser in an implanter uses",
+   "options": [
+    "an ultrasonic horn",
+    "a cold finger",
+    "a lens of glass",
+    "a magnetic field"
+   ],
+   "answer": 3,
+   "solution": [
+    "r = mv/qB depends on m/q."
+   ]
+  },
+  {
+   "id": "n3t7q6",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The dose is doubled and the straggle stays the same. The highest concentration",
+   "options": [
+    "becomes half",
+    "doubles",
+    "rises four times",
+    "stays the same"
+   ],
+   "answer": 1,
+   "solution": [
+    "C_max = D/√(2π)ΔR_p."
+   ]
+  },
+  {
+   "id": "n3t7q7",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "At a depth R_p + ΔR_p the concentration is what part of the highest?",
+   "options": [
+    "0.61",
+    "0.37",
+    "0.14",
+    "0.50"
+   ],
+   "answer": 0,
+   "solution": [
+    "e^(−1/2) = 0.607."
+   ]
+  },
+  {
+   "id": "n3t7q8",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "At high energy an ion loses its energy mainly to",
+   "options": [
+    "the vacuum",
+    "light",
+    "electrons of the solid",
+    "nuclei"
+   ],
+   "answer": 2,
+   "solution": [
+    "Electronic stopping dominates at high energy, nuclear stopping at low energy."
+   ]
+  },
+  {
+   "id": "n3t7q9",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "Ions of energy below about 200 eV are used to",
+   "options": [
+    "implant deep layers",
+    "cause nuclear reactions",
+    "cut thick plates",
+    "build up a film softly"
+   ],
+   "answer": 3,
+   "solution": [
+    "They do not go into the solid."
+   ]
+  },
+  {
+   "id": "n3t7q10",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "Swift heavy ions from a pelletron have energies of",
+   "options": [
+    "some meV",
+    "about 200 eV",
+    "MeV and more",
+    "some eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "They change the material along their track."
+   ]
+  },
+  {
+   "id": "n3t7q11",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "Gold ions are put into glass and heated. Gold nanoparticles form because",
+   "options": [
+    "ions repel each other",
+    "more gold is present than the glass can dissolve",
+    "gold is a gas",
+    "glass melts at 50 °C"
+   ],
+   "answer": 1,
+   "solution": [
+    "The solid solution is supersaturated."
+   ]
+  },
+  {
+   "id": "n3t8q1",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Epitaxy means",
+   "options": [
+    "growth of a crystal film that continues the pattern of the crystal below",
+    "melting of a film",
+    "growth of an amorphous film",
+    "breaking a crystal by balls"
+   ],
+   "answer": 0,
+   "solution": [
+    "Greek: epi = on, taxis = order."
+   ]
+  },
+  {
+   "id": "n3t8q2",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "The vacuum in MBE is better than about",
+   "options": [
+    "10⁵ Pa",
+    "10² Pa",
+    "10⁻⁸ Pa",
+    "10⁻¹ Pa"
+   ],
+   "answer": 2,
+   "solution": [
+    "Otherwise foreign atoms cover the surface as fast as the film grows."
+   ]
+  },
+  {
+   "id": "n3t8q3",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "The sources in MBE are",
+   "options": [
+    "ultrasonic horns",
+    "Knudsen cells",
+    "excimer lasers only",
+    "autoclaves"
+   ],
+   "answer": 1,
+   "solution": [
+    "Small ovens with a tiny hole."
+   ]
+  },
+  {
+   "id": "n3t8q4",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "RHEED is used in MBE to",
+   "options": [
+    "pump the chamber",
+    "heat the substrate",
+    "evaporate gallium",
+    "watch the surface while the film grows"
+   ],
+   "answer": 3,
+   "solution": [
+    "Reflection high-energy electron diffraction."
+   ]
+  },
+  {
+   "id": "n3t8q5",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "RHEED shows 25 oscillations. How thick is the film if one layer is 0.28 nm?",
+   "options": [
+    "7.0 nm",
+    "70 nm",
+    "25 nm",
+    "0.28 nm"
+   ],
+   "answer": 0,
+   "solution": [
+    "One oscillation for one layer: 25 × 0.28."
+   ]
+  },
+  {
+   "id": "n3t8q6",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Slow growth in MBE is useful because",
+   "options": [
+    "less vacuum is needed",
+    "the beams become hotter",
+    "it makes the film amorphous",
+    "atoms have time to find their right places"
+   ],
+   "answer": 3,
+   "solution": [
+    "The surface stays flat."
+   ]
+  },
+  {
+   "id": "n3t8q7",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "GaAs grows at 1 μm per hour. In one minute it grows",
+   "options": [
+    "1.7 nm",
+    "17 nm",
+    "60 nm",
+    "170 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "1000/60 = 16.7 nm."
+   ]
+  },
+  {
+   "id": "n3t8q8",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "The material can be changed within one atomic layer because",
+   "options": [
+    "the pressure is high",
+    "the chamber is opened",
+    "a shutter closes faster than one layer grows",
+    "the substrate is cold"
+   ],
+   "answer": 2,
+   "solution": [
+    "Shutter 0.1 s, layer about 1 s."
+   ]
+  },
+  {
+   "id": "n3t8q9",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Residual gas at 10⁻⁴ Pa would cover the surface in about",
+   "options": [
+    "a few seconds",
+    "ten hours",
+    "a microsecond",
+    "a year"
+   ],
+   "answer": 0,
+   "solution": [
+    "At 10⁻⁸ Pa it takes about 10 hours, and 10⁴ times less here."
+   ]
+  },
+  {
+   "id": "n3t8q10",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "If the substrate is too cold, the film becomes",
+   "options": [
+    "a liquid",
+    "rough, since atoms cannot move to good places",
+    "thinner than one atom",
+    "perfectly flat"
+   ],
+   "answer": 1,
+   "solution": [
+    "Atoms freeze where they land."
+   ]
+  },
+  {
+   "id": "n3t8q11",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "InAs on GaAs breaks into small islands because",
+   "options": [
+    "InAs is a gas",
+    "they have no atoms in common",
+    "their lattice constants differ",
+    "RHEED burns the film"
+   ],
+   "answer": 2,
+   "solution": [
+    "Strain is released by islands: self-formed quantum dots."
+   ]
+  },
+  {
+   "id": "n3t8q12",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Compared with CVD, MBE is",
+   "options": [
+    "used only for powders",
+    "faster and cheaper",
+    "done at atmospheric pressure",
+    "slower, with finer control"
+   ],
+   "answer": 3,
+   "solution": [
+    "About 1 μm per hour."
+   ]
+  },
+  {
+   "id": "n3t9q1",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "A gel is",
+   "options": [
+    "a dry powder",
+    "a gas with drops",
+    "a liquid with separate particles",
+    "a solid network with liquid in its pores"
+   ],
+   "answer": 3,
+   "solution": [
+    "A sol has separate particles, a gel one network."
+   ]
+  },
+  {
+   "id": "n3t9q2",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The general formula of a metal alkoxide is",
+   "options": [
+    "MClₙ",
+    "M(OH)ₙ",
+    "M(OR)ₙ",
+    "M(ROH)ₙ"
+   ],
+   "answer": 2,
+   "solution": [
+    "R is an alkyl group. The book prints M(ROH)ₙ by mistake."
+   ]
+  },
+  {
+   "id": "n3t9q3",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "In hydrolysis of an alkoxide",
+   "options": [
+    "OR groups are replaced by OH",
+    "two M–O–M bridges break",
+    "metal atoms leave",
+    "OH groups are replaced by H"
+   ],
+   "answer": 0,
+   "solution": [
+    "M–OR + H₂O → M–OH + ROH."
+   ]
+  },
+  {
+   "id": "n3t9q4",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "Condensation forms",
+   "options": [
+    "free metal",
+    "M–O–M bridges",
+    "M–OR groups",
+    "M–R bonds"
+   ],
+   "answer": 1,
+   "solution": [
+    "2 M–OH → M–O–M + H₂O."
+   ]
+  },
+  {
+   "id": "n3t9q5",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The first silica gel made from an alkoxide (1845) is due to",
+   "options": [
+    "Ruska",
+    "Siegbahn",
+    "Ebelman",
+    "Bunsen"
+   ],
+   "answer": 2,
+   "solution": [
+    "Section 4.8."
+   ]
+  },
+  {
+   "id": "n3t9q6",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "Drying a gel in air gives a",
+   "options": [
+    "xerogel",
+    "precursor",
+    "aerogel",
+    "sol"
+   ],
+   "answer": 0,
+   "solution": [
+    "It shrinks strongly."
+   ]
+  },
+  {
+   "id": "n3t9q7",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "An aerogel keeps its size because in supercritical drying",
+   "options": [
+    "the pores are filled with glass",
+    "the gel is frozen",
+    "the pressure is zero",
+    "there is no curved liquid surface, so no pull on the pores"
+   ],
+   "answer": 3,
+   "solution": [
+    "Above the critical point γ = 0."
+   ]
+  },
+  {
+   "id": "n3t9q8",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The pull of the liquid in a pore of radius r is 2γ/r. In pores half as wide it is",
+   "options": [
+    "four times as large",
+    "twice as large",
+    "half as large",
+    "the same"
+   ],
+   "answer": 1,
+   "solution": [
+    "∝ 1/r."
+   ]
+  },
+  {
+   "id": "n3t9q9",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "γ = 0.022 N/m and r = 11 nm. The pull is",
+   "options": [
+    "40 MPa",
+    "2 MPa",
+    "4 MPa",
+    "0.4 MPa"
+   ],
+   "answer": 2,
+   "solution": [
+    "2 × 0.022/11 × 10⁻⁹ = 4 × 10⁶ Pa."
+   ]
+  },
+  {
+   "id": "n3t9q10",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "An important gain of sol–gel over melting is",
+   "options": [
+    "the low temperature",
+    "the use of radioactive salts",
+    "the high pressure",
+    "the very large crystals"
+   ],
+   "answer": 0,
+   "solution": [
+    "Glass can be made far below 1700 °C."
+   ]
+  },
+  {
+   "id": "n3t9q11",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "A gel shrinks to half of its length in every direction. Its density becomes",
+   "options": [
+    "2 times larger",
+    "4 times larger",
+    "the same",
+    "8 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "Volume ∝ L³."
+   ]
+  },
+  {
+   "id": "n3t9q12",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "An aerogel of silica (solid 2.2 g/cm³) has the density 0.11 g/cm³. Its empty space is",
+   "options": [
+    "50 %",
+    "95 %",
+    "89 %",
+    "5 %"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.11/2.2 = 5 % solid."
+   ]
+  },
+  {
+   "id": "n3t9q13",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The Si–O–Si network in acid, compared with base, forms mostly",
+   "options": [
+    "nothing",
+    "large round balls",
+    "long chains with fine pores",
+    "metal crystals"
+   ],
+   "answer": 2,
+   "solution": [
+    "Acid makes hydrolysis faster, base makes condensation faster."
+   ]
+  },
+  {
+   "id": "n3t10q1",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "In hydrothermal synthesis water can be liquid at 200 °C because",
+   "options": [
+    "it is stirred",
+    "the vessel is closed and the pressure is high",
+    "it contains salt",
+    "the vessel is cold"
+   ],
+   "answer": 1,
+   "solution": [
+    "Its own steam keeps it liquid."
+   ]
+  },
+  {
+   "id": "n3t10q2",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The closed vessel is called",
+   "options": [
+    "an autoclave",
+    "a goniometer",
+    "a cryostat",
+    "a cyclotron"
+   ],
+   "answer": 0,
+   "solution": [
+    "Fig. 4.32."
+   ]
+  },
+  {
+   "id": "n3t10q3",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "An autoclave holds liquid water and steam at 250 °C. Its pressure depends on",
+   "options": [
+    "the shape of the vessel",
+    "the colour of the steel",
+    "the amount of water",
+    "the temperature only"
+   ],
+   "answer": 3,
+   "solution": [
+    "Saturated vapour pressure, 3.98 MPa."
+   ]
+  },
+  {
+   "id": "n3t10q4",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The saturated vapour pressure of water at 200 °C is about",
+   "options": [
+    "16 MPa",
+    "0.1 MPa",
+    "1.6 MPa",
+    "160 MPa"
+   ],
+   "answer": 2,
+   "solution": [
+    "Steam tables: 1.55 MPa."
+   ]
+  },
+  {
+   "id": "n3t10q5",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "A vessel filled to more than 90 % with cold water is dangerous because",
+   "options": [
+    "no steam can burn",
+    "the hot water fills it completely and the pressure shoots up",
+    "crystals cannot form",
+    "the water freezes"
+   ],
+   "answer": 1,
+   "solution": [
+    "A liquid can hardly be compressed."
+   ]
+  },
+  {
+   "id": "n3t10q6",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "If a liquid other than water is used, the method is called",
+   "options": [
+    "sonochemical",
+    "pyrolysis",
+    "sol–gel",
+    "solvothermal"
+   ],
+   "answer": 3,
+   "solution": [
+    "Solvent + heat."
+   ]
+  },
+  {
+   "id": "n3t10q7",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "Forced hydrolysis uses solutions of concentration about",
+   "options": [
+    "10 to 20 mol/L",
+    "1 to 5 mol/L",
+    "10⁻² to 10⁻⁴ mol/L",
+    "10⁻¹⁰ mol/L"
+   ],
+   "answer": 2,
+   "solution": [
+    "Dilute solutions give even particles."
+   ]
+  },
+  {
+   "id": "n3t10q8",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "In 1839 crystals of barium and strontium carbonate were grown in hot water by",
+   "options": [
+    "Bunsen",
+    "Knudsen",
+    "Lehn",
+    "Bragg"
+   ],
+   "answer": 0,
+   "solution": [
+    "Above 200 °C and 100 bar."
+   ]
+  },
+  {
+   "id": "n3t10q9",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The force on a lid of area 10 cm² at 2 MPa is",
+   "options": [
+    "2000 N",
+    "20 N",
+    "20 000 N",
+    "200 N"
+   ],
+   "answer": 0,
+   "solution": [
+    "2 × 10⁶ × 10⁻³ = 2000 N."
+   ]
+  },
+  {
+   "id": "n3t10q10",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "Hydrothermal crystals have few defects because",
+   "options": [
+    "they form in nanoseconds",
+    "they are broken by balls",
+    "they are made in vacuum",
+    "wrongly placed atoms can dissolve again"
+   ],
+   "answer": 3,
+   "solution": [
+    "Solid and solution exchange atoms all the time."
+   ]
+  },
+  {
+   "id": "n3t10q11",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "Filling 70 % with cold water (1 g/cm³): the liquid fills the vessel when its density has fallen to",
+   "options": [
+    "0.30 g/cm³",
+    "0.70 g/cm³",
+    "1.0 g/cm³",
+    "1.43 g/cm³"
+   ],
+   "answer": 1,
+   "solution": [
+    "Same mass in the whole volume. This is just above 300 °C."
+   ]
+  },
+  {
+   "id": "n3t11q1",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "The chemical effect of ultrasound comes from",
+   "options": [
+    "direct action of sound on bonds",
+    "magnetic fields",
+    "light from the horn",
+    "collapse of bubbles"
+   ],
+   "answer": 3,
+   "solution": [
+    "The wavelength is much larger than molecules."
+   ]
+  },
+  {
+   "id": "n3t11q2",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "Formation, growth and collapse of bubbles is called",
+   "options": [
+    "gelation",
+    "cavitation",
+    "condensation",
+    "epitaxy"
+   ],
+   "answer": 1,
+   "solution": [
+    "The collapse at the end of cavitation makes the hot spot."
+   ]
+  },
+  {
+   "id": "n3t11q3",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "The temperature inside a collapsing bubble is about",
+   "options": [
+    "5000 °C",
+    "5 × 10⁶ °C",
+    "50 °C",
+    "500 °C"
+   ],
+   "answer": 0,
+   "solution": [
+    "With some hundred atmospheres."
+   ]
+  },
+  {
+   "id": "n3t11q4",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "The cooling rate after the collapse is about",
+   "options": [
+    "1 °C/s",
+    "10²⁰ °C/s",
+    "10¹¹ °C/s",
+    "10² °C/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "Therefore many products are amorphous."
+   ]
+  },
+  {
+   "id": "n3t11q5",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "Products of volatile starting materials are often amorphous because",
+   "options": [
+    "cooling is too fast for atoms to arrange",
+    "the liquid is hot",
+    "the sound is too loud",
+    "the bubbles are cold"
+   ],
+   "answer": 0,
+   "solution": [
+    "They react inside the bubble."
+   ]
+  },
+  {
+   "id": "n3t11q6",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "Ultrasound used in sonochemistry has a frequency of",
+   "options": [
+    "20 Hz to 2 kHz",
+    "13.56 THz",
+    "2.45 GHz",
+    "20 kHz to 2 MHz"
+   ],
+   "answer": 3,
+   "solution": [
+    "Above human hearing."
+   ]
+  },
+  {
+   "id": "n3t11q7",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "The wavelength of 30 kHz sound in water (1500 m/s) is",
+   "options": [
+    "50 cm",
+    "5 μm",
+    "5 cm",
+    "5 mm"
+   ],
+   "answer": 2,
+   "solution": [
+    "1500/30 000 = 0.05 m."
+   ]
+  },
+  {
+   "id": "n3t11q8",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "A gas with γ = 5/3 is compressed adiabatically until its radius is half. T rises",
+   "options": [
+    "8 times",
+    "4 times",
+    "2 times",
+    "1.6 times"
+   ],
+   "answer": 1,
+   "solution": [
+    "(R ratio)^(3(γ − 1)) = 2² = 4."
+   ]
+  },
+  {
+   "id": "n3t11q9",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "The shell of hot liquid round the bubble is about",
+   "options": [
+    "2 mm thick at 100 °C",
+    "200 nm thick at 1600 °C",
+    "20 cm thick at 5000 °C",
+    "0.2 nm thick at 50 °C"
+   ],
+   "answer": 1,
+   "solution": [
+    "Non-volatile materials react there."
+   ]
+  },
+  {
+   "id": "n3t11q10",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "A bubble twice as large has an own frequency",
+   "options": [
+    "four times as large",
+    "twice as large",
+    "equal",
+    "half as large"
+   ],
+   "answer": 3,
+   "solution": [
+    "f₀ ∝ 1/R."
+   ]
+  },
+  {
+   "id": "n3t11q11",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "With higher frequency and the same pressure the collapse is weaker because",
+   "options": [
+    "γ falls",
+    "the liquid freezes",
+    "the bubble has less time to grow",
+    "sound becomes light"
+   ],
+   "answer": 2,
+   "solution": [
+    "R_max is smaller."
+   ]
+  },
+  {
+   "id": "n3t12q1",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "Household microwave ovens work at",
+   "options": [
+    "13.56 MHz",
+    "2.45 GHz",
+    "245 GHz",
+    "2.45 MHz"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ = 12.2 cm."
+   ]
+  },
+  {
+   "id": "n3t12q2",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "Microwaves heat water mainly by",
+   "options": [
+    "sound",
+    "breaking O–H bonds",
+    "turning its dipoles",
+    "moving nuclei to higher levels"
+   ],
+   "answer": 2,
+   "solution": [
+    "The dipoles lag behind the field and rub against neighbours."
+   ]
+  },
+  {
+   "id": "n3t12q3",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "Which liquid is heated least by microwaves?",
+   "options": [
+    "Water",
+    "Ethylene glycol",
+    "Ethanol",
+    "Hexane"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is not polar."
+   ]
+  },
+  {
+   "id": "n3t12q4",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "The photon energy at 2.45 GHz is about",
+   "options": [
+    "10⁻⁵ eV",
+    "10⁻² eV",
+    "1 eV",
+    "10³ eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "hf = 6.63 × 10⁻³⁴ × 2.45 × 10⁹ J = 1.0 × 10⁻⁵ eV."
+   ]
+  },
+  {
+   "id": "n3t12q5",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "Hot spots in a multimode oven are due to",
+   "options": [
+    "the glass",
+    "standing waves",
+    "radioactivity",
+    "gravity"
+   ],
+   "answer": 1,
+   "solution": [
+    "Loops are hot, nodes are cold."
+   ]
+  },
+  {
+   "id": "n3t12q6",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "The distance between neighbouring hot spots at 2.45 GHz is about",
+   "options": [
+    "6.1 cm",
+    "24.4 cm",
+    "12.2 cm",
+    "1.2 cm"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ/2."
+   ]
+  },
+  {
+   "id": "n3t12q7",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "Microwave synthesis gives particles of nearly equal size because",
+   "options": [
+    "the reaction is very slow",
+    "the wall is hottest",
+    "nuclei form in the whole volume at the same time",
+    "the photons cut the particles"
+   ],
+   "answer": 2,
+   "solution": [
+    "All grow for the same time."
+   ]
+  },
+  {
+   "id": "n3t12q8",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "The power taken by unit volume of a liquid is 2πfε₀ε″E². If E is doubled, it becomes",
+   "options": [
+    "half",
+    "8 times larger",
+    "2 times larger",
+    "4 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "∝ E²."
+   ]
+  },
+  {
+   "id": "n3t12q9",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "If the power falls to 37 % in 1.9 cm, the part left at 3.8 cm is about",
+   "options": [
+    "14 %",
+    "19 %",
+    "50 %",
+    "37 %"
+   ],
+   "answer": 0,
+   "solution": [
+    "e⁻² = 0.135."
+   ]
+  },
+  {
+   "id": "n3t12q10",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "A beaker of 200 g water takes 420 W. It warms in 10 s by about",
+   "options": [
+    "0.5 K",
+    "50 K",
+    "21 K",
+    "5 K"
+   ],
+   "answer": 3,
+   "solution": [
+    "4200/(0.2 × 4186) = 5.0 K."
+   ]
+  },
+  {
+   "id": "n3t12q11",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "In a single-mode oven the sample is placed at",
+   "options": [
+    "the node",
+    "the loop of the standing wave",
+    "any place",
+    "outside the oven"
+   ],
+   "answer": 1,
+   "solution": [
+    "The field is strongest there."
+   ]
+  },
+  {
+   "id": "n3t13q1",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "Self-assembly needs bonds that are",
+   "options": [
+    "covalent and permanent",
+    "absent",
+    "as strong as possible",
+    "weak and reversible"
+   ],
+   "answer": 3,
+   "solution": [
+    "Mistakes must be able to open again."
+   ]
+  },
+  {
+   "id": "n3t13q2",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "The final state of static self-assembly has",
+   "options": [
+    "no bonds",
+    "the highest free energy",
+    "the lowest free energy",
+    "the highest temperature"
+   ],
+   "answer": 2,
+   "solution": [
+    "At equilibrium the free energy G is lowest, so nothing changes any more."
+   ]
+  },
+  {
+   "id": "n3t13q3",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "kT at 300 K is about",
+   "options": [
+    "0.026 eV",
+    "0.0026 eV",
+    "2.6 eV",
+    "0.26 eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "8.62 × 10⁻⁵ × 300."
+   ]
+  },
+  {
+   "id": "n3t13q4",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "A structure that lives only while energy flows in is an example of",
+   "options": [
+    "sputtering",
+    "dynamic self-assembly",
+    "epitaxy",
+    "static self-assembly"
+   ],
+   "answer": 1,
+   "solution": [
+    "A living cell, for example."
+   ]
+  },
+  {
+   "id": "n3t13q5",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "Two different kinds of parts that order together show",
+   "options": [
+    "hydrolysis",
+    "ablation",
+    "co-assembly",
+    "milling"
+   ],
+   "answer": 2,
+   "solution": [
+    "Fig. 6.2."
+   ]
+  },
+  {
+   "id": "n3t13q6",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "Small parts make larger parts and these make still larger ones. This is",
+   "options": [
+    "hierarchical self-assembly",
+    "random deposition",
+    "directed self-assembly",
+    "dynamic self-assembly"
+   ],
+   "answer": 0,
+   "solution": [
+    "As in bone and proteins."
+   ]
+  },
+  {
+   "id": "n3t13q7",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "ΔH = −50 kJ/mol, ΔS = −125 J/mol K. The structure forms by itself below",
+   "options": [
+    "4 K",
+    "400 K",
+    "500 K",
+    "250 K"
+   ],
+   "answer": 1,
+   "solution": [
+    "T* = 50 000/125."
+   ]
+  },
+  {
+   "id": "n3t13q8",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "For the same process at 300 K, ΔG is",
+   "options": [
+    "+12.5 kJ/mol",
+    "−50 kJ/mol",
+    "−87.5 kJ/mol",
+    "−12.5 kJ/mol"
+   ],
+   "answer": 3,
+   "solution": [
+    "−50 + 0.125 × 300 = −12.5."
+   ]
+  },
+  {
+   "id": "n3t13q9",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "Which energy is typical for a hydrogen bond?",
+   "options": [
+    "13.6 eV",
+    "5 eV",
+    "0.2 eV",
+    "0.0002 eV"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.1 to 0.3 eV."
+   ]
+  },
+  {
+   "id": "n3t13q10",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "Thirty contacts of 0.03 eV act together. Their energy is about",
+   "options": [
+    "1 kT",
+    "35 kT at 300 K",
+    "350 kT",
+    "3 kT"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.9 eV/0.0259 eV = 35."
+   ]
+  },
+  {
+   "id": "n3t13q11",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "If the bonds are very strong, the parts form",
+   "options": [
+    "a liquid",
+    "a gas",
+    "a perfect crystal",
+    "a frozen, branched, disordered shape"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each part sticks where it first touches."
+   ]
+  },
+  {
+   "id": "n3t13q12",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "Nuzzo and Allara (1983) are known for",
+   "options": [
+    "ordered layers of molecules on a surface",
+    "X-ray diffraction",
+    "the ball mill",
+    "the electron microscope"
+   ],
+   "answer": 0,
+   "solution": [
+    "Self-assembled monolayers."
+   ]
+  },
+  {
+   "id": "n3t14q1",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "A dithiol molecule has",
+   "options": [
+    "–COOH groups at both ends",
+    "a metal atom in the middle",
+    "–SH groups at both ends",
+    "no functional group"
+   ],
+   "answer": 2,
+   "solution": [
+    "One end holds the metal surface and the other the particle."
+   ]
+  },
+  {
+   "id": "n3t14q2",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "To fix silver particles on oxidised aluminium the book uses",
+   "options": [
+    "sodium chloride",
+    "ethanol",
+    "hexane",
+    "4-carboxythiophenol"
+   ],
+   "answer": 3,
+   "solution": [
+    "–COOH holds the oxide, –SH holds the silver."
+   ]
+  },
+  {
+   "id": "n3t14q3",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "Thiol groups bind strongly to",
+   "options": [
+    "gold",
+    "glass",
+    "diamond",
+    "Teflon"
+   ],
+   "answer": 0,
+   "solution": [
+    "The Au–S bond."
+   ]
+  },
+  {
+   "id": "n3t14q4",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "Long molecules covering a particle (capping) are needed to",
+   "options": [
+    "charge the plate",
+    "keep the metal cores apart",
+    "make the cores larger",
+    "melt the cores"
+   ],
+   "answer": 1,
+   "solution": [
+    "Bare cores would clump."
+   ]
+  },
+  {
+   "id": "n3t14q5",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "Coated particles of equal size in a slowly drying drop form",
+   "options": [
+    "a simple cubic gas",
+    "a hexagonal layer",
+    "a random glass only",
+    "a single molecule"
+   ],
+   "answer": 1,
+   "solution": [
+    "The closest packing in a plane."
+   ]
+  },
+  {
+   "id": "n3t14q6",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "Core 6 nm, chain length 1.5 nm, coats fully meshed. The distance between centres is about",
+   "options": [
+    "4.5 nm",
+    "6 nm",
+    "7.5 nm",
+    "9 nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "a ≈ d + ℓ."
+   ]
+  },
+  {
+   "id": "n3t14q7",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "Number of particles on unit area in a hexagonal layer of spacing a is",
+   "options": [
+    "2/a²",
+    "√3/(2a²)",
+    "1/a²",
+    "2/(√3 a²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The cell has the area (√3/2)a²."
+   ]
+  },
+  {
+   "id": "n3t14q8",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "Particles that land at random and never move cover at most about",
+   "options": [
+    "55 % of the area",
+    "10 % of the area",
+    "91 % of the area",
+    "100 % of the area"
+   ],
+   "answer": 0,
+   "solution": [
+    "54.7 % for discs. A hexagonal layer covers 90.7 %."
+   ]
+  },
+  {
+   "id": "n3t14q9",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "A longer chain makes the attraction between the cores",
+   "options": [
+    "weaker",
+    "stronger",
+    "infinite",
+    "repulsive"
+   ],
+   "answer": 0,
+   "solution": [
+    "U ∝ −d/s."
+   ]
+  },
+  {
+   "id": "n3t14q10",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "A gold ball of 4 nm carries how many thiols, if each takes 0.214 nm²?",
+   "options": [
+    "59",
+    "24",
+    "940",
+    "235"
+   ],
+   "answer": 3,
+   "solution": [
+    "πd² = 50.3 nm², divided by 0.214."
+   ]
+  },
+  {
+   "id": "n3t14q11",
+   "unit": "Unit 15",
+   "topic": 14,
+   "question": "CdS particles covered with –COO⁻ groups were put on thin films of",
+   "options": [
+    "Teflon",
+    "graphite",
+    "aluminium",
+    "ice"
+   ],
+   "answer": 2,
+   "solution": [
+    "Fig. 6.3a."
+   ]
+  }
+ ]
+}

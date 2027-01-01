@@ -7481,5 +7481,1088 @@
    "topic": 27,
    "hint": "`plot()`, several `plot()` calls with `legend()`, `subplots()`, `pie()`, `hist()`, `polar()`, and axes with `projection=\"3d\"`.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nt = np.linspace(0, 2*np.pi, 200)\nplt.plot(t, np.sin(t), label=\"sin\"); plt.legend(); plt.show()\nfig, ax = plt.subplots(1, 2)\nax[0].plot(t, t**2); ax[1].plot(t, np.exp(-t)); plt.show()\nplt.pie([3, 5, 2], labels=[\"A\", \"B\", \"C\"]); plt.show()\nplt.hist([1, 2, 2, 3, 3, 3], bins=3); plt.show()\nplt.polar(t, 1 + np.cos(t)); plt.show()\nplt.axes(projection=\"3d\").plot(np.cos(t), np.sin(t), t); plt.show()\n```"
   }
+ ],
+ "PHY6EJ301-2": [
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between top-down and bottom-up methods of making nanoparticles. Give one example of each.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the jar of a ball mill filled to less than half?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the working of a planetary ball mill with a neat diagram.",
+   "topic": 1,
+   "hint": "Jar turns about its own axis and round a central axis; balls thrown, impacts."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A 30 μm grain is milled into grains of 15 nm. Find the number of grains formed and the increase in surface area.",
+   "topic": 1,
+   "hint": "(2000)³ = 8 × 10⁹ grains; 2000 times."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the synthesis of nanomaterials by high-energy ball milling. Discuss the conditions that control the grain size and state the advantages and disadvantages of the method.",
+   "topic": 1,
+   "hint": "2 : 1, hardened steel or WC, below 50 μm, less than half filled, cooling."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the Hertz–Knudsen equation and name its symbols.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is a good vacuum needed in thermal evaporation?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the mean free path of air molecules of diameter 0.37 nm at 300 K and 10⁻² Pa.",
+   "topic": 2,
+   "hint": "0.68 m."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare resistance heating and electron-beam heating for the evaporation of metals.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Starting from the kinetic theory of gases, obtain the expression for the rate of evaporation of a solid in vacuum. Discuss the factors that affect it.",
+   "topic": 2,
+   "hint": "Flux p/√(2πmkT); balance at p*; net rate Aα(p* − p)/√(2πmkT)."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the use of the cold finger in physical vapour deposition?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by consolidation of nanoparticles?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the gas pressure, the kind of gas and the rate of evaporation affect the size of the particles.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A pellet of mass 0.60 g has a diameter of 10 mm and a thickness of 1.0 mm. The bulk density is 8.96 g/cm³. Find its relative density.",
+   "topic": 3,
+   "hint": "Volume 0.0785 cm³, 7.64 g/cm³, 85 %."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe with a diagram the synthesis of nanoparticles by physical vapour deposition with consolidation. How can oxide nanoparticles be made by this method?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the plume in laser ablation?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are excimer lasers preferred for the ablation of metals?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A laser of wavelength 308 nm gives pulses of 300 mJ and 25 ns on a spot of 5 mm². Find the fluence, the peak power and the photon energy.",
+   "topic": 4,
+   "hint": "6 J/cm², 12 MW, 4.03 eV."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare laser ablation with simple thermal evaporation.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the laser vaporization method for making nanoparticles. Explain the formation of the plume, the part played by the gas in the chamber, and the uses of the method.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define sputter yield. On what factors does it depend?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is argon generally used in sputtering?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the sputter yield for 500 eV argon ions on silver (M = 107.9, E_b = 2.95 eV, α = 0.3), using Y = (3α/4π²)[4M₁M₂/(M₁ + M₂)²]E₁/E_b.",
+   "topic": 5,
+   "hint": "Mass factor 0.789, Y = 3.05."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain why an insulating target cannot be sputtered with a DC voltage, and how RF sputtering solves the problem.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain sputter deposition. Describe DC and RF sputtering with diagrams and compare them.",
+   "topic": 5,
+   "hint": "Plasma, cathode target, yield, charging of insulators, 13.56 MHz, self-bias."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a precursor in chemical vapour deposition? Give an example.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between hot-wall and cold-wall CVD.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between the Langmuir–Hinshelwood and the Eley–Rideal mechanisms of growth.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The activation energy of a CVD reaction is 1.5 eV. By what factor does the rate rise when the temperature goes from 850 K to 900 K?",
+   "topic": 6,
+   "hint": "e^(1.138) = 3.1."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the principle of chemical vapour deposition. Discuss the three regions of temperature that control the growth rate, and mention the different kinds of CVD.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is ion implantation?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is annealing necessary after ion implantation?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A beam of 2 μA of single charged ions is spread over 4 cm². Find the time needed for a dose of 5 × 10¹⁵ ions/cm².",
+   "topic": 7,
+   "hint": "1600 s, about 27 minutes."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "What are the range and the straggle of implanted ions? Write the concentration as a function of depth and find its highest value.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the ion implantation technique with a block diagram. Explain how nanoparticles can be formed in a solid by this method.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is epitaxy?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is ultra-high vacuum necessary in MBE?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "GaAs grows at 0.8 μm per hour. Each layer is 0.283 nm thick. Find the growth rate in layers per second and the time for a well of 12 nm.",
+   "topic": 8,
+   "hint": "0.785 layer/s; 54 s."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how RHEED oscillations show the growth of single atomic layers.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the molecular beam epitaxy system with a diagram. Explain why it gives very sharp interfaces, and mention its applications.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between a sol and a gel.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are xerogels and aerogels?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Write the reactions of hydrolysis and condensation for a silicon alkoxide and explain the formation of a gel.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the pressure with which ethanol (γ = 0.022 N/m) pulls on the walls of a pore of radius 4 nm. What is its effect?",
+   "topic": 9,
+   "hint": "11 MPa; the gel shrinks and may crack."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the sol–gel method for making nanomaterials. Explain each step, the effect of the method of drying, and the advantages of the method.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an autoclave?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between hydrothermal and solvothermal synthesis.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Why does the pressure in an autoclave rise steeply if it is filled too much? Explain with the densities of water at different temperatures.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The lid of an autoclave has a diameter of 50 mm. The pressure inside is 1.55 MPa. Find the force on the lid.",
+   "topic": 10,
+   "hint": "3.0 kN."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the hydrothermal synthesis of nanoparticles. Discuss the origin of the pressure, the growth of the crystals and the factors that control size and shape.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is acoustic cavitation?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are sonochemical products often amorphous?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A bubble of air (γ = 1.4) at 300 K collapses adiabatically to one eighth of its radius. Find the highest temperature.",
+   "topic": 11,
+   "hint": "300 × 8^1.2 = 3640 K."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that ultrasound of 20 kHz cannot act directly on molecules, by comparing its wavelength in water with the size of a molecule.",
+   "topic": 11,
+   "hint": "7.5 cm."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the sonochemical synthesis of nanoparticles. Describe the growth and collapse of bubbles and the conditions inside the hot spot.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does water get hot in a microwave oven while hexane does not?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a single-mode microwave oven?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare heating by microwaves with heating on a hot plate.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the energy of a photon of 2.45 GHz in eV and show that it cannot break a chemical bond.",
+   "topic": 12,
+   "hint": "1.0 × 10⁻⁵ eV."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the microwave synthesis of nanoparticles. Explain the mechanism of heating and why the particles have nearly equal sizes.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is self-assembly? Why must the bonds be reversible?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between static and dynamic self-assembly.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A structure forms with ΔH = −80 kJ/mol and ΔS = −220 J/mol K. Find the highest temperature at which it forms by itself, and ΔG at 300 K.",
+   "topic": 13,
+   "hint": "364 K; −14 kJ/mol."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Name the forces that act in self-assembly and compare their energies with kT.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the basic mechanism of self-assembly. Explain the different kinds of self-assembly with examples.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a bifunctional (linker) molecule? Give an example.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is capping of nanoparticles?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how a layer of silver nanoparticles can be fixed on oxidised aluminium with 4-carboxythiophenol.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Gold particles of diameter 4 nm are coated with molecules 1.5 nm long and form a hexagonal layer with meshed coats. Find the number of particles on 1 cm².",
+   "topic": 14,
+   "hint": "a = 5.5 nm; 3.8 × 10¹²."
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the self-assembly of nanoparticles using organic molecules, both on a layer of linker molecules and by drying a drop of capped particles.",
+   "topic": 14
+  }
+ ],
+ "PHY6EJ301-3": [
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define resolution and magnification of a microscope.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is numerical aperture?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the smallest distance that can be resolved with light of 480 nm and an oil lens of NA = 1.35.",
+   "topic": 1,
+   "hint": "178 nm."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the magnification of a compound microscope with a ray diagram.",
+   "topic": 1,
+   "hint": "M = −(x/f₁)(25/f₂)."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the working of an optical microscope. Explain why its resolution is limited, and how the resolution can be improved.",
+   "topic": 1,
+   "hint": "Diffraction, λ/2NA, oil, shorter wavelength."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the use of the pinhole in a confocal microscope?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an optical section?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain with a ray diagram how light from other depths is removed in a confocal microscope.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A confocal picture has 1024 × 1024 points and 3 μs is spent on each. Find the time for 20 sections.",
+   "topic": 2,
+   "hint": "3.15 s each, 63 s in all."
+  },
+  {
+   "unit": "Unit 16",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the principle, construction and working of a confocal microscope, and compare it with an ordinary optical microscope.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are electrons used in place of light in high-resolution microscopes?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are secondary and back-scattered electrons?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain λ = 1.226/√V nm for an electron accelerated through V volts. Calculate λ for 40 kV.",
+   "topic": 3,
+   "hint": "0.0061 nm."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "List the signals that come out when fast electrons fall on a solid, and the information that each gives.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the interaction of high-energy electrons with a solid. Explain how the different signals are used in the study of materials.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How is magnification changed in an SEM?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are insulating samples coated with gold?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Compare the pictures formed by secondary electrons and by back-scattered electrons.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The screen of an SEM is 30 cm wide. Find the width of the scan for a magnification of 60 000, and the size of one point if a line has 1000 points.",
+   "topic": 4,
+   "hint": "5 μm; 5 nm."
+  },
+  {
+   "unit": "Unit 17",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the construction and working of a scanning electron microscope with a neat diagram. Mention the ways to avoid charging.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why must the sample for a TEM be very thin?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the camera length?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that Rd = Lλ for electron diffraction.",
+   "topic": 5,
+   "hint": "Bragg's law for a small angle, R = L(2θ)."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A TEM works at 200 kV (λ = 0.00251 nm) with L = 1000 mm. Find the radii of the (111) and (200) rings of gold (a = 0.408 nm).",
+   "topic": 5,
+   "hint": "10.7 mm and 12.3 mm."
+  },
+  {
+   "unit": "Unit 18",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the construction and working of a transmission electron microscope. Explain how an image and a diffraction pattern are obtained, and how samples are prepared.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the principle of scanning probe microscopes?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can an STM not be used for insulators?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Distinguish between the constant current mode and the constant height mode of an STM.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The work function of a metal is 4.0 eV. By what factor does the tunnelling current change when the gap is increased by 0.15 nm?",
+   "topic": 6,
+   "hint": "k = 20.5 per nm; falls 22 times."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the principle and working of a scanning tunnelling microscope. Discuss its modes of operation.",
+   "topic": 6,
+   "hint": "I = C exp(−kd), piezo, feedback, modes."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the use of the laser and the photodiode in an AFM?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Sketch the force between the tip and the sample as a function of distance.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the resonance frequency of the cantilever changes when the force has a gradient.",
+   "topic": 7,
+   "hint": "ω = √((K − ∂F/∂z)/m)."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A cantilever has K = 0.2 N/m. Find its bend for a force of 4 nN. If K − ∂F/∂z falls by 2 %, by what percentage does the frequency change?",
+   "topic": 7,
+   "hint": "20 nm; about 1 %."
+  },
+  {
+   "unit": "Unit 19",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the construction and working of an atomic force microscope. Explain the contact, non-contact and tapping modes with their merits.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Bragg's law. Why can visible light not be used?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are X-rays scattered by electrons and not by nuclei?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive Bragg's law with a diagram.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "X-rays of wavelength 0.154 nm are reflected by planes 0.28 nm apart. Find the angles of all possible orders.",
+   "topic": 8,
+   "hint": "16.0°, 33.4°, 55.6°."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain X-ray diffraction by crystals. Derive Bragg's law and describe an X-ray diffractometer. How is the lattice constant of a cubic crystal found?",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does a monatomic gas give no diffraction peaks?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Distinguish between the patterns of a single crystal and a polycrystal.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The first three lines of a cubic powder are at 2θ = 38.2°, 44.4° and 64.6° (λ = 0.154 nm). Identify the lattice and find a.",
+   "topic": 9,
+   "hint": "Ratios 3 : 4 : 8, fcc, a = 0.408 nm."
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain why liquids and amorphous solids show broad humps.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 20",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the diffraction of X-rays from gases, liquids, amorphous solids, single crystals, polycrystals and nanocrystals, with sketches of the patterns.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the Scherrer formula and explain the symbols.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are the diffraction peaks of nanoparticles broad?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A peak at 2θ = 36.3° has a width of 0.60° at half height. The instrument gives 0.10°. Find the crystal size for λ = 0.154 nm.",
+   "topic": 10,
+   "hint": "β = 0.592° = 0.01033 rad; 14 nm."
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "What are the limits of the Scherrer formula?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 21",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the Scherrer formula for the size of nanocrystals.",
+   "topic": 10,
+   "hint": "(m + 1)λ = 2T sin θ₁, (m − 1)λ = 2T sin θ₂, β = θ₁ − θ₂, T = λ/β cos θ; factor 0.9."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the principle of X-ray photoelectron spectroscopy.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Name two photon sources each for XPS and UPS with their energies.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Photoelectrons of 953.1 eV are seen with Al Kα (1486.6 eV). The work function of the spectrometer is 4.5 eV. Find the binding energy.",
+   "topic": 11,
+   "hint": "529.0 eV, near the O 1s line of an oxide."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain why the work function of the sample is not needed in XPS.",
+   "topic": 11,
+   "hint": "Fermi levels aligned."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the principle and the experimental arrangement of photoelectron spectroscopy. Compare XPS and UPS.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is chemical shift in XPS?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can an Auger peak be told from a photoelectron peak?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain spin–orbit splitting. Find the ratio of the areas for p, d and f levels.",
+   "topic": 12,
+   "hint": "2 : 1, 3 : 2, 4 : 3."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the plasmon energy of a metal with 8.5 × 10²⁸ free electrons per m³.",
+   "topic": 12,
+   "hint": "10.8 eV."
+  },
+  {
+   "unit": "Unit 22",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the different features (ingredients) of an X-ray photoelectron spectrum and the information that each gives.",
+   "topic": 12
+  }
  ]
 }
