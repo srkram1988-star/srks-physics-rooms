@@ -2,26 +2,76 @@
  "courseCode": "PHY4CJ205",
  "moduleIndex": 1,
  "title": "The Particle-Like Properties of Electromagnetic Radiation",
- "summary": "The photoelectric effect, thermal (blackbody) radiation, the Compton effect, other photon processes, and the wave–particle question.",
+ "summary": "Review of electromagnetic waves and X-ray diffraction, the photoelectric effect, thermal radiation, the Compton effect, other photon processes, and the question whether light is a particle or a wave.",
+ "unitNames": {
+  "10": "Review of Electromagnetic Waves",
+  "11": "The Photoelectric Effect",
+  "12": "Thermal Radiation",
+  "13": "The Compton Effect",
+  "14": "Other Photon Processes",
+  "15": "Particles or Waves"
+ },
  "lessons": [
   {
    "unit": "Unit 10",
-   "title": "Review: waves and X-ray diffraction",
+   "title": "Review of electromagnetic waves",
    "blocks": [
     {
      "kind": "text",
-     "text": "Light is an electromagnetic wave: it interferes and diffracts. X-rays have wavelengths comparable to the spacing of atoms, so a crystal acts as a 3D diffraction grating."
+     "text": "In the wave picture light carries energy evenly spread over the wave. The intensity depends on the amplitude, not on the frequency."
     },
     {
      "kind": "formula",
-     "text": "2 d sin θ = n λ",
-     "note": "Bragg's law: reflections from planes d apart add up when the path difference is a whole number of wavelengths"
+     "text": "E₀ = cB₀     I = E₀²/2μ₀c"
     },
     {
      "kind": "sim",
-     "type": "bragg",
-     "preset": {},
-     "_u": 1
+     "type": "ptwave",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "qrwave"
+    },
+    {
+     "kind": "text",
+     "text": "Interference and diffraction are the proof of the wave side of light."
+    },
+    {
+     "kind": "formula",
+     "text": "y = nλD/d     d sin θ = nλ"
+    },
+    {
+     "kind": "sim",
+     "type": "ptslits",
+     "preset": {
+      "m": "w"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "qrslit"
+    },
+    {
+     "kind": "solver",
+     "id": "qrgrat"
+    },
+    {
+     "kind": "text",
+     "text": "The atoms of a crystal act as a grating for X rays."
+    },
+    {
+     "kind": "formula",
+     "text": "2d sin θ = nλ"
+    },
+    {
+     "kind": "sim",
+     "type": "ptbragg",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "qrbragg"
     }
    ]
   },
@@ -31,30 +81,36 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "Light shining on a metal can knock out electrons. Classical waves predicted that brighter light would give faster electrons, and that any frequency would work if you waited. Experiment said otherwise."
-    },
-    {
-     "kind": "formula",
-     "text": "E_photon = h f = h c / λ",
-     "note": "hc ≈ 1240 eV nm"
-    },
-    {
-     "kind": "formula",
-     "text": "K_max = h f − φ = e V_s",
-     "note": "φ = work function, V_s = stopping potential"
-    },
-    {
-     "kind": "text",
-     "text": "Brighter light means more photons, so more electrons, but each electron's maximum energy depends only on frequency. Below the threshold f₀ = φ/h nothing comes out, however bright the light."
+     "text": "Light frees electrons from a metal. Below the cutoff frequency no electrons leave, however bright the light is. The wave theory cannot explain this."
     },
     {
      "kind": "sim",
-     "type": "photo",
-     "preset": {
-      "f": 7,
-      "I": 5,
-      "phi": 2.28
-     }
+     "type": "ptphoto",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "qrstop"
+    },
+    {
+     "kind": "text",
+     "text": "Einstein: light comes in photons of energy hf, and one photon gives its energy to one electron."
+    },
+    {
+     "kind": "formula",
+     "text": "K_max = hf − φ = eV_s     λ_c = hc/φ"
+    },
+    {
+     "kind": "solver",
+     "id": "qrphoto"
+    },
+    {
+     "kind": "solver",
+     "id": "qrmill"
+    },
+    {
+     "kind": "tip",
+     "text": "hc = 1240 eV nm makes most problems a one-line sum."
     }
    ]
   },
@@ -64,23 +120,58 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "A hot object glows across a continuous spectrum. Classical physics predicted infinite energy at short wavelengths (the ultraviolet catastrophe). Planck fixed it by assuming energy comes in packets of hf."
+     "text": "The radiation from a cavity depends on its temperature only."
     },
     {
      "kind": "formula",
-     "text": "λ_max T = 2.898 × 10⁻³ m K",
-     "note": "Wien's displacement law"
-    },
-    {
-     "kind": "formula",
-     "text": "P/A = σ T⁴,   σ = 5.67 × 10⁻⁸ W/m² K⁴",
-     "note": "Stefan–Boltzmann law"
+     "text": "I = σT⁴     λ_max T = 2.898 × 10⁻³ m K"
     },
     {
      "kind": "sim",
-     "type": "blackbody",
-     "preset": {},
-     "_u": 1
+     "type": "ptheat",
+     "preset": {
+      "m": "pl"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "qrtherm"
+    },
+    {
+     "kind": "text",
+     "text": "The classical theory gives each standing wave the energy kT. It fails at short wavelengths."
+    },
+    {
+     "kind": "formula",
+     "text": "I(λ) = 2πckT/λ⁴"
+    },
+    {
+     "kind": "sim",
+     "type": "ptheat",
+     "preset": {
+      "m": "rj"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "qrrj"
+    },
+    {
+     "kind": "text",
+     "text": "Planck allowed only the energies nhf."
+    },
+    {
+     "kind": "formula",
+     "text": "I(λ) = (2πhc²/λ⁵) · 1/(e^(hc/λkT) − 1)"
+    },
+    {
+     "kind": "sim",
+     "type": "ptosc",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "qrplanck"
     }
    ]
   },
@@ -90,169 +181,2424 @@
    "blocks": [
     {
      "kind": "text",
-     "text": "X-rays scattered off electrons come out with a longer wavelength. Treating the X-ray as a particle with momentum h/λ, and using relativistic energy and momentum conservation, gives exactly the observed shift:"
+     "text": "A photon hits an electron like a ball. It loses energy, so its wavelength grows."
     },
     {
      "kind": "formula",
-     "text": "λ′ − λ = (h / m c)(1 − cos θ)",
-     "note": "h/mc = 2.43 pm, the Compton wavelength of the electron"
+     "text": "λ′ − λ = (h/mₑc)(1 − cos θ)",
+     "note": "h/mₑc = 2.43 pm"
     },
     {
      "kind": "sim",
-     "type": "compton",
-     "preset": {},
-     "_u": 1
+     "type": "ptcompt",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "qrcomp"
+    },
+    {
+     "kind": "text",
+     "text": "The peak that is not shifted comes from tightly bound electrons. There the whole atom recoils."
+    },
+    {
+     "kind": "solver",
+     "id": "qrang"
+    },
+    {
+     "kind": "tip",
+     "text": "The shift depends on the angle only, never on λ."
     }
    ]
   },
   {
-   "unit": "Units 14 to 15",
-   "title": "Other photon processes; particles or waves?",
+   "unit": "Unit 14",
+   "title": "Other photon processes",
    "blocks": [
     {
-     "kind": "formula",
-     "text": "Pair production:  γ → e⁻ + e⁺,   needs E_γ ≥ 2mc² = 1.022 MeV",
-     "note": "Only near a nucleus, to conserve momentum"
-    },
-    {
-     "kind": "formula",
-     "text": "Annihilation:  e⁻ + e⁺ → 2γ,  each 0.511 MeV"
-    },
-    {
      "kind": "text",
-     "text": "Bremsstrahlung ('braking radiation') is the reverse of the photoelectric effect: decelerated electrons emit X-rays. Light shows wave behaviour (interference, diffraction) when it travels and particle behaviour when it exchanges energy with matter."
+     "text": "Electrons that are slowed down in a target send out X rays. The shortest wavelength belongs to an electron that gives all its energy to one photon."
+    },
+    {
+     "kind": "formula",
+     "text": "λ_min = hc/eV"
     },
     {
      "kind": "sim",
-     "type": "doubleslit",
-     "preset": {},
-     "_u": 1
+     "type": "ptxray",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "qrbrem"
+    },
+    {
+     "kind": "text",
+     "text": "A photon above 1.022 MeV can become an electron and a positron close to a nucleus. When the two meet again they become two photons."
+    },
+    {
+     "kind": "formula",
+     "text": "hf = 2mₑc² + K₊ + K₋"
+    },
+    {
+     "kind": "sim",
+     "type": "ptpair",
+     "preset": {
+      "m": "pr"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "qrpair"
+    },
+    {
+     "kind": "sim",
+     "type": "ptpair",
+     "preset": {
+      "m": "an"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "qrann"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 15",
+   "title": "Particles or waves",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Light travels like a wave and arrives like a particle. Even single photons build up the interference pattern."
+    },
+    {
+     "kind": "formula",
+     "text": "E = hf     p = h/λ     E = pc"
+    },
+    {
+     "kind": "sim",
+     "type": "ptslits",
+     "preset": {
+      "m": "ph",
+      "n": "2"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "qrone"
+    },
+    {
+     "kind": "solver",
+     "id": "qrdual"
+    },
+    {
+     "kind": "text",
+     "text": "The choice of the experiment can be made after the photon has passed the slits. The result still fits the final arrangement."
+    },
+    {
+     "kind": "sim",
+     "type": "ptdelay",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "qrswitch"
+    },
+    {
+     "kind": "tip",
+     "text": "The wave gives the chance of finding a photon at each place."
     }
    ]
   }
  ],
  "problems": [
   {
-   "id": "pp1",
-   "unit": "Unit 11",
-   "question": "What is the energy of a 500 nm photon?",
+   "id": "mp2t1q1",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "In a plane electromagnetic wave in free space the amplitudes obey",
    "options": [
-    "1.24 eV",
-    "2.48 eV",
-    "4.96 eV",
-    "0.62 eV"
-   ],
-   "answer": 1,
-   "solution": [
-    "E = hc/λ = 1240 eV nm / 500 nm = 2.48 eV"
-   ]
-  },
-  {
-   "id": "pp2",
-   "unit": "Unit 11",
-   "question": "Light of 400 nm falls on sodium (φ = 2.28 eV). What is the maximum kinetic energy of the electrons?",
-   "options": [
-    "0.82 eV",
-    "3.10 eV",
-    "2.28 eV",
-    "No electrons are emitted"
-   ],
-   "answer": 0,
-   "solution": [
-    "E = 1240/400 = 3.10 eV",
-    "K_max = 3.10 − 2.28 = 0.82 eV"
-   ]
-  },
-  {
-   "id": "pp3",
-   "unit": "Unit 11",
-   "question": "Above threshold, you double the light intensity. What happens?",
-   "options": [
-    "K_max doubles",
-    "Twice as many electrons, same K_max",
-    "Threshold frequency halves",
-    "Nothing"
-   ],
-   "answer": 1,
-   "solution": [
-    "More photons per second, so more electrons",
-    "Each photon still has hf, so K_max is unchanged"
-   ]
-  },
-  {
-   "id": "pp4",
-   "unit": "Unit 11",
-   "question": "What is the threshold wavelength for zinc (φ = 4.3 eV)?",
-   "options": [
-    "188 nm",
-    "288 nm",
-    "388 nm",
-    "533 nm"
-   ],
-   "answer": 1,
-   "solution": [
-    "λ₀ = hc/φ = 1240/4.3 ≈ 288 nm (ultraviolet)"
-   ]
-  },
-  {
-   "id": "pp5",
-   "unit": "Unit 12",
-   "question": "The Sun's surface is about 5800 K. Where does its spectrum peak?",
-   "options": [
-    "290 nm",
-    "500 nm",
-    "700 nm",
-    "1 μm"
-   ],
-   "answer": 1,
-   "solution": [
-    "λ_max = 2.898 × 10⁻³/5800 ≈ 5.0 × 10⁻⁷ m = 500 nm"
-   ]
-  },
-  {
-   "id": "pp6",
-   "unit": "Unit 12",
-   "question": "If an object's absolute temperature doubles, its radiated power…",
-   "options": [
-    "doubles",
-    "quadruples",
-    "goes up 8 times",
-    "goes up 16 times"
+    "E₀ = B₀/c²",
+    "E₀B₀ = c",
+    "B₀ = cE₀",
+    "E₀ = cB₀"
    ],
    "answer": 3,
    "solution": [
-    "P ∝ T⁴, so 2⁴ = 16"
+    "This follows from Maxwell’s equations."
    ]
   },
   {
-   "id": "pp7",
-   "unit": "Unit 13",
-   "question": "What is the Compton shift for X-rays scattered at 90°?",
+   "id": "mp2t1q2",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The Poynting vector gives",
    "options": [
-    "0",
-    "1.21 pm",
-    "2.43 pm",
-    "4.86 pm"
+    "the force on a charge",
+    "the energy per unit volume",
+    "the power per unit area and its direction",
+    "the phase"
    ],
    "answer": 2,
    "solution": [
-    "Δλ = (h/mc)(1 − cos 90°) = 2.43 pm × 1"
+    "S = E × B/μ₀."
    ]
   },
   {
-   "id": "pp8",
-   "unit": "Units 14 to 15",
-   "question": "What is the minimum photon energy for electron–positron pair production?",
+   "id": "mp2t1q3",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The intensity of a plane wave is",
    "options": [
-    "0.511 MeV",
-    "1.022 MeV",
-    "13.6 eV",
-    "2.43 MeV"
+    "E₀²/2μ₀c",
+    "E₀/2μ₀c",
+    "2E₀²/μ₀c",
+    "E₀²/μ₀c"
+   ],
+   "answer": 0,
+   "solution": [
+    "The average of sin² is ½."
+   ]
+  },
+  {
+   "id": "mp2t1q4",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "If the amplitude of the electric field is made 3 times larger, the intensity becomes",
+   "options": [
+    "√3 times larger",
+    "9 times larger",
+    "3 times larger",
+    "6 times larger"
    ],
    "answer": 1,
    "solution": [
-    "Must create two particles each of rest energy 0.511 MeV",
-    "E_min = 2 × 0.511 = 1.022 MeV (ignoring the nucleus's tiny recoil)"
+    "I ∝ E₀²."
+   ]
+  },
+  {
+   "id": "mp2t1q5",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A wave has E₀ = 300 V/m. B₀ is",
+   "options": [
+    "1.0 × 10⁻⁴ T",
+    "1.0 × 10⁻⁶ T",
+    "9.0 × 10¹⁰ T",
+    "3.0 × 10⁻⁶ T"
+   ],
+   "answer": 1,
+   "solution": [
+    "300/(3 × 10⁸)."
+   ]
+  },
+  {
+   "id": "mp2t1q6",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "Its intensity is about",
+   "options": [
+    "119 W/m²",
+    "60 W/m²",
+    "239 W/m²",
+    "300 W/m²"
+   ],
+   "answer": 0,
+   "solution": [
+    "300²/(2 × 4π × 10⁻⁷ × 3 × 10⁸) = 119."
+   ]
+  },
+  {
+   "id": "mp2t1q7",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "In an electromagnetic wave E, B and the direction of travel are",
+   "options": [
+    "parallel",
+    "at 45°",
+    "in one plane",
+    "at right angles to each other"
+   ],
+   "answer": 3,
+   "solution": [
+    "S is along E × B."
+   ]
+  },
+  {
+   "id": "mp2t1q8",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "A point source radiates equally to all sides. Twice as far away the amplitude E₀ is",
+   "options": [
+    "one quarter as large",
+    "twice as large",
+    "half as large",
+    "the same"
+   ],
+   "answer": 2,
+   "solution": [
+    "I ∝ 1/r² and I ∝ E₀²."
+   ]
+  },
+  {
+   "id": "mp2t1q9",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The power received from the wave with frequency f swings with the frequency",
+   "options": [
+    "f",
+    "f/2",
+    "0",
+    "2f"
+   ],
+   "answer": 3,
+   "solution": [
+    "sin² has two maxima in one period."
+   ]
+  },
+  {
+   "id": "mp2t1q10",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "In the classical picture light carries energy",
+   "options": [
+    "in packets hf",
+    "only at the maxima of E",
+    "continuously, spread over the wave",
+    "only when it meets an atom"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is the point that fails in this module."
+   ]
+  },
+  {
+   "id": "mp2t1q11",
+   "unit": "Unit 10",
+   "topic": 1,
+   "question": "The wave number k of a wave with λ = 500 nm is",
+   "options": [
+    "1.26 × 10⁷ m⁻¹",
+    "5.0 × 10⁻⁷ m⁻¹",
+    "2.0 × 10⁶ m⁻¹",
+    "1.26 × 10⁴ m⁻¹"
+   ],
+   "answer": 0,
+   "solution": [
+    "2π/λ."
+   ]
+  },
+  {
+   "id": "mp2t2q1",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "In the double-slit experiment the nth maximum lies at the distance from the centre",
+   "options": [
+    "nD/λd",
+    "nλd/D",
+    "nλD/d",
+    "(n + ½)λD/d"
+   ],
+   "answer": 2,
+   "solution": [
+    "d sin θ = nλ with tan θ ≈ y/D."
+   ]
+  },
+  {
+   "id": "mp2t2q2",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "With d = 0.10 mm, D = 1.0 m and λ = 589 nm the distance between two maxima is",
+   "options": [
+    "5.9 mm",
+    "11.8 mm",
+    "0.59 mm",
+    "59 mm"
+   ],
+   "answer": 0,
+   "solution": [
+    "λD/d."
+   ]
+  },
+  {
+   "id": "mp2t2q3",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "At a dark place between two slits’ maxima the path difference is",
+   "options": [
+    "0",
+    "(n + ½)λ",
+    "nλ",
+    "2nλ"
+   ],
+   "answer": 1,
+   "solution": [
+    "The waves meet in opposite phase."
+   ]
+  },
+  {
+   "id": "mp2t2q4",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "Two equal waves of intensity I₀ each meet in phase. The intensity is",
+   "options": [
+    "2I₀",
+    "0",
+    "I₀",
+    "4I₀"
+   ],
+   "answer": 3,
+   "solution": [
+    "The amplitudes add: 2E₀."
+   ]
+  },
+  {
+   "id": "mp2t2q5",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "When the distance of the slits is halved, the fringes",
+   "options": [
+    "are twice as far apart",
+    "do not change",
+    "are half as far apart",
+    "disappear"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δy = λD/d."
+   ]
+  },
+  {
+   "id": "mp2t2q6",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The first minimum of a single slit of width a lies at",
+   "options": [
+    "sin θ = λ/2a",
+    "sin θ = λ/a",
+    "sin θ = a/λ",
+    "sin θ = 2λ/a"
+   ],
+   "answer": 1,
+   "solution": [
+    "Pairs of points a/2 apart cancel."
+   ]
+  },
+  {
+   "id": "mp2t2q7",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "For a grating with 600 lines/mm and λ = 500 nm the first order is at",
+   "options": [
+    "8.6°",
+    "30.0°",
+    "36.9°",
+    "17.5°"
+   ],
+   "answer": 3,
+   "solution": [
+    "sin θ = 500 × 10⁻⁹ × 6 × 10⁵ = 0.30."
+   ]
+  },
+  {
+   "id": "mp2t2q8",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The largest order for this grating is",
+   "options": [
+    "2",
+    "6",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "solution": [
+    "n ≤ 1/0.30 = 3.3."
+   ]
+  },
+  {
+   "id": "mp2t2q9",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "Compared with two slits, a grating with many slits gives maxima that are",
+   "options": [
+    "fainter",
+    "narrower and brighter",
+    "wider",
+    "at other angles for the same d"
+   ],
+   "answer": 1,
+   "solution": [
+    "d sin θ = nλ is the same."
+   ]
+  },
+  {
+   "id": "mp2t2q10",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "The energy missing in the dark fringes",
+   "options": [
+    "is lost",
+    "goes back to the lamp",
+    "appears in the bright fringes",
+    "heats the slits"
+   ],
+   "answer": 2,
+   "solution": [
+    "The average intensity is unchanged."
+   ]
+  },
+  {
+   "id": "mp2t2q11",
+   "unit": "Unit 10",
+   "topic": 2,
+   "question": "Interference shows that light",
+   "options": [
+    "behaves as a wave",
+    "consists only of particles",
+    "has charge",
+    "has mass"
+   ],
+   "answer": 0,
+   "solution": [
+    "The superposition of amplitudes is a wave property."
+   ]
+  },
+  {
+   "id": "mp2t3q1",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "Bragg’s law for the reflection of X rays by crystal planes is",
+   "options": [
+    "d sin θ = (n + ½)λ",
+    "d sin θ = nλ",
+    "2d sin θ = nλ",
+    "2d cos θ = nλ"
+   ],
+   "answer": 2,
+   "solution": [
+    "The path difference for two neighbouring planes is 2d sin θ."
+   ]
+  },
+  {
+   "id": "mp2t3q2",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "In Bragg’s law θ is measured",
+   "options": [
+    "from the crystal planes",
+    "from the screen",
+    "from the first beam",
+    "from the normal"
+   ],
+   "answer": 0,
+   "solution": [
+    "This differs from the habit in optics."
+   ]
+  },
+  {
+   "id": "mp2t3q3",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "With d = 0.282 nm and λ = 0.154 nm the first-order Bragg angle is",
+   "options": [
+    "33.1°",
+    "31.7°",
+    "74.2°",
+    "15.8°"
+   ],
+   "answer": 3,
+   "solution": [
+    "sin θ = 0.154/0.564 = 0.273."
+   ]
+  },
+  {
+   "id": "mp2t3q4",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The X rays leave the crystal turned from the incident beam by",
+   "options": [
+    "θ/2",
+    "2θ",
+    "θ",
+    "90° − θ"
+   ],
+   "answer": 1,
+   "solution": [
+    "The beam and the planes make θ before and after."
+   ]
+  },
+  {
+   "id": "mp2t3q5",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "X rays are suited to crystals because their wavelength is",
+   "options": [
+    "like that of visible light",
+    "zero",
+    "much larger than the atoms",
+    "about the spacing of the atoms"
+   ],
+   "answer": 3,
+   "solution": [
+    "About 0.1 nm."
+   ]
+  },
+  {
+   "id": "mp2t3q6",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "A Laue pattern is made with",
+   "options": [
+    "X rays of many wavelengths and a single crystal",
+    "visible light",
+    "one wavelength and a powder",
+    "electrons only"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each set of planes picks its own wavelength."
+   ]
+  },
+  {
+   "id": "mp2t3q7",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "A powder of tiny crystals gives on the film",
+   "options": [
+    "one dark line",
+    "rings",
+    "single spots",
+    "nothing"
+   ],
+   "answer": 1,
+   "solution": [
+    "All directions of the planes are present."
+   ]
+  },
+  {
+   "id": "mp2t3q8",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "For the first order, the longest wavelength that a set of planes (d) can reflect is",
+   "options": [
+    "d/2",
+    "d",
+    "2d",
+    "4d"
+   ],
+   "answer": 2,
+   "solution": [
+    "sin θ ≤ 1."
+   ]
+  },
+  {
+   "id": "mp2t3q9",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The idea of X-ray diffraction by crystals came in 1912 from",
+   "options": [
+    "Hertz",
+    "Planck",
+    "Laue",
+    "Compton"
+   ],
+   "answer": 2,
+   "solution": [
+    "Friedrich and Knipping made the experiment."
+   ]
+  },
+  {
+   "id": "mp2t3q10",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "If the first order lies at 10°, the second order lies at",
+   "options": [
+    "40.0°",
+    "20.3°",
+    "14.1°",
+    "20.0°"
+   ],
+   "answer": 1,
+   "solution": [
+    "sin θ₂ = 2 sin 10° = 0.347."
+   ]
+  },
+  {
+   "id": "mp2t3q11",
+   "unit": "Unit 10",
+   "topic": 3,
+   "question": "The structure of DNA was found with the help of",
+   "options": [
+    "thermal radiation",
+    "the photoelectric effect",
+    "the Compton effect",
+    "X-ray diffraction"
+   ],
+   "answer": 3,
+   "solution": [
+    "Large molecules can be crystallized or drawn to fibres."
+   ]
+  },
+  {
+   "id": "mp2t4q1",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The stopping potential in the photoelectric effect measures",
+   "options": [
+    "the largest kinetic energy of the electrons",
+    "the work function directly",
+    "the number of the electrons",
+    "the intensity of the light"
+   ],
+   "answer": 0,
+   "solution": [
+    "K_max = eV_s."
+   ]
+  },
+  {
+   "id": "mp2t4q2",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "If the intensity is doubled at the same wavelength, the stopping potential",
+   "options": [
+    "doubles",
+    "stays the same",
+    "becomes half",
+    "becomes 4 times larger"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the current doubles."
+   ]
+  },
+  {
+   "id": "mp2t4q3",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "If the intensity is doubled at the same wavelength, the photocurrent",
+   "options": [
+    "becomes zero",
+    "becomes half",
+    "stays the same",
+    "doubles"
+   ],
+   "answer": 3,
+   "solution": [
+    "Twice as many electrons leave per second."
+   ]
+  },
+  {
+   "id": "mp2t4q4",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The wave theory predicts for very faint light",
+   "options": [
+    "faster electrons",
+    "a cutoff wavelength",
+    "a delay before the first electron leaves",
+    "no delay at all"
+   ],
+   "answer": 2,
+   "solution": [
+    "The electron must first collect energy."
+   ]
+  },
+  {
+   "id": "mp2t4q5",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The observed delay of the first electrons is",
+   "options": [
+    "shorter than about 10⁻⁹ s",
+    "longer for blue light",
+    "about 1 s",
+    "about 1 minute"
+   ],
+   "answer": 0,
+   "solution": [
+    "Experiments find them almost at once."
+   ]
+  },
+  {
+   "id": "mp2t4q6",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Which result agrees with the wave theory?",
+   "options": [
+    "The electrons leave at once",
+    "K_max does not depend on the intensity",
+    "The cutoff wavelength exists",
+    "The current is proportional to the intensity"
+   ],
+   "answer": 3,
+   "solution": [
+    "The other three contradict it."
+   ]
+  },
+  {
+   "id": "mp2t4q7",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "The work function is the energy needed to free",
+   "options": [
+    "the innermost electron",
+    "an atom",
+    "the most loosely bound electron of the metal",
+    "a photon"
+   ],
+   "answer": 2,
+   "solution": [
+    "Other electrons need more."
+   ]
+  },
+  {
+   "id": "mp2t4q8",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Light with a wavelength longer than the cutoff wavelength",
+   "options": [
+    "frees electrons after a while",
+    "frees no electrons, however bright it is",
+    "frees more electrons",
+    "frees slow electrons"
+   ],
+   "answer": 1,
+   "solution": [
+    "The energy of each photon is too small."
+   ]
+  },
+  {
+   "id": "mp2t4q9",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "Who first observed the photoelectric effect (1887)?",
+   "options": [
+    "Compton",
+    "Millikan",
+    "Hertz",
+    "Einstein"
+   ],
+   "answer": 2,
+   "solution": [
+    "He noticed it during his work on electromagnetic waves."
+   ]
+  },
+  {
+   "id": "mp2t4q10",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "In the tube the collector is made negative in order to",
+   "options": [
+    "cool the emitter",
+    "stop the electrons",
+    "speed them up",
+    "free more electrons"
+   ],
+   "answer": 1,
+   "solution": [
+    "This gives V_s."
+   ]
+  },
+  {
+   "id": "mp2t4q11",
+   "unit": "Unit 11",
+   "topic": 4,
+   "question": "A sodium surface (binding about 2.3 eV) gets 1 × 10⁻²¹ W for each electron in a wave picture. The delay would be about",
+   "options": [
+    "6 days",
+    "6 ns",
+    "6 seconds",
+    "6 minutes"
+   ],
+   "answer": 3,
+   "solution": [
+    "3.7 × 10⁻¹⁹ J/10⁻²¹ W = 370 s."
+   ]
+  },
+  {
+   "id": "mp2t5q1",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "Einstein’s photoelectric equation is",
+   "options": [
+    "K_max = hf + φ",
+    "K_max = hf/φ",
+    "K_max = φ − hf",
+    "K_max = hf − φ"
+   ],
+   "answer": 3,
+   "solution": [
+    "Energy of one photon minus the work function."
+   ]
+  },
+  {
+   "id": "mp2t5q2",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "For tungsten φ = 4.52 eV. The cutoff wavelength is",
+   "options": [
+    "549 nm",
+    "274 nm",
+    "137 nm",
+    "198 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "1240/4.52."
+   ]
+  },
+  {
+   "id": "mp2t5q3",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "With light of 198 nm on tungsten the largest kinetic energy is",
+   "options": [
+    "1.74 eV",
+    "4.52 eV",
+    "10.8 eV",
+    "6.26 eV"
+   ],
+   "answer": 0,
+   "solution": [
+    "6.26 − 4.52."
+   ]
+  },
+  {
+   "id": "mp2t5q4",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The slope of V_s against f is",
+   "options": [
+    "φ/e",
+    "h",
+    "h/e",
+    "e/h"
+   ],
+   "answer": 2,
+   "solution": [
+    "eV_s = hf − φ."
+   ]
+  },
+  {
+   "id": "mp2t5q5",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "Who measured h precisely with this straight line?",
+   "options": [
+    "Davisson",
+    "Hertz",
+    "Millikan",
+    "Planck"
+   ],
+   "answer": 2,
+   "solution": [
+    "He had set out to disprove Einstein’s idea."
+   ]
+  },
+  {
+   "id": "mp2t5q6",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "A photon of 620 nm has the energy",
+   "options": [
+    "0.5 eV",
+    "4.0 eV",
+    "3.1 eV",
+    "2.0 eV"
+   ],
+   "answer": 3,
+   "solution": [
+    "1240/620."
+   ]
+  },
+  {
+   "id": "mp2t5q7",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "The momentum of a photon is",
+   "options": [
+    "h/λ",
+    "hc/λ",
+    "mc",
+    "hλ"
+   ],
+   "answer": 0,
+   "solution": [
+    "p = E/c."
+   ]
+  },
+  {
+   "id": "mp2t5q8",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "Two metals have the work functions 2 eV and 4 eV. The same light of 5 eV falls on both. The ratio of the stopping potentials is",
+   "options": [
+    "5 : 3",
+    "3 : 1",
+    "2 : 1",
+    "1 : 2"
+   ],
+   "answer": 1,
+   "solution": [
+    "3 V and 1 V."
+   ]
+  },
+  {
+   "id": "mp2t5q9",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "A lamp gives 1.0 mW of light of 589 nm. The number of photons per second is about",
+   "options": [
+    "3.0 × 10¹²",
+    "3.0 × 10¹⁵",
+    "3.0 × 10¹⁸",
+    "1.7 × 10¹⁵"
+   ],
+   "answer": 1,
+   "solution": [
+    "10⁻³/(3.37 × 10⁻¹⁹)."
+   ]
+  },
+  {
+   "id": "mp2t5q10",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "When the frequency is doubled, K_max",
+   "options": [
+    "stays the same",
+    "becomes 4 times as large",
+    "doubles exactly",
+    "becomes more than twice as large"
+   ],
+   "answer": 3,
+   "solution": [
+    "2hf − φ = 2(hf − φ) + φ."
+   ]
+  },
+  {
+   "id": "mp2t5q11",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "Stopping potentials are 0.40 V at 500 nm and 1.02 V at 400 nm. From these, hc/e is",
+   "options": [
+    "1750 V nm",
+    "620 V nm",
+    "1240 V nm",
+    "2480 V nm"
+   ],
+   "answer": 2,
+   "solution": [
+    "ΔV_s/Δ(1/λ) = 0.62/(1/400 − 1/500)."
+   ]
+  },
+  {
+   "id": "mp2t5q12",
+   "unit": "Unit 11",
+   "topic": 5,
+   "question": "All the energy of the photon goes to",
+   "options": [
+    "a single electron",
+    "all electrons in the surface",
+    "the whole metal as heat",
+    "a new photon"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is why there is no delay."
+   ]
+  },
+  {
+   "id": "mp2t6q1",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "Stefan’s law says that the power per area of a hot body (blackbody) is",
+   "options": [
+    "σT²",
+    "σ/T",
+    "σT⁴",
+    "σT"
+   ],
+   "answer": 2,
+   "solution": [
+    "σ = 5.67 × 10⁻⁸ W/m²K⁴."
+   ]
+  },
+  {
+   "id": "mp2t6q2",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "If the absolute temperature is doubled, the radiated power becomes",
+   "options": [
+    "2 times larger",
+    "4 times larger",
+    "8 times larger",
+    "16 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "2⁴."
+   ]
+  },
+  {
+   "id": "mp2t6q3",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "Wien’s displacement law is",
+   "options": [
+    "λ_max T⁴ = constant",
+    "λ_max T = constant",
+    "λ_max/T = constant",
+    "λ_max = constant"
+   ],
+   "answer": 1,
+   "solution": [
+    "The constant is 2.898 × 10⁻³ m K."
+   ]
+  },
+  {
+   "id": "mp2t6q4",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "A body at 300 K radiates most strongly near",
+   "options": [
+    "9.7 μm",
+    "0.97 μm",
+    "500 nm",
+    "97 μm"
+   ],
+   "answer": 0,
+   "solution": [
+    "2.898 × 10⁻³/300."
+   ]
+  },
+  {
+   "id": "mp2t6q5",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "The surface of the Sun (peak at 500 nm) has a temperature of about",
+   "options": [
+    "5800 K",
+    "15 000 K",
+    "2900 K",
+    "580 K"
+   ],
+   "answer": 0,
+   "solution": [
+    "2.898 × 10⁻³/5 × 10⁻⁷."
+   ]
+  },
+  {
+   "id": "mp2t6q6",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "A small hole in the wall of a hot hollow body is a good blackbody because",
+   "options": [
+    "it is black",
+    "it is cold",
+    "light that enters is almost surely absorbed",
+    "it reflects well"
+   ],
+   "answer": 2,
+   "solution": [
+    "Many reflections inside."
+   ]
+  },
+  {
+   "id": "mp2t6q7",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "The spectrum of the radiation in a cavity depends on",
+   "options": [
+    "the shape of the cavity",
+    "the material of the walls",
+    "the size of the hole",
+    "the temperature only"
+   ],
+   "answer": 3,
+   "solution": [
+    "This is why it is so important."
+   ]
+  },
+  {
+   "id": "mp2t6q8",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "The intensity leaving the hole is connected with the energy density u in the cavity by",
+   "options": [
+    "I = 4cu",
+    "I = cu/4",
+    "I = u/c",
+    "I = cu"
+   ],
+   "answer": 1,
+   "solution": [
+    "Half moves outward, and the average over directions gives another ½."
+   ]
+  },
+  {
+   "id": "mp2t6q9",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "A star radiates at 250 nm most strongly. Compared with the Sun (500 nm) each square metre radiates",
+   "options": [
+    "16 times as much",
+    "2 times as much",
+    "the same",
+    "4 times as much"
+   ],
+   "answer": 0,
+   "solution": [
+    "Twice as hot."
+   ]
+  },
+  {
+   "id": "mp2t6q10",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "When a piece of iron is heated, its colour changes from red to yellow-white because",
+   "options": [
+    "it loses electrons",
+    "the peak moves to shorter wavelengths",
+    "the peak moves to longer wavelengths",
+    "its work function changes"
+   ],
+   "answer": 1,
+   "solution": [
+    "Wien’s law."
+   ]
+  },
+  {
+   "id": "mp2t6q11",
+   "unit": "Unit 12",
+   "topic": 6,
+   "question": "A body at 400 K stands in a room at 300 K. The net power is proportional to",
+   "options": [
+    "(400 − 300)⁴",
+    "400⁴ + 300⁴",
+    "400 − 300",
+    "400⁴ − 300⁴"
+   ],
+   "answer": 3,
+   "solution": [
+    "It radiates and it absorbs."
+   ]
+  },
+  {
+   "id": "mp2t7q1",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The number of standing waves per volume between λ and λ + dλ is",
+   "options": [
+    "8π dλ/λ²",
+    "8π dλ/λ⁴",
+    "8π dλ/λ⁵",
+    "4π dλ/λ⁴"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is the count for a box, with two directions of polarization."
+   ]
+  },
+  {
+   "id": "mp2t7q2",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "In the classical theory each standing wave has the average energy",
+   "options": [
+    "3kT",
+    "½kT",
+    "kT",
+    "hf"
+   ],
+   "answer": 2,
+   "solution": [
+    "Independent of the wavelength."
+   ]
+  },
+  {
+   "id": "mp2t7q3",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The Rayleigh–Jeans formula agrees with experiment",
+   "options": [
+    "at long wavelengths",
+    "at the peak",
+    "at short wavelengths",
+    "nowhere"
+   ],
+   "answer": 0,
+   "solution": [
+    "There hc/λ is much smaller than kT."
+   ]
+  },
+  {
+   "id": "mp2t7q4",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The ultraviolet catastrophe is the prediction that the intensity",
+   "options": [
+    "grows at long wavelengths",
+    "is zero in the ultraviolet",
+    "does not depend on T",
+    "grows without limit at short wavelengths"
+   ],
+   "answer": 3,
+   "solution": [
+    "I ∝ 1/λ⁴."
+   ]
+  },
+  {
+   "id": "mp2t7q5",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "In the Rayleigh–Jeans formula I(λ) is",
+   "options": [
+    "8πkT/λ²",
+    "σT⁴",
+    "2πckT/λ⁴",
+    "2πhc²/λ⁵"
+   ],
+   "answer": 2,
+   "solution": [
+    "(c/4)(8π/λ⁴)kT."
+   ]
+  },
+  {
+   "id": "mp2t7q6",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "If λ is halved, the Rayleigh–Jeans intensity becomes",
+   "options": [
+    "8 times larger",
+    "16 times larger",
+    "4 times larger",
+    "2 times larger"
+   ],
+   "answer": 1,
+   "solution": [
+    "λ⁻⁴."
+   ]
+  },
+  {
+   "id": "mp2t7q7",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The factor 2 in the count of the standing waves comes from",
+   "options": [
+    "the two slits",
+    "the two fields E and B",
+    "the two walls",
+    "the two directions of polarization"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each wave can have two independent polarizations."
+   ]
+  },
+  {
+   "id": "mp2t7q8",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "On a string of length L fixed at both ends, the wavelengths of standing waves are",
+   "options": [
+    "2L/n",
+    "nL",
+    "L/n",
+    "4L/n"
+   ],
+   "answer": 0,
+   "solution": [
+    "Half waves must fit."
+   ]
+  },
+  {
+   "id": "mp2t7q9",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The failure of the classical formula lies in",
+   "options": [
+    "the speed of light",
+    "the average energy kT for every wave",
+    "the count of the waves",
+    "the size of the box"
+   ],
+   "answer": 1,
+   "solution": [
+    "Planck kept the count and changed the average energy."
+   ]
+  },
+  {
+   "id": "mp2t7q10",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "In a box of 1 cm³ the number of waves between 500 nm and 501 nm is about",
+   "options": [
+    "4 × 10¹⁴",
+    "400",
+    "4 × 10⁵",
+    "4 × 10¹¹"
+   ],
+   "answer": 3,
+   "solution": [
+    "8π × 10⁻⁶ × 10⁻⁹/(5 × 10⁻⁷)⁴ = 4.0 × 10¹¹."
+   ]
+  },
+  {
+   "id": "mp2t7q11",
+   "unit": "Unit 12",
+   "topic": 7,
+   "question": "The total intensity from the Rayleigh–Jeans formula, summed over all wavelengths, is",
+   "options": [
+    "infinite",
+    "kT",
+    "zero",
+    "σT⁴"
+   ],
+   "answer": 0,
+   "solution": [
+    "The integral of λ⁻⁴ down to λ = 0 has no limit."
+   ]
+  },
+  {
+   "id": "mp2t8q1",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Planck assumed that an oscillator can have only the energies",
+   "options": [
+    "nhf",
+    "any value",
+    "nkT",
+    "½kT"
+   ],
+   "answer": 0,
+   "solution": [
+    "n = 0, 1, 2, …"
+   ]
+  },
+  {
+   "id": "mp2t8q2",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "The average energy of an oscillator in Planck’s theory is",
+   "options": [
+    "hf/(e^(hf/kT) + 1)",
+    "hf",
+    "kT",
+    "hf/(e^(hf/kT) − 1)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Use the Boltzmann factor in the average."
+   ]
+  },
+  {
+   "id": "mp2t8q3",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "For hf much smaller than kT the average energy becomes",
+   "options": [
+    "hf",
+    "kT",
+    "0",
+    "2hf"
+   ],
+   "answer": 1,
+   "solution": [
+    "e^x − 1 ≈ x."
+   ]
+  },
+  {
+   "id": "mp2t8q4",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "For hf much larger than kT the average energy",
+   "options": [
+    "goes to hf",
+    "goes to infinity",
+    "goes to zero",
+    "goes to kT"
+   ],
+   "answer": 2,
+   "solution": [
+    "The first step is too high."
+   ]
+  },
+  {
+   "id": "mp2t8q5",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "An oscillator with hf = kT has the average energy",
+   "options": [
+    "1.58kT",
+    "1.00kT",
+    "0.37kT",
+    "0.58kT"
+   ],
+   "answer": 3,
+   "solution": [
+    "1/(e − 1) = 0.582."
+   ]
+  },
+  {
+   "id": "mp2t8q6",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Planck’s formula for I(λ) contains the factor",
+   "options": [
+    "λ",
+    "1/λ⁴",
+    "1/λ⁵",
+    "1/λ²"
+   ],
+   "answer": 2,
+   "solution": [
+    "2πhc²/λ⁵ × 1/(e^(hc/λkT) − 1)."
+   ]
+  },
+  {
+   "id": "mp2t8q7",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Wien’s law follows from Planck’s formula by",
+   "options": [
+    "setting dI/dλ = 0",
+    "putting h = 0",
+    "putting T = 0",
+    "integrating over λ"
+   ],
+   "answer": 0,
+   "solution": [
+    "The result is hc/λ_max kT = 4.965."
+   ]
+  },
+  {
+   "id": "mp2t8q8",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "Stefan’s constant in terms of other constants is",
+   "options": [
+    "hc/4.965k",
+    "2π⁵k⁴/15h³c²",
+    "2π⁵k²/15h³c",
+    "8πk⁴/h³c³"
+   ],
+   "answer": 1,
+   "solution": [
+    "Integrate Planck’s formula."
+   ]
+  },
+  {
+   "id": "mp2t8q9",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "The ratio of Planck’s value to the Rayleigh–Jeans value at hc/λ = 5kT is",
+   "options": [
+    "0.034",
+    "0.34",
+    "0.0067",
+    "1.0"
+   ],
+   "answer": 0,
+   "solution": [
+    "5/(e⁵ − 1) = 5/147.4."
+   ]
+  },
+  {
+   "id": "mp2t8q10",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "For visible light from a body at 1000 K, hf compared with kT is",
+   "options": [
+    "about 2 times larger",
+    "about 25 times smaller",
+    "about 25 times larger",
+    "about equal"
+   ],
+   "answer": 2,
+   "solution": [
+    "2.1 eV against 0.086 eV at 590 nm gives about 24."
+   ]
+  },
+  {
+   "id": "mp2t8q11",
+   "unit": "Unit 12",
+   "topic": 8,
+   "question": "If h were zero, Planck’s law would",
+   "options": [
+    "not change",
+    "become zero",
+    "become Wien’s law",
+    "become the Rayleigh–Jeans law"
+   ],
+   "answer": 3,
+   "solution": [
+    "The steps would vanish."
+   ]
+  },
+  {
+   "id": "mp2t9q1",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "In the Compton effect the scattered photon has, compared with the incident one,",
+   "options": [
+    "a longer wavelength",
+    "a shorter wavelength",
+    "a higher speed",
+    "the same wavelength"
+   ],
+   "answer": 0,
+   "solution": [
+    "It gives energy to the electron."
+   ]
+  },
+  {
+   "id": "mp2t9q2",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The Compton formula is",
+   "options": [
+    "λ′ − λ = (h/mₑc)(1 + cos θ)",
+    "λ′ − λ = (h/mₑc)cos θ",
+    "λ′ − λ = hλ/mₑc",
+    "λ′ − λ = (h/mₑc)(1 − cos θ)"
+   ],
+   "answer": 3,
+   "solution": [
+    "From conservation of energy and momentum."
+   ]
+  },
+  {
+   "id": "mp2t9q3",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The Compton wavelength of the electron is",
+   "options": [
+    "0.243 pm",
+    "0.511 pm",
+    "2.43 pm",
+    "24.3 pm"
+   ],
+   "answer": 2,
+   "solution": [
+    "h/mₑc."
+   ]
+  },
+  {
+   "id": "mp2t9q4",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The largest Compton shift occurs at",
+   "options": [
+    "45°",
+    "180°",
+    "0°",
+    "90°"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 − cos θ = 2."
+   ]
+  },
+  {
+   "id": "mp2t9q5",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The shift at 90° is",
+   "options": [
+    "1.21 pm",
+    "0",
+    "2.43 pm",
+    "4.85 pm"
+   ],
+   "answer": 2,
+   "solution": [
+    "cos 90° = 0."
+   ]
+  },
+  {
+   "id": "mp2t9q6",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The Compton shift depends on",
+   "options": [
+    "the angle only",
+    "the target material",
+    "the intensity",
+    "the incident wavelength"
+   ],
+   "answer": 0,
+   "solution": [
+    "λ does not appear on the right side."
+   ]
+  },
+  {
+   "id": "mp2t9q7",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "X rays of 0.240 nm are scattered at 60°. The new wavelength is",
+   "options": [
+    "0.2388 nm",
+    "0.2424 nm",
+    "0.2400 nm",
+    "0.2412 nm"
+   ],
+   "answer": 3,
+   "solution": [
+    "Shift 2.43 pm × 0.5 = 1.21 pm."
+   ]
+  },
+  {
+   "id": "mp2t9q8",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "A photon of 511 keV is scattered straight back. Its energy is then",
+   "options": [
+    "256 keV",
+    "170 keV",
+    "341 keV",
+    "511 keV"
+   ],
+   "answer": 1,
+   "solution": [
+    "1/E′ = 1/511 + 2/511."
+   ]
+  },
+  {
+   "id": "mp2t9q9",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The electron must be treated relativistically because",
+   "options": [
+    "light is a wave",
+    "it is charged",
+    "it is at rest",
+    "it can get a large energy"
+   ],
+   "answer": 3,
+   "solution": [
+    "E² = (pc)² + (mc²)² is used in the derivation."
+   ]
+  },
+  {
+   "id": "mp2t9q10",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The energy of the scattered photon at 90°, for E ≫ mₑc², comes close to",
+   "options": [
+    "E/2",
+    "0.511 MeV",
+    "1.022 MeV",
+    "0.256 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "1/E′ = 1/E + 1/mₑc²."
+   ]
+  },
+  {
+   "id": "mp2t9q11",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "A free electron cannot absorb a photon completely because",
+   "options": [
+    "it has no size",
+    "it has a charge",
+    "energy and momentum cannot both be conserved",
+    "the photon is too fast"
+   ],
+   "answer": 2,
+   "solution": [
+    "In the rest frame of the final electron the energy before would be larger than mₑc²."
+   ]
+  },
+  {
+   "id": "mp2t9q12",
+   "unit": "Unit 13",
+   "topic": 9,
+   "question": "The recoil electron always moves",
+   "options": [
+    "at an angle below 90° from the incident direction",
+    "backwards",
+    "in the direction of the scattered photon",
+    "at right angles to the photon"
+   ],
+   "answer": 0,
+   "solution": [
+    "The photon always loses forward momentum."
+   ]
+  },
+  {
+   "id": "mp2t10q1",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "Compton used in his experiment",
+   "options": [
+    "electrons on nickel",
+    "visible light on sodium",
+    "X rays on graphite",
+    "gamma rays on air"
+   ],
+   "answer": 2,
+   "solution": [
+    "X rays of 0.071 nm."
+   ]
+  },
+  {
+   "id": "mp2t10q2",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "He measured the wavelength of the scattered X rays with",
+   "options": [
+    "a crystal spectrometer",
+    "a photocell only",
+    "a thermometer",
+    "a prism"
+   ],
+   "answer": 0,
+   "solution": [
+    "Bragg reflection by a crystal."
+   ]
+  },
+  {
+   "id": "mp2t10q3",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The spectrum at a fixed angle has an unshifted peak. It comes from",
+   "options": [
+    "photons from the Sun",
+    "photons scattered by tightly bound electrons",
+    "slow electrons",
+    "a second X-ray tube"
+   ],
+   "answer": 1,
+   "solution": [
+    "Then the whole atom recoils."
+   ]
+  },
+  {
+   "id": "mp2t10q4",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "For the unshifted peak the mass in the formula is that of",
+   "options": [
+    "the photon",
+    "the crystal",
+    "the electron",
+    "the atom"
+   ],
+   "answer": 3,
+   "solution": [
+    "The shift is about 22 000 times smaller for carbon."
+   ]
+  },
+  {
+   "id": "mp2t10q5",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The Compton shift of visible light is hard to see because",
+   "options": [
+    "it is about 10⁻⁵ of the wavelength",
+    "light has no momentum",
+    "the electrons absorb it",
+    "the formula is wrong there"
+   ],
+   "answer": 0,
+   "solution": [
+    "2.4 pm compared with 500 nm."
+   ]
+  },
+  {
+   "id": "mp2t10q6",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "A plot of λ′ against (1 − cos θ) is a straight line with the slope",
+   "options": [
+    "h/e",
+    "h/mₑc",
+    "hc",
+    "mₑc²"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is how the formula is tested."
+   ]
+  },
+  {
+   "id": "mp2t10q7",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "When θ goes from 45° to 135°, the distance of the two peaks",
+   "options": [
+    "stays the same",
+    "falls",
+    "grows",
+    "becomes zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "1 − cos θ grows."
+   ]
+  },
+  {
+   "id": "mp2t10q8",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The Compton effect supports the idea that a photon has",
+   "options": [
+    "a charge",
+    "a mass",
+    "no energy",
+    "the momentum h/λ"
+   ],
+   "answer": 3,
+   "solution": [
+    "A collision like that of two balls."
+   ]
+  },
+  {
+   "id": "mp2t10q9",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "In the wave picture the scattered radiation should have",
+   "options": [
+    "the same frequency as the incident one",
+    "a higher frequency",
+    "a lower frequency",
+    "no frequency"
+   ],
+   "answer": 0,
+   "solution": [
+    "The electron swings with the incoming wave."
+   ]
+  },
+  {
+   "id": "mp2t10q10",
+   "unit": "Unit 13",
+   "topic": 10,
+   "question": "The Compton effect was found in",
+   "options": [
+    "1905",
+    "1923",
+    "1887",
+    "1900"
+   ],
+   "answer": 1,
+   "solution": [
+    "It convinced most physicists of photons."
+   ]
+  },
+  {
+   "id": "mp2t11q1",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "Bremsstrahlung is radiation made by",
+   "options": [
+    "hot metals",
+    "neutrons",
+    "electrons slowed down in matter",
+    "electrons at rest"
+   ],
+   "answer": 2,
+   "solution": [
+    "The word means braking radiation."
+   ]
+  },
+  {
+   "id": "mp2t11q2",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "The shortest wavelength from an X-ray tube with voltage V is",
+   "options": [
+    "hc/eV",
+    "eV/hc",
+    "h/eV",
+    "hc/V²"
+   ],
+   "answer": 0,
+   "solution": [
+    "One electron gives all its energy to one photon."
+   ]
+  },
+  {
+   "id": "mp2t11q3",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "For 20 kV the shortest wavelength is",
+   "options": [
+    "0.0062 nm",
+    "0.062 nm",
+    "0.62 nm",
+    "0.124 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "1240/20 000."
+   ]
+  },
+  {
+   "id": "mp2t11q4",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "If the tube voltage is doubled, the shortest wavelength",
+   "options": [
+    "stays the same",
+    "doubles",
+    "becomes one quarter",
+    "becomes half"
+   ],
+   "answer": 3,
+   "solution": [
+    "λ_min ∝ 1/V."
+   ]
+  },
+  {
+   "id": "mp2t11q5",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "The shortest wavelength depends on",
+   "options": [
+    "the voltage only",
+    "the tube current",
+    "the temperature",
+    "the target material"
+   ],
+   "answer": 0,
+   "solution": [
+    "Not on the metal."
+   ]
+  },
+  {
+   "id": "mp2t11q6",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "The bremsstrahlung spectrum is",
+   "options": [
+    "a set of lines only",
+    "empty",
+    "continuous",
+    "one line"
+   ],
+   "answer": 2,
+   "solution": [
+    "The electron can lose any part of its energy."
+   ]
+  },
+  {
+   "id": "mp2t11q7",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "In this process momentum is conserved because",
+   "options": [
+    "the tube is fixed",
+    "the photon has none",
+    "the electron stops",
+    "the nucleus or atom takes up momentum"
+   ],
+   "answer": 3,
+   "solution": [
+    "The heavy atom takes momentum with almost no energy."
+   ]
+  },
+  {
+   "id": "mp2t11q8",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "When an atom emits a photon, its recoil energy is about",
+   "options": [
+    "Mc²",
+    "E²/2Mc²",
+    "E/2",
+    "E"
+   ],
+   "answer": 1,
+   "solution": [
+    "p = E/c and K = p²/2M."
+   ]
+  },
+  {
+   "id": "mp2t11q9",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "A beam loses intensity in matter as I = I₀e^(−μx). The half thickness is",
+   "options": [
+    "μ/2",
+    "2/μ",
+    "1/μ",
+    "0.693/μ"
+   ],
+   "answer": 3,
+   "solution": [
+    "ln 2/μ."
+   ]
+  },
+  {
+   "id": "mp2t11q10",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "Coherent (Rayleigh) scattering of a photon by an atom",
+   "options": [
+    "frees an electron",
+    "does not change its energy noticeably",
+    "destroys the photon",
+    "makes a pair"
+   ],
+   "answer": 1,
+   "solution": [
+    "The whole atom takes part."
+   ]
+  },
+  {
+   "id": "mp2t11q11",
+   "unit": "Unit 14",
+   "topic": 11,
+   "question": "At low photon energies the most important process in heavy matter is",
+   "options": [
+    "bremsstrahlung",
+    "annihilation",
+    "the photoelectric effect",
+    "pair production"
+   ],
+   "answer": 2,
+   "solution": [
+    "Compton scattering follows at middle energies and pairs at high ones."
+   ]
+  },
+  {
+   "id": "mp2t12q1",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "The least photon energy for the production of an electron–positron pair is",
+   "options": [
+    "0.511 MeV",
+    "1.022 MeV",
+    "938 MeV",
+    "2.044 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "2mₑc²."
+   ]
+  },
+  {
+   "id": "mp2t12q2",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "Pair production cannot happen in empty space because",
+   "options": [
+    "energy could not be conserved near a nucleus",
+    "the photon has no mass",
+    "charge could not be conserved",
+    "momentum could not be conserved"
+   ],
+   "answer": 3,
+   "solution": [
+    "A heavy nucleus must take momentum."
+   ]
+  },
+  {
+   "id": "mp2t12q3",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "When an electron and a positron at rest annihilate, they usually give",
+   "options": [
+    "two photons of 0.511 MeV in opposite directions",
+    "two photons in the same direction",
+    "a proton",
+    "one photon of 1.022 MeV"
+   ],
+   "answer": 0,
+   "solution": [
+    "The total momentum is zero."
+   ]
+  },
+  {
+   "id": "mp2t12q4",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "A photon of 5.022 MeV makes a pair. The kinetic energies of the two together are",
+   "options": [
+    "4.511 MeV",
+    "5.022 MeV",
+    "4.000 MeV",
+    "1.022 MeV"
+   ],
+   "answer": 2,
+   "solution": [
+    "5.022 − 1.022."
+   ]
+  },
+  {
+   "id": "mp2t12q5",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "The positron has, compared with the electron,",
+   "options": [
+    "a larger mass",
+    "no charge",
+    "the opposite mass",
+    "the same mass and opposite charge"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is the antiparticle, found by Anderson in 1932."
+   ]
+  },
+  {
+   "id": "mp2t12q6",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "The longest wavelength that can make an electron–positron pair is",
+   "options": [
+    "1.21 pm",
+    "0.61 pm",
+    "2.43 pm",
+    "12.1 pm"
+   ],
+   "answer": 0,
+   "solution": [
+    "1240 eV nm/1.022 MeV."
+   ]
+  },
+  {
+   "id": "mp2t12q7",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "Annihilation is used in medicine in",
+   "options": [
+    "X-ray photographs",
+    "PET scans",
+    "ultrasound",
+    "lasers for the eye"
+   ],
+   "answer": 1,
+   "solution": [
+    "Two photons of 511 keV are found at the same time."
+   ]
+  },
+  {
+   "id": "mp2t12q8",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "For a proton–antiproton pair a photon needs at least (m_pc² = 938 MeV)",
+   "options": [
+    "938 MeV",
+    "469 MeV",
+    "1876 MeV",
+    "1.022 MeV"
+   ],
+   "answer": 2,
+   "solution": [
+    "2m_pc², close to a heavy nucleus."
+   ]
+  },
+  {
+   "id": "mp2t12q9",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "In a magnetic field the electron and the positron from a pair",
+   "options": [
+    "bend to opposite sides",
+    "fly straight",
+    "stop",
+    "bend to the same side"
+   ],
+   "answer": 0,
+   "solution": [
+    "Opposite charges."
+   ]
+  },
+  {
+   "id": "mp2t12q10",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "Pair production shows directly that",
+   "options": [
+    "momentum is not conserved",
+    "light is a wave",
+    "energy can change into mass",
+    "charge can be made alone"
+   ],
+   "answer": 2,
+   "solution": [
+    "E = mc²."
+   ]
+  },
+  {
+   "id": "mp2t12q11",
+   "unit": "Unit 14",
+   "topic": 12,
+   "question": "An electron and a positron, each with K = 1.00 MeV, collide head-on and give two photons. Each has",
+   "options": [
+    "3.022 MeV",
+    "1.511 MeV",
+    "0.511 MeV",
+    "1.00 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "(2 × 1.00 + 1.022)/2."
+   ]
+  },
+  {
+   "id": "mp2t13q1",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "Which is NOT true for a photon?",
+   "options": [
+    "It can be made and destroyed",
+    "It moves at c",
+    "Its energy is hf",
+    "It has a charge"
+   ],
+   "answer": 3,
+   "solution": [
+    "Photons carry no charge."
+   ]
+  },
+  {
+   "id": "mp2t13q2",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "The rest energy of a photon is",
+   "options": [
+    "hc",
+    "0",
+    "0.511 MeV",
+    "hf"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = pc."
+   ]
+  },
+  {
+   "id": "mp2t13q3",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "In which experiment does light show its wave side?",
+   "options": [
+    "Pair production",
+    "Photoelectric effect",
+    "Double-slit interference",
+    "Compton effect"
+   ],
+   "answer": 2,
+   "solution": [
+    "The others need photons."
+   ]
+  },
+  {
+   "id": "mp2t13q4",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "A very faint beam is sent through a double slit, one photon at a time. After a long time the screen shows",
+   "options": [
+    "the usual interference pattern",
+    "two bright stripes",
+    "one bright stripe",
+    "an even grey"
+   ],
+   "answer": 0,
+   "solution": [
+    "The pattern builds up point by point."
+   ]
+  },
+  {
+   "id": "mp2t13q5",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "If we find out through which slit each photon goes, the interference pattern",
+   "options": [
+    "moves to one side",
+    "gets sharper",
+    "does not change",
+    "disappears"
+   ],
+   "answer": 3,
+   "solution": [
+    "Both sides cannot be seen in the same experiment."
+   ]
+  },
+  {
+   "id": "mp2t13q6",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "The idea that the wave and particle sides complete each other is called",
+   "options": [
+    "polarization",
+    "complementarity",
+    "annihilation",
+    "relativity"
+   ],
+   "answer": 1,
+   "solution": [
+    "It was stressed by Bohr."
+   ]
+  },
+  {
+   "id": "mp2t13q7",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "In the delayed-choice experiment the choice between the two arrangements is made",
+   "options": [
+    "after the photon has passed the slits",
+    "never",
+    "before the lamp is switched on",
+    "by the photon"
+   ],
+   "answer": 0,
+   "solution": [
+    "The result still agrees with the final arrangement."
+   ]
+  },
+  {
+   "id": "mp2t13q8",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "The intensity of the wave at a point tells us",
+   "options": [
+    "the size of a photon",
+    "the charge",
+    "how probable it is to find a photon there",
+    "the speed of a photon"
+   ],
+   "answer": 2,
+   "solution": [
+    "The wave gives the probability."
+   ]
+  },
+  {
+   "id": "mp2t13q9",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "The energy of a photon of frequency f and its momentum are connected by",
+   "options": [
+    "p = Ec",
+    "E = mc",
+    "E = p²/2m",
+    "E = pc"
+   ],
+   "answer": 3,
+   "solution": [
+    "From E² = (pc)² with m = 0."
+   ]
+  },
+  {
+   "id": "mp2t13q10",
+   "unit": "Unit 15",
+   "topic": 13,
+   "question": "The number of photons in a beam",
+   "options": [
+    "is always even",
+    "is always conserved",
+    "is not conserved",
+    "depends on the charge"
+   ],
+   "answer": 2,
+   "solution": [
+    "Photons are made and absorbed."
    ]
   }
  ]
