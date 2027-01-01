@@ -2,272 +2,3404 @@
  "courseCode": "PHY4CJ205",
  "moduleIndex": 0,
  "title": "The Special Theory of Relativity",
- "summary": "Classical relativity, the Michelson–Morley experiment, time dilation and length contraction, the twin paradox, relativistic momentum and energy, and the experiments that confirm them.",
+ "summary": "Classical relativity, the Michelson–Morley experiment, Einstein’s postulates and their consequences, the Lorentz transformation, the twin paradox, relativistic momentum and energy, and the experimental tests.",
+ "unitNames": {
+  "1": "Classical Relativity",
+  "2": "The Michelson–Morley Experiment",
+  "3": "Einstein’s Postulates and Their Consequences",
+  "4": "The Lorentz Transformation",
+  "5": "The Twin Paradox",
+  "6": "Relativistic Momentum",
+  "7": "Relativistic Energy",
+  "8": "Conservation Laws in Decays and Collisions",
+  "9": "Experimental Tests"
+ },
  "lessons": [
   {
-   "unit": "Units 1 to 2",
-   "title": "Classical relativity and Michelson–Morley",
+   "unit": "Unit 1",
+   "title": "Classical relativity",
    "blocks": [
     {
      "kind": "text",
-     "text": "Galilean relativity says the laws of mechanics are the same in all inertial frames, with velocities simply adding: u′ = u − v. But Maxwell's equations predict light travels at c, so in which frame?"
-    },
-    {
-     "kind": "text",
-     "text": "Michelson and Morley (1887) split light into two perpendicular arms and looked for a shift in interference fringes as Earth moved through the supposed ether. They found none."
+     "text": "Two observers who move uniformly relative to each other find different velocities but the same acceleration. So Newton’s laws hold for both. In this old theory time is the same for all."
     },
     {
      "kind": "formula",
-     "text": "Postulate 1: the laws of physics are the same in all inertial frames."
+     "text": "x′ = x − ut     v′ = v − u     a′ = a     t′ = t"
     },
     {
      "kind": "sim",
-     "type": "michelson",
-     "preset": {},
-     "_u": 1
+     "type": "mrswim",
+     "preset": {}
     },
     {
-     "kind": "formula",
-     "text": "Postulate 2: the speed of light in vacuum is c in all inertial frames."
-    }
-   ]
-  },
-  {
-   "unit": "Units 3 to 5",
-   "title": "Time dilation, length contraction and the twin paradox",
-   "blocks": [
-    {
-     "kind": "formula",
-     "text": "γ = 1 / √(1 − v²/c²)"
-    },
-    {
-     "kind": "formula",
-     "text": "Δt = γ Δt₀",
-     "note": "A moving clock runs slow; Δt₀ is the proper time, measured by a clock at rest with the events"
-    },
-    {
-     "kind": "formula",
-     "text": "L = L₀ / γ",
-     "note": "A moving object is shorter along its motion; L₀ is its rest length"
+     "kind": "solver",
+     "id": "rlwind"
     },
     {
      "kind": "text",
-     "text": "All of these follow from the Lorentz transformation between frames moving at relative speed v along x:"
+     "text": "A swimmer needs more time to go along a river and back than to go across it and back. The ether experiment uses the same idea with light."
     },
     {
-     "kind": "formula",
-     "text": "x′ = γ (x − v t),    t′ = γ (t − v x / c²)"
-    },
-    {
-     "kind": "formula",
-     "text": "u′ = (u − v) / (1 − u v / c²)",
-     "note": "Velocity addition: never gives more than c"
-    },
-    {
-     "kind": "formula",
-     "text": "f_observed = f_source √((1 + β)/(1 − β))",
-     "note": "Relativistic Doppler effect, source approaching, β = v/c"
-    },
-    {
-     "kind": "text",
-     "text": "Events that are simultaneous in one frame are generally not simultaneous in another: that is the t′ = γ(t − vx/c²) term at work."
-    },
-    {
-     "kind": "text",
-     "text": "Twin paradox: one twin flies to a star and back and returns younger. It is not symmetric: the travelling twin changes inertial frames when turning round, and that breaks the symmetry."
-    },
-    {
-     "kind": "sim",
-     "type": "dilation",
-     "preset": {
-      "b": 0.8
-     }
-    }
-   ]
-  },
-  {
-   "unit": "Units 6 to 7",
-   "title": "Relativistic momentum and energy",
-   "blocks": [
-    {
-     "kind": "formula",
-     "text": "p = γ m v"
-    },
-    {
-     "kind": "formula",
-     "text": "E = γ m c²,    K = (γ − 1) m c²,    E₀ = m c²"
-    },
-    {
-     "kind": "formula",
-     "text": "E² = (p c)² + (m c²)²",
-     "note": "Holds for every particle; for a photon m = 0 and E = pc"
-    },
-    {
-     "kind": "sim",
-     "type": "relmom",
-     "preset": {},
-     "_u": 1
-    },
-    {
-     "kind": "text",
-     "text": "As v → c, γ → ∞, so it would take infinite energy to accelerate a massive particle to c."
+     "kind": "solver",
+     "id": "rlriver"
     },
     {
      "kind": "tip",
-     "text": "Slide the speed to 0.99c: γ ≈ 7.1, so the kinetic energy is already six times the rest energy."
+     "text": "Always write down first who measures which velocity."
     }
    ]
   },
   {
-   "unit": "Units 8 to 9",
-   "title": "Conservation laws and experimental tests",
+   "unit": "Unit 2",
+   "title": "The Michelson–Morley experiment",
    "blocks": [
     {
      "kind": "text",
-     "text": "In decays and collisions, total relativistic energy and total momentum are conserved. Rest energy is not: kinetic energy can turn into mass and back."
+     "text": "If light were a wave in an ether, the Earth would move through it and feel an ether wind. Turning the interferometer by 90° should shift the fringes."
     },
     {
      "kind": "formula",
-     "text": "Particle of mass M at rest → two photons:  each has E = Mc²/2, in opposite directions"
-    },
-    {
-     "kind": "text",
-     "text": "Tests include: muons made high in the atmosphere reaching the ground (time dilation), atomic clocks flown round the world, and particle accelerators where the energy–momentum relation is used every day."
+     "text": "ΔN = 2Lu²/λc²",
+     "note": "About 0.4 fringe was expected"
     },
     {
      "kind": "sim",
-     "type": "muon",
-     "preset": {},
-     "_u": 1
+     "type": "mrmich",
+     "preset": {
+      "m": "eth"
+     }
+    },
+    {
+     "kind": "solver",
+     "id": "rlmm"
+    },
+    {
+     "kind": "text",
+     "text": "No shift was found. There is no ether wind."
+    },
+    {
+     "kind": "sim",
+     "type": "mrmich",
+     "preset": {
+      "m": "obs"
+     }
+    },
+    {
+     "kind": "tip",
+     "text": "This null result is one of the most important results in physics."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 3",
+   "title": "Einstein’s postulates and their consequences",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The laws of physics are the same in all inertial frames. The speed of light in free space is the same for all inertial observers. Everything else follows from these two."
+    },
+    {
+     "kind": "solver",
+     "id": "rlpost"
+    },
+    {
+     "kind": "text",
+     "text": "A moving clock runs slow."
+    },
+    {
+     "kind": "formula",
+     "text": "Δt = Δt₀/√(1 − u²/c²)",
+     "note": "Δt₀ is the proper time, read on one clock"
+    },
+    {
+     "kind": "sim",
+     "type": "mrclock",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rltime"
+    },
+    {
+     "kind": "text",
+     "text": "A moving rod is shorter along its motion."
+    },
+    {
+     "kind": "formula",
+     "text": "L = L₀√(1 − u²/c²)"
+    },
+    {
+     "kind": "sim",
+     "type": "mrlen",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rllen"
+    },
+    {
+     "kind": "text",
+     "text": "Velocities do not simply add."
+    },
+    {
+     "kind": "formula",
+     "text": "v = (v′ + u)/(1 + v′u/c²)"
+    },
+    {
+     "kind": "sim",
+     "type": "mrvadd",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rlvadd"
+    },
+    {
+     "kind": "text",
+     "text": "Light from a source that moves away is redder, and from one that comes closer it is bluer."
+    },
+    {
+     "kind": "formula",
+     "text": "f′ = f √((1 − u/c)/(1 + u/c))"
+    },
+    {
+     "kind": "sim",
+     "type": "mrdop",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rldop"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 4",
+   "title": "The Lorentz transformation",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "These equations connect the place and the time of one event for two observers. For small speeds they become the Galilean equations."
+    },
+    {
+     "kind": "formula",
+     "text": "x′ = γ(x − ut)     t′ = γ(t − ux/c²)     γ = 1/√(1 − u²/c²)"
+    },
+    {
+     "kind": "sim",
+     "type": "mrlt",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rllt"
+    },
+    {
+     "kind": "text",
+     "text": "Length contraction, time dilation and the velocity formulas all follow from them."
+    },
+    {
+     "kind": "formula",
+     "text": "vₓ′ = (vₓ − u)/(1 − vₓu/c²)     v_y′ = v_y√(1 − u²/c²)/(1 − vₓu/c²)"
+    },
+    {
+     "kind": "sim",
+     "type": "mrvel",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rlvel"
+    },
+    {
+     "kind": "text",
+     "text": "Two events at the same time for one observer are in general not at the same time for another."
+    },
+    {
+     "kind": "formula",
+     "text": "Δt′ = (uL/c²)/√(1 − u²/c²)"
+    },
+    {
+     "kind": "sim",
+     "type": "mrsim",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rlsim"
+    },
+    {
+     "kind": "tip",
+     "text": "Use Δt = 0 for the ends of a rod and Δx′ = 0 for a clock."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 5",
+   "title": "The twin paradox",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The twin who travels and returns is younger. The case is not symmetric, because only the traveller changes from one inertial frame to another."
+    },
+    {
+     "kind": "sim",
+     "type": "mrtwin",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rltwin"
+    },
+    {
+     "kind": "text",
+     "text": "Birthday signals show the same result without any guess about far away clocks."
+    },
+    {
+     "kind": "solver",
+     "id": "rlsig"
+    },
+    {
+     "kind": "tip",
+     "text": "The straight world line has the longest proper time."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 6",
+   "title": "Relativistic momentum",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "With p = mv a collision can conserve momentum for one observer and not for another. The new definition is right for all."
+    },
+    {
+     "kind": "formula",
+     "text": "p = mv/√(1 − v²/c²)"
+    },
+    {
+     "kind": "sim",
+     "type": "mrcoll",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rlmom"
+    },
+    {
+     "kind": "solver",
+     "id": "rlcoll"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 7",
+   "title": "Relativistic energy",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "A particle at rest already has the energy mc². Motion adds the kinetic energy."
+    },
+    {
+     "kind": "formula",
+     "text": "K = (γ − 1)mc²     E = K + mc² = γmc²     E² = (pc)² + (mc²)²"
+    },
+    {
+     "kind": "sim",
+     "type": "mrener",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rlener"
+    },
+    {
+     "kind": "text",
+     "text": "If a system loses energy, its mass becomes smaller."
+    },
+    {
+     "kind": "formula",
+     "text": "Δm = ΔE/c²"
+    },
+    {
+     "kind": "solver",
+     "id": "rlloss"
+    },
+    {
+     "kind": "tip",
+     "text": "Work in MeV and MeV/c. Then c never has to be put in as a number."
+    }
+   ]
+  },
+  {
+   "unit": "Unit 8",
+   "title": "Conservation laws in decays and collisions",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "Total energy and momentum are conserved. Mass and kinetic energy may change into each other."
+    },
+    {
+     "kind": "sim",
+     "type": "mrdecay",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rldecay"
+    },
+    {
+     "kind": "text",
+     "text": "New particles need a threshold energy. With a target at rest much of the energy is lost to the motion of the whole system."
+    },
+    {
+     "kind": "formula",
+     "text": "p + p → 3p + p̄:  K = 6m_pc²"
+    },
+    {
+     "kind": "sim",
+     "type": "mrthresh",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rlthr"
+    },
+    {
+     "kind": "solver",
+     "id": "rlhead"
+    }
+   ]
+  },
+  {
+   "unit": "Unit 9",
+   "title": "Experimental tests",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "The speed of light does not depend on the speed of the source. Fast electrons follow the relativistic formulas for momentum and energy."
+    },
+    {
+     "kind": "solver",
+     "id": "rlbeta"
+    },
+    {
+     "kind": "solver",
+     "id": "rlbind"
+    },
+    {
+     "kind": "text",
+     "text": "Muons reach the ground because their clocks run slow. In storage rings and in aeroplanes the same effect is measured."
+    },
+    {
+     "kind": "sim",
+     "type": "mrmuon",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rlmuon"
+    },
+    {
+     "kind": "text",
+     "text": "The light of fast hydrogen atoms shows time dilation as a small extra shift to the red."
+    },
+    {
+     "kind": "sim",
+     "type": "mrives",
+     "preset": {}
+    },
+    {
+     "kind": "solver",
+     "id": "rlives"
     }
    ]
   }
  ],
  "problems": [
   {
-   "id": "sr1",
-   "unit": "Units 3 to 5",
-   "question": "What is γ for v = 0.8c?",
+   "id": "mp1t1q1",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "In the Galilean transformation, which quantity has the same value for all inertial observers?",
+   "options": [
+    "Acceleration",
+    "Kinetic energy",
+    "Velocity",
+    "Momentum"
+   ],
+   "answer": 0,
+   "solution": [
+    "v′ = v − u with constant u, so a′ = a."
+   ]
+  },
+  {
+   "id": "mp1t1q2",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "O′ moves at u along x. The Galilean transformation for x is",
+   "options": [
+    "x′ = x/ut",
+    "x′ = x + ut",
+    "x′ = x − ut",
+    "x′ = ut"
+   ],
+   "answer": 2,
+   "solution": [
+    "The origin of O′ is at ut, so the event is at x − ut from it."
+   ]
+  },
+  {
+   "id": "mp1t1q3",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A swimmer with speed c in still water goes a distance L upstream and back in a current u. The total time is",
+   "options": [
+    "2L/c",
+    "(2L/c)/√(1 − u²/c²)",
+    "(2L/c)(1 − u²/c²)",
+    "(2L/c)/(1 − u²/c²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "L/(c − u) + L/(c + u) = 2Lc/(c² − u²)."
+   ]
+  },
+  {
+   "id": "mp1t1q4",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "The same swimmer goes straight across a river of width L and back. The time is",
+   "options": [
+    "2L/c",
+    "(2L/c)/√(1 − u²/c²)",
+    "2L/(c + u)",
+    "(2L/c)/(1 − u²/c²)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The speed straight across is √(c² − u²)."
+   ]
+  },
+  {
+   "id": "mp1t1q5",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "With u = 0.6c (river speeds), the ratio of the time along the river to the time across it is",
+   "options": [
+    "1.25",
+    "0.80",
+    "1.00",
+    "1.56"
+   ],
+   "answer": 0,
+   "solution": [
+    "The ratio is 1/√(1 − 0.36) = 1/0.8 = 1.25."
+   ]
+  },
+  {
+   "id": "mp1t1q6",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "A plane flies due east at 320 km/h in air that moves due north at 65 km/h. Its speed over the ground is",
+   "options": [
+    "255 km/h",
+    "327 km/h",
+    "313 km/h",
+    "385 km/h"
+   ],
+   "answer": 1,
+   "solution": [
+    "√(320² + 65²) = 327 km/h."
+   ]
+  },
+  {
+   "id": "mp1t1q7",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "To go straight across a river of speed 3 km/h, a boat with speed 5 km/h in still water must head upstream at an angle to the straight line across of",
+   "options": [
+    "53°",
+    "45°",
+    "31°",
+    "37°"
+   ],
+   "answer": 3,
+   "solution": [
+    "sin α = 3/5, so α = 37°."
+   ]
+  },
+  {
+   "id": "mp1t1q8",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Which statement belongs to the Galilean transformation but not to special relativity?",
+   "options": [
+    "y′ = y for motion along x",
+    "The laws of mechanics are the same in inertial frames",
+    "t′ = t for all observers",
+    "Uniform motion stays uniform"
+   ],
+   "answer": 2,
+   "solution": [
+    "Absolute time is given up in special relativity."
+   ]
+  },
+  {
+   "id": "mp1t1q9",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Two cars move in the same direction at 60 km/h and 40 km/h. For the driver of the slower car, the other moves at",
+   "options": [
+    "100 km/h forward",
+    "20 km/h backward",
+    "60 km/h forward",
+    "20 km/h forward"
+   ],
+   "answer": 3,
+   "solution": [
+    "v′ = 60 − 40 = 20 km/h."
+   ]
+  },
+  {
+   "id": "mp1t1q10",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "An elastic collision conserves kinetic energy in one inertial frame. In the Galilean theory, in another inertial frame kinetic energy is",
+   "options": [
+    "conserved with the same value",
+    "always zero",
+    "also conserved, but its value is different",
+    "not conserved"
+   ],
+   "answer": 2,
+   "solution": [
+    "K changes from frame to frame, but the change of the total is zero in every frame if momentum is conserved."
+   ]
+  },
+  {
+   "id": "mp1t1q11",
+   "unit": "Unit 1",
+   "topic": 1,
+   "question": "Maxwell’s equations do not keep their form under the Galilean transformation. The simplest sign of this is that",
+   "options": [
+    "they hold only at rest",
+    "they give one fixed speed c for light",
+    "they contain charges",
+    "they do not conserve energy"
+   ],
+   "answer": 1,
+   "solution": [
+    "With v′ = v − u the speed of light could not be c in all frames."
+   ]
+  },
+  {
+   "id": "mp1t2q1",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "The Michelson–Morley experiment was made to find",
+   "options": [
+    "the mass of the electron",
+    "the charge of the electron",
+    "the motion of the Earth through the ether",
+    "the wavelength of X rays"
+   ],
+   "answer": 2,
+   "solution": [
+    "A turn of the interferometer should have shifted the fringes."
+   ]
+  },
+  {
+   "id": "mp1t2q2",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "The expected shift of the fringes when the interferometer is turned by 90° is",
+   "options": [
+    "Lu/λc",
+    "2Lu²/λc²",
+    "λu²/2Lc²",
+    "2Lu/λc"
+   ],
+   "answer": 1,
+   "solution": [
+    "Time difference 2Lu²/c³ divided by the period λ/c."
+   ]
+  },
+  {
+   "id": "mp1t2q3",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "With L = 11 m, λ = 550 nm and u = 30 km/s the expected shift is about",
+   "options": [
+    "4 fringes",
+    "40 fringes",
+    "0.04 fringe",
+    "0.4 fringe"
+   ],
+   "answer": 3,
+   "solution": [
+    "2(11)(10⁻⁸)/(5.5 × 10⁻⁷) = 0.4."
+   ]
+  },
+  {
+   "id": "mp1t2q4",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "The effect looked for by Michelson and Morley depends on u/c as",
+   "options": [
+    "(u/c)²",
+    "(u/c)³",
+    "u/c",
+    "√(u/c)"
+   ],
+   "answer": 0,
+   "solution": [
+    "The first-order terms cancel in a round trip."
+   ]
+  },
+  {
+   "id": "mp1t2q5",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "The result of the experiment was",
+   "options": [
+    "a shift that changed with the season",
+    "no shift within the error of 0.01 fringe",
+    "a shift only at noon",
+    "a shift of 0.4 fringe"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is the famous null result."
+   ]
+  },
+  {
+   "id": "mp1t2q6",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "Why was the apparatus turned by 90°?",
+   "options": [
+    "To cool the mirrors",
+    "To change the wavelength",
+    "So that the unknown difference of the arms cancels",
+    "To make the light brighter"
+   ],
+   "answer": 2,
+   "solution": [
+    "The term 2(L₁ − L₂)/c is the same before and after the turn."
+   ]
+  },
+  {
+   "id": "mp1t2q7",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "The stone slab floated on mercury so that it could be",
+   "options": [
+    "turned smoothly without shaking",
+    "kept cold",
+    "lifted easily",
+    "charged"
+   ],
+   "answer": 0,
+   "solution": [
+    "Small shaking would destroy the fringes."
+   ]
+  },
+  {
+   "id": "mp1t2q8",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "If the arm is made 4 times longer, the expected shift becomes",
+   "options": [
+    "the same",
+    "16 times larger",
+    "2 times larger",
+    "4 times larger"
+   ],
+   "answer": 3,
+   "solution": [
+    "ΔN ∝ L."
+   ]
+  },
+  {
+   "id": "mp1t2q9",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "In the ether theory a light beam goes a distance L along the wind and back. To second order the time is",
+   "options": [
+    "(2L/c)(1 + u²/c²)",
+    "(2L/c)(1 + u²/2c²)",
+    "2L/c",
+    "(2L/c)(1 − u²/c²)"
+   ],
+   "answer": 0,
+   "solution": [
+    "1/(1 − u²/c²) ≈ 1 + u²/c²."
+   ]
+  },
+  {
+   "id": "mp1t2q10",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "An interferometer of 22 m arms and λ = 500 nm shows no shift larger than 0.01 fringe. The speed through an ether is less than about",
+   "options": [
+    "30 km/s",
+    "300 km/s",
+    "0.3 m/s",
+    "3 km/s"
+   ],
+   "answer": 3,
+   "solution": [
+    "u = c√(λΔN/2L) = 3 × 10⁸ √(5 × 10⁻⁹/44) = 3.2 × 10³ m/s."
+   ]
+  },
+  {
+   "id": "mp1t2q11",
+   "unit": "Unit 2",
+   "topic": 2,
+   "question": "Lorentz explained the null result by a contraction of the arm. This idea was excluded as an explanation by",
+   "options": [
+    "Young’s experiment",
+    "Millikan’s experiment",
+    "the Kennedy–Thorndike experiment with unequal arms",
+    "the Compton effect"
+   ],
+   "answer": 2,
+   "solution": [
+    "With unequal arms the contraction does not cancel the effect of a changing speed."
+   ]
+  },
+  {
+   "id": "mp1t3q1",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "Einstein’s first postulate says that the laws of physics are the same",
+   "options": [
+    "only in the ether frame",
+    "only on the Earth",
+    "in all inertial frames",
+    "in all frames, also accelerated ones"
+   ],
+   "answer": 2,
+   "solution": [
+    "Special relativity compares inertial frames."
+   ]
+  },
+  {
+   "id": "mp1t3q2",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "According to the second postulate, the speed of light in free space",
+   "options": [
+    "is c for every inertial observer",
+    "is c only in the ether",
+    "depends on the speed of the observer",
+    "depends on the speed of the source"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is the constancy of the speed of light."
+   ]
+  },
+  {
+   "id": "mp1t3q3",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "A ship moves towards you at 0.5c and switches on a headlight. You measure for the light the speed",
+   "options": [
+    "0.5c",
+    "c",
+    "1.2c",
+    "1.5c"
+   ],
+   "answer": 1,
+   "solution": [
+    "Second postulate."
+   ]
+  },
+  {
+   "id": "mp1t3q4",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "Which of these is a postulate and not a result?",
+   "options": [
+    "Moving clocks run slow",
+    "Moving rods are shorter",
+    "E₀ = mc²",
+    "The speed of light is the same for all inertial observers"
+   ],
+   "answer": 3,
+   "solution": [
+    "The other three follow from the two postulates."
+   ]
+  },
+  {
+   "id": "mp1t3q5",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "Which quantity must be given up as absolute if c is the same for all?",
+   "options": [
+    "The charge of the electron",
+    "Time intervals",
+    "The speed of light",
+    "The number of particles"
+   ],
+   "answer": 1,
+   "solution": [
+    "Equal c with different distances needs different times."
+   ]
+  },
+  {
+   "id": "mp1t3q6",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "Inside a closed train that moves with constant velocity you can find its velocity",
+   "options": [
+    "with a pendulum",
+    "with a light clock",
+    "by no experiment",
+    "by measuring c very exactly"
+   ],
+   "answer": 2,
+   "solution": [
+    "First postulate."
+   ]
+  },
+  {
+   "id": "mp1t3q7",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "In the laboratory two flashes approach each other. The distance between them shrinks at the rate",
+   "options": [
+    "0",
+    "c/2",
+    "c",
+    "2c"
+   ],
+   "answer": 3,
+   "solution": [
+    "This is a rate measured by one observer, not the speed of an object, so 2c is allowed."
+   ]
+  },
+  {
+   "id": "mp1t3q8",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "Light in water travels at c/1.33. Does this break the second postulate?",
+   "options": [
+    "No, the postulate speaks of free space",
+    "Only for blue light",
+    "Only if the water moves",
+    "Yes"
+   ],
+   "answer": 0,
+   "solution": [
+    "The postulate is about vacuum."
+   ]
+  },
+  {
+   "id": "mp1t3q9",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "The Michelson–Morley result follows from Einstein’s postulates because",
+   "options": [
+    "light has the same speed along both arms",
+    "the Earth is at rest",
+    "the arm shrinks in the ether",
+    "the ether moves with the Earth"
+   ],
+   "answer": 0,
+   "solution": [
+    "No wind, no difference."
+   ]
+  },
+  {
+   "id": "mp1t3q10",
+   "unit": "Unit 3",
+   "topic": 3,
+   "question": "A frame that turns on a merry-go-round is",
+   "options": [
+    "inertial if it turns slowly",
+    "inertial",
+    "not inertial",
+    "the ether frame"
+   ],
+   "answer": 2,
+   "solution": [
+    "A free body does not move in a straight line with constant speed in it."
+   ]
+  },
+  {
+   "id": "mp1t4q1",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "Proper time is the time between two events measured by",
+   "options": [
+    "any clock",
+    "a single clock that is present at both",
+    "the fastest clock",
+    "two clocks at different places"
+   ],
+   "answer": 1,
+   "solution": [
+    "The events happen at the same place for this clock."
+   ]
+  },
+  {
+   "id": "mp1t4q2",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "A clock moves at 0.6c. While it ticks off 1.00 s, a clock at rest shows",
+   "options": [
+    "1.60 s",
+    "0.80 s",
+    "1.25 s",
+    "1.00 s"
+   ],
+   "answer": 2,
+   "solution": [
+    "γ = 1/0.8 = 1.25."
+   ]
+  },
+  {
+   "id": "mp1t4q3",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "At what speed does a clock run at half its normal rate?",
+   "options": [
+    "0.866c",
+    "0.707c",
+    "0.943c",
+    "0.500c"
+   ],
+   "answer": 0,
+   "solution": [
+    "γ = 2, so u²/c² = 3/4."
+   ]
+  },
+  {
+   "id": "mp1t4q4",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "A pion lives 26.0 ns at rest. At 0.913c its life in the laboratory is",
+   "options": [
+    "10.6 ns",
+    "26.0 ns",
+    "156 ns",
+    "63.7 ns"
+   ],
+   "answer": 3,
+   "solution": [
+    "γ = 2.45."
+   ]
+  },
+  {
+   "id": "mp1t4q5",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "In the light clock the height L₀ is the same for both observers because",
+   "options": [
+    "lengths across the motion do not change",
+    "the clock is made of metal",
+    "the clock is small",
+    "light is fast"
+   ],
+   "answer": 0,
+   "solution": [
+    "Otherwise one could find absolute motion."
+   ]
+  },
+  {
+   "id": "mp1t4q6",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "A muon (2.2 μs at rest) must cross 100 km of air. It needs a speed of about",
+   "options": [
+    "0.99c",
+    "1.1c",
+    "0.999978c",
+    "0.9c"
+   ],
+   "answer": 2,
+   "solution": [
+    "333 μs = 2.2 μs/√(1 − u²/c²)."
+   ]
+  },
+  {
+   "id": "mp1t4q7",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "A particle moves at 0.9c in the laboratory and its half-life measured there is 5 × 10⁻⁸ s. Its proper half-life is",
+   "options": [
+    "5 × 10⁻⁸ s",
+    "2.18 × 10⁻⁸ s",
+    "4.5 × 10⁻⁸ s",
+    "11.5 × 10⁻⁸ s"
+   ],
+   "answer": 1,
+   "solution": [
+    "√(1 − 0.81) = 0.436, and 5 × 0.436 = 2.18."
+   ],
+   "pyq": "GATE 2014 (adapted)"
+  },
+  {
+   "id": "mp1t4q8",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "Two events happen at the same place for one observer, 6 μs apart. For a second observer they are 9 μs apart. How far apart in space are they for the second observer?",
+   "options": [
+    "1000 m",
+    "2700 m",
+    "300 m",
+    "2000 m"
+   ],
+   "answer": 3,
+   "solution": [
+    "The interval is the same: (cΔt)² − Δx² = (c × 6 μs)².",
+    "Δx = c√(81 − 36) μs = 3 × 10⁸ × 6.71 × 10⁻⁶ = 2000 m."
+   ],
+   "pyq": "CSIR-NET June 2017"
+  },
+  {
+   "id": "mp1t4q9",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "A particle has the proper life τ and the speed v. The distance it travels in the laboratory is",
+   "options": [
+    "cτ",
+    "vτ√(1 − v²/c²)",
+    "vτ/√(1 − v²/c²)",
+    "vτ"
+   ],
+   "answer": 2,
+   "solution": [
+    "The life in the laboratory is γτ."
+   ],
+   "pyq": "CSIR-NET December 2016"
+  },
+  {
+   "id": "mp1t4q10",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "An unstable particle has a life of 2 × 10⁻⁶ s at rest and moves at 0.9999c. In the laboratory it travels about",
+   "options": [
+    "72 km",
+    "42 km",
+    "12 km",
+    "0.6 km"
+   ],
+   "answer": 1,
+   "solution": [
+    "γ = 70.7; 0.9999 × 3 × 10⁸ × 2 × 10⁻⁶ × 70.7 = 4.2 × 10⁴ m."
+   ],
+   "pyq": "CSIR-NET December 2024"
+  },
+  {
+   "id": "mp1t4q11",
+   "unit": "Unit 3",
+   "topic": 4,
+   "question": "For small speeds the moving clock loses, in each second, about",
+   "options": [
+    "½u²/c² seconds",
+    "2u/c seconds",
+    "u²/c² seconds",
+    "u/c seconds"
+   ],
+   "answer": 0,
+   "solution": [
+    "Expand 1/√(1 − x) ≈ 1 + x/2."
+   ]
+  },
+  {
+   "id": "mp1t5q1",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A rod of proper length 1.00 m moves along its length at 0.6c. Its measured length is",
+   "options": [
+    "1.25 m",
+    "1.00 m",
+    "0.80 m",
+    "0.64 m"
+   ],
+   "answer": 2,
+   "solution": [
+    "L = L₀√(1 − 0.36)."
+   ]
+  },
+  {
+   "id": "mp1t5q2",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "How fast must an object move so that its length is half its proper length?",
+   "options": [
+    "0.500c",
+    "0.866c",
+    "0.250c",
+    "0.707c"
+   ],
+   "answer": 1,
+   "solution": [
+    "√(1 − u²/c²) = ½."
+   ]
+  },
+  {
+   "id": "mp1t5q3",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A rocket of proper length 18.0 m moves at 0.9c. Its length for an observer on the ground is about",
+   "options": [
+    "3.42 m",
+    "18.0 m",
+    "41.3 m",
+    "7.85 m"
+   ],
+   "answer": 3,
+   "solution": [
+    "18.0 × √(1 − 0.81) = 18.0 × 0.436 = 7.85 m."
+   ],
+   "pyq": "GATE 2026"
+  },
+  {
+   "id": "mp1t5q4",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A cube of side a moves at 0.8c parallel to one edge. Its volume is",
+   "options": [
+    "0.60a³",
+    "0.36a³",
+    "0.216a³",
+    "1.67a³"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only one edge shrinks."
+   ]
+  },
+  {
+   "id": "mp1t5q5",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "For the muon that crosses the atmosphere, its own life is 2.2 μs. It still reaches the ground because, for it,",
+   "options": [
+    "it moves faster than light",
+    "its life is longer",
+    "the air slows down",
+    "the atmosphere is contracted"
+   ],
+   "answer": 3,
+   "solution": [
+    "Length contraction in its frame, time dilation in ours."
+   ]
+  },
+  {
+   "id": "mp1t5q6",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A rocket lines up with a 65 m platform at 0.80c for the observer on the platform. The proper length of the rocket is",
+   "options": [
+    "108 m",
+    "39 m",
+    "65 m",
+    "81 m"
+   ],
+   "answer": 0,
+   "solution": [
+    "65/0.60 = 108 m."
+   ]
+  },
+  {
+   "id": "mp1t5q7",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "For the crew of this rocket, the platform has the length",
+   "options": [
+    "65 m",
+    "52 m",
+    "39 m",
+    "108 m"
+   ],
+   "answer": 2,
+   "solution": [
+    "65 × 0.60."
+   ]
+  },
+  {
+   "id": "mp1t5q8",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A rod of rest length l₀ moves at 2c/3. An observer moves at c/2 in the same direction. The observer measures the length",
+   "options": [
+    "0.48 l₀",
+    "0.97 l₀",
+    "0.87 l₀",
+    "0.35 l₀"
+   ],
+   "answer": 1,
+   "solution": [
+    "Relative speed: (2/3 − 1/2)c/(1 − 1/3) = c/4.",
+    "√(1 − 1/16) = 0.97."
+   ],
+   "pyq": "GATE 2012"
+  },
+  {
+   "id": "mp1t5q9",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A square plate of side a moves at 0.6c along one side. The measured area is",
+   "options": [
+    "0.80a²",
+    "1.25a²",
+    "a²",
+    "0.64a²"
+   ],
+   "answer": 0,
+   "solution": [
+    "One side becomes 0.8a."
+   ]
+  },
+  {
+   "id": "mp1t5q10",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "A circle painted on a wall is seen from a ship that flies past very fast along the wall. The circle looks measured as",
+   "options": [
+    "a larger circle",
+    "a smaller circle",
+    "an ellipse, short along the motion",
+    "an ellipse, long along the motion"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the length along the motion shrinks."
+   ]
+  },
+  {
+   "id": "mp1t5q11",
+   "unit": "Unit 3",
+   "topic": 5,
+   "question": "Ship B (slower) and ship A each have rest length L. For the Earth A moves at 4c/5 and B at 3c/5 in the same direction. The time A needs to overtake B completely, measured by B, is",
+   "options": [
+    "3L/c",
+    "5L/c",
+    "10L/c",
+    "L/c"
+   ],
+   "answer": 1,
+   "solution": [
+    "Relative speed: (0.8 − 0.6)c/(1 − 0.48) = 5c/13.",
+    "For B the ship A has the length L√(1 − 25/169) = 12L/13.",
+    "Time = (L + 12L/13)/(5c/13) = 5L/c."
+   ],
+   "pyq": "GATE 2019"
+  },
+  {
+   "id": "mp1t6q1",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "A ship moves at 0.80c and fires a missile forward at 0.60c relative to itself. The speed of the missile for the Earth is",
+   "options": [
+    "0.99c",
+    "0.70c",
+    "1.40c",
+    "0.95c"
+   ],
+   "answer": 3,
+   "solution": [
+    "1.40/1.48 = 0.946."
+   ]
+  },
+  {
+   "id": "mp1t6q2",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "Two ships move at 0.5c each, in opposite directions, relative to the Earth. Their relative speed is",
+   "options": [
+    "c",
+    "4c/5",
+    "4c/3",
+    "2c/3"
+   ],
+   "answer": 1,
+   "solution": [
+    "(0.5 + 0.5)c/(1 + 0.25) = 0.8c."
+   ],
+   "pyq": "GATE 2024"
+  },
+  {
+   "id": "mp1t6q3",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "An object moves at c/2 in O. A frame O′ moves at c/4 in the same direction. The speed of the object in O′ is",
+   "options": [
+    "c/3",
+    "3c/4",
+    "2c/7",
+    "c/4"
+   ],
+   "answer": 2,
+   "solution": [
+    "(1/2 − 1/4)c/(1 − 1/8) = (1/4)/(7/8) c = 2c/7."
+   ],
+   "pyq": "GATE 2017"
+  },
+  {
+   "id": "mp1t6q4",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "A ship moves at 0.7c away from the Earth and sends a probe backwards at 0.59c relative to the ship. For the Earth the probe moves at",
+   "options": [
+    "0.187c",
+    "0.11c",
+    "1.29c",
+    "0.41c"
+   ],
+   "answer": 0,
+   "solution": [
+    "(0.7 − 0.59)/(1 − 0.413) = 0.11/0.587 = 0.187."
+   ],
+   "pyq": "GATE 2018"
+  },
+  {
+   "id": "mp1t6q5",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "Two particles fly off in opposite directions, each at v in the laboratory. The speed of one relative to the other is",
+   "options": [
+    "v",
+    "2v/(1 − v²/c²)",
+    "2v/(1 + v²/c²)",
+    "2v"
+   ],
+   "answer": 2,
+   "solution": [
+    "Use the addition rule with equal speeds."
+   ],
+   "pyq": "CSIR-NET June 2018"
+  },
+  {
+   "id": "mp1t6q6",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "Velocities c/2 and c/10 are to be added along one line. The result is",
+   "options": [
+    "4c/7",
+    "c/7",
+    "3c/5",
+    "3c/7"
+   ],
+   "answer": 0,
+   "solution": [
+    "(0.5 + 0.1)/(1 + 0.05) = 0.6/1.05 = 4/7."
+   ],
+   "pyq": "CSIR-NET June 2015 (adapted)"
+  },
+  {
+   "id": "mp1t6q7",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "If v′ = c in the addition formula, then v is",
+   "options": [
+    "c − u",
+    "c for every u",
+    "c + u",
+    "2c/(1 + u)"
+   ],
+   "answer": 1,
+   "solution": [
+    "(c + u)/(1 + u/c) = c."
+   ]
+  },
+  {
+   "id": "mp1t6q8",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "The formula v = (v′ + u)/(1 + v′u/c²) becomes the classical one when",
+   "options": [
+    "u = c",
+    "v′ = c",
+    "v′ = −u",
+    "v′u is much smaller than c²"
+   ],
+   "answer": 3,
+   "solution": [
+    "Then the bottom is 1."
+   ]
+  },
+  {
+   "id": "mp1t6q9",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "A particle moves at 0.9c to the left in a frame that moves at 0.9c to the right. Its speed for us is",
+   "options": [
+    "0.81c",
+    "1.8c",
+    "0.99c",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "v′ = −0.9c and u = +0.9c: the sum is zero."
+   ]
+  },
+  {
+   "id": "mp1t6q10",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "Rocket A leaves a station at 0.826c, rocket B in the same direction at 0.635c. For B the speed of A is",
+   "options": [
+    "0.96c",
+    "0.19c",
+    "0.40c",
+    "0.31c"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.191/(1 − 0.5245) = 0.402."
+   ]
+  },
+  {
+   "id": "mp1t6q11",
+   "unit": "Unit 3",
+   "topic": 6,
+   "question": "An electron moves at 0.9c for O′ and O′ moves at 0.9c in the same direction. For O the electron moves at",
+   "options": [
+    "1.8c",
+    "0.994c",
+    "0.900c",
+    "0.950c"
+   ],
+   "answer": 1,
+   "solution": [
+    "1.8/1.81 = 0.9945."
+   ]
+  },
+  {
+   "id": "mp1t7q1",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "A source moves away at u. The frequency received is f times",
+   "options": [
+    "√((1 + u/c)/(1 − u/c))",
+    "√(1 − u²/c²)",
+    "√((1 − u/c)/(1 + u/c))",
+    "1/(1 + u/c)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Moving apart gives a lower frequency."
+   ]
+  },
+  {
+   "id": "mp1t7q2",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "Light of 434 nm from a galaxy is received at 600 nm. The galaxy",
+   "options": [
+    "comes closer at 0.31c",
+    "moves away at 0.31c",
+    "moves away at 0.72c",
+    "moves away at 0.38c"
+   ],
+   "answer": 1,
+   "solution": [
+    "(1 − β)/(1 + β) = (434/600)² = 0.523."
+   ]
+  },
+  {
+   "id": "mp1t7q3",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "A line of 122 nm arrives at 366 nm. The speed of the source is",
+   "options": [
+    "0.33c",
+    "0.50c",
+    "0.67c",
+    "0.80c"
+   ],
+   "answer": 3,
+   "solution": [
+    "(1 + β)/(1 − β) = 9."
+   ]
+  },
+  {
+   "id": "mp1t7q4",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "If a source comes closer at 0.6c, the received frequency is",
+   "options": [
+    "2f",
+    "1.25f",
+    "1.6f",
+    "f/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "√(1.6/0.4) = 2."
+   ]
+  },
+  {
+   "id": "mp1t7q5",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "The relativistic Doppler formula differs from the classical one (source moving) because",
+   "options": [
+    "the clock of the source runs slow",
+    "the observer is at rest",
+    "light needs a medium",
+    "the source is hot"
+   ],
+   "answer": 0,
+   "solution": [
+    "The extra factor is √(1 − u²/c²)."
+   ]
+  },
+  {
+   "id": "mp1t7q6",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "The Doppler effect for light depends on",
+   "options": [
+    "the brightness",
+    "only the relative velocity of source and observer",
+    "the velocity of the observer through the ether",
+    "the velocity of the source through the ether"
+   ],
+   "answer": 1,
+   "solution": [
+    "There is no medium."
+   ]
+  },
+  {
+   "id": "mp1t7q7",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "Most far galaxies show a redshift. This means that they",
+   "options": [
+    "are made of hydrogen",
+    "are cold",
+    "come closer",
+    "move away from us"
+   ],
+   "answer": 3,
+   "solution": [
+    "The universe expands."
+   ]
+  },
+  {
+   "id": "mp1t7q8",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "An observer comes closer to a source of light and receives a frequency √7 times the emitted one. The speed is",
+   "options": [
+    "√3c/2",
+    "c/4",
+    "3c/4",
+    "c/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "(1 + β)/(1 − β) = 7 gives β = 6/8 = 3/4."
+   ],
+   "pyq": "CSIR-NET February 2022 (adapted)"
+  },
+  {
+   "id": "mp1t7q9",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "A star moves away at 30 km/s. A line of 500 nm is shifted by about",
+   "options": [
+    "0.5 nm",
+    "0.05 nm",
+    "5 nm",
+    "0.005 nm"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δλ/λ ≈ u/c = 10⁻⁴."
+   ]
+  },
+  {
+   "id": "mp1t7q10",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "A source moves across the line of sight at u. Relativity predicts",
+   "options": [
+    "f′ = f(1 − u/c)",
+    "f′ = f",
+    "f′ = f√(1 − u²/c²)",
+    "f′ = f/√(1 − u²/c²)"
+   ],
+   "answer": 2,
+   "solution": [
+    "This transverse effect is pure time dilation."
+   ]
+  },
+  {
+   "id": "mp1t7q11",
+   "unit": "Unit 3",
+   "topic": 7,
+   "question": "A red lamp (650 nm) looks green (550 nm) for a speed towards it of about",
+   "options": [
+    "0.17c",
+    "0.017c",
+    "0.85c",
+    "0.30c"
+   ],
+   "answer": 0,
+   "solution": [
+    "(650/550)² = 1.397 = (1 + β)/(1 − β)."
+   ]
+  },
+  {
+   "id": "mp1t8q1",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "The Lorentz transformation for time is",
+   "options": [
+    "t′ = γ(t − ux/c²)",
+    "t′ = t",
+    "t′ = γ(t + x/c)",
+    "t′ = γ(t − ux)"
+   ],
+   "answer": 0,
+   "solution": [
+    "It follows from x = γ(x′ + ut′)."
+   ]
+  },
+  {
+   "id": "mp1t8q2",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "The Lorentz transformation becomes the Galilean one when",
+   "options": [
+    "x = ct",
+    "u is much smaller than c",
+    "t = 0",
+    "u = c"
+   ],
+   "answer": 1,
+   "solution": [
+    "Then γ → 1 and ux/c² → 0."
+   ]
+  },
+  {
+   "id": "mp1t8q3",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "Which quantity is the same for all inertial observers?",
+   "options": [
+    "x² + c²t²",
+    "x − ct",
+    "x² − c²t²",
+    "xt"
+   ],
+   "answer": 2,
+   "solution": [
+    "The interval is invariant."
+   ]
+  },
+  {
+   "id": "mp1t8q4",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "For O an event is at x = 3.0 × 10⁸ m, t = 2.0 s. O′ moves at 0.6c. Then t′ is",
+   "options": [
+    "2.5 s",
+    "1.4 s",
+    "2.0 s",
+    "1.75 s"
+   ],
+   "answer": 3,
+   "solution": [
+    "ux/c² = 0.6 s, γ = 1.25: t′ = 1.25(2.0 − 0.6) = 1.75 s."
+   ]
+  },
+  {
+   "id": "mp1t8q5",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "For the same event x′ is",
+   "options": [
+    "−7.5 × 10⁷ m",
+    "−6.0 × 10⁷ m",
+    "0",
+    "3.75 × 10⁸ m"
+   ],
+   "answer": 0,
+   "solution": [
+    "x − ut = (1 − 1.2) light-seconds = −0.2; × 1.25 = −0.25 light-seconds."
+   ]
+  },
+  {
+   "id": "mp1t8q6",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "The factor γ for u = 0.8c is",
    "options": [
     "1.25",
     "1.67",
-    "2.0",
-    "0.6"
+    "2.78",
+    "0.60"
    ],
    "answer": 1,
    "solution": [
-    "γ = 1/√(1 − 0.64) = 1/√0.36 = 1/0.6 ≈ 1.67"
+    "1/√0.36."
    ]
   },
   {
-   "id": "sr2",
-   "unit": "Units 3 to 5",
-   "question": "Muons have a rest-frame lifetime of 2.2 μs. What lifetime do we measure for muons moving at 0.995c?",
+   "id": "mp1t8q7",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "The constant γ in x′ = γ(x − ut) is found from",
    "options": [
-    "2.2 μs",
-    "4.4 μs",
-    "22 μs",
-    "220 μs"
+    "Newton’s second law",
+    "the mass of the electron",
+    "conservation of energy",
+    "the constancy of the speed of light"
+   ],
+   "answer": 3,
+   "solution": [
+    "Put x = ct and x′ = ct′ into the two equations."
+   ]
+  },
+  {
+   "id": "mp1t8q8",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "The Lorentz transformation must be linear because",
+   "options": [
+    "γ is larger than 1",
+    "time is absolute",
+    "a uniform motion must stay uniform for all observers",
+    "light is a wave"
    ],
    "answer": 2,
    "solution": [
-    "γ = 1/√(1 − 0.995²) = 1/√0.0100 ≈ 10",
-    "Δt = γΔt₀ ≈ 22 μs"
+    "Otherwise a free body would accelerate for some observers."
    ]
   },
   {
-   "id": "sr3",
-   "unit": "Units 3 to 5",
-   "question": "A spaceship is 100 m long at rest. How long is it measured to be when it passes at 0.6c?",
+   "id": "mp1t8q9",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "The inverse transformation is obtained by",
    "options": [
-    "60 m",
-    "80 m",
-    "100 m",
-    "125 m"
+    "changing t to −t only",
+    "changing c to −c",
+    "changing u to −u and exchanging the primes",
+    "putting γ = 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "Neither frame is special."
+   ]
+  },
+  {
+   "id": "mp1t8q10",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "If u were larger than c, γ would be",
+   "options": [
+    "zero",
+    "negative",
+    "one",
+    "not a real number"
+   ],
+   "answer": 3,
+   "solution": [
+    "The number under the root would be negative. So u < c."
+   ]
+  },
+  {
+   "id": "mp1t8q11",
+   "unit": "Unit 4",
+   "topic": 8,
+   "question": "Two events have Δx = 600 m and Δt = 1.0 μs for O. Which is true?",
+   "options": [
+    "All agree about Δt",
+    "Some observer finds them simultaneous",
+    "The first can cause the second",
+    "Some observer finds them at the same place"
    ],
    "answer": 1,
    "solution": [
-    "γ = 1/√(1 − 0.36) = 1.25",
-    "L = L₀/γ = 100/1.25 = 80 m"
+    "cΔt = 300 m is smaller than Δx, so no signal can join them."
    ]
   },
   {
-   "id": "sr4",
-   "unit": "Units 6 to 7",
-   "question": "An electron (rest energy 0.511 MeV) has γ = 2. What is its kinetic energy?",
+   "id": "mp1t9q1",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "In the derivation of length contraction from the Lorentz transformation, the observer who sees the rod move marks both ends",
    "options": [
-    "0.256 MeV",
+    "at the same time t",
+    "at the same time t′",
+    "at the same place",
+    "one after the other"
+   ],
+   "answer": 0,
+   "solution": [
+    "Δt = 0 gives L₀ = γL."
+   ]
+  },
+  {
+   "id": "mp1t9q2",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "For time dilation from the Lorentz transformation, one puts",
+   "options": [
+    "Δx = 0 and Δt = 0",
+    "Δt′ = 0",
+    "Δx′ = 0",
+    "Δt = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "The clock stays at one place in its own frame."
+   ]
+  },
+  {
+   "id": "mp1t9q3",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "O′ moves along x. The transformation of v_y is",
+   "options": [
+    "(v_y − u)/(1 − v_yu/c²)",
+    "v_y√(1 − u²/c²)/(1 − v_xu/c²)",
+    "v_y/√(1 − u²/c²)",
+    "v_y"
+   ],
+   "answer": 1,
+   "solution": [
+    "dy′ = dy, but dt′ ≠ dt."
+   ]
+  },
+  {
+   "id": "mp1t9q4",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "v_y′ differs from v_y although y′ = y, because",
+   "options": [
+    "light is slower along y",
+    "y is contracted",
+    "the mass changes",
+    "the observers do not agree about time"
+   ],
+   "answer": 3,
+   "solution": [
+    "dt′ = γ(dt − u dx/c²)."
+   ]
+  },
+  {
+   "id": "mp1t9q5",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "Rocket 1 moves at 0.60c along x, rocket 2 at 0.80c along y. The speed of rocket 2 for rocket 1 is",
+   "options": [
+    "1.00c",
+    "0.88c",
+    "0.20c",
+    "0.98c"
+   ],
+   "answer": 1,
+   "solution": [
+    "(−0.60c, 0.64c)."
+   ]
+  },
+  {
+   "id": "mp1t9q6",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "O sends a light beam along y. For O′ (speed u along x) the y part of its velocity is",
+   "options": [
+    "c",
+    "c/√(1 − u²/c²)",
+    "c − u",
+    "c√(1 − u²/c²)"
+   ],
+   "answer": 3,
+   "solution": [
+    "And the x part is −u, so the speed is c."
+   ]
+  },
+  {
+   "id": "mp1t9q7",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "v_x′ for v_x = 0.5c and u = 0.5c is",
+   "options": [
+    "c",
+    "0.8c",
+    "0",
+    "0.5c"
+   ],
+   "answer": 2,
+   "solution": [
+    "v_x − u = 0."
+   ]
+  },
+  {
+   "id": "mp1t9q8",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "A body moves at v_x = −0.5c and O′ at u = +0.5c. Then v_x′ is",
+   "options": [
+    "−0.8c",
+    "0",
+    "−0.6c",
+    "−c"
+   ],
+   "answer": 0,
+   "solution": [
+    "−1.0/(1 + 0.25)."
+   ]
+  },
+  {
+   "id": "mp1t9q9",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "A rod makes 45° with the x axis in its rest frame and moves along x at 0.6c. For us the angle is",
+   "options": [
+    "39°",
+    "45°",
+    "51°",
+    "37°"
+   ],
+   "answer": 2,
+   "solution": [
+    "tan θ = 1/0.8 = 1.25."
+   ]
+  },
+  {
+   "id": "mp1t9q10",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "The motion of starlight to one side because of the motion of the Earth is called",
+   "options": [
+    "redshift",
+    "aberration",
+    "diffraction",
+    "dispersion"
+   ],
+   "answer": 1,
+   "solution": [
+    "The direction of light changes, not its speed."
+   ]
+  },
+  {
+   "id": "mp1t9q11",
+   "unit": "Unit 4",
+   "topic": 9,
+   "question": "A particle moves with v_x = v_y = 0.5c. For O′ with u = 0.5c its speed is",
+   "options": [
+    "0.58c",
+    "0.43c",
+    "0.71c",
+    "0.50c"
+   ],
+   "answer": 0,
+   "solution": [
+    "v_x′ = 0, v_y′ = 0.5 × 0.866/0.75 = 0.577."
+   ]
+  },
+  {
+   "id": "mp1t10q1",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "Two events are simultaneous for O and happen a distance L apart. For O′ with speed u they are separated in time by",
+   "options": [
+    "uL/c²",
+    "(uL/c²)/√(1 − u²/c²)",
+    "L/c",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δt′ = γ(0 − uL/c²) in size."
+   ]
+  },
+  {
+   "id": "mp1t10q2",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "Two events that are simultaneous and at the same place for O are for O′",
+   "options": [
+    "never simultaneous",
+    "separated by uL/c²",
+    "in the opposite order",
+    "simultaneous as well"
+   ],
+   "answer": 3,
+   "solution": [
+    "With Δx = 0 and Δt = 0 everything is zero."
+   ]
+  },
+  {
+   "id": "mp1t10q3",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "Two events happen at the same time on the Earth and on the Sun (8.3 light-minutes apart). For a ship that flies from the Earth to the Sun at 0.5c they are separated by",
+   "options": [
+    "4.79 min",
+    "0",
+    "8.3 min",
+    "4.15 min"
+   ],
+   "answer": 0,
+   "solution": [
+    "γuL/c² = 1.155 × 0.5 × 8.3."
+   ],
+   "pyq": "GATE 2019"
+  },
+  {
+   "id": "mp1t10q4",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "A lamp midway between two clocks at rest starts both. For an observer who moves from clock 1 to clock 2,",
+   "options": [
+    "clock 1 starts first",
+    "neither starts",
+    "clock 2 starts first",
+    "both start together"
+   ],
+   "answer": 2,
+   "solution": [
+    "For this observer clock 2 moves to meet the light."
+   ]
+  },
+  {
+   "id": "mp1t10q5",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "In a moving row of synchronized clocks the leading clock",
+   "options": [
+    "shows an earlier time",
+    "shows a later time",
+    "shows the same time",
+    "runs faster"
+   ],
+   "answer": 0,
+   "solution": [
+    "Leading clocks lag by uL₀/c²."
+   ]
+  },
+  {
+   "id": "mp1t10q6",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "Two lamps 300 m apart flash together for O. For O′ at 0.6c the flashes are apart by",
+   "options": [
+    "0.60 μs",
+    "1.0 μs",
+    "0.75 μs",
+    "1.25 μs"
+   ],
+   "answer": 2,
+   "solution": [
+    "1.25 × 0.6 × 1.0 μs."
+   ]
+  },
+  {
+   "id": "mp1t10q7",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "The order in time of two events can differ for two observers only if",
+   "options": [
+    "they happen at one place",
+    "no light signal can join the events",
+    "they are far in the past",
+    "one causes the other"
+   ],
+   "answer": 1,
+   "solution": [
+    "Δx > cΔt is needed."
+   ]
+  },
+  {
+   "id": "mp1t10q8",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "To synchronize two clocks in one frame correctly you can",
+   "options": [
+    "carry one very fast to the other place",
+    "use sound from one of them without correction",
+    "set them by eye",
+    "flash a lamp midway between them"
+   ],
+   "answer": 3,
+   "solution": [
+    "Light needs the same time to both."
+   ]
+  },
+  {
+   "id": "mp1t10q9",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "The relativity of simultaneity has the result that",
+   "options": [
+    "observers mark the ends of a moving rod at different times for each other",
+    "clocks cannot be built",
+    "energy is lost",
+    "light has two speeds"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is the reason for length contraction."
+   ]
+  },
+  {
+   "id": "mp1t10q10",
+   "unit": "Unit 4",
+   "topic": 10,
+   "question": "Two events are 65 m apart and simultaneous for O. For a crew at 0.80c the separation is",
+   "options": [
+    "0.17 μs",
+    "0.29 μs",
+    "0.45 μs",
+    "0.22 μs"
+   ],
+   "answer": 1,
+   "solution": [
+    "(0.8 × 65/3 × 10⁸)/0.6."
+   ]
+  },
+  {
+   "id": "mp1t11q1",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "Amelia flies to a planet 6 light-years away at 0.6c and returns. Her twin on the Earth ages 20 years. Amelia ages",
+   "options": [
+    "12 years",
+    "16 years",
+    "25 years",
+    "20 years"
+   ],
+   "answer": 1,
+   "solution": [
+    "20 × 0.8."
+   ]
+  },
+  {
+   "id": "mp1t11q2",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "The twin paradox is solved because",
+   "options": [
+    "both are the same age",
+    "light is slower in the ship",
+    "the traveller changes inertial frames",
+    "clocks break at high speed"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the twin at home stays in one inertial frame."
+   ]
+  },
+  {
+   "id": "mp1t11q3",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "At 0.6c, while the twins move apart, yearly signals arrive at the rate of",
+   "options": [
+    "0.5 per year",
+    "1 per year",
+    "0.8 per year",
+    "2 per year"
+   ],
+   "answer": 0,
+   "solution": [
+    "√(0.4/1.6) = 0.5."
+   ]
+  },
+  {
+   "id": "mp1t11q4",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "A twin flies at 0.80c to a star 8.0 light-years away and back. On return the traveller is younger by",
+   "options": [
+    "6 years",
+    "12 years",
+    "4 years",
+    "8 years"
+   ],
+   "answer": 3,
+   "solution": [
+    "20 years at home, 12 years for the traveller."
+   ]
+  },
+  {
+   "id": "mp1t11q5",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "In a spacetime diagram with ct upward, light has a line at",
+   "options": [
+    "45°",
+    "30°",
+    "0°",
+    "90°"
+   ],
+   "answer": 0,
+   "solution": [
+    "x = ct."
+   ]
+  },
+  {
+   "id": "mp1t11q6",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "A body at rest has in the spacetime diagram a world line that is",
+   "options": [
+    "horizontal",
+    "a circle",
+    "at 45°",
+    "vertical"
+   ],
+   "answer": 3,
+   "solution": [
+    "x stays the same while time goes on."
+   ]
+  },
+  {
+   "id": "mp1t11q7",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "The world line of a ship at 0.5c makes with the ct axis the angle",
+   "options": [
+    "60°",
+    "45°",
+    "27°",
+    "30°"
+   ],
+   "answer": 2,
+   "solution": [
+    "tan θ = 0.5."
+   ]
+  },
+  {
+   "id": "mp1t11q8",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "Between two given events, the longest proper time belongs to the clock that",
+   "options": [
+    "moves with light",
+    "moves uniformly between them",
+    "turns round once",
+    "moves the farthest"
+   ],
+   "answer": 1,
+   "solution": [
+    "The straight world line has the longest proper time."
+   ]
+  },
+  {
+   "id": "mp1t11q9",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "On the axis of O′ in the diagram of O, the x′ axis joins events with",
+   "options": [
+    "x = ct",
+    "t′ = 0",
+    "x′ = 0",
+    "t = 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "All these events are simultaneous for O′."
+   ]
+  },
+  {
+   "id": "mp1t11q10",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "A muon in a storage ring returns to the same place many times and lives longer than one at rest. This is a test of",
+   "options": [
+    "length contraction only",
+    "the Compton effect",
+    "the ether",
+    "the twin paradox"
+   ],
+   "answer": 3,
+   "solution": [
+    "Two clocks start and meet at one place."
+   ]
+  },
+  {
+   "id": "mp1t11q11",
+   "unit": "Unit 5",
+   "topic": 11,
+   "question": "How many light-years does the planet lie from Amelia while she flies (6 light-years for the Earth, 0.6c)?",
+   "options": [
+    "6.0",
+    "3.6",
+    "4.8",
+    "7.5"
+   ],
+   "answer": 2,
+   "solution": [
+    "6 × 0.8."
+   ]
+  },
+  {
+   "id": "mp1t12q1",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "The relativistic momentum of a particle is",
+   "options": [
+    "mv/√(1 − v²/c²)",
+    "mc/√(1 − v²/c²)",
+    "mv√(1 − v²/c²)",
+    "mv"
+   ],
+   "answer": 0,
+   "solution": [
+    "This form is conserved for all observers."
+   ]
+  },
+  {
+   "id": "mp1t12q2",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "A proton (938 MeV/c²) moves at 0.86c. Its momentum is about",
+   "options": [
+    "807 MeV/c",
+    "1580 MeV/c",
+    "1837 MeV/c",
+    "938 MeV/c"
+   ],
+   "answer": 1,
+   "solution": [
+    "938 × 0.86/0.51."
+   ]
+  },
+  {
+   "id": "mp1t12q3",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "The momentum of a particle equals mc when its speed is",
+   "options": [
+    "c",
+    "0.866c",
+    "0.707c",
+    "0.500c"
+   ],
+   "answer": 2,
+   "solution": [
+    "β/√(1 − β²) = 1."
+   ]
+  },
+  {
+   "id": "mp1t12q4",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "At 0.8c the ratio of the relativistic momentum to mv is",
+   "options": [
+    "0.60",
+    "1.00",
+    "1.25",
+    "1.67"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is γ."
+   ]
+  },
+  {
+   "id": "mp1t12q5",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "A constant force acts on a particle for a very long time. Its momentum",
+   "options": [
+    "stops at mc",
+    "falls",
+    "stops growing at 0.9c",
+    "grows without limit while v approaches c"
+   ],
+   "answer": 3,
+   "solution": [
+    "dp/dt = F is constant."
+   ]
+  },
+  {
+   "id": "mp1t12q6",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "The classical momentum mv is wrong by less than 1 % for v below about",
+   "options": [
+    "0.14c",
+    "0.01c",
+    "0.5c",
+    "0.9c"
+   ],
+   "answer": 0,
+   "solution": [
+    "γ < 1.01."
+   ]
+  },
+  {
+   "id": "mp1t12q7",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "If the speed rises from 0.6c to 0.8c, the momentum changes by the factor",
+   "options": [
+    "1.25",
+    "2.50",
+    "1.78",
+    "1.33"
+   ],
+   "answer": 2,
+   "solution": [
+    "γβ: 0.75 and 1.333."
+   ]
+  },
+  {
+   "id": "mp1t12q8",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "A particle has v_x = v_y = 0.6c. Then p_x is",
+   "options": [
+    "0.75mc",
+    "1.13mc",
+    "0.60mc",
+    "0.85mc"
+   ],
+   "answer": 1,
+   "solution": [
+    "Use the whole speed: v² = 0.72c², γ = 1.89."
+   ]
+  },
+  {
+   "id": "mp1t12q9",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "The definition p = mv had to be changed because",
+   "options": [
+    "momentum conservation would hold for one observer but not for another",
+    "p must be smaller than mc",
+    "light has no momentum",
+    "mass is not conserved"
+   ],
+   "answer": 0,
+   "solution": [
+    "It follows from the first postulate."
+   ]
+  },
+  {
+   "id": "mp1t12q10",
+   "unit": "Unit 6",
+   "topic": 12,
+   "question": "In the formula p = γmv the speed in γ is",
+   "options": [
+    "the average speed",
+    "the speed of the particle",
+    "the speed of light",
+    "the speed between two observers"
+   ],
+   "answer": 1,
+   "solution": [
+    "Do not confuse v with u."
+   ]
+  },
+  {
+   "id": "mp1t13q1",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The relativistic kinetic energy is",
+   "options": [
+    "½γmv²",
+    "γmc²",
+    "½mv²",
+    "(γ − 1)mc²"
+   ],
+   "answer": 3,
+   "solution": [
+    "K = E − mc²."
+   ]
+  },
+  {
+   "id": "mp1t13q2",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "A particle has a kinetic energy equal to its rest energy. Its momentum is",
+   "options": [
+    "1.73 m₀c",
+    "2.00 m₀c",
+    "1.00 m₀c",
+    "1.41 m₀c"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = 2m₀c², p c = √(4 − 1) m₀c²."
+   ],
+   "pyq": "GATE 2016"
+  },
+  {
+   "id": "mp1t13q3",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "For this particle (K = m₀c²) the speed is",
+   "options": [
+    "0.500c",
+    "0.866c",
+    "0.943c",
+    "0.707c"
+   ],
+   "answer": 1,
+   "solution": [
+    "v/c = pc/E = √3/2."
+   ]
+  },
+  {
+   "id": "mp1t13q4",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "A particle of mass m has the total energy E. Its speed is",
+   "options": [
+    "c(1 − mc²/E)",
+    "c√(1 + (mc²/E)²)",
+    "c√(1 − (mc²/E)²)",
+    "cE/mc²"
+   ],
+   "answer": 2,
+   "solution": [
+    "E = γmc² gives 1/γ = mc²/E."
+   ],
+   "pyq": "CSIR-NET December 2014"
+  },
+  {
+   "id": "mp1t13q5",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "Two particles of rest mass m₀ move at 0.5c each in opposite directions in the laboratory. In the rest frame of one, the energy of the other is",
+   "options": [
+    "1.15 m₀c²",
+    "1.67 m₀c²",
+    "2.00 m₀c²",
+    "1.33 m₀c²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Relative speed 0.8c, γ = 5/3."
+   ],
+   "pyq": "GATE 2022"
+  },
+  {
+   "id": "mp1t13q6",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The relation between E and p is",
+   "options": [
+    "E² = (pc)² + (mc²)²",
+    "E = pc + mc²",
+    "E = p²/2m + pc",
+    "E² = (pc)² − (mc²)²"
+   ],
+   "answer": 0,
+   "solution": [
+    "Subtract (pc)² from E²."
+   ]
+  },
+  {
+   "id": "mp1t13q7",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "An electron (0.511 MeV) has K = 10 MeV. Its momentum is",
+   "options": [
+    "11.0 MeV/c",
+    "10.0 MeV/c",
+    "3.2 MeV/c",
+    "10.5 MeV/c"
+   ],
+   "answer": 3,
+   "solution": [
+    "pc = √(10.511² − 0.511²)."
+   ]
+  },
+  {
+   "id": "mp1t13q8",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "A particle without mass must move",
+   "options": [
+    "at any speed",
+    "faster than c",
+    "at c",
+    "slower than c"
+   ],
+   "answer": 2,
+   "solution": [
+    "E = pc gives v = c."
+   ]
+  },
+  {
+   "id": "mp1t13q9",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The Sun radiates 4 × 10²⁶ W. It loses each second a mass of about",
+   "options": [
+    "4.4 × 10¹² kg",
+    "4.4 × 10⁹ kg",
+    "4.4 × 10⁶ kg",
+    "1.3 × 10¹⁸ kg"
+   ],
+   "answer": 1,
+   "solution": [
+    "P/c²."
+   ]
+  },
+  {
+   "id": "mp1t13q10",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "An electron at 0.6c has the kinetic energy",
+   "options": [
+    "0.639 MeV",
+    "0.307 MeV",
+    "0.128 MeV",
+    "0.092 MeV"
+   ],
+   "answer": 2,
+   "solution": [
+    "(1.25 − 1) × 0.511 = 0.128."
+   ]
+  },
+  {
+   "id": "mp1t13q11",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The work needed to bring an electron from 0.6c to 0.8c is",
+   "options": [
+    "0.072 MeV",
+    "0.341 MeV",
+    "0.128 MeV",
+    "0.213 MeV"
+   ],
+   "answer": 3,
+   "solution": [
+    "(1.667 − 1.25) × 0.511."
+   ]
+  },
+  {
+   "id": "mp1t13q12",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "The ratio of the relativistic kinetic energy to ½mv² goes to 1 when",
+   "options": [
+    "v is much smaller than c",
+    "E = pc",
+    "m = 0",
+    "v = c"
+   ],
+   "answer": 0,
+   "solution": [
+    "K = ½mv²(1 + ¾v²/c² + …)."
+   ]
+  },
+  {
+   "id": "mp1t13q13",
+   "unit": "Unit 7",
+   "topic": 13,
+   "question": "A particle moves at v = 0.01c. With T_R the relativistic and T_N the classical kinetic energy, (T_R − T_N)/T_R is about",
+   "options": [
+    "1.25 × 10⁻⁵",
+    "5 × 10⁻⁵",
+    "7.5 × 10⁻⁵",
+    "1 × 10⁻⁴"
+   ],
+   "answer": 2,
+   "solution": [
+    "The next term is ¾(v/c)² = 0.75 × 10⁻⁴."
+   ],
+   "pyq": "CSIR-NET December 2015"
+  },
+  {
+   "id": "mp1t14q1",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "In a relativistic collision of an isolated system, the quantities that are always conserved are",
+   "options": [
+    "mass and kinetic energy",
+    "kinetic energy and momentum",
+    "total energy and momentum",
+    "mass and momentum"
+   ],
+   "answer": 2,
+   "solution": [
+    "Mass and kinetic energy can change into each other."
+   ]
+  },
+  {
+   "id": "mp1t14q2",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "Two particles of rest mass M move towards each other at 0.8c and merge into one. Its rest mass is",
+   "options": [
+    "6M/5",
+    "5M/3",
+    "2M",
+    "10M/3"
+   ],
+   "answer": 3,
+   "solution": [
+    "Total momentum 0, total energy 2γMc² = 2(5/3)Mc²."
+   ],
+   "pyq": "CSIR-NET December 2019 (Assam)"
+  },
+  {
+   "id": "mp1t14q3",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "A particle of mass M at rest decays into two equal particles of mass 0.3M. The speed of each is",
+   "options": [
+    "0.80c",
+    "0.40c",
+    "0.60c",
+    "0.30c"
+   ],
+   "answer": 0,
+   "solution": [
+    "E = 0.5Mc² each, mc²/E = 0.6, v = √(1 − 0.36)c."
+   ]
+  },
+  {
+   "id": "mp1t14q4",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "A π⁰ (135 MeV) at rest decays into two photons. Each has",
+   "options": [
+    "135 MeV",
+    "67.5 MeV",
+    "33.8 MeV",
+    "270 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "Equal and opposite momenta mean equal energies."
+   ]
+  },
+  {
+   "id": "mp1t14q5",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "A particle can decay at rest only if",
+   "options": [
+    "it moves fast",
+    "it is charged",
+    "its rest energy is larger than the sum for the products",
+    "the products are photons"
+   ],
+   "answer": 2,
+   "solution": [
+    "Q must be positive."
+   ]
+  },
+  {
+   "id": "mp1t14q6",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "A K meson with E = 574.7 MeV and p = 287.4 MeV/c has the rest energy",
+   "options": [
+    "862.1 MeV",
+    "287.3 MeV",
+    "642.6 MeV",
+    "497.7 MeV"
+   ],
+   "answer": 3,
+   "solution": [
+    "√(574.7² − 287.4²)."
+   ]
+  },
+  {
+   "id": "mp1t14q7",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "A particle at rest breaks into a light and a heavy one. The larger kinetic energy goes to",
+   "options": [
+    "the light one",
+    "none",
+    "both equally",
+    "the heavy one"
+   ],
+   "answer": 0,
+   "solution": [
+    "Equal momenta: the lighter one is faster and has more K."
+   ]
+  },
+  {
+   "id": "mp1t14q8",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "When two particles collide and stick together, the rest energy of the product compared with the sum of the two is",
+   "options": [
+    "equal",
+    "larger",
+    "smaller",
+    "zero"
+   ],
+   "answer": 1,
+   "solution": [
+    "Lost kinetic energy becomes rest energy."
+   ]
+  },
+  {
+   "id": "mp1t14q9",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "A particle of mass m and K = mc² hits an equal one at rest and sticks to it. The mass of the product is",
+   "options": [
+    "2.00m",
+    "2.45m",
+    "3.00m",
+    "1.73m"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = 3mc², pc = √3 mc², M = √(9 − 3) m = √6 m."
+   ]
+  },
+  {
+   "id": "mp1t14q10",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "In the reaction K⁻ + p → Λ⁰ + π⁰ kinetic energy is not conserved because",
+   "options": [
+    "charge is lost",
+    "momentum is not conserved",
+    "the rest energies before and after are different",
+    "the target is at rest"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the total energy is conserved."
+   ]
+  },
+  {
+   "id": "mp1t14q11",
+   "unit": "Unit 8",
+   "topic": 14,
+   "question": "Λ⁰ (1115.7 MeV) at rest decays into p (938.3) and π⁻ (139.6). The energy released is",
+   "options": [
+    "1077.9 MeV",
+    "177.4 MeV",
+    "139.6 MeV",
+    "37.8 MeV"
+   ],
+   "answer": 3,
+   "solution": [
+    "1115.7 − 938.3 − 139.6."
+   ]
+  },
+  {
+   "id": "mp1t15q1",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The threshold kinetic energy for p + p → p + p + p + p̄ with a target at rest is",
+   "options": [
+    "7m_pc²",
+    "4m_pc²",
+    "2m_pc²",
+    "6m_pc²"
+   ],
+   "answer": 3,
+   "solution": [
+    "E = 7m_pc², so K = 6m_pc² = 5.63 GeV."
+   ]
+  },
+  {
+   "id": "mp1t15q2",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "A proton hits a proton at rest and four particles of mass m₀ come out (p + p → 3p + p̄). The least total energy of the moving proton is",
+   "options": [
+    "4m₀c²",
+    "7m₀c²",
+    "16m₀c²",
+    "3m₀c²"
+   ],
+   "answer": 1,
+   "solution": [
+    "(E + m₀c²)² − (pc)² = (4m₀c²)² gives E = 7m₀c²."
+   ],
+   "pyq": "CSIR-NET December 2024"
+  },
+  {
+   "id": "mp1t15q3",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "At threshold the products",
+   "options": [
+    "move together as one unit",
+    "have no momentum in the laboratory",
+    "fly apart at 90°",
+    "are at rest in the laboratory"
+   ],
+   "answer": 0,
+   "solution": [
+    "No energy is spent on flying apart."
+   ]
+  },
+  {
+   "id": "mp1t15q4",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "In a head-on collision of two protons with equal energy, each proton needs for p + p → 3p + p̄ at least K =",
+   "options": [
+    "2m_pc²",
+    "3m_pc²",
+    "m_pc²",
+    "6m_pc²"
+   ],
+   "answer": 2,
+   "solution": [
+    "2(K + m_pc²) = 4m_pc²."
+   ]
+  },
+  {
+   "id": "mp1t15q5",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "Colliders are better than fixed targets because",
+   "options": [
+    "no energy is tied up in the motion of the whole system",
+    "the particles are at rest",
+    "the beams are cheaper",
+    "momentum is not conserved"
+   ],
+   "answer": 0,
+   "solution": [
+    "The total momentum is zero."
+   ]
+  },
+  {
+   "id": "mp1t15q6",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "With a fixed target at threshold, which part of K = 6m_pc² becomes new rest energy?",
+   "options": [
+    "one half",
+    "one third",
+    "all of it",
+    "one sixth"
+   ],
+   "answer": 1,
+   "solution": [
+    "2m_pc²/6m_pc²."
+   ]
+  },
+  {
+   "id": "mp1t15q7",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The antiproton has, compared with the proton,",
+   "options": [
+    "the same mass and no charge",
+    "half the mass",
+    "the opposite mass and the same charge",
+    "the same mass and the opposite charge"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is the antiparticle."
+   ]
+  },
+  {
+   "id": "mp1t15q8",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "For a system of particles, the quantity that has the same value for all observers is",
+   "options": [
+    "E + pc",
+    "p",
+    "E² − (pc)²",
+    "E"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is (Mc²)² of the whole system."
+   ]
+  },
+  {
+   "id": "mp1t15q9",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "A photon hits an electron at rest and makes an extra e⁺e⁻ pair (γ + e → 3 particles). The threshold energy of the photon is",
+   "options": [
+    "6mₑc²",
+    "3mₑc²",
+    "4mₑc²",
+    "2mₑc²"
+   ],
+   "answer": 2,
+   "solution": [
+    "(E + mc²)² − E² = (3mc²)² gives 2E mc² = 8(mc²)²."
+   ]
+  },
+  {
+   "id": "mp1t15q10",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "The threshold for p + p → p + p + π⁰ (135 MeV) with a target at rest is about",
+   "options": [
+    "1200 MeV",
+    "280 MeV",
+    "67.5 MeV",
+    "135 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "K = (2011.6² − 1876.6²)/(2 × 938.3) MeV."
+   ]
+  },
+  {
+   "id": "mp1t15q11",
+   "unit": "Unit 8",
+   "topic": 15,
+   "question": "An electron and a positron, each with E = 114.3 MeV, collide head-on and make two muons (105.7 MeV). Each muon has K =",
+   "options": [
+    "114.3 MeV",
+    "17.2 MeV",
+    "105.7 MeV",
+    "8.6 MeV"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each takes half the energy: 114.3 − 105.7."
+   ]
+  },
+  {
+   "id": "mp1t16q1",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "Gamma rays from pions that move at 0.99975c were found to travel at",
+   "options": [
+    "nearly 2c",
+    "c/2",
+    "c",
+    "0.99975c"
+   ],
+   "answer": 2,
+   "solution": [
+    "A direct test of the second postulate."
+   ]
+  },
+  {
+   "id": "mp1t16q2",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "The Kennedy–Thorndike experiment used",
+   "options": [
+    "two moving clocks",
+    "a magnetic field",
+    "a crystal of salt",
+    "an interferometer with unequal arms"
+   ],
+   "answer": 3,
+   "solution": [
+    "It tests a change of c with the speed of the Earth."
+   ]
+  },
+  {
+   "id": "mp1t16q3",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "Experiments with fast electrons show that p/mv, as v grows,",
+   "options": [
+    "stays 1",
+    "rises as 1/√(1 − v²/c²)",
+    "falls to 0",
+    "rises as v²"
+   ],
+   "answer": 1,
+   "solution": [
+    "Relativistic momentum."
+   ]
+  },
+  {
+   "id": "mp1t16q4",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "Electrons receive more and more energy in an accelerator. Their speed",
+   "options": [
+    "comes close to c but never reaches it",
+    "passes c at 0.511 MeV",
+    "grows as √K",
+    "stays the same"
+   ],
+   "answer": 0,
+   "solution": [
+    "v/c = √(1 − (mc²/E)²)."
+   ]
+  },
+  {
+   "id": "mp1t16q5",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "When a neutron and a proton join to a deuteron, Δm = 0.002388 u. The gamma ray has",
+   "options": [
     "0.511 MeV",
-    "1.022 MeV",
-    "2.044 MeV"
+    "931.5 MeV",
+    "22.24 keV",
+    "2.224 MeV"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
-    "K = (γ − 1)mc² = 1 × 0.511 MeV"
+    "0.002388 × 931.5."
    ]
   },
   {
-   "id": "sr5",
-   "unit": "Units 6 to 7",
-   "question": "An electron has total energy 1.00 MeV. What is pc?",
+   "id": "mp1t16q6",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "The energy equivalent of 1 u is",
    "options": [
-    "0.49 MeV",
-    "0.74 MeV",
-    "0.86 MeV",
-    "1.00 MeV"
+    "938.3 MeV",
+    "931.5 MeV",
+    "13.6 eV",
+    "0.511 MeV"
+   ],
+   "answer": 1,
+   "solution": [
+    "1.6605 × 10⁻²⁷ kg × c²."
+   ]
+  },
+  {
+   "id": "mp1t16q7",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "X rays from a pulsar in a binary system show that the speed of light",
+   "options": [
+    "does not depend on the motion of the source",
+    "depends on the colour",
+    "is larger when the source comes closer",
+    "changes with time"
+   ],
+   "answer": 0,
+   "solution": [
+    "The eclipses would otherwise look unequal."
+   ]
+  },
+  {
+   "id": "mp1t16q8",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "The laser version of the Michelson–Morley experiment gave Δc/c smaller than about",
+   "options": [
+    "10⁻⁶",
+    "10⁻²",
+    "10⁻¹⁴",
+    "10⁻⁴"
    ],
    "answer": 2,
    "solution": [
-    "(pc)² = E² − (mc²)² = 1.00 − 0.261 = 0.739 MeV²",
-    "pc ≈ 0.86 MeV"
+    "8 × 10⁻¹⁵."
    ]
   },
   {
-   "id": "sr6",
-   "unit": "Units 1 to 2",
-   "question": "What did the Michelson–Morley experiment find?",
+   "id": "mp1t16q9",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "An electron has K = 1.264 MeV. Its speed is",
    "options": [
-    "A fringe shift matching Earth's orbital speed",
-    "No fringe shift: no ether wind",
-    "Light slows in moving frames",
-    "c depends on the source"
+    "0.999c",
+    "2.22c",
+    "0.711c",
+    "0.958c"
    ],
-   "answer": 1,
+   "answer": 3,
    "solution": [
-    "The expected shift of about 0.4 fringe was not seen",
-    "This null result is consistent with the constancy of c"
+    "γ = 1 + 1.264/0.511 = 3.47."
    ]
   },
   {
-   "id": "sr7",
-   "unit": "Units 3 to 5",
-   "question": "Why is the twin paradox not really a paradox?",
+   "id": "mp1t16q10",
+   "unit": "Unit 9",
+   "topic": 16,
+   "question": "In the fission of 1 kg of uranium-235 (200 MeV per atom) the mass becomes smaller by about",
    "options": [
-    "Both twins age equally",
-    "The travelling twin is not in one inertial frame throughout",
-    "Light delays fool the twins",
-    "Gravity cancels the effect"
+    "0.9 g",
+    "0.9 mg",
+    "90 g",
+    "0.5 kg"
    ],
-   "answer": 1,
+   "answer": 0,
    "solution": [
-    "Only the stay-at-home twin remains in a single inertial frame",
-    "The traveller turns round, so the two situations are not symmetric"
+    "8.2 × 10¹³ J/c²."
    ]
   },
   {
-   "id": "sr8",
-   "unit": "Units 8 to 9",
-   "question": "A particle of mass M at rest decays into two photons. What is the energy of each photon?",
+   "id": "mp1t17q1",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "In a storage ring muons with γ = 29.3 have the mean life (2.198 μs at rest)",
    "options": [
-    "Mc²",
-    "Mc²/2",
-    "2Mc²",
-    "Mc²/4"
+    "2.198 μs",
+    "31.5 μs",
+    "0.075 μs",
+    "64.4 μs"
+   ],
+   "answer": 3,
+   "solution": [
+    "γτ₀."
+   ]
+  },
+  {
+   "id": "mp1t17q2",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "The Ives–Stilwell experiment tested",
+   "options": [
+    "the relativistic Doppler effect",
+    "length contraction",
+    "the charge of the electron",
+    "the photoelectric effect"
+   ],
+   "answer": 0,
+   "solution": [
+    "Hydrogen atoms in flight."
+   ]
+  },
+  {
+   "id": "mp1t17q3",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "In this experiment the middle of the two shifted lines is moved from the line at rest by",
+   "options": [
+    "λ₀u/c to the red",
+    "½λ₀(u/c)² to the blue",
+    "½λ₀(u/c)² to the red",
+    "zero"
+   ],
+   "answer": 2,
+   "solution": [
+    "The second-order term is time dilation."
+   ]
+  },
+  {
+   "id": "mp1t17q4",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "The classical Doppler formula predicts that the middle of the two lines lies",
+   "options": [
+    "to the red",
+    "exactly on the line at rest",
+    "to the blue",
+    "nowhere"
    ],
    "answer": 1,
    "solution": [
-    "Momentum conservation: equal and opposite photon momenta, so equal energies",
-    "Energy conservation: 2E = Mc², so E = Mc²/2"
+    "Shifts of ±λ₀u/c."
+   ]
+  },
+  {
+   "id": "mp1t17q5",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "Hafele and Keating carried round the world",
+   "options": [
+    "pendulum clocks",
+    "caesium atomic clocks",
+    "interferometers",
+    "muons"
+   ],
+   "answer": 1,
+   "solution": [
+    "The differences were about 10⁻⁷ s."
+   ]
+  },
+  {
+   "id": "mp1t17q6",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "A clock at 7712 m/s loses in each second about",
+   "options": [
+    "0.33 μs",
+    "26 μs",
+    "0.33 ns",
+    "0.33 ms"
+   ],
+   "answer": 2,
+   "solution": [
+    "½(2.57 × 10⁻⁵)²."
+   ]
+  },
+  {
+   "id": "mp1t17q7",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "Muons have p = 3094 MeV/c and mc² = 105.7 MeV. γ is",
+   "options": [
+    "293",
+    "3.4",
+    "2.93",
+    "29.3"
+   ],
+   "answer": 3,
+   "solution": [
+    "√(1 + (3094/105.7)²)."
+   ]
+  },
+  {
+   "id": "mp1t17q8",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "Muons made 15 km up with γ = 20 reach the ground in large numbers. In their own frame the air is",
+   "options": [
+    "0.75 km thick",
+    "300 km thick",
+    "15 km thick",
+    "3.4 km thick"
+   ],
+   "answer": 0,
+   "solution": [
+    "15/20 km."
+   ]
+  },
+  {
+   "id": "mp1t17q9",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "The number of unstable particles left after a time t (mean life τ) is the fraction",
+   "options": [
+    "e^(−t/τ)",
+    "1 − t/τ",
+    "τ/t",
+    "e^(t/τ)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Exponential law."
+   ]
+  },
+  {
+   "id": "mp1t17q10",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "For λ₀ = 486 nm and u/c = 4 × 10⁻³, the second-order shift is",
+   "options": [
+    "7.8 × 10⁻⁶ nm",
+    "1.9 nm",
+    "3.9 nm",
+    "3.9 × 10⁻³ nm"
+   ],
+   "answer": 3,
+   "solution": [
+    "½ × 486 × 1.6 × 10⁻⁵."
+   ]
+  },
+  {
+   "id": "mp1t17q11",
+   "unit": "Unit 9",
+   "topic": 17,
+   "question": "The clocks in GPS satellites",
+   "options": [
+    "show that time is absolute",
+    "run at any speed",
+    "must be corrected for relativity",
+    "are pendulum clocks"
+   ],
+   "answer": 2,
+   "solution": [
+    "Without this the positions would be wrong by kilometres."
    ]
   }
  ]

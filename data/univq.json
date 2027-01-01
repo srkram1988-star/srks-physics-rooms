@@ -7064,5 +7064,1249 @@
    "topic": 27,
    "hint": "`plot()`, several `plot()` calls with `legend()`, `subplots()`, `pie()`, `hist()`, `polar()`, and axes with `projection=\"3d\"`.\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nt = np.linspace(0, 2*np.pi, 200)\nplt.plot(t, np.sin(t), label=\"sin\"); plt.legend(); plt.show()\nfig, ax = plt.subplots(1, 2)\nax[0].plot(t, t**2); ax[1].plot(t, np.exp(-t)); plt.show()\nplt.pie([3, 5, 2], labels=[\"A\", \"B\", \"C\"]); plt.show()\nplt.hist([1, 2, 2, 3, 3, 3], bins=3); plt.show()\nplt.polar(t, 1 + np.cos(t)); plt.show()\nplt.axes(projection=\"3d\").plot(np.cos(t), np.sin(t), t); plt.show()\n```"
   }
+ ],
+ "PHY4CJ205-0": [
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State the Galilean transformation equations for position, velocity and acceleration.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is an inertial frame of reference? Give one example of a frame that is not inertial.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that Newton’s second law has the same form for two observers connected by the Galilean transformation.",
+   "topic": 1,
+   "hint": "The acceleration is the same."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A swimmer whose speed in still water is c swims a distance L upstream and back in a current u, and then the same distance across the stream and back. Compare the two times.",
+   "topic": 1,
+   "hint": "The ratio is 1/√(1 − u²/c²)."
+  },
+  {
+   "unit": "Unit 1",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss classical relativity. Obtain the Galilean transformations and show with examples how velocities are added. Explain why the theory fails for light.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What was the aim of the Michelson–Morley experiment?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why was the interferometer turned through 90° during the experiment?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the shift of fringes expected in the Michelson–Morley experiment is 2Lu²/λc².",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In a Michelson interferometer the arms are 11 m long and the wavelength is 550 nm. Find the shift expected for an ether wind of 3.0 × 10⁴ m/s.",
+   "topic": 2,
+   "hint": "0.4 fringe."
+  },
+  {
+   "unit": "Unit 2",
+   "exam": "Calicut April 2026",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the Michelson–Morley experiment. What was its significance?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the postulates of special theory of relativity.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why do Einstein’s postulates explain the null result of Michelson and Morley?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain why the second postulate cannot agree with the Galilean addition of velocities.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain, with the help of a thought experiment, why time cannot be absolute if the speed of light is the same for all observers.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State Einstein’s postulates of special relativity. Discuss how they change our ideas of time, length and simultaneity.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by proper time?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "A clock moves at 0.6c. How much time does it show when 10 s pass on clocks at rest?",
+   "topic": 4,
+   "hint": "8 s."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the expression for time dilation with the help of a light clock.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Muons have a proper life of 2.2 μs. What speed do they need to cross 100 km of atmosphere in one life?",
+   "topic": 4,
+   "hint": "0.999978c."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain time dilation. Derive the formula from Einstein’s postulates and describe one experiment that confirms it.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What are meant by proper length and relativistic length? How are they related?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How fast must an object move before its length appears to be contracted to one-half its proper length?",
+   "topic": 5,
+   "hint": "0.866c."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the expression for length contraction.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A rocket just fits a platform of 65 m when it passes at 0.80c. Find its proper length, and the length of the platform for the crew.",
+   "topic": 5,
+   "hint": "108 m; 39 m."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain length contraction and derive its formula. Show that the survival of muons can be explained by time dilation for one observer and by length contraction for another.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the relativistic formula for the addition of velocities and explain the symbols.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the velocity addition formula gives c when one of the velocities is c.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A spaceship moving away from the Earth at 0.80c fires a missile forward at 0.60c relative to itself. Find the speed of the missile measured from the Earth.",
+   "topic": 6,
+   "hint": "0.95c."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two ships approach the Earth from opposite directions at 0.80c and 0.60c. Find the speed of one relative to the other.",
+   "topic": 6,
+   "hint": "0.946c."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the relativistic formula for the addition of velocities. Discuss its limits for small speeds and for light.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the formula for the relativistic Doppler shift and explain the symbols.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How does the Doppler effect of light differ from that of sound?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "What is relativistic Doppler effect? Find the expression for relativistic Doppler shift.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A galaxy sends hydrogen light of 434 nm, which is received at 600 nm. Find the speed of the galaxy.",
+   "topic": 7,
+   "hint": "0.31c, moving away."
+  },
+  {
+   "unit": "Unit 3",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the relativistic Doppler formula. Discuss its use in astronomy and explain how it differs from the classical formula.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the Lorentz transformation equations.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Show that the Lorentz transformation becomes the Galilean transformation for small speeds.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that x² − c²t² has the same value for two observers connected by the Lorentz transformation.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "An event has x = 3.0 × 10⁸ m and t = 2.0 s for O. Find its coordinates for O′, who moves at 0.60c.",
+   "topic": 8,
+   "hint": "x′ = −7.5 × 10⁷ m, t′ = 1.75 s."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the Lorentz transformation equations from Einstein’s postulates.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Obtain the time dilation formula from the Lorentz transformation.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does v_y change although y′ = y?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Use the Lorentz transformation to derive the formula for length contraction.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Rocket 1 leaves a station at 0.60c and rocket 2 at 0.80c at right angles to it. Find the velocity of rocket 2 measured from rocket 1.",
+   "topic": 9,
+   "hint": "0.88c; components −0.60c and 0.64c."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Starting from the Lorentz transformation, derive the expressions for length contraction, time dilation and the transformation of velocities.",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by the relativity of simultaneity?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How can two distant clocks be synchronized?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two clocks at rest a distance L apart are synchronized for O. Show that for O′, who moves along the line at u, they differ by (uL/c²)/√(1 − u²/c²).",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two lamps 300 m apart flash at the same time for O. Find the time between the flashes for an observer who moves along the line at 0.60c.",
+   "topic": 10,
+   "hint": "0.75 μs."
+  },
+  {
+   "unit": "Unit 4",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss simultaneity and the synchronization of clocks in special relativity. Obtain the expression for the time difference from the Lorentz transformation.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is space–time diagram? What is its significance?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a world line? Draw the world line of a body at rest and of a light signal.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "What is meant by twin paradox? How can it be solved?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Amelia travels to a planet 12 light-years away at 0.6c and returns at once. Find the ages gained by her and by her twin Casper on the Earth.",
+   "topic": 11,
+   "hint": "32 years and 40 years."
+  },
+  {
+   "unit": "Unit 5",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "State and explain the twin paradox. Use a spacetime diagram and the birthday signals of the twins to show that there is no contradiction.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the relativistic expression for momentum. When does it become mv?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "At what speed is the momentum of a particle equal to mc?",
+   "topic": 12,
+   "hint": "0.707c."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show with the example of a collision that the classical momentum is not conserved for all inertial observers.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the momentum of a proton that moves at 0.86c. (m_pc² = 938 MeV)",
+   "topic": 12,
+   "hint": "1580 MeV/c."
+  },
+  {
+   "unit": "Unit 6",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain why the definition of momentum has to be changed in special relativity. Obtain the relativistic momentum and discuss its behaviour near the speed of light.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by rest energy and by total energy?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the relation between energy and momentum. What does it give for a particle without mass?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive the relation E² = (pc)² + (mc²)².",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the speed and the momentum of an electron with a kinetic energy of 10.0 MeV.",
+   "topic": 13,
+   "hint": "0.9988c; 10.5 MeV/c."
+  },
+  {
+   "unit": "Unit 7",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive the expression for the relativistic kinetic energy of a particle. Show that it gives ½mv² for small speeds, and explain the equivalence of mass and energy.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Give the conservation laws in relativistic decays and collisions.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is kinetic energy not conserved in the decay of a particle?",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A π⁰ meson (rest energy 135 MeV) moves with a kinetic energy of 1.00 GeV and decays into two photons, one forwards and one backwards. Find their energies.",
+   "topic": 14,
+   "hint": "1131 MeV and 4.0 MeV."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Two equal particles of mass M approach each other at 0.8c and stick together. Find the rest mass of the product.",
+   "topic": 14,
+   "hint": "10M/3."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the conservation laws for relativistic decays and collisions. Apply them to the decay of a neutral K meson into two π mesons.",
+   "topic": 14
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is meant by threshold energy?",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are colliding beams better than a fixed target for making new particles?",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the threshold kinetic energy for p + p → p + p + p + p̄ with the target proton at rest.",
+   "topic": 15,
+   "hint": "6m_pc² = 5.6 GeV."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the threshold kinetic energy for p + p → p + p + π⁰ with a target at rest. (m_πc² = 135 MeV)",
+   "topic": 15,
+   "hint": "280 MeV."
+  },
+  {
+   "unit": "Unit 8",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain how the antiproton was made and derive the threshold energy of the protons. Compare a fixed target with two colliding beams.",
+   "topic": 15
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Mention two experiments that test the second postulate of relativity.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the Kennedy–Thorndike experiment?",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the decay of fast π⁰ mesons shows that the speed of light does not depend on the speed of the source.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A neutron and a proton join and send out a gamma ray of 2.224 MeV. Find the mass lost in u.",
+   "topic": 16,
+   "hint": "0.002388 u."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss experiments that test the constancy of the speed of light, the relativistic momentum and energy, and the relation between mass and energy.",
+   "topic": 16
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Name two experiments that confirm time dilation.",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What did Hafele and Keating find?",
+   "topic": 17
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Muons in a storage ring have γ = 29.3. Find their mean life in the laboratory and the distance they travel in it. (2.198 μs at rest)",
+   "topic": 17,
+   "hint": "64.4 μs; 19.3 km."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the Ives–Stilwell experiment tests the relativistic Doppler formula.",
+   "topic": 17,
+   "hint": "The middle of the two lines is moved by ½λ₀u²/c² to the red."
+  },
+  {
+   "unit": "Unit 9",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the experimental tests of time dilation with muons, with atoms in flight and with atomic clocks.",
+   "topic": 17
+  }
+ ],
+ "PHY4CJ205-1": [
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does the Poynting vector give? Write its expression.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why does a detector show the average intensity of light and not its quick changes?",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the intensity of a plane electromagnetic wave is E₀²/2μ₀c.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A laser beam of 5.0 mW has a cross section of 1.0 mm². Find the amplitudes of its electric and magnetic fields.",
+   "topic": 1,
+   "hint": "1.94 × 10³ V/m; 6.5 × 10⁻⁶ T."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe a plane electromagnetic wave in free space. Obtain the Poynting vector and the average intensity, and state which properties of light the wave picture explains.",
+   "topic": 1
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the condition for a maximum and for a minimum in the double-slit experiment.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a diffraction grating?",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "In Young’s double slit experiment, derive the expression for the distance to the nth maximum from the center of the screen.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Sodium light (589.0 nm and 589.6 nm) falls on a grating with 500 lines per mm. Find the angle between the two lines in the first order.",
+   "topic": 2,
+   "hint": "0.018°."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss interference at two slits and diffraction at a grating. Derive the conditions for the maxima and explain why these results show the wave nature of light.",
+   "topic": 2
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Bragg’s law and explain the symbols.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are X rays used to study crystals?",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Derive Bragg’s law for the reflection of X rays by a crystal.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "X rays of 0.250 nm are reflected by a crystal with d = 0.282 nm. Find the Bragg angles of all orders that occur.",
+   "topic": 3,
+   "hint": "26.3° and 62.4°."
+  },
+  {
+   "unit": "Unit 10",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the diffraction of X rays by crystals. Derive Bragg’s law and explain the Laue pattern and the powder pattern.",
+   "topic": 3
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Define work function and stopping potential.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What does the wave theory say about the time needed to free an electron?",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "State the predictions of the wave theory for the photoelectric effect and compare them with experiment.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A faint beam gives each atom of a potassium surface 1.0 × 10⁻²¹ W in the wave picture. Estimate the delay before an electron leaves. (φ = 2.30 eV)",
+   "topic": 4,
+   "hint": "About 6 minutes."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe an experiment on the photoelectric effect. Discuss its results and show why the wave theory cannot explain them.",
+   "topic": 4
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut April 2026",
+   "marks": 3,
+   "section": "Section A",
+   "question": "How did Einstein explain photoelectric effect?",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the cutoff wavelength? Write its relation to the work function.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Calicut April 2026",
+   "marks": 6,
+   "section": "Section B",
+   "question": "The work function for tungsten metal is 4.52 eV. (a) What is the cut off wavelength for tungsten? (b) What is the maximum KE of the electron when radiation of wavelength 198 nm is used? (c) What is the stopping potential in this case?",
+   "topic": 5,
+   "hint": "274 nm; 1.74 eV; 1.74 V."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how Planck’s constant can be measured with the photoelectric effect.",
+   "topic": 5,
+   "hint": "Slope h/e of V_s against f."
+  },
+  {
+   "unit": "Unit 11",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain Einstein’s theory of the photoelectric effect. Show how it explains every result of the experiment, and describe Millikan’s measurement of h.",
+   "topic": 5
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Stefan’s law and Wien’s displacement law.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a blackbody? How can one be made in the laboratory?",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the wavelength of the peak of the radiation of a body at (a) 300 K and (b) 6000 K.",
+   "topic": 6,
+   "hint": "9.7 μm; 483 nm."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A cavity at 6000 K has a hole of 1.0 mm radius. Find the power that leaves through the hole.",
+   "topic": 6,
+   "hint": "231 W."
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the main experimental facts about thermal radiation. State the laws of Stefan and Wien and explain why the radiation from a cavity is so important.",
+   "topic": 6
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the ultraviolet catastrophe?",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the Rayleigh–Jeans formula and say where it is correct.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the number of standing waves per volume in the range dλ is 8π dλ/λ⁴.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Obtain the Rayleigh–Jeans formula from the number of standing waves and the average energy kT.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Discuss the classical theory of thermal radiation. Derive the Rayleigh–Jeans formula and explain its failure.",
+   "topic": 7
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "State Planck’s assumption about the energy of an oscillator.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write Planck’s radiation formula and explain the symbols.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the average energy of Planck’s oscillator is hf/(e^(hf/kT) − 1).",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that Planck’s formula becomes the Rayleigh–Jeans formula at long wavelengths.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 12",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Derive Planck’s law of thermal radiation. Obtain Wien’s law and Stefan’s law from it.",
+   "topic": 8
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is the Compton effect?",
+   "topic": 9
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why can the Compton shift not depend on the wavelength of the incident X rays?",
+   "topic": 9,
+   "hint": "λ does not appear in the formula."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "X rays of 0.2400 nm are scattered at 60.0°. Find (a) the new wavelength, (b) the energy of the scattered photon and (c) the kinetic energy of the electron.",
+   "topic": 9,
+   "hint": "0.2412 nm; 5141 eV; 26 eV."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A photon of 662 keV is scattered at 90°. Find its energy and the kinetic energy of the electron.",
+   "topic": 9,
+   "hint": "288 keV; 374 keV."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Calicut April 2026",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain the relativistic interpretation to the Compton effect with its significance.",
+   "topic": 9,
+   "hint": "Use E + mₑc² = E′ + Eₑ, the two equations for momentum, and Eₑ² = (pₑc)² + (mₑc²)²."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are two peaks seen in the spectrum of the scattered X rays?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why is the Compton effect not seen with visible light?",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Describe Compton’s experiment with a diagram.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Calculate the Compton shift at 45°, 90° and 135°.",
+   "topic": 10,
+   "hint": "0.71 pm, 2.43 pm, 4.14 pm."
+  },
+  {
+   "unit": "Unit 13",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the experiment of Compton and discuss its results. Explain why it is strong evidence for the photon.",
+   "topic": 10
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is bremsstrahlung?",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Write the formula for the shortest wavelength of an X-ray tube.",
+   "topic": 11,
+   "hint": "λ_min = hc/eV."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Find the shortest wavelength of the X rays from a tube at 35 kV.",
+   "topic": 11,
+   "hint": "0.0354 nm."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that the recoil energy of an atom of mass M that emits a photon of energy E is about E²/2Mc².",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Describe the processes by which photons act with atoms. Explain bremsstrahlung and the continuous X-ray spectrum.",
+   "topic": 11
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is pair production? What is its threshold energy?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "Why are two photons, and not one, made in the annihilation of an electron and a positron at rest?",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Show that a photon cannot make an electron–positron pair in empty space.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "A photon of 2.50 MeV makes a pair close to a nucleus. The positron has a kinetic energy of 0.80 MeV. Find that of the electron.",
+   "topic": 12,
+   "hint": "0.68 MeV."
+  },
+  {
+   "unit": "Unit 14",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "Explain pair production and annihilation. Discuss the conservation of energy, momentum and charge in both, and mention one use.",
+   "topic": 12
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "List the basic properties of a photon.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 3,
+   "section": "Section A",
+   "question": "What is a delayed-choice experiment?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain the double-slit experiment with single photons. What does it tell us about the nature of light?",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 6,
+   "section": "Section B",
+   "question": "Explain how the wave picture and the photon picture are connected by probability.",
+   "topic": 13
+  },
+  {
+   "unit": "Unit 15",
+   "exam": "Model question",
+   "marks": 10,
+   "section": "Section C",
+   "question": "“Is light a wave or a stream of particles?” Discuss this question with the help of experiments.",
+   "topic": 13
+  }
  ]
 }
